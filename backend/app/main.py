@@ -89,6 +89,16 @@ def create_app() -> FastAPI:
             },
         )
 
+    @app.get("/", tags=["Health"])
+    async def root():
+        return {
+            "service": "SpeakFlow API",
+            "tagline": "SpeakFlow – 60 Days to Confident English",
+            "status": "ok",
+            "docs": "/docs",
+            "health": "/api/v1/health",
+        }
+
     api_prefix = "/api/v1"
     for router in (
         health.router,
