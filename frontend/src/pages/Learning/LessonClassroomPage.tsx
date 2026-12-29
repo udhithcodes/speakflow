@@ -1,0 +1,541 @@
+import React, { useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Bot,
+  CheckCircle2,
+  Headphones,
+  Languages,
+  Mic,
+  PenTool,
+  RotateCcw,
+  Sparkles,
+} from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
+import { useToast } from '../../contexts/ToastContext';
+import { extractErrorMessage, speakflowApi } from '../../services/api';
+import {
+  Badge,
+  Button,
+  Card,
+  LoadingState,
+  PageHeader,
+  SpeakAloudButton,
+} from '../../components/ui';
+
+export const LessonClassroomPage: React.FC = () => {
+  const { dayNumber } = useParams();
+  const day = Math.max(1, Math.min(60, Number(dayNumber) || 1));
+  const { auth } = useAuth();
+  const { pushToast } = useToast();
+  const queryClient = useQueryClient();
+
+  const [showTamil, setShowTamil] = useState(
+    auth?.profile.preferred_explanation_language === 'tamil'
+  );
+  const [selectedTokens, setSelectedTokens] = useState<string[]>([]);
+  const [sentenceFeedback, setSentenceFeedback] = useState<string | null>(null);
+  const [listeningChoice, setListeningChoice] = useState('');
+  const [listeningFeedback, setListeningFeedback] = useState<string | null>(null);
+  const [writingDraft, setWritingDraft] = useState('');
+  const [quizChoices, setQuizChoices] = useState<Record<string, string>>({});
+  const [completionResult, setCompletionResult] = useState<{
+    score: number;
+    xp_earned: number;
+    current_streak: number;
+    newly_unlocked_achievements: string[];
+  } | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const lessonQuery = useQuery({
+    queryKey: ['lesson', day],
+    queryFn: () => speakflowApi.getLesson(day),
+  });
+
+  const lesson = lessonQuery.data;
+
+  const sentenceActivity = useMemo(
+    () => lesson?.activities.find((a) => a.activity_type === 'sentence_formation'),
+    [lesson]
+  );
+
+  const scrambledTokens: string[] = useMemo(() => {
+    const raw = sentenceActivity?.payload?.scrambled_tokens;
+    return Array.isArray(raw) ? raw.map(String) : [];
+  }, [sentenceActivity]);
+
+  const remainingTokens = useMemo(() => {
+    const usedCounts: Record<string, number> = {};
+    for (const tok of selectedTokens) {
+      usedCounts[tok] = (usedCounts[tok] || 0) + 1;
+    }
+    const list: string[] = [];
+    for (const tok of scrambledTokens) {
+      if ((usedCounts[tok] || 0) > 0) {
+        usedCounts[tok] -= 1;
+      } else {
+        list.push(tok);
+      }
+    }
+    return list;
+  }, [scrambledTokens, selectedTokens]);
+
+  if (lessonQuery.isLoading || !lesson) {
+    return <LoadingState label={`Loading Day ${day} classroom...`} />;
+  }
+
+  const tamil = lesson.translation_tamil;
+
+  const handleSentenceCheck = async () => {
+    if (!sentenceActivity || selectedTokens.length === 0) return;
+    try {
+      const res = await speakflowApi.submitLessonActivity(day, {
+        activity_id: sentenceActivity.id,
+        activity_type: 'sentence_formation',
+        user_response: { sentence: selectedTokens.join(' ') },
+      });
+      setSentenceFeedback(res.feedback?.message || 'Checked!');
+      await queryClient.invalidateQueries({ queryKey: ['lesson', day] });
+    } catch (err) {
+      pushToast(extractErrorMessage(err));
+    }
+  };
+
+  const handleListeningCheck = async () => {
+    if (!listeningChoice) return;
+    try {
+      const act = lesson.activities.find((a) => a.activity_type === 'listening');
+      const res = await speakflowApi.submitLessonActivity(day, {
+        activity_id: act?.id,
+        activity_type: 'listening',
+        user_response: { answer: listeningChoice },
+      });
+      setListeningFeedback(res.feedback?.message || 'Submitted!');
+      await queryClient.invalidateQueries({ queryKey: ['lesson', day] });
+    } catch (err) {
+      pushToast(extractErrorMessage(err));
+    }
+  };
+
+  const handleMarkSpeakingPracticed = async () => {
+    try {
+      const act = lesson.activities.find((a) => a.activity_type === 'speaking');
+      await speakflowApi.submitLessonActivity(day, {
+        activity_id: act?.id,
+        activity_type: 'speaking',
+        user_response: { completed_aloud: true },
+      });
+      pushToast('Speaking practice recorded! +15 XP', 'success');
+      await queryClient.invalidateQueries({ queryKey: ['lesson', day] });
+    } catch (err) {
+      pushToast(extractErrorMessage(err));
+    }
+  };
+
+  const handleCompleteLesson = async () => {
+    setSubmitting(true);
+    try {
+      const quiz_answers = Object.entries(quizChoices).map(([question_id, selected_answer]) => ({
+        question_id,
+        selected_answer,
+      }));
+      const res = await speakflowApi.completeLesson(day, {
+        time_spent_seconds: lesson.estimated_minutes * 60,
+        quiz_answers,
+      });
+      setCompletionResult(res);
+      pushToast(`Day ${day} completed!`, 'success');
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['lesson', day] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+        queryClient.invalidateQueries({ queryKey: ['roadmap'] }),
+      ]);
+    } catch (err) {
+      pushToast(extractErrorMessage(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const fullListeningDialogue = lesson.listening_script.lines
+    .map((l) => `${l.speaker} says: ${l.text}`)
+    .join('. ');
+
+  return (
+    <div className="space-y-6 animate-fade-in">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          to="/roadmap"
+          className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-secondary"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to 60-Day Roadmap
+        </Link>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant={showTamil ? 'primary' : 'outline'}
+            size="sm"
+            onClick={() => setShowTamil((v) => !v)}
+          >
+            <Languages className="h-4 w-4" />
+            {showTamil ? 'Tamil Support: ON' : 'Show Tamil (தமிழ்)'}
+          </Button>
+          <Badge tone="soft">
+            Level {lesson.level_number} • Day {lesson.day_number}
+          </Badge>
+        </div>
+      </div>
+
+      <PageHeader
+        title={`Day ${lesson.day_number}: ${lesson.title}`}
+        subtitle={`${lesson.level_title} • ${lesson.estimated_minutes} min guided session`}
+      />
+
+      {/* 1–4: Objective & Concept (English + Tamil) */}
+      <Card tone="warm" className="space-y-4">
+        <div className="space-y-1">
+          <Badge tone="primary">1. Today’s Learning Objective</Badge>
+          <p className="pt-2 text-base font-bold text-primary">{lesson.objective}</p>
+          {showTamil && tamil && (
+            <p className="text-sm font-medium text-secondary">{tamil.objective}</p>
+          )}
+        </div>
+
+        <div className="rounded-2xl border border-muted-sage bg-cream p-5 space-y-2">
+          <h2 className="text-sm font-extrabold uppercase tracking-wide text-secondary">
+            2. Simple Concept Explanation
+          </h2>
+          <p className="text-sm sm:text-base font-medium text-primary leading-relaxed">
+            {lesson.concept_explanation}
+          </p>
+          {showTamil && tamil && (
+            <p className="pt-2 border-t border-muted-sage text-sm font-medium text-secondary leading-relaxed">
+              தமிழ் விளக்கம்: {tamil.concept_explanation}
+            </p>
+          )}
+        </div>
+      </Card>
+
+      {/* 5: Useful Sentences */}
+      <Card tone="cream" className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-bold text-primary">3. Useful Everyday Sentences</h2>
+          <span className="text-xs font-semibold text-secondary">Listen & repeat aloud</span>
+        </div>
+        <div className="space-y-3">
+          {lesson.useful_sentences.map((s, idx) => (
+            <div
+              key={idx}
+              className="rounded-2xl border border-muted-sage bg-warm-neutral/50 p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="space-y-1">
+                <Badge tone="warm">{s.context}</Badge>
+                <p className="text-base font-bold text-primary">{s.en}</p>
+                {showTamil && <p className="text-sm font-medium text-secondary">{s.ta}</p>}
+              </div>
+              <SpeakAloudButton text={s.en} />
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      {/* 6: Practical Vocabulary */}
+      <Card tone="cream" className="space-y-4">
+        <div className="flex items-center gap-2">
+          <BookOpen className="h-5 w-5 text-primary" />
+          <h2 className="text-lg font-bold text-primary">4. Practical Vocabulary</h2>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {lesson.vocabulary_items.map((v) => (
+            <div
+              key={v.id}
+              className="rounded-2xl border border-muted-sage bg-warm-neutral/40 p-4 space-y-2"
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-base font-extrabold text-primary">{v.word}</span>
+                  {v.phonetic && (
+                    <span className="ml-2 text-xs font-medium text-secondary">{v.phonetic}</span>
+                  )}
+                </div>
+                <SpeakAloudButton text={`${v.word}. ${v.example_sentence}`} />
+              </div>
+              <p className="text-sm font-semibold text-primary">{v.meaning_english}</p>
+              {showTamil && <p className="text-xs font-semibold text-secondary">{v.meaning_tamil}</p>}
+              <p className="rounded-xl bg-cream px-3 py-2 text-xs font-medium text-primary border border-muted-sage">
+                “{v.example_sentence}”
+              </p>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      {/* 7: Sentence Formation Practice */}
+      {sentenceActivity && (
+        <Card tone="warm" className="space-y-4">
+          <h2 className="text-lg font-bold text-primary">5. Sentence Formation Practice</h2>
+          <p className="text-sm font-semibold text-primary">{sentenceActivity.instructions}</p>
+          {showTamil && sentenceActivity.instructions_tamil && (
+            <p className="text-xs font-medium text-secondary">
+              {sentenceActivity.instructions_tamil}
+            </p>
+          )}
+
+          <div className="min-h-14 rounded-2xl border border-muted-sage bg-cream p-3 flex flex-wrap gap-2 items-center">
+            {selectedTokens.length === 0 ? (
+              <span className="text-xs font-semibold text-secondary">
+                Tap the words below in order to build the sentence...
+              </span>
+            ) : (
+              selectedTokens.map((tok, idx) => (
+                <button
+                  type="button"
+                  key={`${tok}-${idx}`}
+                  onClick={() =>
+                    setSelectedTokens((prev) => prev.filter((_, i) => i !== idx))
+                  }
+                  className="rounded-xl bg-primary px-3 py-1.5 text-sm font-bold text-cream cursor-pointer"
+                >
+                  {tok}
+                </button>
+              ))
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {remainingTokens.map((tok, idx) => (
+              <button
+                type="button"
+                key={`${tok}-${idx}`}
+                onClick={() => setSelectedTokens((prev) => [...prev, tok])}
+                className="rounded-xl border border-muted-sage bg-cream px-3 py-1.5 text-sm font-semibold text-primary hover:bg-soft-teal/40 cursor-pointer"
+              >
+                {tok}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="button" size="sm" onClick={handleSentenceCheck}>
+              Check Sentence
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setSelectedTokens([]);
+                setSentenceFeedback(null);
+              }}
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset
+            </Button>
+            {sentenceFeedback && (
+              <span className="text-sm font-bold text-primary">{sentenceFeedback}</span>
+            )}
+          </div>
+        </Card>
+      )}
+
+      {/* 8: Grammar Through Real Examples */}
+      <Card tone="cream" className="space-y-4">
+        <h2 className="text-lg font-bold text-primary">6. Grammar Through Real Examples</h2>
+        <p className="text-sm font-semibold text-primary">{lesson.grammar_tip}</p>
+        {showTamil && tamil && (
+          <p className="text-sm font-medium text-secondary">தமிழ் குறிப்பு: {tamil.grammar_tip}</p>
+        )}
+        <div className="grid gap-3 sm:grid-cols-2">
+          {lesson.grammar_examples.map((ex, i) => (
+            <div
+              key={i}
+              className="rounded-2xl border border-muted-sage bg-warm-neutral/45 p-4 space-y-2"
+            >
+              <Badge tone="soft">{ex.pattern}</Badge>
+              <p className="text-sm font-bold text-primary">Say: “{ex.example}”</p>
+              <p className="text-xs font-medium text-secondary">Avoid: “{ex.avoid}”</p>
+              <p className="text-xs font-medium text-primary/90">{ex.why}</p>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      {/* 9: Listening Activity */}
+      <Card tone="cream" className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Headphones className="h-5 w-5 text-primary" />
+            <h2 className="text-lg font-bold text-primary">
+              7. Listening Practice: {lesson.listening_script.title}
+            </h2>
+          </div>
+          <SpeakAloudButton text={fullListeningDialogue} rate={0.95} label="Play Dialogue" />
+        </div>
+        <p className="text-sm font-medium text-secondary">{lesson.listening_script.situation}</p>
+        <div className="space-y-2 rounded-2xl border border-muted-sage bg-warm-neutral/45 p-4">
+          {lesson.listening_script.lines.map((line, i) => (
+            <p key={i} className="text-sm font-medium text-primary">
+              <span className="font-extrabold">{line.speaker}:</span> {line.text}
+            </p>
+          ))}
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-sm font-bold text-primary">{lesson.listening_script.question}</p>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {lesson.listening_script.options.map((opt) => (
+              <button
+                type="button"
+                key={opt}
+                onClick={() => setListeningChoice(opt)}
+                className={`rounded-2xl border px-3 py-2.5 text-left text-xs font-semibold cursor-pointer ${
+                  listeningChoice === opt
+                    ? 'border-primary bg-primary text-cream'
+                    : 'border-muted-sage bg-warm-neutral/50 text-primary'
+                }`}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3 pt-1">
+            <Button type="button" size="sm" onClick={handleListeningCheck}>
+              Check Listening Answer
+            </Button>
+            {listeningFeedback && (
+              <span className="text-sm font-bold text-primary">{listeningFeedback}</span>
+            )}
+          </div>
+        </div>
+      </Card>
+
+      {/* 10 & 11: AI Speaking Practice & Daily Speaking Challenge */}
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card tone="teal" className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Bot className="h-5 w-5 text-primary" />
+            <h2 className="text-lg font-bold text-primary">8. AI Speaking Practice</h2>
+          </div>
+          <p className="text-sm font-semibold text-primary">{lesson.speaking_prompt}</p>
+          {showTamil && tamil && (
+            <p className="text-xs font-medium text-primary/85">{tamil.speaking_prompt_note}</p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <Link to={`/ai-tutor?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
+              <Button size="sm">Practice with AI Tutor</Button>
+            </Link>
+            <Button type="button" size="sm" variant="outline" onClick={handleMarkSpeakingPracticed}>
+              Mark Aloud Practice Done
+            </Button>
+          </div>
+        </Card>
+
+        <Card tone="warm" className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Mic className="h-5 w-5 text-primary" />
+            <h2 className="text-lg font-bold text-primary">9. Daily Speaking Challenge</h2>
+          </div>
+          <p className="text-sm font-semibold text-primary">{lesson.daily_challenge_prompt}</p>
+          {showTamil && tamil && (
+            <p className="text-xs font-medium text-secondary">{tamil.daily_challenge_note}</p>
+          )}
+          <Link to={`/speaking-lab?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
+            <Button size="sm" variant="secondary">
+              Open Speaking Lab Recorder
+            </Button>
+          </Link>
+        </Card>
+      </div>
+
+      {/* Quick Writing Warmup */}
+      <Card tone="cream" className="space-y-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <PenTool className="h-5 w-5 text-primary" />
+            <h2 className="text-lg font-bold text-primary">10. Practical Writing Prompt</h2>
+          </div>
+          <Link to={`/writing-lab?prompt=${encodeURIComponent(lesson.writing_prompt)}&lessonId=${lesson.id}`}>
+            <Button size="sm" variant="outline">
+              Get AI Writing Feedback
+            </Button>
+          </Link>
+        </div>
+        <p className="text-sm font-medium text-secondary">{lesson.writing_prompt}</p>
+        <textarea
+          rows={3}
+          value={writingDraft}
+          onChange={(e) => setWritingDraft(e.target.value)}
+          placeholder="Draft your sentences here before checking in Writing Lab..."
+          className="w-full rounded-2xl border border-muted-sage bg-warm-neutral/40 p-3 text-sm font-medium text-primary focus:border-primary focus:outline-none"
+        />
+      </Card>
+
+      {/* 12: Short Assessment */}
+      <Card tone="warm" className="space-y-4">
+        <h2 className="text-lg font-bold text-primary">11. Short Lesson Assessment</h2>
+        {lesson.assessment_questions.map((q, idx) => (
+          <div key={q.id} className="space-y-2 rounded-2xl border border-muted-sage bg-cream p-4">
+            <p className="text-sm font-bold text-primary">
+              {idx + 1}. {q.prompt}
+            </p>
+            <div className="space-y-1.5">
+              {q.options.map((opt) => (
+                <button
+                  type="button"
+                  key={opt}
+                  onClick={() => setQuizChoices((prev) => ({ ...prev, [q.id]: opt }))}
+                  className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold cursor-pointer ${
+                    quizChoices[q.id] === opt
+                      ? 'border-primary bg-primary text-cream'
+                      : 'border-muted-sage bg-warm-neutral/40 text-primary'
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <Button type="button" size="lg" loading={submitting} onClick={handleCompleteLesson}>
+            <CheckCircle2 className="h-4 w-4" />
+            Complete Day {lesson.day_number} Lesson
+          </Button>
+          {lesson.day_number < 60 && (
+            <Link to={`/lessons/${lesson.day_number + 1}`}>
+              <Button variant="outline">
+                Next: Day {lesson.day_number + 1}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          )}
+        </div>
+      </Card>
+
+      {/* 13: Lesson Completion Summary */}
+      {(completionResult || lesson.progress_status === 'completed') && (
+        <Card tone="primary" className="space-y-3 shadow-soft">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-cream" />
+            <h2 className="text-xl font-bold text-cream">Lesson Completion Summary</h2>
+          </div>
+          <p className="text-sm font-medium text-cream/90">
+            Day {lesson.day_number} score: {completionResult?.score ?? lesson.score ?? 100}% • XP
+            earned: {completionResult?.xp_earned ?? lesson.xp_earned}
+            {completionResult ? ` • Current streak: ${completionResult.current_streak} day(s)` : ''}
+          </p>
+          {completionResult && completionResult.newly_unlocked_achievements.length > 0 && (
+            <p className="text-sm font-bold text-cream">
+              Unlocked: {completionResult.newly_unlocked_achievements.join(', ')}
+            </p>
+          )}
+        </Card>
+      )}
+    </div>
+  );
+};

@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-primary: #668C9D;
+  --color-secondary: #80A5B0;
+  --color-soft-teal: #A5C1C4;
+  --color-muted-sage: #C5D5D0;
+  --color-warm-neutral: #E0DDD0;
+  --color-cream: #F0E9D9;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --primary: #668C9D;
+  --secondary: #80A5B0;
+  --soft-teal: #A5C1C4;
+  --muted-sage: #C5D5D0;
+  --warm-neutral: #E0DDD0;
+  --cream: #F0E9D9;
+}
+
+html,
+body {
+  background-color: var(--cream);
+  color: var(--primary);
+  font-family: var(--font-sans);
+  min-height: 100%;
+}
+
+::selection {
+  background-color: rgba(165, 193, 196, 0.45);
+  color: var(--primary);
+}
+
+.shadow-soft {
+  box-shadow: 0 10px 30px -12px rgba(102, 140, 157, 0.16);
+}
+
+.shadow-card {
+  box-shadow: 0 4px 16px -4px rgba(102, 140, 157, 0.12);
+}
+
+@keyframes speakflowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: speakflowFadeIn 0.25s ease-out both;
+}
+
+/* Custom calm scrollbar using strictly approved tokens */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-sage);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
