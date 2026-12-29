@@ -1,5 +1,6 @@
 """Private object storage service for voice recordings and room voice messages."""
 
+import os
 import uuid
 from pathlib import Path
 from typing import Optional, Tuple
@@ -109,7 +110,8 @@ class PrivateAudioStorage:
             path.unlink()
 
     def _resolve_local_path(self, object_key: str) -> Path:
-        root = Path(self.settings.LOCAL_STORAGE_DIR).resolve()
+        base_dir = "/tmp/speakflow_recordings" if os.environ.get("VERCEL") else self.settings.LOCAL_STORAGE_DIR
+        root = Path(base_dir).resolve()
         candidate = (root / object_key).resolve()
         if not str(candidate).startswith(str(root)):
             raise SpeakFlowError("Invalid storage path.", status_code=400, code="INVALID_STORAGE_KEY")

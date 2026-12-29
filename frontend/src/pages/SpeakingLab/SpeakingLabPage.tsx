@@ -371,7 +371,12 @@ export const SpeakingLabPage: React.FC = () => {
                   </div>
                 </div>
 
-                <audio controls src={`${BACKEND_ORIGIN}${rec.audio_url}`} className="w-full" />
+                <audio
+                  controls
+                  crossOrigin="use-credentials"
+                  src={`${BACKEND_ORIGIN}${rec.audio_url}`}
+                  className="w-full"
+                />
 
                 {rec.transcript && (
                   <p className="rounded-xl border border-sage bg-sand p-3 text-sm font-medium text-obsidian">

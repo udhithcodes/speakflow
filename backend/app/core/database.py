@@ -1,7 +1,9 @@
+import os
 from typing import Generator, Optional
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 from app.core.exceptions import ServiceNotConfiguredError
@@ -17,10 +19,13 @@ _session_factory: Optional[sessionmaker[Session]] = None
 
 def build_engine(database_url: str) -> Engine:
     connect_args = {}
-    kwargs = {"pool_pre_ping": True}
+    kwargs: dict = {"pool_pre_ping": True}
 
     if database_url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
+    elif os.environ.get("VERCEL"):
+        # Serverless functions work cleanly with Neon's pooler using NullPool.
+        kwargs["poolclass"] = NullPool
     else:
         # Neon Serverless PostgreSQL closes idle connections; recycle + pre_ping prevents stale pool errors.
         kwargs["pool_recycle"] = 300

@@ -25,6 +25,8 @@ export const API_BASE_URL =
 
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/v1\/?$/, '');
 
+let cachedCsrfToken: string | null = null;
+
 function readCookie(name: string): string | null {
   const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
   return match ? decodeURIComponent(match[1]) : null;
@@ -38,7 +40,7 @@ export const apiClient = axios.create({
 apiClient.interceptors.request.use((config) => {
   const method = (config.method || 'get').toUpperCase();
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
-    const csrf = readCookie('speakflow_csrf');
+    const csrf = readCookie('speakflow_csrf') || cachedCsrfToken;
     if (csrf) {
       config.headers.set('X-CSRF-Token', csrf);
     }
@@ -71,9 +73,23 @@ export const speakflowApi = {
   getGoogleLoginUrl: () => `${API_BASE_URL}/auth/google/login`,
   getIntegrationStatus: async () =>
     (await apiClient.get<IntegrationStatus>('/integrations/status')).data,
-  getMe: async () => (await apiClient.get<AuthMeResponse>('/auth/me')).data,
-  logout: async () => (await apiClient.post('/auth/logout')).data,
-  deleteAccount: async () => (await apiClient.delete('/auth/account')).data,
+  getMe: async () => {
+    const data = (await apiClient.get<AuthMeResponse>('/auth/me')).data;
+    if (data.csrf_token) {
+      cachedCsrfToken = data.csrf_token;
+    }
+    return data;
+  },
+  logout: async () => {
+    const res = (await apiClient.post('/auth/logout')).data;
+    cachedCsrfToken = null;
+    return res;
+  },
+  deleteAccount: async () => {
+    const res = (await apiClient.delete('/auth/account')).data;
+    cachedCsrfToken = null;
+    return res;
+  },
 
   saveOnboardingPersonal: async (payload: {
     display_name: string;

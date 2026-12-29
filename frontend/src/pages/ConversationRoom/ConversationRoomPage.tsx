@@ -39,12 +39,14 @@ export const ConversationRoomPage: React.FC = () => {
     queryKey: ['room-messages', activeRoom?.id],
     queryFn: () => speakflowApi.listRoomMessages(activeRoom!.id),
     enabled: Boolean(activeRoom?.id && activeRoom.joined),
+    refetchInterval: 4000,
   });
 
   const voicesQuery = useQuery({
     queryKey: ['room-voices', activeRoom?.id],
     queryFn: () => speakflowApi.listVoiceMessages(activeRoom!.id),
     enabled: Boolean(activeRoom?.id && activeRoom.joined),
+    refetchInterval: 4000,
   });
 
   useEffect(() => {
@@ -412,7 +414,12 @@ export const ConversationRoomPage: React.FC = () => {
                       <span className="text-gold">Voice message from {vm.sender_name}</span>
                       <span className="text-sage">{Math.round(vm.duration_seconds)}s</span>
                     </div>
-                    <audio controls src={`${BACKEND_ORIGIN}${vm.audio_url}`} className="w-full" />
+                    <audio
+                      controls
+                      crossOrigin="use-credentials"
+                      src={`${BACKEND_ORIGIN}${vm.audio_url}`}
+                      className="w-full"
+                    />
                   </div>
                 ))}
               </div>
