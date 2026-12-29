@@ -1,9 +1,12 @@
 """Google OAuth 2.0 + OpenID Connect verification service (strictly openid, email, profile scopes)."""
 
+import ssl
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, Dict, Optional
 from urllib.parse import urlencode
 
+import certifi
 import httpx
 import jwt
 from jwt import PyJWKClient
@@ -17,6 +20,18 @@ GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 GOOGLE_JWKS_URL = "https://www.googleapis.com/oauth2/v3/certs"
 GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo"
 ALLOWED_SCOPES = "openid email profile"
+
+
+@lru_cache(maxsize=1)
+def _get_google_jwk_client() -> PyJWKClient:
+    ssl_context = ssl.create_default_context(cafile=certifi.where())
+    return PyJWKClient(
+        GOOGLE_JWKS_URL,
+        cache_keys=True,
+        cache_jwk_set=True,
+        lifespan=300,
+        ssl_context=ssl_context,
+    )
 
 
 @dataclass
@@ -138,7 +153,7 @@ class GoogleOAuthService:
 
     def _verify_id_token(self, id_token: str, expected_nonce: str) -> Dict[str, Any]:
         try:
-            jwk_client = PyJWKClient(GOOGLE_JWKS_URL)
+            jwk_client = _get_google_jwk_client()
             signing_key = jwk_client.get_signing_key_from_jwt(id_token)
             claims = jwt.decode(
                 id_token,

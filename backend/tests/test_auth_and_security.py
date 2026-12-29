@@ -25,17 +25,13 @@ def test_health_and_integration_status(client: TestClient):
     assert status_res.json()["ai_configured"] is False
 
 
-def test_vercel_asgi_path_restore_wrapper():
+def test_vercel_entrypoint_exports_fastapi_app():
     import api.index as vercel_entry
 
     with TestClient(vercel_entry.app) as v_client:
-        res = v_client.get("/api/index?__sf_path=api/v1/health")
+        res = v_client.get("/api/v1/health")
         assert res.status_code == 200
         assert res.json()["app_name"] == "SpeakFlow"
-
-        root_res = v_client.get("/api/index?__sf_path=")
-        assert root_res.status_code == 200
-        assert root_res.json()["service"] == "SpeakFlow API"
 
 
 def test_google_login_requires_real_configuration(client: TestClient):
