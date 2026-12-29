@@ -263,10 +263,15 @@ def test_ai_tutor_writing_listening_rooms_and_admin(
 
     # Non-admin blocked from /admin
     assert client.get("/api/v1/admin/overview").status_code == 403
+    assert client.get("/api/v1/admin/users").status_code == 403
 
-    # Admin accesses moderation queue
+    # Admin accesses moderation queue and user tracking
     admin_client = TestClient(client.app)
     admin_client.cookies.update(admin["cookies"])
     ov = admin_client.get("/api/v1/admin/overview")
     assert ov.status_code == 200
     assert ov.json()["open_reports"] == 1
+
+    users_res = admin_client.get("/api/v1/admin/users")
+    assert users_res.status_code == 200
+    assert any(u["email"] == "learner2@speakflow.test" for u in users_res.json())

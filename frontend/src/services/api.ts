@@ -248,6 +248,12 @@ export const speakflowApi = {
     (await apiClient.post('/rooms/block', { blocked_user_id })).data,
 
   getAdminOverview: async () => (await apiClient.get('/admin/overview')).data,
+  getAdminUsers: async (search?: string) =>
+    (
+      await apiClient.get('/admin/users', {
+        params: search ? { search } : undefined,
+      })
+    ).data,
   getAdminReports: async () => (await apiClient.get('/admin/reports')).data,
   updateAdminReport: async (reportId: string, status: string) =>
     (await apiClient.patch(`/admin/reports/${reportId}`, { status })).data,

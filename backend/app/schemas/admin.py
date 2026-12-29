@@ -33,6 +33,26 @@ class AdminReportUpdateRequest(BaseModel):
     status: Literal["open", "reviewed", "resolved", "dismissed"]
 
 
+class AdminUserSummaryOut(BaseModel):
+    id: UUID
+    email: str
+    full_name: str
+    display_name: str
+    avatar_url: Optional[str] = None
+    role: str
+    onboarding_completed: bool
+    current_level: str
+    preferred_explanation_language: str
+    current_day: int
+    completed_days: int
+    current_streak: int
+    total_xp: int
+    total_study_minutes: int
+    speaking_recordings_count: int
+    last_login_at: Optional[datetime] = None
+    created_at: datetime
+
+
 class AdminLessonUpdateRequest(BaseModel):
     title: Optional[str] = Field(default=None, min_length=3, max_length=255)
     objective: Optional[str] = Field(default=None, min_length=5)
