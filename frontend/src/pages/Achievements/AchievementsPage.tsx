@@ -31,31 +31,53 @@ export const AchievementsPage: React.FC = () => {
         {data.map((ach) => (
           <Card
             key={ach.id}
-            tone={ach.unlocked ? 'teal' : 'cream'}
-            className={`space-y-3 ${ach.unlocked ? '' : 'opacity-80'}`}
+            tone={ach.unlocked ? 'dark' : 'sand'}
+            className={`space-y-3 ${ach.unlocked ? 'border-gold' : 'border-sage opacity-90'}`}
           >
             <div className="flex items-center justify-between">
               <div
-                className={`flex h-10 w-10 items-center justify-center rounded-2xl ${
+                className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
                   ach.unlocked
-                    ? 'bg-primary text-cream'
-                    : 'bg-warm-neutral text-secondary border border-muted-sage'
+                    ? 'bg-gold text-obsidian border-gold'
+                    : 'bg-dark-pine text-sage border-forest'
                 }`}
               >
                 {ach.unlocked ? <Award className="h-5 w-5" /> : <Lock className="h-4 w-4" />}
               </div>
-              <Badge tone={ach.unlocked ? 'primary' : 'warm'}>+{ach.xp_reward} XP</Badge>
+              <Badge tone={ach.unlocked ? 'gold' : 'forest'}>+{ach.xp_reward} XP</Badge>
             </div>
 
             <div>
-              <h2 className="text-lg font-bold text-primary">{ach.title}</h2>
-              <p className="mt-1 text-sm font-medium text-primary/90">{ach.description}</p>
+              <h2
+                className={`text-lg font-bold ${
+                  ach.unlocked ? 'text-sand' : 'text-forest'
+                }`}
+              >
+                {ach.title}
+              </h2>
+              <p
+                className={`mt-1 text-sm font-medium ${
+                  ach.unlocked ? 'text-sand/90' : 'text-obsidian/85'
+                }`}
+              >
+                {ach.description}
+              </p>
               {isTamil && ach.description_tamil && (
-                <p className="mt-1 text-xs font-medium text-secondary">{ach.description_tamil}</p>
+                <p
+                  className={`mt-1 text-xs font-medium ${
+                    ach.unlocked ? 'text-sage' : 'text-forest'
+                  }`}
+                >
+                  {ach.description_tamil}
+                </p>
               )}
             </div>
 
-            <p className="text-xs font-bold text-secondary">
+            <p
+              className={`text-xs font-bold ${
+                ach.unlocked ? 'text-gold' : 'text-obsidian/65'
+              }`}
+            >
               {ach.unlocked && ach.unlocked_at
                 ? `Unlocked ${new Date(ach.unlocked_at).toLocaleDateString()}`
                 : 'Keep practicing to unlock'}

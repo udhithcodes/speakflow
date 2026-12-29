@@ -17,7 +17,12 @@ export const ListeningLabPage: React.FC = () => {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [result, setResult] = useState<{
     score: number;
-    results: Array<{ question: string; selected_answer: string; correct_answer: string; is_correct: boolean }>;
+    results: Array<{
+      question: string;
+      selected_answer: string;
+      correct_answer: string;
+      is_correct: boolean;
+    }>;
   } | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -88,10 +93,10 @@ export const ListeningLabPage: React.FC = () => {
               setResult(null);
               setAnswers({});
             }}
-            className={`rounded-2xl border px-4 py-2 text-xs font-bold cursor-pointer ${
+            className={`rounded-xl border px-4 py-2 text-xs font-bold cursor-pointer ${
               difficulty === f.val
-                ? 'bg-primary text-cream border-primary'
-                : 'bg-warm-neutral/60 text-primary border-muted-sage'
+                ? 'bg-dark-pine text-gold border-gold'
+                : 'bg-sand text-obsidian border-sage hover:border-forest'
             }`}
           >
             {f.label}
@@ -102,8 +107,8 @@ export const ListeningLabPage: React.FC = () => {
       {exercisesQuery.isLoading ? (
         <LoadingState label="Loading listening dialogues..." />
       ) : !active ? (
-        <Card tone="cream">
-          <p className="text-sm font-semibold text-secondary">No listening exercises found.</p>
+        <Card tone="sand" className="border-sage">
+          <p className="text-sm font-semibold text-obsidian/80">No listening exercises found.</p>
         </Card>
       ) : (
         <div className="grid gap-6 lg:grid-cols-12">
@@ -118,32 +123,44 @@ export const ListeningLabPage: React.FC = () => {
                   setResult(null);
                   setReplayCount(1);
                 }}
-                className={`w-full rounded-2xl border p-4 text-left transition-all cursor-pointer ${
+                className={`w-full rounded-xl border p-4 text-left transition-all cursor-pointer ${
                   active.id === ex.id
-                    ? 'border-primary bg-primary text-cream shadow-card'
-                    : 'border-muted-sage bg-warm-neutral/60 text-primary hover:bg-soft-teal/25'
+                    ? 'border-gold bg-dark-pine text-sand shadow-card'
+                    : 'border-sage bg-sand text-obsidian hover:border-forest'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase opacity-80">
+                  <span
+                    className={`text-xs font-bold uppercase ${
+                      active.id === ex.id ? 'text-gold' : 'text-forest'
+                    }`}
+                  >
                     {ex.difficulty_level}
                   </span>
-                  <Headphones className="h-4 w-4" />
+                  <Headphones
+                    className={`h-4 w-4 ${active.id === ex.id ? 'text-sage' : 'text-forest'}`}
+                  />
                 </div>
                 <p className="mt-1 font-bold">{ex.title}</p>
-                <p className="text-xs opacity-85 mt-0.5">{ex.situation}</p>
+                <p
+                  className={`text-xs mt-0.5 ${
+                    active.id === ex.id ? 'text-sage' : 'text-obsidian/75'
+                  }`}
+                >
+                  {ex.situation}
+                </p>
               </button>
             ))}
           </div>
 
-          <Card tone="cream" className="lg:col-span-8 space-y-5">
+          <Card tone="sand" className="lg:col-span-8 space-y-5 border-sage">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <Badge tone="soft" className="capitalize">
+                <Badge tone="forest" className="capitalize">
                   {active.difficulty_level}
                 </Badge>
-                <h2 className="mt-2 text-xl font-bold text-primary">{active.title}</h2>
-                <p className="text-sm font-medium text-secondary">{active.situation}</p>
+                <h2 className="mt-2 text-xl font-bold text-forest">{active.title}</h2>
+                <p className="text-sm font-medium text-obsidian/80">{active.situation}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {([0.75, 1.0, 1.2] as const).map((s) => (
@@ -153,8 +170,8 @@ export const ListeningLabPage: React.FC = () => {
                     onClick={() => setSpeed(s)}
                     className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
                       speed === s
-                        ? 'bg-primary text-cream border-primary'
-                        : 'bg-warm-neutral/50 text-primary border-muted-sage'
+                        ? 'bg-gold text-obsidian border-gold'
+                        : 'bg-sand text-obsidian border-sage hover:border-forest'
                     }`}
                   >
                     {s}x
@@ -163,9 +180,10 @@ export const ListeningLabPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-muted-sage bg-warm-neutral/50 p-4">
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-forest bg-dark-pine p-4">
               <Button
                 type="button"
+                variant="primary"
                 onClick={() =>
                   playDialogue(
                     active.dialogue_lines.map((l) => `${l.speaker} says: ${l.text}`).join('. ')
@@ -177,7 +195,7 @@ export const ListeningLabPage: React.FC = () => {
               </Button>
               <Button
                 type="button"
-                variant="outline"
+                variant="outlineDark"
                 onClick={() =>
                   playDialogue(
                     active.dialogue_lines.map((l) => `${l.speaker} says: ${l.text}`).join('. ')
@@ -189,7 +207,7 @@ export const ListeningLabPage: React.FC = () => {
               </Button>
               <Button
                 type="button"
-                variant="ghost"
+                variant="outlineDark"
                 onClick={() => setShowTranscript((v) => !v)}
               >
                 {showTranscript ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -198,10 +216,10 @@ export const ListeningLabPage: React.FC = () => {
             </div>
 
             {showTranscript && (
-              <div className="rounded-2xl border border-muted-sage bg-warm-neutral/40 p-4 space-y-2">
+              <div className="rounded-xl border border-forest bg-dark-pine p-4 space-y-2 text-sand">
                 {active.dialogue_lines.map((line, i) => (
-                  <p key={i} className="text-sm font-medium text-primary">
-                    <span className="font-extrabold">{line.speaker}:</span> {line.text}
+                  <p key={i} className="text-sm font-medium">
+                    <span className="font-extrabold text-gold">{line.speaker}:</span> {line.text}
                   </p>
                 ))}
               </div>
@@ -209,16 +227,16 @@ export const ListeningLabPage: React.FC = () => {
 
             {/* Vocabulary explanations */}
             <div className="space-y-2">
-              <h3 className="text-sm font-bold text-primary">Key Expressions</h3>
+              <h3 className="text-sm font-bold text-forest">Key Expressions</h3>
               <div className="grid gap-2 sm:grid-cols-2">
                 {active.vocabulary_notes.map((vn, i) => (
                   <div
                     key={i}
-                    className="rounded-xl border border-muted-sage bg-warm-neutral/40 p-3 text-xs"
+                    className="rounded-xl border border-sage bg-sand p-3 text-xs"
                   >
-                    <p className="font-bold text-primary">{vn.word}</p>
-                    <p className="text-secondary font-medium mt-0.5">{vn.en}</p>
-                    <p className="text-primary/80 font-medium mt-0.5">{vn.ta}</p>
+                    <p className="font-bold text-forest">{vn.word}</p>
+                    <p className="text-obsidian font-medium mt-0.5">{vn.en}</p>
+                    <p className="text-forest font-medium mt-0.5">{vn.ta}</p>
                   </div>
                 ))}
               </div>
@@ -226,13 +244,13 @@ export const ListeningLabPage: React.FC = () => {
 
             {/* Comprehension Questions */}
             <div className="space-y-3">
-              <h3 className="text-sm font-bold text-primary">Comprehension Check</h3>
+              <h3 className="text-sm font-bold text-forest">Comprehension Check</h3>
               {active.questions.map((q, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-muted-sage bg-warm-neutral/35 p-4 space-y-2"
+                  className="rounded-xl border border-sage bg-sand p-4 space-y-2"
                 >
-                  <p className="text-sm font-bold text-primary">
+                  <p className="text-sm font-bold text-obsidian">
                     {idx + 1}. {q.question}
                   </p>
                   <div className="space-y-1.5">
@@ -243,8 +261,8 @@ export const ListeningLabPage: React.FC = () => {
                         onClick={() => setAnswers((prev) => ({ ...prev, [idx]: opt }))}
                         className={`w-full rounded-xl border px-3 py-2 text-left text-xs font-semibold cursor-pointer ${
                           answers[idx] === opt
-                            ? 'bg-primary text-cream border-primary'
-                            : 'bg-cream text-primary border-muted-sage'
+                            ? 'bg-forest text-sand border-gold'
+                            : 'bg-sand text-obsidian border-sage hover:bg-dark-pine hover:text-sand'
                         }`}
                       >
                         {opt}
@@ -256,13 +274,16 @@ export const ListeningLabPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <Button type="button" loading={submitting} onClick={() => void handleSubmit()}>
+              <Button
+                type="button"
+                variant="primary"
+                loading={submitting}
+                onClick={() => void handleSubmit()}
+              >
                 <CheckCircle2 className="h-4 w-4" />
                 Submit Listening Answers
               </Button>
-              {result && (
-                <Badge tone="primary">Score: {result.score}%</Badge>
-              )}
+              {result && <Badge tone="gold">Score: {result.score}%</Badge>}
             </div>
           </Card>
         </div>

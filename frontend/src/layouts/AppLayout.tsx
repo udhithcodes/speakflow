@@ -52,11 +52,11 @@ export const AppLayout: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-cream text-primary flex">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 border-r border-muted-sage bg-warm-neutral/60 px-4 py-6">
+    <div className="min-h-screen bg-sand text-obsidian flex">
+      {/* Desktop Sidebar — Dark Pine */}
+      <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 border-r border-forest/60 bg-dark-pine px-4 py-6">
         <div className="px-2 mb-6">
-          <SpeakFlowLogo />
+          <SpeakFlowLogo tone="dark" />
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto pr-1" aria-label="Main navigation">
@@ -67,38 +67,47 @@ export const AppLayout: React.FC = () => {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
+                  `group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
                     isActive
-                      ? 'bg-primary text-cream shadow-card'
-                      : 'text-primary hover:bg-soft-teal/35'
+                      ? 'bg-forest text-sand border-l-4 border-gold shadow-card'
+                      : 'text-sand/90 hover:bg-forest/50 hover:text-sand'
                   }`
                 }
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        isActive ? 'text-gold' : 'text-sage group-hover:text-sand'
+                      }`}
+                    />
+                    <span className="flex-1">{item.label}</span>
+                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-gold" />}
+                  </>
+                )}
               </NavLink>
             );
           })}
         </nav>
 
-        <div className="mt-4 border-t border-muted-sage pt-4">
-          <div className="mb-3 flex items-center gap-3 rounded-2xl bg-cream p-3 border border-muted-sage">
+        <div className="mt-4 border-t border-forest/60 pt-4">
+          <div className="mb-3 flex items-center gap-3 rounded-xl bg-obsidian/70 p-3 border border-forest/60">
             {user?.avatar_url ? (
               <img
                 src={user.avatar_url}
                 alt={profile?.display_name || user.full_name}
-                className="h-9 w-9 rounded-full object-cover border border-muted-sage"
+                className="h-9 w-9 rounded-full object-cover border border-gold"
               />
             ) : (
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-soft-teal text-primary font-bold text-sm">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sand font-bold text-sm border border-gold">
                 {(profile?.display_name || user?.full_name || 'S').charAt(0).toUpperCase()}
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold text-primary">
+              <p className="truncate text-sm font-bold text-sand">
                 {profile?.display_name || user?.full_name}
               </p>
-              <p className="truncate text-xs font-medium text-secondary">
+              <p className="truncate text-xs font-medium text-sage">
                 {profile?.preferred_explanation_language === 'tamil' ? 'EN + தமிழ்' : 'English'}
               </p>
             </div>
@@ -107,22 +116,22 @@ export const AppLayout: React.FC = () => {
           <button
             type="button"
             onClick={() => void signOut()}
-            className="flex w-full items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-primary hover:bg-soft-teal/35 transition-colors cursor-pointer"
+            className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-sand hover:bg-forest/60 transition-colors cursor-pointer"
           >
-            <LogOut className="h-4 w-4" />
+            <LogOut className="h-4 w-4 text-sage" />
             <span>Sign out</span>
           </button>
         </div>
       </aside>
 
-      {/* Main Content Area */}
+      {/* Main Content Area — Warm Sand */}
       <div className="flex-1 lg:pl-72 flex flex-col min-w-0">
-        {/* Mobile & Tablet Top Bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-muted-sage bg-cream/95 backdrop-blur px-4 py-3 lg:hidden">
-          <SpeakFlowLogo />
+        {/* Mobile & Tablet Top Bar — Dark Pine */}
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-forest bg-dark-pine px-4 py-3 lg:hidden">
+          <SpeakFlowLogo tone="dark" />
           <NavLink
             to="/settings"
-            className="rounded-xl border border-muted-sage bg-warm-neutral px-3 py-1.5 text-xs font-semibold text-primary"
+            className="rounded-xl border border-gold/70 bg-forest px-3 py-1.5 text-xs font-semibold text-sand hover:bg-gold hover:text-obsidian transition-colors"
           >
             Settings
           </NavLink>
@@ -133,10 +142,10 @@ export const AppLayout: React.FC = () => {
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Bottom Navigation — Dark Pine */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-muted-sage bg-cream/95 backdrop-blur px-2 py-2 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-forest bg-dark-pine px-2 py-2 lg:hidden"
       >
         {mobileNav.map((item) => {
           const Icon = item.icon;
@@ -146,7 +155,7 @@ export const AppLayout: React.FC = () => {
               to={item.to}
               className={({ isActive }) =>
                 `flex flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-semibold transition-colors ${
-                  isActive ? 'bg-primary text-cream' : 'text-primary'
+                  isActive ? 'bg-forest text-gold border border-gold/50' : 'text-sand'
                 }`
               }
             >

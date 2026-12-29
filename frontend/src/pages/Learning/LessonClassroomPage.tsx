@@ -169,7 +169,7 @@ export const LessonClassroomPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/roadmap"
-          className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-secondary"
+          className="inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-obsidian"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to 60-Day Roadmap
@@ -177,14 +177,14 @@ export const LessonClassroomPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <Button
             type="button"
-            variant={showTamil ? 'primary' : 'outline'}
+            variant={showTamil ? 'primary' : 'secondary'}
             size="sm"
             onClick={() => setShowTamil((v) => !v)}
           >
             <Languages className="h-4 w-4" />
             {showTamil ? 'Tamil Support: ON' : 'Show Tamil (தமிழ்)'}
           </Button>
-          <Badge tone="soft">
+          <Badge tone="dark">
             Level {lesson.level_number} • Day {lesson.day_number}
           </Badge>
         </div>
@@ -195,25 +195,25 @@ export const LessonClassroomPage: React.FC = () => {
         subtitle={`${lesson.level_title} • ${lesson.estimated_minutes} min guided session`}
       />
 
-      {/* 1–4: Objective & Concept (English + Tamil) */}
-      <Card tone="warm" className="space-y-4">
+      {/* 1–4: Objective & Concept */}
+      <Card tone="dark" className="space-y-4 border-forest">
         <div className="space-y-1">
-          <Badge tone="primary">1. Today’s Learning Objective</Badge>
-          <p className="pt-2 text-base font-bold text-primary">{lesson.objective}</p>
+          <Badge tone="gold">1. Today’s Learning Objective</Badge>
+          <p className="pt-2 text-base font-bold text-sand">{lesson.objective}</p>
           {showTamil && tamil && (
-            <p className="text-sm font-medium text-secondary">{tamil.objective}</p>
+            <p className="text-sm font-medium text-sage">{tamil.objective}</p>
           )}
         </div>
 
-        <div className="rounded-2xl border border-muted-sage bg-cream p-5 space-y-2">
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-secondary">
+        <div className="rounded-xl border border-forest bg-obsidian p-5 space-y-2">
+          <h2 className="text-sm font-extrabold uppercase tracking-wide text-gold">
             2. Simple Concept Explanation
           </h2>
-          <p className="text-sm sm:text-base font-medium text-primary leading-relaxed">
+          <p className="text-sm sm:text-base font-medium text-sand leading-relaxed">
             {lesson.concept_explanation}
           </p>
           {showTamil && tamil && (
-            <p className="pt-2 border-t border-muted-sage text-sm font-medium text-secondary leading-relaxed">
+            <p className="pt-2 border-t border-forest/60 text-sm font-medium text-sage leading-relaxed">
               தமிழ் விளக்கம்: {tamil.concept_explanation}
             </p>
           )}
@@ -221,21 +221,21 @@ export const LessonClassroomPage: React.FC = () => {
       </Card>
 
       {/* 5: Useful Sentences */}
-      <Card tone="cream" className="space-y-4">
+      <Card tone="sand" className="space-y-4 border-sage">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-primary">3. Useful Everyday Sentences</h2>
-          <span className="text-xs font-semibold text-secondary">Listen & repeat aloud</span>
+          <h2 className="text-lg font-bold text-forest">3. Useful Everyday Sentences</h2>
+          <span className="text-xs font-bold text-forest">Listen & repeat aloud</span>
         </div>
         <div className="space-y-3">
           {lesson.useful_sentences.map((s, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-muted-sage bg-warm-neutral/50 p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+              className="rounded-xl border border-sage bg-sand p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="space-y-1">
-                <Badge tone="warm">{s.context}</Badge>
-                <p className="text-base font-bold text-primary">{s.en}</p>
-                {showTamil && <p className="text-sm font-medium text-secondary">{s.ta}</p>}
+                <Badge tone="forest">{s.context}</Badge>
+                <p className="text-base font-bold text-obsidian">{s.en}</p>
+                {showTamil && <p className="text-sm font-medium text-forest">{s.ta}</p>}
               </div>
               <SpeakAloudButton text={s.en} />
             </div>
@@ -244,29 +244,31 @@ export const LessonClassroomPage: React.FC = () => {
       </Card>
 
       {/* 6: Practical Vocabulary */}
-      <Card tone="cream" className="space-y-4">
+      <Card tone="sand" className="space-y-4 border-sage">
         <div className="flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-primary" />
-          <h2 className="text-lg font-bold text-primary">4. Practical Vocabulary</h2>
+          <BookOpen className="h-5 w-5 text-forest" />
+          <h2 className="text-lg font-bold text-forest">4. Practical Vocabulary</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {lesson.vocabulary_items.map((v) => (
             <div
               key={v.id}
-              className="rounded-2xl border border-muted-sage bg-warm-neutral/40 p-4 space-y-2"
+              className="rounded-xl border border-sage bg-sand p-4 space-y-2"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-base font-extrabold text-primary">{v.word}</span>
+                  <span className="text-base font-extrabold text-forest">{v.word}</span>
                   {v.phonetic && (
-                    <span className="ml-2 text-xs font-medium text-secondary">{v.phonetic}</span>
+                    <span className="ml-2 text-xs font-medium text-obsidian/70">
+                      {v.phonetic}
+                    </span>
                   )}
                 </div>
                 <SpeakAloudButton text={`${v.word}. ${v.example_sentence}`} />
               </div>
-              <p className="text-sm font-semibold text-primary">{v.meaning_english}</p>
-              {showTamil && <p className="text-xs font-semibold text-secondary">{v.meaning_tamil}</p>}
-              <p className="rounded-xl bg-cream px-3 py-2 text-xs font-medium text-primary border border-muted-sage">
+              <p className="text-sm font-semibold text-obsidian">{v.meaning_english}</p>
+              {showTamil && <p className="text-xs font-semibold text-forest">{v.meaning_tamil}</p>}
+              <p className="rounded-xl bg-dark-pine px-3 py-2 text-xs font-medium text-sand border border-forest">
                 “{v.example_sentence}”
               </p>
             </div>
@@ -276,18 +278,18 @@ export const LessonClassroomPage: React.FC = () => {
 
       {/* 7: Sentence Formation Practice */}
       {sentenceActivity && (
-        <Card tone="warm" className="space-y-4">
-          <h2 className="text-lg font-bold text-primary">5. Sentence Formation Practice</h2>
-          <p className="text-sm font-semibold text-primary">{sentenceActivity.instructions}</p>
+        <Card tone="sand" className="space-y-4 border-sage">
+          <h2 className="text-lg font-bold text-forest">5. Sentence Formation Practice</h2>
+          <p className="text-sm font-semibold text-obsidian">{sentenceActivity.instructions}</p>
           {showTamil && sentenceActivity.instructions_tamil && (
-            <p className="text-xs font-medium text-secondary">
+            <p className="text-xs font-semibold text-forest">
               {sentenceActivity.instructions_tamil}
             </p>
           )}
 
-          <div className="min-h-14 rounded-2xl border border-muted-sage bg-cream p-3 flex flex-wrap gap-2 items-center">
+          <div className="min-h-14 rounded-xl border border-sage bg-dark-pine p-3 flex flex-wrap gap-2 items-center">
             {selectedTokens.length === 0 ? (
-              <span className="text-xs font-semibold text-secondary">
+              <span className="text-xs font-semibold text-sage">
                 Tap the words below in order to build the sentence...
               </span>
             ) : (
@@ -298,7 +300,7 @@ export const LessonClassroomPage: React.FC = () => {
                   onClick={() =>
                     setSelectedTokens((prev) => prev.filter((_, i) => i !== idx))
                   }
-                  className="rounded-xl bg-primary px-3 py-1.5 text-sm font-bold text-cream cursor-pointer"
+                  className="rounded-xl bg-gold px-3 py-1.5 text-sm font-bold text-obsidian cursor-pointer"
                 >
                   {tok}
                 </button>
@@ -312,7 +314,7 @@ export const LessonClassroomPage: React.FC = () => {
                 type="button"
                 key={`${tok}-${idx}`}
                 onClick={() => setSelectedTokens((prev) => [...prev, tok])}
-                className="rounded-xl border border-muted-sage bg-cream px-3 py-1.5 text-sm font-semibold text-primary hover:bg-soft-teal/40 cursor-pointer"
+                className="rounded-xl border border-forest bg-sand px-3 py-1.5 text-sm font-semibold text-obsidian hover:bg-forest hover:text-sand cursor-pointer"
               >
                 {tok}
               </button>
@@ -326,7 +328,7 @@ export const LessonClassroomPage: React.FC = () => {
             <Button
               type="button"
               size="sm"
-              variant="outline"
+              variant="secondary"
               onClick={() => {
                 setSelectedTokens([]);
                 setSentenceFeedback(null);
@@ -336,66 +338,66 @@ export const LessonClassroomPage: React.FC = () => {
               Reset
             </Button>
             {sentenceFeedback && (
-              <span className="text-sm font-bold text-primary">{sentenceFeedback}</span>
+              <span className="text-sm font-bold text-forest">{sentenceFeedback}</span>
             )}
           </div>
         </Card>
       )}
 
       {/* 8: Grammar Through Real Examples */}
-      <Card tone="cream" className="space-y-4">
-        <h2 className="text-lg font-bold text-primary">6. Grammar Through Real Examples</h2>
-        <p className="text-sm font-semibold text-primary">{lesson.grammar_tip}</p>
+      <Card tone="sand" className="space-y-4 border-sage">
+        <h2 className="text-lg font-bold text-forest">6. Grammar Through Real Examples</h2>
+        <p className="text-sm font-semibold text-obsidian">{lesson.grammar_tip}</p>
         {showTamil && tamil && (
-          <p className="text-sm font-medium text-secondary">தமிழ் குறிப்பு: {tamil.grammar_tip}</p>
+          <p className="text-sm font-semibold text-forest">தமிழ் குறிப்பு: {tamil.grammar_tip}</p>
         )}
         <div className="grid gap-3 sm:grid-cols-2">
           {lesson.grammar_examples.map((ex, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-muted-sage bg-warm-neutral/45 p-4 space-y-2"
+              className="rounded-xl border border-forest bg-dark-pine p-4 space-y-2 text-sand"
             >
-              <Badge tone="soft">{ex.pattern}</Badge>
-              <p className="text-sm font-bold text-primary">Say: “{ex.example}”</p>
-              <p className="text-xs font-medium text-secondary">Avoid: “{ex.avoid}”</p>
-              <p className="text-xs font-medium text-primary/90">{ex.why}</p>
+              <Badge tone="gold">{ex.pattern}</Badge>
+              <p className="text-sm font-bold text-sand">Say: “{ex.example}”</p>
+              <p className="text-xs font-medium text-sage">Avoid: “{ex.avoid}”</p>
+              <p className="text-xs font-medium text-sand/85">{ex.why}</p>
             </div>
           ))}
         </div>
       </Card>
 
       {/* 9: Listening Activity */}
-      <Card tone="cream" className="space-y-4">
+      <Card tone="sand" className="space-y-4 border-sage">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Headphones className="h-5 w-5 text-primary" />
-            <h2 className="text-lg font-bold text-primary">
+            <Headphones className="h-5 w-5 text-forest" />
+            <h2 className="text-lg font-bold text-forest">
               7. Listening Practice: {lesson.listening_script.title}
             </h2>
           </div>
           <SpeakAloudButton text={fullListeningDialogue} rate={0.95} label="Play Dialogue" />
         </div>
-        <p className="text-sm font-medium text-secondary">{lesson.listening_script.situation}</p>
-        <div className="space-y-2 rounded-2xl border border-muted-sage bg-warm-neutral/45 p-4">
+        <p className="text-sm font-medium text-obsidian/80">{lesson.listening_script.situation}</p>
+        <div className="space-y-2 rounded-xl border border-forest bg-dark-pine p-4 text-sand">
           {lesson.listening_script.lines.map((line, i) => (
-            <p key={i} className="text-sm font-medium text-primary">
-              <span className="font-extrabold">{line.speaker}:</span> {line.text}
+            <p key={i} className="text-sm font-medium">
+              <span className="font-extrabold text-gold">{line.speaker}:</span> {line.text}
             </p>
           ))}
         </div>
 
         <div className="space-y-2">
-          <p className="text-sm font-bold text-primary">{lesson.listening_script.question}</p>
+          <p className="text-sm font-bold text-obsidian">{lesson.listening_script.question}</p>
           <div className="grid gap-2 sm:grid-cols-3">
             {lesson.listening_script.options.map((opt) => (
               <button
                 type="button"
                 key={opt}
                 onClick={() => setListeningChoice(opt)}
-                className={`rounded-2xl border px-3 py-2.5 text-left text-xs font-semibold cursor-pointer ${
+                className={`rounded-xl border px-3 py-2.5 text-left text-xs font-semibold cursor-pointer ${
                   listeningChoice === opt
-                    ? 'border-primary bg-primary text-cream'
-                    : 'border-muted-sage bg-warm-neutral/50 text-primary'
+                    ? 'border-gold bg-forest text-sand'
+                    : 'border-sage bg-sand text-obsidian hover:bg-dark-pine hover:text-sand'
                 }`}
               >
                 {opt}
@@ -407,7 +409,7 @@ export const LessonClassroomPage: React.FC = () => {
               Check Listening Answer
             </Button>
             {listeningFeedback && (
-              <span className="text-sm font-bold text-primary">{listeningFeedback}</span>
+              <span className="text-sm font-bold text-forest">{listeningFeedback}</span>
             )}
           </div>
         </div>
@@ -415,33 +417,40 @@ export const LessonClassroomPage: React.FC = () => {
 
       {/* 10 & 11: AI Speaking Practice & Daily Speaking Challenge */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card tone="teal" className="space-y-4">
+        <Card tone="dark" className="space-y-4 border-forest">
           <div className="flex items-center gap-2">
-            <Bot className="h-5 w-5 text-primary" />
-            <h2 className="text-lg font-bold text-primary">8. AI Speaking Practice</h2>
+            <Bot className="h-5 w-5 text-gold" />
+            <h2 className="text-lg font-bold text-sand">8. AI Speaking Practice</h2>
           </div>
-          <p className="text-sm font-semibold text-primary">{lesson.speaking_prompt}</p>
+          <p className="text-sm font-semibold text-sand">{lesson.speaking_prompt}</p>
           {showTamil && tamil && (
-            <p className="text-xs font-medium text-primary/85">{tamil.speaking_prompt_note}</p>
+            <p className="text-xs font-medium text-sage">{tamil.speaking_prompt_note}</p>
           )}
           <div className="flex flex-wrap gap-2">
             <Link to={`/ai-tutor?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
-              <Button size="sm">Practice with AI Tutor</Button>
+              <Button size="sm" variant="primary">
+                Practice with AI Tutor
+              </Button>
             </Link>
-            <Button type="button" size="sm" variant="outline" onClick={handleMarkSpeakingPracticed}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outlineDark"
+              onClick={handleMarkSpeakingPracticed}
+            >
               Mark Aloud Practice Done
             </Button>
           </div>
         </Card>
 
-        <Card tone="warm" className="space-y-4">
+        <Card tone="sand" className="space-y-4 border-sage">
           <div className="flex items-center gap-2">
-            <Mic className="h-5 w-5 text-primary" />
-            <h2 className="text-lg font-bold text-primary">9. Daily Speaking Challenge</h2>
+            <Mic className="h-5 w-5 text-forest" />
+            <h2 className="text-lg font-bold text-forest">9. Daily Speaking Challenge</h2>
           </div>
-          <p className="text-sm font-semibold text-primary">{lesson.daily_challenge_prompt}</p>
+          <p className="text-sm font-semibold text-obsidian">{lesson.daily_challenge_prompt}</p>
           {showTamil && tamil && (
-            <p className="text-xs font-medium text-secondary">{tamil.daily_challenge_note}</p>
+            <p className="text-xs font-semibold text-forest">{tamil.daily_challenge_note}</p>
           )}
           <Link to={`/speaking-lab?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
             <Button size="sm" variant="secondary">
@@ -452,34 +461,36 @@ export const LessonClassroomPage: React.FC = () => {
       </div>
 
       {/* Quick Writing Warmup */}
-      <Card tone="cream" className="space-y-3">
-        <div className="flex items-center justify-between">
+      <Card tone="sand" className="space-y-3 border-sage">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <PenTool className="h-5 w-5 text-primary" />
-            <h2 className="text-lg font-bold text-primary">10. Practical Writing Prompt</h2>
+            <PenTool className="h-5 w-5 text-forest" />
+            <h2 className="text-lg font-bold text-forest">10. Practical Writing Prompt</h2>
           </div>
-          <Link to={`/writing-lab?prompt=${encodeURIComponent(lesson.writing_prompt)}&lessonId=${lesson.id}`}>
-            <Button size="sm" variant="outline">
+          <Link
+            to={`/writing-lab?prompt=${encodeURIComponent(lesson.writing_prompt)}&lessonId=${lesson.id}`}
+          >
+            <Button size="sm" variant="secondary">
               Get AI Writing Feedback
             </Button>
           </Link>
         </div>
-        <p className="text-sm font-medium text-secondary">{lesson.writing_prompt}</p>
+        <p className="text-sm font-medium text-obsidian/80">{lesson.writing_prompt}</p>
         <textarea
           rows={3}
           value={writingDraft}
           onChange={(e) => setWritingDraft(e.target.value)}
           placeholder="Draft your sentences here before checking in Writing Lab..."
-          className="w-full rounded-2xl border border-muted-sage bg-warm-neutral/40 p-3 text-sm font-medium text-primary focus:border-primary focus:outline-none"
+          className="w-full rounded-xl border border-sage bg-sand p-3 text-sm font-medium text-obsidian focus:border-forest focus:outline-none"
         />
       </Card>
 
       {/* 12: Short Assessment */}
-      <Card tone="warm" className="space-y-4">
-        <h2 className="text-lg font-bold text-primary">11. Short Lesson Assessment</h2>
+      <Card tone="sand" className="space-y-4 border-sage">
+        <h2 className="text-lg font-bold text-forest">11. Short Lesson Assessment</h2>
         {lesson.assessment_questions.map((q, idx) => (
-          <div key={q.id} className="space-y-2 rounded-2xl border border-muted-sage bg-cream p-4">
-            <p className="text-sm font-bold text-primary">
+          <div key={q.id} className="space-y-2 rounded-xl border border-sage bg-sand p-4">
+            <p className="text-sm font-bold text-obsidian">
               {idx + 1}. {q.prompt}
             </p>
             <div className="space-y-1.5">
@@ -490,8 +501,8 @@ export const LessonClassroomPage: React.FC = () => {
                   onClick={() => setQuizChoices((prev) => ({ ...prev, [q.id]: opt }))}
                   className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold cursor-pointer ${
                     quizChoices[q.id] === opt
-                      ? 'border-primary bg-primary text-cream'
-                      : 'border-muted-sage bg-warm-neutral/40 text-primary'
+                      ? 'border-gold bg-forest text-sand'
+                      : 'border-sage bg-sand text-obsidian hover:bg-dark-pine hover:text-sand'
                   }`}
                 >
                   {opt}
@@ -508,7 +519,7 @@ export const LessonClassroomPage: React.FC = () => {
           </Button>
           {lesson.day_number < 60 && (
             <Link to={`/lessons/${lesson.day_number + 1}`}>
-              <Button variant="outline">
+              <Button variant="secondary">
                 Next: Day {lesson.day_number + 1}
                 <ArrowRight className="h-4 w-4" />
               </Button>
@@ -519,18 +530,20 @@ export const LessonClassroomPage: React.FC = () => {
 
       {/* 13: Lesson Completion Summary */}
       {(completionResult || lesson.progress_status === 'completed') && (
-        <Card tone="primary" className="space-y-3 shadow-soft">
+        <Card tone="forest" className="space-y-3 shadow-soft border-gold">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-cream" />
-            <h2 className="text-xl font-bold text-cream">Lesson Completion Summary</h2>
+            <Sparkles className="h-5 w-5 text-gold" />
+            <h2 className="text-xl font-bold text-sand">Lesson Completion Summary</h2>
           </div>
-          <p className="text-sm font-medium text-cream/90">
+          <p className="text-sm font-medium text-sand/90">
             Day {lesson.day_number} score: {completionResult?.score ?? lesson.score ?? 100}% • XP
             earned: {completionResult?.xp_earned ?? lesson.xp_earned}
-            {completionResult ? ` • Current streak: ${completionResult.current_streak} day(s)` : ''}
+            {completionResult
+              ? ` • Current streak: ${completionResult.current_streak} day(s)`
+              : ''}
           </p>
           {completionResult && completionResult.newly_unlocked_achievements.length > 0 && (
-            <p className="text-sm font-bold text-cream">
+            <p className="text-sm font-bold text-gold">
               Unlocked: {completionResult.newly_unlocked_achievements.join(', ')}
             </p>
           )}

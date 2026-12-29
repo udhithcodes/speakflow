@@ -11,7 +11,7 @@ export const ProtectedRoute: React.FC<{
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-cream flex items-center justify-center">
+      <div className="min-h-screen bg-sand flex items-center justify-center">
         <LoadingState />
       </div>
     );

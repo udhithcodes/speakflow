@@ -62,7 +62,7 @@ export const InitialAssessmentPage: React.FC = () => {
 
   if (questionsQuery.isLoading) {
     return (
-      <div className="min-h-screen bg-cream p-6">
+      <div className="min-h-screen bg-sand p-6">
         <LoadingState label="Preparing beginner-friendly check-in..." />
       </div>
     );
@@ -71,19 +71,21 @@ export const InitialAssessmentPage: React.FC = () => {
   const questions = questionsQuery.data || [];
 
   return (
-    <div className="min-h-screen bg-cream text-primary px-4 py-8 sm:px-6">
-      <div className="mx-auto max-w-3xl space-y-6 animate-fade-in">
-        <div className="flex items-center justify-between">
-          <SpeakFlowLogo />
-          <Badge tone="soft">Step 3 of 4 • Warm-up Check</Badge>
+    <div className="min-h-screen bg-sand text-obsidian">
+      <div className="bg-dark-pine border-b border-forest px-4 py-4 sm:px-6">
+        <div className="mx-auto flex max-w-3xl items-center justify-between">
+          <SpeakFlowLogo tone="dark" />
+          <Badge tone="gold">Step 3 of 4 • Warm-up Check</Badge>
         </div>
+      </div>
 
-        <Card tone="warm" className="p-6 sm:p-8 space-y-3">
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 space-y-6 animate-fade-in">
+        <Card tone="dark" className="p-6 sm:p-8 space-y-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            <h1 className="text-2xl font-bold text-primary">Initial English Check-In</h1>
+            <Sparkles className="h-5 w-5 text-gold" />
+            <h1 className="text-2xl font-bold text-sand">Initial English Check-In</h1>
           </div>
-          <p className="text-sm font-medium text-secondary">
+          <p className="text-sm font-medium text-sage">
             This friendly check helps tailor SpeakFlow to your comfort level. It never locks or
             blocks any lesson.
           </p>
@@ -91,16 +93,16 @@ export const InitialAssessmentPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {questions.map((q, idx) => (
-            <Card key={q.id} tone="cream" className="space-y-3">
+            <Card key={q.id} tone="sand" className="space-y-3">
               <div className="flex items-center justify-between">
-                <Badge tone="warm">{q.skill_category.replace('_', ' ')}</Badge>
-                <span className="text-xs font-bold text-secondary">
+                <Badge tone="forest">{q.skill_category.replace('_', ' ')}</Badge>
+                <span className="text-xs font-bold text-forest">
                   Question {idx + 1} of {questions.length}
                 </span>
               </div>
-              <p className="text-base font-bold text-primary">{q.prompt}</p>
+              <p className="text-base font-bold text-obsidian">{q.prompt}</p>
               {isTamil && q.prompt_tamil && (
-                <p className="text-sm font-medium text-secondary">{q.prompt_tamil}</p>
+                <p className="text-sm font-medium text-forest">{q.prompt_tamil}</p>
               )}
               <div className="space-y-2 pt-1">
                 {q.options.map((opt) => {
@@ -112,10 +114,10 @@ export const InitialAssessmentPage: React.FC = () => {
                       onClick={() =>
                         setSelectedAnswers((prev) => ({ ...prev, [q.id]: opt }))
                       }
-                      className={`w-full rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition-all cursor-pointer ${
+                      className={`w-full rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all cursor-pointer ${
                         active
-                          ? 'border-primary bg-primary text-cream'
-                          : 'border-muted-sage bg-warm-neutral/50 text-primary hover:bg-soft-teal/35'
+                          ? 'border-gold bg-forest text-sand'
+                          : 'border-sage bg-sand text-obsidian hover:bg-dark-pine hover:text-sand'
                       }`}
                     >
                       {opt}
@@ -126,9 +128,11 @@ export const InitialAssessmentPage: React.FC = () => {
             </Card>
           ))}
 
-          <Card tone="cream" className="space-y-4">
-            <h2 className="text-lg font-bold text-primary">Short Speaking Warm-Up (Text or Dictation)</h2>
-            <p className="text-sm font-medium text-secondary">
+          <Card tone="sand" className="space-y-4">
+            <h2 className="text-lg font-bold text-forest">
+              Short Speaking Warm-Up (Text or Dictation)
+            </h2>
+            <p className="text-sm font-medium text-obsidian/80">
               Imagine meeting a friendly colleague: type 2–3 sentences about your day or what you
               want to speak better in English.
             </p>
@@ -137,15 +141,15 @@ export const InitialAssessmentPage: React.FC = () => {
               value={speakingSample}
               onChange={(e) => setSpeakingSample(e.target.value)}
               placeholder="Hi! Today I woke up at 7 AM and I want to speak English confidently in team meetings..."
-              className="w-full rounded-2xl border border-muted-sage bg-warm-neutral/40 p-4 text-sm font-medium text-primary focus:border-primary focus:outline-none"
+              className="w-full rounded-xl border border-sage bg-sand p-4 text-sm font-medium text-obsidian focus:border-forest focus:outline-none"
             />
           </Card>
 
-          <Card tone="cream" className="space-y-3">
-            <h2 className="text-lg font-bold text-primary">
+          <Card tone="sand" className="space-y-3">
+            <h2 className="text-lg font-bold text-forest">
               How confident do you feel speaking English right now?
             </h2>
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
               {[
                 { val: 1, label: '1 • Very Shy' },
                 { val: 2, label: '2 • Hesitant' },
@@ -157,10 +161,10 @@ export const InitialAssessmentPage: React.FC = () => {
                   type="button"
                   key={item.val}
                   onClick={() => setConfidence(item.val)}
-                  className={`rounded-2xl border py-3 px-2 text-xs font-bold cursor-pointer ${
+                  className={`rounded-xl border py-3 px-2 text-xs font-bold cursor-pointer ${
                     confidence === item.val
-                      ? 'border-primary bg-primary text-cream'
-                      : 'border-muted-sage bg-warm-neutral/50 text-primary'
+                      ? 'border-gold bg-gold text-obsidian'
+                      : 'border-sage bg-sand text-obsidian hover:bg-dark-pine hover:text-sand'
                   }`}
                 >
                   {item.label}
@@ -170,7 +174,12 @@ export const InitialAssessmentPage: React.FC = () => {
           </Card>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <Button type="button" variant="ghost" onClick={handleSkipToWelcome} disabled={submitting}>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={handleSkipToWelcome}
+              disabled={submitting}
+            >
               Skip & start Day 1
             </Button>
             <Button type="submit" size="lg" loading={submitting}>

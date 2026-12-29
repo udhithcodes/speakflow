@@ -22,7 +22,9 @@ export const AITutorPage: React.FC = () => {
   const queryClient = useQueryClient();
 
   const [topic, setTopic] = useState(params.get('topic') || 'Talking about my day');
-  const [mode, setMode] = useState<'tutor' | 'speaking_practice' | 'roleplay' | 'interview'>('tutor');
+  const [mode, setMode] = useState<'tutor' | 'speaking_practice' | 'roleplay' | 'interview'>(
+    'tutor'
+  );
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [creating, setCreating] = useState(false);
@@ -34,8 +36,7 @@ export const AITutorPage: React.FC = () => {
   });
 
   const sessions = sessionsQuery.data || [];
-  const activeSession =
-    sessions.find((s) => s.id === activeSessionId) || sessions[0] || null;
+  const activeSession = sessions.find((s) => s.id === activeSessionId) || sessions[0] || null;
 
   const handleStartSession = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,15 +93,15 @@ export const AITutorPage: React.FC = () => {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Session Builder & History */}
         <div className="lg:col-span-4 space-y-4">
-          <Card tone="warm" className="space-y-4">
-            <h2 className="text-base font-bold text-primary">Start New Conversation</h2>
+          <Card tone="dark" className="space-y-4 border-forest">
+            <h2 className="text-base font-bold text-sand">Start New Conversation</h2>
             <form onSubmit={handleStartSession} className="space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-bold text-secondary">Practice Mode</label>
+                <label className="mb-1 block text-xs font-bold text-sage">Practice Mode</label>
                 <select
                   value={mode}
                   onChange={(e) => setMode(e.target.value as typeof mode)}
-                  className="w-full rounded-xl border border-muted-sage bg-cream px-3 py-2 text-sm font-semibold text-primary"
+                  className="w-full rounded-xl border border-sage bg-sand px-3 py-2 text-sm font-semibold text-obsidian focus:border-forest focus:outline-none"
                 >
                   <option value="tutor">Daily Conversation Tutor</option>
                   <option value="speaking_practice">Fluency Practice</option>
@@ -109,27 +110,27 @@ export const AITutorPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-secondary">Topic</label>
+                <label className="mb-1 block text-xs font-bold text-sage">Topic</label>
                 <input
                   type="text"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="w-full rounded-xl border border-muted-sage bg-cream px-3 py-2 text-sm font-medium text-primary"
+                  className="w-full rounded-xl border border-sage bg-sand px-3 py-2 text-sm font-semibold text-obsidian focus:border-forest focus:outline-none"
                 />
               </div>
-              <Button type="submit" className="w-full" loading={creating}>
+              <Button type="submit" variant="primary" className="w-full" loading={creating}>
                 <Plus className="h-4 w-4" />
                 Start Tutor Session
               </Button>
             </form>
           </Card>
 
-          <Card tone="cream" className="space-y-3">
-            <h2 className="text-sm font-bold text-primary">Recent Sessions</h2>
+          <Card tone="sand" className="space-y-3 border-sage">
+            <h2 className="text-sm font-bold text-forest">Recent Sessions</h2>
             {sessionsQuery.isLoading ? (
               <LoadingState label="Loading sessions..." />
             ) : sessions.length === 0 ? (
-              <p className="text-xs font-medium text-secondary">No sessions yet.</p>
+              <p className="text-xs font-medium text-obsidian/75">No sessions yet.</p>
             ) : (
               <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
                 {sessions.map((s) => (
@@ -139,12 +140,16 @@ export const AITutorPage: React.FC = () => {
                     onClick={() => setActiveSessionId(s.id)}
                     className={`w-full rounded-xl border p-3 text-left transition-all cursor-pointer ${
                       activeSession?.id === s.id
-                        ? 'border-primary bg-primary text-cream'
-                        : 'border-muted-sage bg-warm-neutral/40 text-primary'
+                        ? 'border-gold bg-dark-pine text-sand'
+                        : 'border-sage bg-sand text-obsidian hover:border-forest'
                     }`}
                   >
                     <p className="text-xs font-bold truncate">{s.topic}</p>
-                    <p className="text-xs opacity-80 capitalize mt-0.5">
+                    <p
+                      className={`text-xs capitalize mt-0.5 ${
+                        activeSession?.id === s.id ? 'text-sage' : 'text-forest'
+                      }`}
+                    >
                       {s.mode.replace('_', ' ')} • {s.explanation_language}
                     </p>
                   </button>
@@ -155,29 +160,32 @@ export const AITutorPage: React.FC = () => {
         </div>
 
         {/* Conversation Thread */}
-        <Card tone="cream" className="lg:col-span-8 flex flex-col min-h-[520px] justify-between space-y-4">
+        <Card
+          tone="sand"
+          className="lg:col-span-8 flex flex-col min-h-[520px] justify-between space-y-4 border-sage"
+        >
           {!activeSession ? (
             <div className="flex flex-1 flex-col items-center justify-center text-center p-8 space-y-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-soft-teal/40 text-primary">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-dark-pine text-gold border border-forest">
                 <Bot className="h-6 w-6" />
               </div>
-              <h2 className="text-lg font-bold text-primary">Ready when you are!</h2>
-              <p className="max-w-md text-sm font-medium text-secondary">
+              <h2 className="text-lg font-bold text-forest">Ready when you are!</h2>
+              <p className="max-w-md text-sm font-medium text-obsidian/80">
                 Choose a topic on the left and start a session. Your AI tutor will ask one gentle
                 question at a time and explain improvements in your preferred language.
               </p>
             </div>
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-muted-sage pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sage pb-3">
                 <div>
-                  <h2 className="text-lg font-bold text-primary">{activeSession.topic}</h2>
-                  <p className="text-xs font-semibold text-secondary capitalize">
+                  <h2 className="text-lg font-bold text-forest">{activeSession.topic}</h2>
+                  <p className="text-xs font-semibold text-obsidian/75 capitalize">
                     Mode: {activeSession.mode.replace('_', ' ')} • Level:{' '}
                     {activeSession.difficulty_level.replace('_', ' ')}
                   </p>
                 </div>
-                <Badge tone="soft">{activeSession.explanation_language}</Badge>
+                <Badge tone="dark">{activeSession.explanation_language}</Badge>
               </div>
 
               <div className="flex-1 space-y-4 overflow-y-auto max-h-[420px] pr-1">
@@ -189,27 +197,28 @@ export const AITutorPage: React.FC = () => {
                     }`}
                   >
                     <div
-                      className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm space-y-2 ${
+                      className={`max-w-[88%] rounded-xl px-4 py-3 text-sm space-y-2 border ${
                         m.role === 'user'
-                          ? 'bg-primary text-cream'
-                          : 'bg-warm-neutral/75 border border-muted-sage text-primary'
+                          ? 'bg-forest border-forest text-sand'
+                          : 'bg-dark-pine border-forest text-sand'
                       }`}
                     >
                       <p className="whitespace-pre-line font-medium leading-relaxed">{m.content}</p>
                       {m.corrections && m.corrections.length > 0 && (
-                        <div className="rounded-xl bg-cream/90 p-2.5 text-xs text-primary border border-muted-sage space-y-1">
+                        <div className="rounded-xl bg-obsidian p-2.5 text-xs text-sand border border-gold/50 space-y-1">
                           {m.corrections.map((c, idx) => (
                             <p key={idx}>
-                              <strong>Tip:</strong> “{c.original}” → “{c.corrected}” ({c.reason})
+                              <strong className="text-gold">Tip:</strong> “{c.original}” → “
+                              {c.corrected}” ({c.reason})
                             </p>
                           ))}
                         </div>
                       )}
                       {m.explanation && (
-                        <p className="text-xs font-semibold opacity-90">Note: {m.explanation}</p>
+                        <p className="text-xs font-semibold text-sage">Note: {m.explanation}</p>
                       )}
                       {m.explanation_tamil && (
-                        <p className="text-xs font-semibold opacity-90">
+                        <p className="text-xs font-semibold text-sage">
                           தமிழ்: {m.explanation_tamil}
                         </p>
                       )}
@@ -223,15 +232,15 @@ export const AITutorPage: React.FC = () => {
                 ))}
               </div>
 
-              <form onSubmit={handleSend} className="flex gap-2 pt-2 border-t border-muted-sage">
+              <form onSubmit={handleSend} className="flex gap-2 pt-2 border-t border-sage">
                 <input
                   type="text"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder="Write your spoken answer naturally..."
-                  className="flex-1 rounded-2xl border border-muted-sage bg-warm-neutral/40 px-4 py-3 text-sm font-medium text-primary focus:border-primary focus:outline-none"
+                  className="flex-1 rounded-xl border border-sage bg-sand px-4 py-3 text-sm font-medium text-obsidian focus:border-forest focus:outline-none"
                 />
-                <Button type="submit" loading={sending}>
+                <Button type="submit" variant="primary" loading={sending}>
                   <Send className="h-4 w-4" />
                   Reply
                 </Button>

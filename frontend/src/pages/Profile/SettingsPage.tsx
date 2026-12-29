@@ -85,15 +85,15 @@ export const SettingsPage: React.FC = () => {
         subtitle="Control your explanation language, audio speed, and data privacy."
       />
 
-      <Card tone="cream" className="space-y-5">
+      <Card tone="sand" className="space-y-5 border-sage">
         <div className="flex items-center gap-2">
-          <Languages className="h-5 w-5 text-primary" />
-          <h2 className="text-lg font-bold text-primary">Language & Audio Preferences</h2>
+          <Languages className="h-5 w-5 text-forest" />
+          <h2 className="text-lg font-bold text-forest">Language & Audio Preferences</h2>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-secondary">
+            <label className="mb-1.5 block text-xs font-bold text-forest">
               Explanation Language
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -102,8 +102,8 @@ export const SettingsPage: React.FC = () => {
                 onClick={() => setExplanationLang('english')}
                 className={`rounded-xl border py-2.5 text-sm font-bold cursor-pointer ${
                   explanationLang === 'english'
-                    ? 'bg-primary text-cream border-primary'
-                    : 'bg-warm-neutral/50 text-primary border-muted-sage'
+                    ? 'bg-dark-pine text-gold border-gold'
+                    : 'bg-sand text-obsidian border-sage hover:border-forest'
                 }`}
               >
                 English
@@ -113,8 +113,8 @@ export const SettingsPage: React.FC = () => {
                 onClick={() => setExplanationLang('tamil')}
                 className={`rounded-xl border py-2.5 text-sm font-bold cursor-pointer ${
                   explanationLang === 'tamil'
-                    ? 'bg-primary text-cream border-primary'
-                    : 'bg-warm-neutral/50 text-primary border-muted-sage'
+                    ? 'bg-dark-pine text-gold border-gold'
+                    : 'bg-sand text-obsidian border-sage hover:border-forest'
                 }`}
               >
                 Tamil (தமிழ்)
@@ -123,13 +123,13 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-secondary">
+            <label className="mb-1.5 block text-xs font-bold text-forest">
               Default Audio Speed
             </label>
             <select
               value={ttsSpeed}
               onChange={(e) => setTtsSpeed(e.target.value as typeof ttsSpeed)}
-              className="w-full rounded-xl border border-muted-sage bg-warm-neutral/40 px-3 py-2.5 text-sm font-semibold text-primary"
+              className="w-full rounded-xl border border-sage bg-sand px-3 py-2.5 text-sm font-semibold text-obsidian focus:border-forest focus:outline-none"
             >
               <option value="slow">Slow (0.85x)</option>
               <option value="normal">Normal (1.0x)</option>
@@ -139,52 +139,52 @@ export const SettingsPage: React.FC = () => {
         </div>
       </Card>
 
-      <Card tone="cream" className="space-y-4">
+      <Card tone="sand" className="space-y-4 border-sage">
         <div className="flex items-center gap-2">
-          <Shield className="h-5 w-5 text-primary" />
-          <h2 className="text-lg font-bold text-primary">Privacy & Consent</h2>
+          <Shield className="h-5 w-5 text-forest" />
+          <h2 className="text-lg font-bold text-forest">Privacy & Consent</h2>
         </div>
 
-        <label className="flex items-center justify-between rounded-2xl border border-muted-sage bg-warm-neutral/40 p-4 text-sm font-semibold text-primary cursor-pointer">
+        <label className="flex items-center justify-between rounded-xl border border-sage bg-sand p-4 text-sm font-semibold text-obsidian cursor-pointer">
           <span>Microphone & private voice recording consent</span>
           <input
             type="checkbox"
             checked={recordingConsent}
             onChange={(e) => setRecordingConsent(e.target.checked)}
-            className="h-4 w-4 accent-primary"
+            className="h-4 w-4 accent-forest"
           />
         </label>
 
-        <label className="flex items-center justify-between rounded-2xl border border-muted-sage bg-warm-neutral/40 p-4 text-sm font-semibold text-primary cursor-pointer">
+        <label className="flex items-center justify-between rounded-xl border border-sage bg-sand p-4 text-sm font-semibold text-obsidian cursor-pointer">
           <span>Allow Conversation Room invitations</span>
           <input
             type="checkbox"
             checked={roomInvites}
             onChange={(e) => setRoomInvites(e.target.checked)}
-            className="h-4 w-4 accent-primary"
+            className="h-4 w-4 accent-forest"
           />
         </label>
 
-        <label className="flex items-center justify-between rounded-2xl border border-muted-sage bg-warm-neutral/40 p-4 text-sm font-semibold text-primary cursor-pointer">
+        <label className="flex items-center justify-between rounded-xl border border-sage bg-sand p-4 text-sm font-semibold text-obsidian cursor-pointer">
           <span>Show my display name in rooms</span>
           <input
             type="checkbox"
             checked={profileVisible}
             onChange={(e) => setProfileVisible(e.target.checked)}
-            className="h-4 w-4 accent-primary"
+            className="h-4 w-4 accent-forest"
           />
         </label>
 
-        <Button onClick={() => void handleSave()} loading={saving}>
+        <Button variant="primary" onClick={() => void handleSave()} loading={saving}>
           Save Settings
         </Button>
       </Card>
 
-      <Card tone="warm" className="space-y-4">
-        <h2 className="text-lg font-bold text-primary">Data & Account Removal</h2>
+      <Card tone="dark" className="space-y-4 border-forest">
+        <h2 className="text-lg font-bold text-sand">Data & Account Removal</h2>
         <div className="flex flex-wrap gap-3">
-          <Button type="button" variant="outline" onClick={() => void handleDeleteAllRecordings()}>
-            <Trash2 className="h-4 w-4" />
+          <Button type="button" variant="outlineDark" onClick={() => void handleDeleteAllRecordings()}>
+            <Trash2 className="h-4 w-4 text-gold" />
             Delete All Stored Voice Recordings
           </Button>
           <Button
@@ -193,7 +193,7 @@ export const SettingsPage: React.FC = () => {
             loading={deleting}
             onClick={() => void handleDeleteAccount()}
           >
-            <Trash2 className="h-4 w-4" />
+            <Trash2 className="h-4 w-4 text-gold" />
             Delete SpeakFlow Account
           </Button>
         </div>

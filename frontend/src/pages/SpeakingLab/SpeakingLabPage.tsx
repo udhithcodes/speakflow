@@ -156,7 +156,9 @@ export const SpeakingLabPage: React.FC = () => {
   const handleEvaluate = async (recordingId: string, existingTranscript?: string | null) => {
     setEvaluatingId(recordingId);
     try {
-      const text = existingTranscript || window.prompt('Confirm or type what you spoke for transcript-based analysis:');
+      const text =
+        existingTranscript ||
+        window.prompt('Confirm or type what you spoke for transcript-based analysis:');
       if (!text) {
         setEvaluatingId(null);
         return;
@@ -198,9 +200,9 @@ export const SpeakingLabPage: React.FC = () => {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Recorder Studio */}
-        <Card tone="warm" className="lg:col-span-7 space-y-5">
+        <Card tone="sand" className="lg:col-span-7 space-y-5 border-sage">
           <div className="space-y-2">
-            <label className="text-xs font-extrabold uppercase tracking-wide text-secondary">
+            <label className="text-xs font-extrabold uppercase tracking-wide text-forest">
               Choose a Speaking Prompt
             </label>
             <div className="flex flex-wrap gap-2">
@@ -214,8 +216,8 @@ export const SpeakingLabPage: React.FC = () => {
                   }}
                   className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
                     topic === item.topic
-                      ? 'bg-primary text-cream border-primary'
-                      : 'bg-cream text-primary border-muted-sage'
+                      ? 'bg-dark-pine text-gold border-gold'
+                      : 'bg-sand text-obsidian border-sage hover:border-forest'
                   }`}
                 >
                   {item.topic}
@@ -224,17 +226,17 @@ export const SpeakingLabPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-muted-sage bg-cream p-4">
-            <p className="text-xs font-bold text-secondary">Prompt</p>
-            <p className="mt-1 text-base font-bold text-primary">{prompt}</p>
+          <div className="rounded-xl border border-forest bg-dark-pine p-4 text-sand">
+            <p className="text-xs font-bold text-gold uppercase tracking-wider">Prompt</p>
+            <p className="mt-1 text-base font-bold">{prompt}</p>
           </div>
 
-          <label className="flex items-start gap-3 rounded-2xl border border-muted-sage bg-cream p-3.5 text-xs font-semibold text-primary cursor-pointer">
+          <label className="flex items-start gap-3 rounded-xl border border-sage bg-sand p-3.5 text-xs font-semibold text-obsidian cursor-pointer">
             <input
               type="checkbox"
               checked={consentChecked}
               onChange={(e) => setConsentChecked(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-primary"
+              className="mt-0.5 h-4 w-4 accent-forest"
             />
             <span>
               I consent to SpeakFlow recording and privately storing my practice audio so I can
@@ -244,28 +246,28 @@ export const SpeakingLabPage: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-4">
             {!isRecording ? (
-              <Button type="button" size="lg" onClick={() => void startRecording()}>
+              <Button type="button" size="lg" variant="primary" onClick={() => void startRecording()}>
                 <Mic className="h-4 w-4" />
                 Start Recording
               </Button>
             ) : (
               <Button type="button" size="lg" variant="secondary" onClick={stopRecording}>
-                <Square className="h-4 w-4" />
+                <Square className="h-4 w-4 text-gold" />
                 Stop ({elapsedSeconds}s)
               </Button>
             )}
-            <Badge tone="soft">{isRecording ? `Recording: ${elapsedSeconds}s` : 'Ready'}</Badge>
+            <Badge tone="dark">{isRecording ? `Recording: ${elapsedSeconds}s` : 'Ready'}</Badge>
           </div>
 
           {previewUrl && (
-            <div className="space-y-4 rounded-2xl border border-muted-sage bg-cream p-4">
-              <div className="flex items-center gap-2 text-sm font-bold text-primary">
+            <div className="space-y-4 rounded-xl border border-forest bg-dark-pine p-4 text-sand">
+              <div className="flex items-center gap-2 text-sm font-bold text-gold">
                 <Volume2 className="h-4 w-4" />
                 Preview Your Recording ({elapsedSeconds}s)
               </div>
               <audio controls src={previewUrl} className="w-full" />
               <div>
-                <label className="mb-1 block text-xs font-bold text-secondary">
+                <label className="mb-1 block text-xs font-bold text-sage">
                   What you spoke (optional if STT is configured; helps instant evaluation)
                 </label>
                 <textarea
@@ -273,10 +275,15 @@ export const SpeakingLabPage: React.FC = () => {
                   value={transcriptInput}
                   onChange={(e) => setTranscriptInput(e.target.value)}
                   placeholder="Type or paste what you said if backend speech-to-text is not configured..."
-                  className="w-full rounded-xl border border-muted-sage bg-warm-neutral/40 p-3 text-sm font-medium text-primary focus:border-primary focus:outline-none"
+                  className="w-full rounded-xl border border-sage bg-sand p-3 text-sm font-medium text-obsidian focus:border-forest focus:outline-none"
                 />
               </div>
-              <Button type="button" loading={uploading} onClick={() => void handleSaveRecording()}>
+              <Button
+                type="button"
+                variant="primary"
+                loading={uploading}
+                onClick={() => void handleSaveRecording()}
+              >
                 Save Recording Privately
               </Button>
             </div>
@@ -284,26 +291,31 @@ export const SpeakingLabPage: React.FC = () => {
         </Card>
 
         {/* Pronunciation Transparency Card */}
-        <Card tone="cream" className="lg:col-span-5 space-y-4">
+        <Card tone="dark" className="lg:col-span-5 space-y-4 border-forest">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-primary" />
-            <h2 className="text-lg font-bold text-primary">How SpeakFlow Evaluates Speech</h2>
+            <ShieldCheck className="h-5 w-5 text-gold" />
+            <h2 className="text-lg font-bold text-sand">How SpeakFlow Evaluates Speech</h2>
           </div>
-          <p className="text-sm font-medium text-secondary leading-relaxed">
-            SpeakFlow clearly separates <strong>transcription-based feedback</strong> (sentence
-            structure, grammar, vocabulary, relevance, speaking rate) from{' '}
-            <strong>acoustic pronunciation analysis</strong>.
+          <p className="text-sm font-medium text-sage leading-relaxed">
+            SpeakFlow clearly separates{' '}
+            <strong className="text-sand">transcription-based feedback</strong> (sentence structure,
+            grammar, vocabulary, relevance, speaking rate) from{' '}
+            <strong className="text-sand">acoustic pronunciation analysis</strong>.
           </p>
-          <div className="rounded-2xl border border-muted-sage bg-warm-neutral/50 p-4 space-y-2 text-xs font-semibold text-primary">
+          <div className="rounded-xl border border-forest bg-obsidian p-4 space-y-2 text-xs font-semibold text-sand">
             <p>
               • Transcription-Based Feedback:{' '}
-              {integrations?.ai_configured ? 'Active' : 'Requires AI_API_KEY'}
+              <span className="text-gold">
+                {integrations?.ai_configured ? 'Active' : 'Requires AI_API_KEY'}
+              </span>
             </p>
             <p>
               • Acoustic Pronunciation Analysis:{' '}
-              {integrations?.acoustic_pronunciation_configured
-                ? 'Active'
-                : 'Not configured (no acoustic score is fabricated)'}
+              <span className="text-sage">
+                {integrations?.acoustic_pronunciation_configured
+                  ? 'Active'
+                  : 'Not configured (no acoustic score is fabricated)'}
+              </span>
             </p>
           </div>
         </Card>
@@ -311,35 +323,36 @@ export const SpeakingLabPage: React.FC = () => {
 
       {/* Speaking History */}
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-primary">Your Speaking History</h2>
+        <h2 className="text-xl font-bold text-forest">Your Speaking History</h2>
         {recordingsQuery.isLoading ? (
           <LoadingState label="Loading recordings..." />
         ) : (recordingsQuery.data || []).length === 0 ? (
-          <Card tone="cream">
-            <p className="text-sm font-semibold text-secondary">
-              No recordings yet. Record your first speaking prompt above to start building confidence!
+          <Card tone="sand" className="border-sage">
+            <p className="text-sm font-semibold text-obsidian/80">
+              No recordings yet. Record your first speaking prompt above to start building
+              confidence!
             </p>
           </Card>
         ) : (
           <div className="space-y-4">
             {(recordingsQuery.data || []).map((rec) => (
-              <Card key={rec.id} tone="cream" className="space-y-4">
+              <Card key={rec.id} tone="sand" className="space-y-4 border-sage">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Badge tone="soft">{rec.topic}</Badge>
-                      <span className="text-xs font-semibold text-secondary">
+                      <Badge tone="forest">{rec.topic}</Badge>
+                      <span className="text-xs font-semibold text-obsidian/75">
                         {Math.round(rec.duration_seconds)}s •{' '}
                         {new Date(rec.created_at).toLocaleString()}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-sm font-bold text-primary">{rec.prompt}</p>
+                    <p className="mt-1.5 text-sm font-bold text-obsidian">{rec.prompt}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Button
                       type="button"
                       size="sm"
-                      variant="secondary"
+                      variant="primary"
                       loading={evaluatingId === rec.id}
                       onClick={() => void handleEvaluate(rec.id, rec.transcript)}
                     >
@@ -349,7 +362,7 @@ export const SpeakingLabPage: React.FC = () => {
                     <Button
                       type="button"
                       size="sm"
-                      variant="outline"
+                      variant="secondary"
                       onClick={() => void handleDelete(rec.id)}
                       aria-label="Delete recording"
                     >
@@ -361,49 +374,49 @@ export const SpeakingLabPage: React.FC = () => {
                 <audio controls src={`${BACKEND_ORIGIN}${rec.audio_url}`} className="w-full" />
 
                 {rec.transcript && (
-                  <p className="rounded-xl border border-muted-sage bg-warm-neutral/40 p-3 text-sm font-medium text-primary">
-                    <span className="font-bold">Transcript:</span> {rec.transcript}
+                  <p className="rounded-xl border border-sage bg-sand p-3 text-sm font-medium text-obsidian">
+                    <span className="font-bold text-forest">Transcript:</span> {rec.transcript}
                   </p>
                 )}
 
                 {rec.assessment && (
-                  <div className="rounded-2xl border border-muted-sage bg-soft-teal/25 p-4 space-y-3">
+                  <div className="rounded-xl border border-forest bg-dark-pine p-4 space-y-3 text-sand">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge tone="primary">
+                      <Badge tone="gold">
                         {rec.assessment.evaluation_mode === 'acoustic_pronunciation'
                           ? 'Acoustic + Transcription Evaluation'
                           : 'Transcription-Based Evaluation Only'}
                       </Badge>
                       {rec.assessment.wpm && (
-                        <span className="text-xs font-bold text-primary">
+                        <span className="text-xs font-bold text-sage">
                           Pace: {rec.assessment.wpm} WPM
                         </span>
                       )}
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
-                      <div className="rounded-xl bg-cream p-2.5 border border-muted-sage">
+                      <div className="rounded-xl bg-obsidian p-2.5 border border-forest text-sand">
                         Fluency: {rec.assessment.fluency_score ?? '—'}%
                       </div>
-                      <div className="rounded-xl bg-cream p-2.5 border border-muted-sage">
+                      <div className="rounded-xl bg-obsidian p-2.5 border border-forest text-sand">
                         Grammar: {rec.assessment.grammar_score ?? '—'}%
                       </div>
-                      <div className="rounded-xl bg-cream p-2.5 border border-muted-sage">
+                      <div className="rounded-xl bg-obsidian p-2.5 border border-forest text-sand">
                         Vocabulary: {rec.assessment.vocabulary_score ?? '—'}%
                       </div>
-                      <div className="rounded-xl bg-cream p-2.5 border border-muted-sage">
+                      <div className="rounded-xl bg-obsidian p-2.5 border border-forest text-sand">
                         Relevance: {rec.assessment.relevance_score ?? '—'}%
                       </div>
                     </div>
                     {rec.assessment.corrected_sentence && (
-                      <p className="text-sm font-bold text-primary">
+                      <p className="text-sm font-bold text-gold">
                         More natural phrasing: “{rec.assessment.corrected_sentence}”
                       </p>
                     )}
-                    <p className="text-sm font-medium text-primary">
+                    <p className="text-sm font-medium text-sand">
                       {rec.assessment.feedback_summary}
                     </p>
                     {rec.assessment.feedback_tamil && (
-                      <p className="text-xs font-medium text-secondary">
+                      <p className="text-xs font-medium text-sage">
                         தமிழ்: {rec.assessment.feedback_tamil}
                       </p>
                     )}

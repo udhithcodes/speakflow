@@ -22,72 +22,88 @@ export const ProgressPage: React.FC = () => {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card tone="warm">
-          <p className="text-xs font-bold text-secondary">Days Completed</p>
-          <p className="mt-1 text-3xl font-extrabold text-primary">
+        <Card tone="dark" className="border-forest">
+          <p className="text-xs font-bold text-sage">Days Completed</p>
+          <p className="mt-1 text-3xl font-extrabold text-sand">
             {data.completed_days}/{data.total_days}
           </p>
         </Card>
-        <Card tone="warm">
-          <p className="text-xs font-bold text-secondary">Current / Best Streak</p>
-          <p className="mt-1 text-3xl font-extrabold text-primary flex items-center gap-2">
-            <Flame className="h-6 w-6 text-secondary" />
+        <Card tone="dark" className="border-forest">
+          <p className="text-xs font-bold text-sage">Current / Best Streak</p>
+          <p className="mt-1 text-3xl font-extrabold text-sand flex items-center gap-2">
+            <Flame className="h-6 w-6 text-gold" />
             {data.current_streak} / {data.longest_streak}d
           </p>
         </Card>
-        <Card tone="warm">
-          <p className="text-xs font-bold text-secondary">Total XP Earned</p>
-          <p className="mt-1 text-3xl font-extrabold text-primary flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-secondary" />
+        <Card tone="dark" className="border-forest">
+          <p className="text-xs font-bold text-sage">Total XP Earned</p>
+          <p className="mt-1 text-3xl font-extrabold text-gold flex items-center gap-2">
+            <Sparkles className="h-6 w-6 text-gold" />
             {data.total_xp}
           </p>
         </Card>
-        <Card tone="warm">
-          <p className="text-xs font-bold text-secondary">Study Minutes</p>
-          <p className="mt-1 text-3xl font-extrabold text-primary">{data.total_study_minutes}m</p>
+        <Card tone="dark" className="border-forest">
+          <p className="text-xs font-bold text-sage">Study Minutes</p>
+          <p className="mt-1 text-3xl font-extrabold text-sand">{data.total_study_minutes}m</p>
         </Card>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card tone="cream" className="space-y-4">
+        <Card tone="sand" className="space-y-4 border-sage">
           <div className="flex items-center gap-2">
-            <BarChart3 className="h-5 w-5 text-primary" />
-            <h2 className="text-lg font-bold text-primary">Skill Breakdown</h2>
+            <BarChart3 className="h-5 w-5 text-forest" />
+            <h2 className="text-lg font-bold text-forest">Skill Breakdown</h2>
           </div>
-          <ProgressBar value={data.skill_progress.overall_course} label="Overall 60-Day Course" />
-          <ProgressBar value={data.skill_progress.speaking} label="Speaking" />
-          <ProgressBar value={data.skill_progress.listening} label="Listening" />
-          <ProgressBar value={data.skill_progress.writing} label="Writing" />
-          <ProgressBar value={data.skill_progress.vocabulary} label="Vocabulary Mastery" />
+          <ProgressBar
+            value={data.skill_progress.overall_course}
+            label="Overall 60-Day Course"
+            tone="gold"
+          />
+          <ProgressBar value={data.skill_progress.speaking} label="Speaking" tone="sage" />
+          <ProgressBar value={data.skill_progress.listening} label="Listening" tone="sage" />
+          <ProgressBar value={data.skill_progress.writing} label="Writing" tone="sage" />
+          <ProgressBar
+            value={data.skill_progress.vocabulary}
+            label="Vocabulary Mastery"
+            tone="forest"
+          />
         </Card>
 
-        <Card tone="cream" className="space-y-4">
-          <h2 className="text-lg font-bold text-primary">Practice Volume</h2>
+        <Card tone="sand" className="space-y-4 border-sage">
+          <h2 className="text-lg font-bold text-forest">Practice Volume</h2>
           <div className="grid grid-cols-2 gap-3 text-sm">
-            <div className="rounded-2xl border border-muted-sage bg-warm-neutral/50 p-4">
-              <p className="text-xs font-bold text-secondary">Speaking Recordings</p>
-              <p className="mt-1 text-2xl font-extrabold text-primary">{data.recent_speaking_count}</p>
+            <div className="rounded-xl border border-forest bg-dark-pine p-4 text-sand">
+              <p className="text-xs font-bold text-sage">Speaking Recordings</p>
+              <p className="mt-1 text-2xl font-extrabold text-gold">
+                {data.recent_speaking_count}
+              </p>
             </div>
-            <div className="rounded-2xl border border-muted-sage bg-warm-neutral/50 p-4">
-              <p className="text-xs font-bold text-secondary">Listening Sessions</p>
-              <p className="mt-1 text-2xl font-extrabold text-primary">{data.recent_listening_count}</p>
+            <div className="rounded-xl border border-forest bg-dark-pine p-4 text-sand">
+              <p className="text-xs font-bold text-sage">Listening Sessions</p>
+              <p className="mt-1 text-2xl font-extrabold text-gold">
+                {data.recent_listening_count}
+              </p>
             </div>
-            <div className="rounded-2xl border border-muted-sage bg-warm-neutral/50 p-4">
-              <p className="text-xs font-bold text-secondary">Writing Submissions</p>
-              <p className="mt-1 text-2xl font-extrabold text-primary">{data.recent_writing_count}</p>
+            <div className="rounded-xl border border-forest bg-dark-pine p-4 text-sand">
+              <p className="text-xs font-bold text-sage">Writing Submissions</p>
+              <p className="mt-1 text-2xl font-extrabold text-gold">
+                {data.recent_writing_count}
+              </p>
             </div>
-            <div className="rounded-2xl border border-muted-sage bg-warm-neutral/50 p-4">
-              <p className="text-xs font-bold text-secondary">Mastered Words</p>
-              <p className="mt-1 text-2xl font-extrabold text-primary">{data.mastered_vocabulary_count}</p>
+            <div className="rounded-xl border border-forest bg-dark-pine p-4 text-sand">
+              <p className="text-xs font-bold text-sage">Mastered Words</p>
+              <p className="mt-1 text-2xl font-extrabold text-gold">
+                {data.mastered_vocabulary_count}
+              </p>
             </div>
           </div>
         </Card>
       </div>
 
-      <Card tone="cream" className="space-y-4">
-        <h2 className="text-lg font-bold text-primary">Assessment History</h2>
+      <Card tone="sand" className="space-y-4 border-sage">
+        <h2 className="text-lg font-bold text-forest">Assessment History</h2>
         {data.assessment_history.length === 0 ? (
-          <p className="text-sm font-medium text-secondary">
+          <p className="text-sm font-medium text-obsidian/80">
             No assessments recorded yet. Complete Day 10, 20, 30, 40, 50, or 60 milestones to track
             progress here!
           </p>
@@ -96,18 +112,18 @@ export const ProgressPage: React.FC = () => {
             {data.assessment_history.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-muted-sage bg-warm-neutral/40 p-4"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-forest bg-dark-pine p-4 text-sand"
               >
                 <div>
-                  <p className="text-sm font-bold capitalize text-primary">
+                  <p className="text-sm font-bold capitalize text-sand">
                     {item.assessment_type} Assessment
                   </p>
-                  <p className="text-xs font-medium text-secondary">
+                  <p className="text-xs font-medium text-sage">
                     Recommended level: {item.recommended_level.replace('_', ' ')} •{' '}
                     {new Date(item.created_at).toLocaleDateString()}
                   </p>
                 </div>
-                <Badge tone="primary">{Math.round(item.overall_score)}%</Badge>
+                <Badge tone="gold">{Math.round(item.overall_score)}%</Badge>
               </div>
             ))}
           </div>

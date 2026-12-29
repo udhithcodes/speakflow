@@ -38,23 +38,23 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`animate-fade-in flex items-start gap-3 rounded-2xl border border-muted-sage px-4 py-3 shadow-soft ${
+            className={`animate-fade-in flex items-start gap-3 rounded-xl border px-4 py-3 shadow-soft ${
               toast.tone === 'success'
-                ? 'bg-primary text-cream'
-                : 'bg-warm-neutral text-primary'
+                ? 'bg-dark-pine border-gold text-sand'
+                : 'bg-obsidian border-forest text-sand'
             }`}
           >
             {toast.tone === 'success' ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
             ) : (
-              <Info className="mt-0.5 h-4 w-4 shrink-0" />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
             )}
             <p className="text-sm font-medium leading-snug">{toast.message}</p>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Dismiss notification"
-              className="ml-auto opacity-80 hover:opacity-100"
+              className="ml-auto text-sage hover:text-sand cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>

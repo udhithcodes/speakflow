@@ -51,7 +51,7 @@ export const AdminPage: React.FC = () => {
         title="Admin Dashboard"
         subtitle="Platform health, curriculum metrics, and community safety moderation."
         action={
-          <Badge tone="primary">
+          <Badge tone="gold">
             <Shield className="h-3.5 w-3.5" />
             Admin Access
           </Badge>
@@ -60,60 +60,60 @@ export const AdminPage: React.FC = () => {
 
       {ov && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card tone="warm">
-            <p className="text-xs font-bold text-secondary">Total Users</p>
-            <p className="mt-1 text-2xl font-extrabold text-primary">{ov.total_users}</p>
+          <Card tone="dark" className="border-forest">
+            <p className="text-xs font-bold text-sage">Total Users</p>
+            <p className="mt-1 text-2xl font-extrabold text-sand">{ov.total_users}</p>
           </Card>
-          <Card tone="warm">
-            <p className="text-xs font-bold text-secondary">Completed Lessons</p>
-            <p className="mt-1 text-2xl font-extrabold text-primary">
+          <Card tone="dark" className="border-forest">
+            <p className="text-xs font-bold text-sage">Completed Lessons</p>
+            <p className="mt-1 text-2xl font-extrabold text-sand">
               {ov.total_completed_lessons}
             </p>
           </Card>
-          <Card tone="warm">
-            <p className="text-xs font-bold text-secondary">Speaking Recordings</p>
-            <p className="mt-1 text-2xl font-extrabold text-primary">
+          <Card tone="dark" className="border-forest">
+            <p className="text-xs font-bold text-sage">Speaking Recordings</p>
+            <p className="mt-1 text-2xl font-extrabold text-gold">
               {ov.total_speaking_recordings}
             </p>
           </Card>
-          <Card tone="warm">
-            <p className="text-xs font-bold text-secondary">Open Safety Reports</p>
-            <p className="mt-1 text-2xl font-extrabold text-primary">{ov.open_reports}</p>
+          <Card tone="dark" className="border-forest">
+            <p className="text-xs font-bold text-sage">Open Safety Reports</p>
+            <p className="mt-1 text-2xl font-extrabold text-gold">{ov.open_reports}</p>
           </Card>
         </div>
       )}
 
-      <Card tone="cream" className="space-y-4">
-        <h2 className="text-lg font-bold text-primary">Safety Moderation Reports</h2>
+      <Card tone="sand" className="space-y-4 border-sage">
+        <h2 className="text-lg font-bold text-forest">Safety Moderation Reports</h2>
         {reports.length === 0 ? (
-          <p className="text-sm font-medium text-secondary">No user reports to review.</p>
+          <p className="text-sm font-medium text-obsidian/80">No user reports to review.</p>
         ) : (
           <div className="space-y-3">
             {reports.map((rep) => (
               <div
                 key={rep.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-muted-sage bg-warm-neutral/40 p-4"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-forest bg-dark-pine p-4 text-sand"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <Badge tone="soft">{rep.status}</Badge>
-                    <span className="text-sm font-bold text-primary">{rep.reason}</span>
+                    <Badge tone="gold">{rep.status}</Badge>
+                    <span className="text-sm font-bold text-sand">{rep.reason}</span>
                   </div>
                   {rep.details && (
-                    <p className="mt-1 text-xs font-medium text-secondary">{rep.details}</p>
+                    <p className="mt-1 text-xs font-medium text-sage">{rep.details}</p>
                   )}
                 </div>
                 <div className="flex gap-2">
                   <Button
                     size="sm"
-                    variant="outline"
+                    variant="primary"
                     onClick={() => void handleReportStatus(rep.id, 'resolved')}
                   >
                     Resolve
                   </Button>
                   <Button
                     size="sm"
-                    variant="ghost"
+                    variant="outlineDark"
                     onClick={() => void handleReportStatus(rep.id, 'dismissed')}
                   >
                     Dismiss

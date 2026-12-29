@@ -2,12 +2,12 @@
 
 @theme {
   --color-*: initial;
-  --color-primary: #668C9D;
-  --color-secondary: #80A5B0;
-  --color-soft-teal: #A5C1C4;
-  --color-muted-sage: #C5D5D0;
-  --color-warm-neutral: #E0DDD0;
-  --color-cream: #F0E9D9;
+  --color-obsidian: #0B0F0D;
+  --color-dark-pine: #1F2A1F;
+  --color-forest: #3E5A3F;
+  --color-sage: #8CA98C;
+  --color-sand: #D9C7A3;
+  --color-gold: #B08D57;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -15,33 +15,34 @@
 }
 
 :root {
-  --primary: #668C9D;
-  --secondary: #80A5B0;
-  --soft-teal: #A5C1C4;
-  --muted-sage: #C5D5D0;
-  --warm-neutral: #E0DDD0;
-  --cream: #F0E9D9;
+  --color-obsidian: #0B0F0D;
+  --color-dark-pine: #1F2A1F;
+  --color-forest: #3E5A3F;
+  --color-sage: #8CA98C;
+  --color-sand: #D9C7A3;
+  --color-gold: #B08D57;
 }
 
 html,
 body {
-  background-color: var(--cream);
-  color: var(--primary);
+  background-color: var(--color-sand);
+  color: var(--color-obsidian);
   font-family: var(--font-sans);
   min-height: 100%;
+  overflow-x: hidden;
 }
 
 ::selection {
-  background-color: rgba(165, 193, 196, 0.45);
-  color: var(--primary);
+  background-color: rgba(176, 141, 87, 0.35);
+  color: var(--color-obsidian);
 }
 
 .shadow-soft {
-  box-shadow: 0 10px 30px -12px rgba(102, 140, 157, 0.16);
+  box-shadow: 0 12px 30px -12px rgba(11, 15, 13, 0.25);
 }
 
 .shadow-card {
-  box-shadow: 0 4px 16px -4px rgba(102, 140, 157, 0.12);
+  box-shadow: 0 4px 16px -4px rgba(11, 15, 13, 0.14);
 }
 
 @keyframes speakflowFadeIn {
@@ -59,21 +60,21 @@ body {
   animation: speakflowFadeIn 0.25s ease-out both;
 }
 
-/* Custom calm scrollbar using strictly approved tokens */
+/* Custom scrollbar using strictly approved tokens */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--cream);
+  background: var(--color-sand);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--muted-sage);
+  background: var(--color-sage);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--secondary);
+  background: var(--color-forest);
 }
