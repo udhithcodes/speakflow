@@ -2,12 +2,12 @@
 
 @theme {
   --color-*: initial;
-  --color-obsidian: #0B0F0D;
-  --color-dark-pine: #1F2A1F;
-  --color-forest: #3E5A3F;
-  --color-sage: #8CA98C;
-  --color-sand: #D9C7A3;
-  --color-gold: #B08D57;
+  --color-deep-night: #00030E;
+  --color-midnight: #0B0E1A;
+  --color-royal-plum: #2C1B2F;
+  --color-soft-mauve: #5E3A5C;
+  --color-blush-pink: #B47A9A;
+  --color-ivory: #F3E9EC;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -15,34 +15,34 @@
 }
 
 :root {
-  --color-obsidian: #0B0F0D;
-  --color-dark-pine: #1F2A1F;
-  --color-forest: #3E5A3F;
-  --color-sage: #8CA98C;
-  --color-sand: #D9C7A3;
-  --color-gold: #B08D57;
+  --color-deep-night: #00030E;
+  --color-midnight: #0B0E1A;
+  --color-royal-plum: #2C1B2F;
+  --color-soft-mauve: #5E3A5C;
+  --color-blush-pink: #B47A9A;
+  --color-ivory: #F3E9EC;
 }
 
 html,
 body {
-  background-color: var(--color-sand);
-  color: var(--color-obsidian);
+  background-color: var(--color-ivory);
+  color: var(--color-deep-night);
   font-family: var(--font-sans);
   min-height: 100%;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: rgba(176, 141, 87, 0.35);
-  color: var(--color-obsidian);
+  background-color: rgba(180, 122, 154, 0.35);
+  color: var(--color-deep-night);
 }
 
 .shadow-soft {
-  box-shadow: 0 12px 30px -12px rgba(11, 15, 13, 0.25);
+  box-shadow: 0 12px 28px -12px rgba(0, 3, 14, 0.28);
 }
 
 .shadow-card {
-  box-shadow: 0 4px 16px -4px rgba(11, 15, 13, 0.14);
+  box-shadow: 0 4px 14px -4px rgba(11, 14, 26, 0.14);
 }
 
 @keyframes speakflowFadeIn {
@@ -67,14 +67,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-sand);
+  background: var(--color-ivory);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-sage);
+  background: var(--color-soft-mauve);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-forest);
+  background: var(--color-royal-plum);
 }

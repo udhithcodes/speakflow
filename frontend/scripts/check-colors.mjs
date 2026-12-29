@@ -2,12 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const APPROVED_HEX = new Set([
-  '#0B0F0D',
-  '#1F2A1F',
-  '#3E5A3F',
-  '#8CA98C',
-  '#D9C7A3',
-  '#B08D57',
+  '#00030E',
+  '#0B0E1A',
+  '#2C1B2F',
+  '#5E3A5C',
+  '#B47A9A',
+  '#F3E9EC',
 ]);
 
 const FORBIDDEN_OLD_HEX = new Set([
@@ -24,10 +24,16 @@ const FORBIDDEN_OLD_HEX = new Set([
   '#14213D',
   '#000000',
   '#000',
+  '#0B0F0D',
+  '#1F2A1F',
+  '#3E5A3F',
+  '#8CA98C',
+  '#D9C7A3',
+  '#B08D57',
 ]);
 
 const FORBIDDEN_TAILWIND_COLORS =
-  /\b(?:bg|text|border|ring|from|via|to|fill|stroke|outline)-(?:white|black|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|primary|secondary|soft-teal|muted-sage|warm-neutral|cream)(?:-\d{2,3})?(?:\/\d{1,3})?\b/g;
+  /\b(?:bg|text|border|ring|from|via|to|fill|stroke|outline|accent)-(?:white|black|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|primary|secondary|soft-teal|muted-sage|warm-neutral|cream|obsidian|dark-pine|forest|sage|sand|gold)(?:-\d{2,3})?(?:\/\d{1,3})?\b/g;
 
 const HEX_REGEX = /#(?:[0-9a-fA-F]{3,8})\b/g;
 
@@ -61,6 +67,8 @@ for (const file of targets) {
   }
   const tw = content.match(FORBIDDEN_TAILWIND_COLORS) || [];
   for (const cls of tw) {
+    // Allow our exact token 'blush-pink' only (not default pink/pink-500)
+    if (cls.endsWith('blush-pink') || cls.includes('blush-pink/')) continue;
     violations.push(`${file}: forbidden legacy or default Tailwind colour class '${cls}'`);
   }
 }

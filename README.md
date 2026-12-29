@@ -22,12 +22,12 @@ SpeakFlow strictly uses **only** these six approved colours across every page, c
 
 | Token | Hex | Role |
 |---|---|---|
-| Obsidian Black | `#0B0F0D` | Main dark backgrounds, hero, footer |
-| Dark Pine | `#1F2A1F` | Desktop sidebar, navigation, dark cards |
-| Muted Forest Green | `#3E5A3F` | Primary brand identity, headings on light surfaces |
-| Sage Green | `#8CA98C` | Secondary accents, borders, progress indicators |
-| Warm Sand | `#D9C7A3` | Light page backgrounds, warm cards, dark-surface text |
-| Antique Gold | `#B08D57` | Primary CTA buttons, active indicators, XP & badges |
+| Deep Night | `#00030E` | Main dark backgrounds, hero, dark footer |
+| Midnight | `#0B0E1A` | Desktop sidebar, navigation, dark cards |
+| Royal Plum | `#2C1B2F` | Primary brand identity, headings on light surfaces |
+| Soft Mauve | `#5E3A5C` | Secondary surfaces, borders, card accents |
+| Blush Pink | `#B47A9A` | Primary CTA buttons, active indicators, XP & badges |
+| Ivory | `#F3E9EC` | Light page backgrounds, warm cards, dark-surface text |
 
 ---
 

@@ -215,8 +215,8 @@ export const ConversationRoomPage: React.FC = () => {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Room Sidebar & Creator */}
         <div className="lg:col-span-4 space-y-4">
-          <Card tone="dark" className="space-y-3 border-forest">
-            <h2 className="text-base font-bold text-sand">Create Topic Room</h2>
+          <Card tone="midnight" className="space-y-3 border-soft-mauve">
+            <h2 className="text-base font-bold text-ivory">Create Topic Room</h2>
             <form onSubmit={handleCreateRoom} className="space-y-3">
               <input
                 type="text"
@@ -224,7 +224,7 @@ export const ConversationRoomPage: React.FC = () => {
                 placeholder="Room title (e.g., Morning Coffee Chat)"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full rounded-xl border border-sage bg-sand px-3 py-2 text-sm font-medium text-obsidian focus:border-forest focus:outline-none"
+                className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
               />
               <input
                 type="text"
@@ -232,13 +232,13 @@ export const ConversationRoomPage: React.FC = () => {
                 placeholder="Topic (e.g., Daily routines & hobbies)"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                className="w-full rounded-xl border border-sage bg-sand px-3 py-2 text-sm font-medium text-obsidian focus:border-forest focus:outline-none"
+                className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
               />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={roomType}
                   onChange={(e) => setRoomType(e.target.value as typeof roomType)}
-                  className="rounded-xl border border-sage bg-sand px-3 py-2 text-xs font-bold text-obsidian"
+                  className="rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-xs font-bold text-deep-night"
                 >
                   <option value="group">Group Room</option>
                   <option value="one_to_one">1-to-1 Room</option>
@@ -246,7 +246,7 @@ export const ConversationRoomPage: React.FC = () => {
                 <select
                   value={level}
                   onChange={(e) => setLevel(e.target.value as typeof level)}
-                  className="rounded-xl border border-sage bg-sand px-3 py-2 text-xs font-bold text-obsidian"
+                  className="rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-xs font-bold text-deep-night"
                 >
                   <option value="beginner">Beginner</option>
                   <option value="intermediate">Intermediate</option>
@@ -260,12 +260,12 @@ export const ConversationRoomPage: React.FC = () => {
             </form>
           </Card>
 
-          <Card tone="sand" className="space-y-3 border-sage">
-            <h2 className="text-sm font-bold text-forest">Active Rooms</h2>
+          <Card tone="ivory" className="space-y-3 border-soft-mauve">
+            <h2 className="text-sm font-bold text-royal-plum">Active Rooms</h2>
             {roomsQuery.isLoading ? (
               <LoadingState label="Loading rooms..." />
             ) : rooms.length === 0 ? (
-              <p className="text-xs font-medium text-obsidian/75">
+              <p className="text-xs font-medium text-deep-night/75">
                 No active rooms yet—create the first conversation room above!
               </p>
             ) : (
@@ -275,8 +275,8 @@ export const ConversationRoomPage: React.FC = () => {
                     key={room.id}
                     className={`rounded-xl border p-3 space-y-2 ${
                       activeRoom?.id === room.id
-                        ? 'border-gold bg-dark-pine text-sand'
-                        : 'border-sage bg-sand text-obsidian'
+                        ? 'border-blush-pink bg-midnight text-ivory'
+                        : 'border-soft-mauve bg-ivory text-deep-night'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -288,20 +288,20 @@ export const ConversationRoomPage: React.FC = () => {
                         <p className="text-sm font-bold">{room.title}</p>
                         <p
                           className={`text-xs font-medium ${
-                            activeRoom?.id === room.id ? 'text-sage' : 'text-obsidian/75'
+                            activeRoom?.id === room.id ? 'text-ivory/80' : 'text-soft-mauve'
                           }`}
                         >
                           {room.topic}
                         </p>
                       </button>
-                      <Badge tone={activeRoom?.id === room.id ? 'gold' : 'forest'}>
+                      <Badge tone={activeRoom?.id === room.id ? 'blush' : 'plum'}>
                         {room.member_count}/{room.max_participants}
                       </Badge>
                     </div>
                     <div className="flex items-center justify-between text-xs">
                       <span
                         className={`font-semibold capitalize ${
-                          activeRoom?.id === room.id ? 'text-sage' : 'text-forest'
+                          activeRoom?.id === room.id ? 'text-blush-pink' : 'text-soft-mauve'
                         }`}
                       >
                         {room.room_type.replace('_', '-')} • {room.difficulty_level}
@@ -335,34 +335,34 @@ export const ConversationRoomPage: React.FC = () => {
 
         {/* Active Room Feed */}
         <Card
-          tone="sand"
-          className="lg:col-span-8 flex flex-col min-h-[520px] justify-between space-y-4 border-sage"
+          tone="ivory"
+          className="lg:col-span-8 flex flex-col min-h-[520px] justify-between space-y-4 border-soft-mauve"
         >
           {!activeRoom ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center space-y-2">
-              <Users className="h-8 w-8 text-forest" />
-              <h2 className="text-lg font-bold text-forest">Join or Create a Room</h2>
-              <p className="text-sm font-medium text-obsidian/80 max-w-md">
+              <Users className="h-8 w-8 text-royal-plum" />
+              <h2 className="text-lg font-bold text-royal-plum">Join or Create a Room</h2>
+              <p className="text-sm font-medium text-deep-night/80 max-w-md">
                 SpeakFlow Conversation Rooms include report & block controls so every learner feels
                 safe practicing English.
               </p>
             </div>
           ) : !activeRoom.joined ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center space-y-4">
-              <h2 className="text-xl font-bold text-forest">{activeRoom.title}</h2>
-              <p className="text-sm font-medium text-obsidian/80">{activeRoom.topic}</p>
+              <h2 className="text-xl font-bold text-royal-plum">{activeRoom.title}</h2>
+              <p className="text-sm font-medium text-deep-night/80">{activeRoom.topic}</p>
               <Button variant="primary" onClick={() => void handleJoin(activeRoom.id)}>
                 Join Conversation Room
               </Button>
             </div>
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sage pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-soft-mauve pb-3">
                 <div>
-                  <h2 className="text-lg font-bold text-forest">{activeRoom.title}</h2>
-                  <p className="text-xs font-medium text-obsidian/75">Topic: {activeRoom.topic}</p>
+                  <h2 className="text-lg font-bold text-royal-plum">{activeRoom.title}</h2>
+                  <p className="text-xs font-medium text-soft-mauve">Topic: {activeRoom.topic}</p>
                 </div>
-                <Badge tone="dark">{activeRoom.difficulty_level}</Badge>
+                <Badge tone="midnight">{activeRoom.difficulty_level}</Badge>
               </div>
 
               <div className="flex-1 space-y-3 overflow-y-auto max-h-[380px] pr-1">
@@ -371,21 +371,21 @@ export const ConversationRoomPage: React.FC = () => {
                   return (
                     <div
                       key={m.id}
-                      className={`rounded-xl border p-3 text-sm ${
+                      className={`rounded-xl border border-soft-mauve p-3 text-sm ${
                         isSelf
-                          ? 'bg-forest border-forest text-sand ml-8'
-                          : 'bg-dark-pine border-forest text-sand mr-8'
+                          ? 'bg-royal-plum text-ivory ml-8'
+                          : 'bg-midnight text-ivory mr-8'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-xs font-bold mb-1">
-                        <span className="text-gold">{m.sender_name}</span>
+                        <span className="text-blush-pink">{m.sender_name}</span>
                         {!isSelf && (
-                          <div className="flex items-center gap-2 text-sage">
+                          <div className="flex items-center gap-2 text-ivory/75">
                             <button
                               type="button"
                               onClick={() => void handleReport(m.user_id, m.id)}
                               title="Report message"
-                              className="hover:text-gold cursor-pointer"
+                              className="hover:text-blush-pink cursor-pointer"
                             >
                               <Flag className="h-3.5 w-3.5" />
                             </button>
@@ -393,7 +393,7 @@ export const ConversationRoomPage: React.FC = () => {
                               type="button"
                               onClick={() => void handleBlock(m.user_id)}
                               title="Block user"
-                              className="hover:text-gold cursor-pointer"
+                              className="hover:text-blush-pink cursor-pointer"
                             >
                               <Ban className="h-3.5 w-3.5" />
                             </button>
@@ -408,11 +408,11 @@ export const ConversationRoomPage: React.FC = () => {
                 {liveVoices.map((vm) => (
                   <div
                     key={vm.id}
-                    className="rounded-xl border border-forest bg-dark-pine p-3 space-y-2 text-sand"
+                    className="rounded-xl border border-soft-mauve bg-midnight p-3 space-y-2 text-ivory"
                   >
                     <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="text-gold">Voice message from {vm.sender_name}</span>
-                      <span className="text-sage">{Math.round(vm.duration_seconds)}s</span>
+                      <span className="text-blush-pink">Voice message from {vm.sender_name}</span>
+                      <span className="text-ivory/80">{Math.round(vm.duration_seconds)}s</span>
                     </div>
                     <audio
                       controls
@@ -426,14 +426,14 @@ export const ConversationRoomPage: React.FC = () => {
 
               <form
                 onSubmit={handleSendText}
-                className="flex flex-wrap gap-2 border-t border-sage pt-3"
+                className="flex flex-wrap gap-2 border-t border-soft-mauve pt-3"
               >
                 <input
                   type="text"
                   value={messageInput}
                   onChange={(e) => setMessageInput(e.target.value)}
                   placeholder="Share an English message..."
-                  className="flex-1 min-w-[180px] rounded-xl border border-sage bg-sand px-4 py-2.5 text-sm font-medium text-obsidian focus:border-forest focus:outline-none"
+                  className="flex-1 min-w-[180px] rounded-xl border border-soft-mauve bg-ivory px-4 py-2.5 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
                 />
                 <Button
                   type="button"

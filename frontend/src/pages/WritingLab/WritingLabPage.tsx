@@ -87,7 +87,7 @@ export const WritingLabPage: React.FC = () => {
         />
       )}
 
-      <Card tone="sand" className="space-y-4 border-sage">
+      <Card tone="ivory" className="space-y-4 border-soft-mauve">
         <div className="flex flex-wrap gap-2">
           {DAILY_WRITING_PROMPTS.map((p, i) => (
             <button
@@ -96,8 +96,8 @@ export const WritingLabPage: React.FC = () => {
               onClick={() => setPrompt(p)}
               className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
                 prompt === p
-                  ? 'bg-dark-pine text-gold border-gold'
-                  : 'bg-sand text-obsidian border-sage hover:border-forest'
+                  ? 'bg-midnight text-blush-pink border-blush-pink'
+                  : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
               }`}
             >
               Prompt {i + 1}
@@ -108,20 +108,20 @@ export const WritingLabPage: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-bold text-forest">Writing Prompt</label>
+              <label className="mb-1 block text-xs font-bold text-royal-plum">Writing Prompt</label>
               <input
                 type="text"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                className="w-full rounded-xl border border-sage bg-sand px-3 py-2 text-sm font-semibold text-obsidian focus:border-forest focus:outline-none"
+                className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-bold text-forest">Format</label>
+              <label className="mb-1 block text-xs font-bold text-royal-plum">Format</label>
               <select
                 value={submissionType}
                 onChange={(e) => setSubmissionType(e.target.value as typeof submissionType)}
-                className="w-full rounded-xl border border-sage bg-sand px-3 py-2 text-sm font-semibold text-obsidian focus:border-forest focus:outline-none"
+                className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
               >
                 <option value="sentence">Sentence Correction</option>
                 <option value="paragraph">Paragraph Correction</option>
@@ -131,14 +131,16 @@ export const WritingLabPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-forest">Your English Text</label>
+            <label className="mb-1 block text-xs font-bold text-royal-plum">
+              Your English Text
+            </label>
             <textarea
               rows={4}
               required
               value={originalText}
               onChange={(e) => setOriginalText(e.target.value)}
               placeholder="Write naturally here—don't worry about mistakes..."
-              className="w-full rounded-xl border border-sage bg-sand p-4 text-sm font-medium text-obsidian focus:border-forest focus:outline-none"
+              className="w-full rounded-xl border border-soft-mauve bg-ivory p-4 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
             />
           </div>
 
@@ -151,33 +153,33 @@ export const WritingLabPage: React.FC = () => {
 
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <PenTool className="h-5 w-5 text-forest" />
-          <h2 className="text-xl font-bold text-forest">Writing History</h2>
+          <PenTool className="h-5 w-5 text-royal-plum" />
+          <h2 className="text-xl font-bold text-royal-plum">Writing History</h2>
         </div>
 
         {submissionsQuery.isLoading ? (
           <LoadingState label="Loading writing history..." />
         ) : (submissionsQuery.data || []).length === 0 ? (
-          <Card tone="sand" className="border-sage">
-            <p className="text-sm font-semibold text-obsidian/80">
+          <Card tone="ivory" className="border-soft-mauve">
+            <p className="text-sm font-semibold text-deep-night/80">
               No writing submissions yet. Try one of the prompts above!
             </p>
           </Card>
         ) : (
           <div className="space-y-4">
             {(submissionsQuery.data || []).map((item) => (
-              <Card key={item.id} tone="sand" className="space-y-3 border-sage">
+              <Card key={item.id} tone="ivory" className="space-y-3 border-soft-mauve">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Badge tone="forest" className="capitalize">
+                      <Badge tone="plum" className="capitalize">
                         {item.submission_type.replace('_', ' ')}
                       </Badge>
                       {item.score !== null && item.score !== undefined && (
-                        <Badge tone="gold">Score: {Math.round(item.score)}%</Badge>
+                        <Badge tone="blush">Score: {Math.round(item.score)}%</Badge>
                       )}
                     </div>
-                    <p className="mt-1 text-xs font-semibold text-obsidian/75">{item.prompt}</p>
+                    <p className="mt-1 text-xs font-semibold text-soft-mauve">{item.prompt}</p>
                   </div>
                   <Button
                     type="button"
@@ -191,32 +193,34 @@ export const WritingLabPage: React.FC = () => {
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-2">
-                  <div className="rounded-xl border border-sage bg-sand p-3">
-                    <p className="text-xs font-bold text-forest">Your Original</p>
-                    <p className="mt-1 text-sm font-medium text-obsidian">{item.original_text}</p>
+                  <div className="rounded-xl border border-soft-mauve bg-ivory p-3">
+                    <p className="text-xs font-bold text-royal-plum">Your Original</p>
+                    <p className="mt-1 text-sm font-medium text-deep-night">
+                      {item.original_text}
+                    </p>
                   </div>
-                  <div className="rounded-xl border border-forest bg-dark-pine p-3 text-sand">
-                    <p className="text-xs font-bold text-gold">Natural Rewrite</p>
-                    <p className="mt-1 text-sm font-bold text-sand">
+                  <div className="rounded-xl border border-soft-mauve bg-midnight p-3 text-ivory">
+                    <p className="text-xs font-bold text-blush-pink">Natural Rewrite</p>
+                    <p className="mt-1 text-sm font-bold text-ivory">
                       {item.natural_rewrite || item.corrected_text}
                     </p>
                   </div>
                 </div>
 
                 {item.explanation && (
-                  <p className="text-sm font-medium text-obsidian">{item.explanation}</p>
+                  <p className="text-sm font-medium text-deep-night">{item.explanation}</p>
                 )}
                 {item.explanation_tamil && (
-                  <p className="text-xs font-semibold text-forest">
+                  <p className="text-xs font-semibold text-soft-mauve">
                     தமிழ் விளக்கம்: {item.explanation_tamil}
                   </p>
                 )}
 
                 {item.grammar_feedback.length > 0 && (
-                  <div className="space-y-1.5 rounded-xl border border-forest bg-dark-pine p-3 text-xs text-sand">
+                  <div className="space-y-1.5 rounded-xl border border-soft-mauve bg-midnight p-3 text-xs text-ivory">
                     {item.grammar_feedback.map((g, i) => (
                       <p key={i}>
-                        <strong className="text-gold">{g.issue}:</strong> {g.correction} —{' '}
+                        <strong className="text-blush-pink">{g.issue}:</strong> {g.correction} —{' '}
                         {g.explanation}
                       </p>
                     ))}

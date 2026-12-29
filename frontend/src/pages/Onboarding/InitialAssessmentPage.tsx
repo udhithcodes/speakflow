@@ -62,7 +62,7 @@ export const InitialAssessmentPage: React.FC = () => {
 
   if (questionsQuery.isLoading) {
     return (
-      <div className="min-h-screen bg-sand p-6">
+      <div className="min-h-screen bg-ivory p-6">
         <LoadingState label="Preparing beginner-friendly check-in..." />
       </div>
     );
@@ -71,21 +71,21 @@ export const InitialAssessmentPage: React.FC = () => {
   const questions = questionsQuery.data || [];
 
   return (
-    <div className="min-h-screen bg-sand text-obsidian">
-      <div className="bg-dark-pine border-b border-forest px-4 py-4 sm:px-6">
+    <div className="min-h-screen bg-ivory text-deep-night">
+      <div className="bg-midnight border-b border-soft-mauve px-4 py-4 sm:px-6">
         <div className="mx-auto flex max-w-3xl items-center justify-between">
           <SpeakFlowLogo tone="dark" />
-          <Badge tone="gold">Step 3 of 4 • Warm-up Check</Badge>
+          <Badge tone="blush">Step 3 of 4 • Warm-up Check</Badge>
         </div>
       </div>
 
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 space-y-6 animate-fade-in">
-        <Card tone="dark" className="p-6 sm:p-8 space-y-3">
+        <Card tone="midnight" className="p-6 sm:p-8 space-y-3 border-soft-mauve">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-gold" />
-            <h1 className="text-2xl font-bold text-sand">Initial English Check-In</h1>
+            <Sparkles className="h-5 w-5 text-blush-pink" />
+            <h1 className="text-2xl font-bold text-ivory">Initial English Check-In</h1>
           </div>
-          <p className="text-sm font-medium text-sage">
+          <p className="text-sm font-medium text-ivory/80">
             This friendly check helps tailor SpeakFlow to your comfort level. It never locks or
             blocks any lesson.
           </p>
@@ -93,16 +93,16 @@ export const InitialAssessmentPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {questions.map((q, idx) => (
-            <Card key={q.id} tone="sand" className="space-y-3">
+            <Card key={q.id} tone="ivory" className="space-y-3 border-soft-mauve">
               <div className="flex items-center justify-between">
-                <Badge tone="forest">{q.skill_category.replace('_', ' ')}</Badge>
-                <span className="text-xs font-bold text-forest">
+                <Badge tone="plum">{q.skill_category.replace('_', ' ')}</Badge>
+                <span className="text-xs font-bold text-soft-mauve">
                   Question {idx + 1} of {questions.length}
                 </span>
               </div>
-              <p className="text-base font-bold text-obsidian">{q.prompt}</p>
+              <p className="text-base font-bold text-deep-night">{q.prompt}</p>
               {isTamil && q.prompt_tamil && (
-                <p className="text-sm font-medium text-forest">{q.prompt_tamil}</p>
+                <p className="text-sm font-medium text-soft-mauve">{q.prompt_tamil}</p>
               )}
               <div className="space-y-2 pt-1">
                 {q.options.map((opt) => {
@@ -116,8 +116,8 @@ export const InitialAssessmentPage: React.FC = () => {
                       }
                       className={`w-full rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all cursor-pointer ${
                         active
-                          ? 'border-gold bg-forest text-sand'
-                          : 'border-sage bg-sand text-obsidian hover:bg-dark-pine hover:text-sand'
+                          ? 'border-blush-pink bg-blush-pink text-deep-night'
+                          : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
                       }`}
                     >
                       {opt}
@@ -128,11 +128,11 @@ export const InitialAssessmentPage: React.FC = () => {
             </Card>
           ))}
 
-          <Card tone="sand" className="space-y-4">
-            <h2 className="text-lg font-bold text-forest">
+          <Card tone="ivory" className="space-y-4 border-soft-mauve">
+            <h2 className="text-lg font-bold text-royal-plum">
               Short Speaking Warm-Up (Text or Dictation)
             </h2>
-            <p className="text-sm font-medium text-obsidian/80">
+            <p className="text-sm font-medium text-deep-night/80">
               Imagine meeting a friendly colleague: type 2–3 sentences about your day or what you
               want to speak better in English.
             </p>
@@ -141,12 +141,12 @@ export const InitialAssessmentPage: React.FC = () => {
               value={speakingSample}
               onChange={(e) => setSpeakingSample(e.target.value)}
               placeholder="Hi! Today I woke up at 7 AM and I want to speak English confidently in team meetings..."
-              className="w-full rounded-xl border border-sage bg-sand p-4 text-sm font-medium text-obsidian focus:border-forest focus:outline-none"
+              className="w-full rounded-xl border border-soft-mauve bg-ivory p-4 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
             />
           </Card>
 
-          <Card tone="sand" className="space-y-3">
-            <h2 className="text-lg font-bold text-forest">
+          <Card tone="ivory" className="space-y-3 border-soft-mauve">
+            <h2 className="text-lg font-bold text-royal-plum">
               How confident do you feel speaking English right now?
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -163,8 +163,8 @@ export const InitialAssessmentPage: React.FC = () => {
                   onClick={() => setConfidence(item.val)}
                   className={`rounded-xl border py-3 px-2 text-xs font-bold cursor-pointer ${
                     confidence === item.val
-                      ? 'border-gold bg-gold text-obsidian'
-                      : 'border-sage bg-sand text-obsidian hover:bg-dark-pine hover:text-sand'
+                      ? 'border-blush-pink bg-blush-pink text-deep-night'
+                      : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
                   }`}
                 >
                   {item.label}

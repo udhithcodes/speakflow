@@ -78,7 +78,7 @@ export const AdminPage: React.FC = () => {
         title="Admin Dashboard"
         subtitle="Track learner progress, platform metrics, and community safety moderation."
         action={
-          <Badge tone="gold">
+          <Badge tone="blush">
             <Shield className="h-3.5 w-3.5" />
             Admin Access
           </Badge>
@@ -87,48 +87,48 @@ export const AdminPage: React.FC = () => {
 
       {ov && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card tone="dark" className="border-forest">
-            <p className="text-xs font-bold text-sage">Total / Onboarded Users</p>
-            <p className="mt-1 text-2xl font-extrabold text-sand">
+          <Card tone="midnight" className="border-soft-mauve">
+            <p className="text-xs font-bold text-blush-pink">Total / Onboarded Users</p>
+            <p className="mt-1 text-2xl font-extrabold text-ivory">
               {ov.total_users} / {ov.onboarded_users}
             </p>
           </Card>
-          <Card tone="dark" className="border-forest">
-            <p className="text-xs font-bold text-sage">Completed Lessons</p>
-            <p className="mt-1 text-2xl font-extrabold text-sand">
+          <Card tone="midnight" className="border-soft-mauve">
+            <p className="text-xs font-bold text-blush-pink">Completed Lessons</p>
+            <p className="mt-1 text-2xl font-extrabold text-ivory">
               {ov.total_completed_lessons}
             </p>
           </Card>
-          <Card tone="dark" className="border-forest">
-            <p className="text-xs font-bold text-sage">Speaking Recordings</p>
-            <p className="mt-1 text-2xl font-extrabold text-gold">
+          <Card tone="midnight" className="border-soft-mauve">
+            <p className="text-xs font-bold text-blush-pink">Speaking Recordings</p>
+            <p className="mt-1 text-2xl font-extrabold text-blush-pink">
               {ov.total_speaking_recordings}
             </p>
           </Card>
-          <Card tone="dark" className="border-forest">
-            <p className="text-xs font-bold text-sage">Open Safety Reports</p>
-            <p className="mt-1 text-2xl font-extrabold text-gold">{ov.open_reports}</p>
+          <Card tone="midnight" className="border-soft-mauve">
+            <p className="text-xs font-bold text-blush-pink">Open Safety Reports</p>
+            <p className="mt-1 text-2xl font-extrabold text-blush-pink">{ov.open_reports}</p>
           </Card>
         </div>
       )}
 
       {/* User Tracking Section */}
-      <Card tone="sand" className="space-y-4 border-sage">
+      <Card tone="ivory" className="space-y-4 border-soft-mauve">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-forest" />
-            <h2 className="text-lg font-bold text-forest">
+            <Users className="h-5 w-5 text-royal-plum" />
+            <h2 className="text-lg font-bold text-royal-plum">
               Learner Tracking ({users.length})
             </h2>
           </div>
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-forest" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-soft-mauve" />
             <input
               type="text"
               value={userSearch}
               onChange={(e) => setUserSearch(e.target.value)}
               placeholder="Search name or Gmail..."
-              className="w-full rounded-xl border border-sage bg-sand pl-9 pr-3 py-2 text-xs font-semibold text-obsidian focus:border-forest focus:outline-none"
+              className="w-full rounded-xl border border-soft-mauve bg-ivory pl-9 pr-3 py-2 text-xs font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
             />
           </div>
         </div>
@@ -136,12 +136,12 @@ export const AdminPage: React.FC = () => {
         {usersQuery.isLoading ? (
           <LoadingState label="Loading learners..." />
         ) : users.length === 0 ? (
-          <p className="text-sm font-medium text-obsidian/80">No users matched your search.</p>
+          <p className="text-sm font-medium text-deep-night/80">No users matched your search.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-sage text-forest uppercase">
+                <tr className="border-b border-soft-mauve text-royal-plum uppercase">
                   <th className="py-2.5 pr-4 font-bold">Learner</th>
                   <th className="py-2.5 pr-4 font-bold">Status</th>
                   <th className="py-2.5 pr-4 font-bold">Level & Lang</th>
@@ -151,58 +151,60 @@ export const AdminPage: React.FC = () => {
                   <th className="py-2.5 font-bold">Joined / Last Login</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-sage/40">
+              <tbody className="divide-y divide-soft-mauve/35">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-dark-pine/5">
+                  <tr key={u.id} className="hover:bg-royal-plum/5">
                     <td className="py-3 pr-4">
                       <div className="flex items-center gap-2.5">
                         {u.avatar_url ? (
                           <img
                             src={u.avatar_url}
                             alt={u.display_name}
-                            className="h-8 w-8 rounded-full border border-sage object-cover"
+                            className="h-8 w-8 rounded-full border border-soft-mauve object-cover"
                           />
                         ) : (
-                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-dark-pine text-gold font-bold">
+                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-royal-plum text-blush-pink font-bold">
                             {u.display_name.charAt(0).toUpperCase()}
                           </div>
                         )}
                         <div>
-                          <p className="font-bold text-obsidian">{u.display_name}</p>
-                          <p className="text-forest font-medium">{u.email}</p>
+                          <p className="font-bold text-deep-night">{u.display_name}</p>
+                          <p className="text-soft-mauve font-medium">{u.email}</p>
                         </div>
                       </div>
                     </td>
                     <td className="py-3 pr-4 space-y-1">
-                      <Badge tone={u.role === 'admin' ? 'gold' : 'forest'}>{u.role}</Badge>
-                      <span className="block font-semibold text-obsidian/75">
+                      <Badge tone={u.role === 'admin' ? 'blush' : 'plum'}>{u.role}</Badge>
+                      <span className="block font-semibold text-deep-night/75">
                         {u.onboarding_completed ? 'Onboarded' : 'Onboarding'}
                       </span>
                     </td>
                     <td className="py-3 pr-4">
-                      <p className="font-bold capitalize text-obsidian">
+                      <p className="font-bold capitalize text-deep-night">
                         {u.current_level.replace('_', ' ')}
                       </p>
-                      <p className="text-forest capitalize">
+                      <p className="text-soft-mauve capitalize">
                         {u.preferred_explanation_language}
                       </p>
                     </td>
                     <td className="py-3 pr-4">
-                      <p className="font-bold text-obsidian">Day {u.current_day} / 60</p>
-                      <p className="text-forest">{u.completed_days} completed</p>
+                      <p className="font-bold text-deep-night">Day {u.current_day} / 60</p>
+                      <p className="text-soft-mauve">{u.completed_days} completed</p>
                     </td>
                     <td className="py-3 pr-4">
-                      <p className="font-bold text-obsidian">{u.current_streak}d streak</p>
-                      <p className="text-forest">{u.total_xp} XP ({u.total_study_minutes}m)</p>
+                      <p className="font-bold text-deep-night">{u.current_streak}d streak</p>
+                      <p className="text-soft-mauve">
+                        {u.total_xp} XP ({u.total_study_minutes}m)
+                      </p>
                     </td>
-                    <td className="py-3 pr-4 font-bold text-obsidian">
+                    <td className="py-3 pr-4 font-bold text-deep-night">
                       {u.speaking_recordings_count}
                     </td>
                     <td className="py-3">
-                      <p className="font-semibold text-obsidian">
+                      <p className="font-semibold text-deep-night">
                         Joined {new Date(u.created_at).toLocaleDateString()}
                       </p>
-                      <p className="text-forest">
+                      <p className="text-soft-mauve">
                         {u.last_login_at
                           ? `Active ${new Date(u.last_login_at).toLocaleDateString()}`
                           : 'Session created'}
@@ -216,24 +218,24 @@ export const AdminPage: React.FC = () => {
         )}
       </Card>
 
-      <Card tone="sand" className="space-y-4 border-sage">
-        <h2 className="text-lg font-bold text-forest">Safety Moderation Reports</h2>
+      <Card tone="ivory" className="space-y-4 border-soft-mauve">
+        <h2 className="text-lg font-bold text-royal-plum">Safety Moderation Reports</h2>
         {reports.length === 0 ? (
-          <p className="text-sm font-medium text-obsidian/80">No user reports to review.</p>
+          <p className="text-sm font-medium text-deep-night/80">No user reports to review.</p>
         ) : (
           <div className="space-y-3">
             {reports.map((rep) => (
               <div
                 key={rep.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-forest bg-dark-pine p-4 text-sand"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-soft-mauve bg-midnight p-4 text-ivory"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <Badge tone="gold">{rep.status}</Badge>
-                    <span className="text-sm font-bold text-sand">{rep.reason}</span>
+                    <Badge tone="blush">{rep.status}</Badge>
+                    <span className="text-sm font-bold text-ivory">{rep.reason}</span>
                   </div>
                   {rep.details && (
-                    <p className="mt-1 text-xs font-medium text-sage">{rep.details}</p>
+                    <p className="mt-1 text-xs font-medium text-ivory/80">{rep.details}</p>
                   )}
                 </div>
                 <div className="flex gap-2">

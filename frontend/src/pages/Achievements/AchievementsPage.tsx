@@ -31,33 +31,35 @@ export const AchievementsPage: React.FC = () => {
         {data.map((ach) => (
           <Card
             key={ach.id}
-            tone={ach.unlocked ? 'dark' : 'sand'}
-            className={`space-y-3 ${ach.unlocked ? 'border-gold' : 'border-sage opacity-90'}`}
+            tone={ach.unlocked ? 'midnight' : 'ivory'}
+            className={`space-y-3 ${
+              ach.unlocked ? 'border-blush-pink' : 'border-soft-mauve opacity-90'
+            }`}
           >
             <div className="flex items-center justify-between">
               <div
                 className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
                   ach.unlocked
-                    ? 'bg-gold text-obsidian border-gold'
-                    : 'bg-dark-pine text-sage border-forest'
+                    ? 'bg-blush-pink text-deep-night border-blush-pink'
+                    : 'bg-royal-plum text-ivory border-soft-mauve'
                 }`}
               >
                 {ach.unlocked ? <Award className="h-5 w-5" /> : <Lock className="h-4 w-4" />}
               </div>
-              <Badge tone={ach.unlocked ? 'gold' : 'forest'}>+{ach.xp_reward} XP</Badge>
+              <Badge tone={ach.unlocked ? 'blush' : 'plum'}>+{ach.xp_reward} XP</Badge>
             </div>
 
             <div>
               <h2
                 className={`text-lg font-bold ${
-                  ach.unlocked ? 'text-sand' : 'text-forest'
+                  ach.unlocked ? 'text-ivory' : 'text-royal-plum'
                 }`}
               >
                 {ach.title}
               </h2>
               <p
                 className={`mt-1 text-sm font-medium ${
-                  ach.unlocked ? 'text-sand/90' : 'text-obsidian/85'
+                  ach.unlocked ? 'text-ivory/85' : 'text-deep-night/85'
                 }`}
               >
                 {ach.description}
@@ -65,7 +67,7 @@ export const AchievementsPage: React.FC = () => {
               {isTamil && ach.description_tamil && (
                 <p
                   className={`mt-1 text-xs font-medium ${
-                    ach.unlocked ? 'text-sage' : 'text-forest'
+                    ach.unlocked ? 'text-blush-pink' : 'text-soft-mauve'
                   }`}
                 >
                   {ach.description_tamil}
@@ -75,7 +77,7 @@ export const AchievementsPage: React.FC = () => {
 
             <p
               className={`text-xs font-bold ${
-                ach.unlocked ? 'text-gold' : 'text-obsidian/65'
+                ach.unlocked ? 'text-blush-pink' : 'text-soft-mauve'
               }`}
             >
               {ach.unlocked && ach.unlocked_at

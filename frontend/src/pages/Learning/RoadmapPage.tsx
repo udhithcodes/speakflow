@@ -37,19 +37,19 @@ export const RoadmapPage: React.FC = () => {
         }
       />
 
-      <Card tone="dark" className="space-y-3 border-forest">
+      <Card tone="midnight" className="space-y-3 border-soft-mauve">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sand">
-            <Compass className="h-5 w-5 text-gold" />
+          <div className="flex items-center gap-2 text-ivory">
+            <Compass className="h-5 w-5 text-blush-pink" />
             <span className="font-bold">
               {data.completed_days} of {data.total_days} days completed
             </span>
           </div>
-          <Badge tone="gold">Current Day: {data.current_day}</Badge>
+          <Badge tone="blush">Current Day: {data.current_day}</Badge>
         </div>
         <ProgressBar
           value={(data.completed_days / data.total_days) * 100}
-          tone="gold"
+          tone="blush"
           surface="dark"
         />
       </Card>
@@ -61,8 +61,8 @@ export const RoadmapPage: React.FC = () => {
           onClick={() => setSelectedLevel('all')}
           className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${
             selectedLevel === 'all'
-              ? 'bg-dark-pine text-gold border-gold'
-              : 'bg-sand text-obsidian border-sage hover:border-forest'
+              ? 'bg-midnight text-blush-pink border-blush-pink'
+              : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
           }`}
         >
           All 6 Levels (60 Days)
@@ -74,8 +74,8 @@ export const RoadmapPage: React.FC = () => {
             onClick={() => setSelectedLevel(lvl.level_number)}
             className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${
               selectedLevel === lvl.level_number
-                ? 'bg-dark-pine text-gold border-gold'
-                : 'bg-sand text-obsidian border-sage hover:bg-forest hover:text-sand'
+                ? 'bg-midnight text-blush-pink border-blush-pink'
+                : 'bg-ivory text-deep-night border-soft-mauve hover:bg-royal-plum hover:text-ivory'
             }`}
           >
             Level {lvl.level_number} ({lvl.day_start}–{lvl.day_end})
@@ -88,19 +88,19 @@ export const RoadmapPage: React.FC = () => {
         {visibleLevels.map((level) => {
           const completedInLevel = level.lessons.filter((l) => l.status === 'completed').length;
           return (
-            <Card key={level.id} tone="sand" className="space-y-4 border-sage">
+            <Card key={level.id} tone="ivory" className="space-y-4 border-soft-mauve">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Badge tone="dark">
+                    <Badge tone="midnight">
                       Level {level.level_number} • Days {level.day_start}–{level.day_end}
                     </Badge>
-                    <span className="text-xs font-bold text-forest">
+                    <span className="text-xs font-bold text-soft-mauve">
                       {completedInLevel}/10 completed
                     </span>
                   </div>
-                  <h2 className="mt-1.5 text-xl font-bold text-forest">{level.title}</h2>
-                  <p className="text-sm font-medium text-obsidian/80">{level.description}</p>
+                  <h2 className="mt-1.5 text-xl font-bold text-royal-plum">{level.title}</h2>
+                  <p className="text-sm font-medium text-deep-night/80">{level.description}</p>
                 </div>
               </div>
 
@@ -114,22 +114,26 @@ export const RoadmapPage: React.FC = () => {
                       to={`/lessons/${lesson.day_number}`}
                       className={`rounded-xl border p-4 transition-all flex flex-col justify-between gap-3 ${
                         isCurrent
-                          ? 'bg-dark-pine text-sand border-gold shadow-card'
+                          ? 'bg-midnight text-ivory border-blush-pink shadow-card'
                           : isDone
-                            ? 'bg-forest text-sand border-forest hover:border-gold'
-                            : 'bg-sand text-obsidian border-sage hover:border-forest'
+                            ? 'bg-royal-plum text-ivory border-soft-mauve hover:border-blush-pink'
+                            : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span
                           className={`text-xs font-extrabold uppercase ${
-                            isCurrent ? 'text-gold' : isDone ? 'text-sage' : 'text-forest'
+                            isCurrent
+                              ? 'text-blush-pink'
+                              : isDone
+                                ? 'text-blush-pink'
+                                : 'text-soft-mauve'
                           }`}
                         >
                           Day {lesson.day_number}
                         </span>
                         {isDone ? (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-blush-pink" />
                         ) : (
                           <Circle className="h-4 w-4 shrink-0 opacity-60" />
                         )}
@@ -138,7 +142,7 @@ export const RoadmapPage: React.FC = () => {
                         <h3 className="text-sm font-bold leading-snug">{lesson.title}</h3>
                         <p
                           className={`mt-1 text-xs font-medium ${
-                            isCurrent || isDone ? 'text-sage' : 'text-obsidian/70'
+                            isCurrent || isDone ? 'text-ivory/80' : 'text-soft-mauve'
                           }`}
                         >
                           {lesson.is_assessment_day

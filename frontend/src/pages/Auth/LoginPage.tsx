@@ -25,25 +25,25 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-obsidian text-sand flex flex-col justify-between p-4 sm:p-8">
+    <div className="min-h-screen bg-deep-night text-ivory flex flex-col justify-between p-4 sm:p-8">
       <div className="flex items-center justify-between">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-sand hover:text-gold transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-ivory hover:text-blush-pink transition-colors"
         >
-          <ArrowLeft className="h-4 w-4 text-sage" />
+          <ArrowLeft className="h-4 w-4 text-blush-pink" />
           Back to home
         </Link>
         <SpeakFlowLogo tone="dark" />
       </div>
 
       <div className="mx-auto w-full max-w-md my-10 animate-fade-in">
-        <Card tone="sand" className="p-8 shadow-soft space-y-6 border-sage">
+        <Card tone="plum" className="p-8 shadow-soft space-y-6 border-soft-mauve">
           <div className="flex flex-col items-center text-center space-y-3">
-            <SpeakFlowLogo compact tone="light" />
+            <SpeakFlowLogo compact tone="dark" />
             <div>
-              <h1 className="text-2xl font-bold text-forest">Welcome to SpeakFlow</h1>
-              <p className="mt-1 text-sm font-medium text-obsidian/80">
+              <h1 className="text-2xl font-bold text-ivory">Welcome to SpeakFlow</h1>
+              <p className="mt-1 text-sm font-medium text-ivory/80">
                 Start your 60-day English journey
               </p>
             </div>
@@ -77,8 +77,8 @@ export const LoginPage: React.FC = () => {
               Continue with Google
             </Button>
 
-            <div className="flex items-start gap-2.5 rounded-xl bg-dark-pine p-3.5 border border-forest text-xs font-medium text-sand">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-gold mt-0.5" />
+            <div className="flex items-start gap-2.5 rounded-xl bg-midnight p-3.5 border border-soft-mauve text-xs font-medium text-ivory">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-blush-pink mt-0.5" />
               <span>
                 SpeakFlow requests only your basic Google identity (name, email, profile photo). We
                 never access Drive, Gmail, or Contacts.
@@ -86,12 +86,12 @@ export const LoginPage: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-center text-xs font-medium text-obsidian/80">
+          <p className="text-center text-xs font-medium text-ivory/80">
             By continuing, you agree to SpeakFlow’s{' '}
             <button
               type="button"
               onClick={() => setPolicyType('terms')}
-              className="font-bold text-forest underline cursor-pointer"
+              className="font-bold text-blush-pink underline cursor-pointer"
             >
               Terms
             </button>{' '}
@@ -99,7 +99,7 @@ export const LoginPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setPolicyType('privacy')}
-              className="font-bold text-forest underline cursor-pointer"
+              className="font-bold text-blush-pink underline cursor-pointer"
             >
               Privacy Policy
             </button>
@@ -108,17 +108,17 @@ export const LoginPage: React.FC = () => {
         </Card>
       </div>
 
-      <div className="text-center text-xs font-semibold text-sage">
+      <div className="text-center text-xs font-semibold text-ivory/75">
         SpeakFlow – 60 Days to Confident English
       </div>
 
       {policyType && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 p-4">
-          <Card tone="sand" className="max-w-md w-full space-y-4 border-forest">
-            <h2 className="text-lg font-bold text-forest">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep-night/80 p-4">
+          <Card tone="ivory" className="max-w-md w-full space-y-4 border-soft-mauve">
+            <h2 className="text-lg font-bold text-royal-plum">
               {policyType === 'terms' ? 'Terms of Service' : 'Privacy Policy'}
             </h2>
-            <p className="text-sm font-medium text-obsidian leading-relaxed">
+            <p className="text-sm font-medium text-deep-night leading-relaxed">
               {policyType === 'terms'
                 ? 'Use SpeakFlow respectfully across all solo labs and human conversation rooms. You control your study schedule and may delete your account anytime.'
                 : 'Google OAuth only retrieves your OpenID identifier, email, name, and profile picture. Your speaking recordings stay private and can be deleted whenever you choose.'}

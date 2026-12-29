@@ -45,21 +45,21 @@ export const VocabularyPage: React.FC = () => {
         subtitle="Practical phrases and everyday words with Tamil meanings and spoken examples."
       />
 
-      <Card tone="dark" className="flex flex-col gap-3 sm:flex-row sm:items-center border-forest">
+      <Card tone="midnight" className="flex flex-col gap-3 sm:flex-row sm:items-center border-soft-mauve">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-3 h-4 w-4 text-forest" />
+          <Search className="absolute left-3.5 top-3 h-4 w-4 text-soft-mauve" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search words or expressions..."
-            className="w-full rounded-xl border border-sage bg-sand pl-10 pr-4 py-2 text-sm font-semibold text-obsidian focus:border-forest focus:outline-none"
+            className="w-full rounded-xl border border-soft-mauve bg-ivory pl-10 pr-4 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
           />
         </div>
         <select
           value={difficulty}
           onChange={(e) => setDifficulty(e.target.value)}
-          className="rounded-xl border border-sage bg-sand px-4 py-2 text-sm font-semibold text-obsidian focus:border-forest focus:outline-none"
+          className="rounded-xl border border-soft-mauve bg-ivory px-4 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
         >
           <option value="">All Levels</option>
           <option value="beginner">Beginner</option>
@@ -73,28 +73,28 @@ export const VocabularyPage: React.FC = () => {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {(vocabQuery.data || []).map((item) => (
-            <Card key={item.id} tone="sand" className="space-y-3 border-sage">
+            <Card key={item.id} tone="ivory" className="space-y-3 border-soft-mauve">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-forest" />
-                    <h2 className="text-lg font-extrabold text-forest">{item.word}</h2>
+                    <BookOpen className="h-4 w-4 text-royal-plum" />
+                    <h2 className="text-lg font-extrabold text-royal-plum">{item.word}</h2>
                   </div>
-                  <p className="text-xs font-semibold text-obsidian/70">
+                  <p className="text-xs font-semibold text-soft-mauve">
                     {item.part_of_speech} {item.phonetic ? `• ${item.phonetic}` : ''}
                   </p>
                 </div>
-                <Badge tone={item.mastery_status === 'mastered' ? 'gold' : 'forest'}>
+                <Badge tone={item.mastery_status === 'mastered' ? 'blush' : 'plum'}>
                   {item.mastery_status}
                 </Badge>
               </div>
 
               <div className="space-y-1">
-                <p className="text-sm font-semibold text-obsidian">{item.meaning_english}</p>
-                <p className="text-xs font-semibold text-forest">{item.meaning_tamil}</p>
+                <p className="text-sm font-semibold text-deep-night">{item.meaning_english}</p>
+                <p className="text-xs font-semibold text-soft-mauve">{item.meaning_tamil}</p>
               </div>
 
-              <p className="rounded-xl border border-forest bg-dark-pine p-3 text-xs font-medium text-sand">
+              <p className="rounded-xl border border-soft-mauve bg-midnight p-3 text-xs font-medium text-ivory">
                 Example: “{item.example_sentence}”
               </p>
 

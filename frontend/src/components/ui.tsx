@@ -11,24 +11,24 @@ export const SpeakFlowLogo: React.FC<{
       <div
         className={`flex h-10 w-10 items-center justify-center rounded-xl border shadow-card ${
           isDarkSurface
-            ? 'bg-forest border-gold/60 text-sand'
-            : 'bg-dark-pine border-forest text-sand'
+            ? 'bg-royal-plum border-soft-mauve text-ivory'
+            : 'bg-royal-plum border-soft-mauve text-ivory'
         }`}
       >
-        <MessageSquareText className="h-5 w-5 text-gold" />
+        <MessageSquareText className="h-5 w-5 text-blush-pink" />
       </div>
       {!compact && (
         <div className="leading-tight">
           <span
             className={`block text-lg font-bold tracking-tight ${
-              isDarkSurface ? 'text-sand' : 'text-forest'
+              isDarkSurface ? 'text-ivory' : 'text-royal-plum'
             }`}
           >
             SpeakFlow
           </span>
           <span
             className={`block text-xs font-medium ${
-              isDarkSurface ? 'text-sage' : 'text-obsidian/75'
+              isDarkSurface ? 'text-ivory/75' : 'text-soft-mauve'
             }`}
           >
             60 Days to Confident English
@@ -42,15 +42,15 @@ export const SpeakFlowLogo: React.FC<{
 interface CardProps {
   children: React.ReactNode;
   className?: string;
-  tone?: 'sand' | 'dark' | 'obsidian' | 'forest';
+  tone?: 'ivory' | 'midnight' | 'plum' | 'night';
 }
 
-export const Card: React.FC<CardProps> = ({ children, className = '', tone = 'sand' }) => {
+export const Card: React.FC<CardProps> = ({ children, className = '', tone = 'ivory' }) => {
   const toneClass = {
-    sand: 'bg-sand border-sage text-obsidian',
-    dark: 'bg-dark-pine border-forest text-sand',
-    obsidian: 'bg-obsidian border-forest text-sand',
-    forest: 'bg-forest border-gold/40 text-sand',
+    ivory: 'bg-ivory border-soft-mauve/60 text-deep-night',
+    midnight: 'bg-midnight border-soft-mauve text-ivory',
+    plum: 'bg-royal-plum border-soft-mauve text-ivory',
+    night: 'bg-deep-night border-soft-mauve text-ivory',
   }[tone];
 
   return (
@@ -77,15 +77,15 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variantClasses = {
     primary:
-      'bg-gold text-obsidian border border-gold hover:bg-forest hover:text-sand hover:border-forest active:bg-dark-pine active:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest shadow-card',
+      'bg-blush-pink text-deep-night border border-blush-pink hover:bg-soft-mauve hover:text-ivory hover:border-soft-mauve active:bg-royal-plum active:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink shadow-card',
     secondary:
-      'bg-dark-pine text-sand border border-forest hover:bg-forest hover:text-sand active:bg-obsidian focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold',
+      'bg-royal-plum text-ivory border border-soft-mauve hover:bg-soft-mauve hover:text-ivory active:bg-midnight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink',
     outline:
-      'bg-sand text-obsidian border border-sage hover:bg-dark-pine hover:text-sand hover:border-dark-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
+      'bg-ivory text-deep-night border border-soft-mauve hover:bg-royal-plum hover:text-ivory hover:border-royal-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink',
     outlineDark:
-      'bg-transparent text-sand border border-sage/70 hover:bg-forest hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold',
+      'bg-transparent text-ivory border border-soft-mauve hover:bg-royal-plum hover:border-blush-pink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink',
     ghost:
-      'bg-transparent text-forest hover:bg-forest/15 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
+      'bg-transparent text-royal-plum hover:bg-royal-plum/10 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink',
   }[variant];
 
   const sizeClasses = {
@@ -108,15 +108,15 @@ export const Button: React.FC<ButtonProps> = ({
 
 export const Badge: React.FC<{
   children: React.ReactNode;
-  tone?: 'gold' | 'forest' | 'sage' | 'dark' | 'sand';
+  tone?: 'blush' | 'plum' | 'mauve' | 'midnight' | 'ivory';
   className?: string;
-}> = ({ children, tone = 'forest', className = '' }) => {
+}> = ({ children, tone = 'plum', className = '' }) => {
   const toneClasses = {
-    gold: 'bg-gold text-obsidian border border-gold',
-    forest: 'bg-forest text-sand border border-forest',
-    sage: 'bg-sage/30 text-obsidian border border-sage',
-    dark: 'bg-dark-pine text-sand border border-forest',
-    sand: 'bg-sand text-forest border border-sage',
+    blush: 'bg-blush-pink text-deep-night border border-blush-pink',
+    plum: 'bg-royal-plum text-ivory border border-soft-mauve',
+    mauve: 'bg-soft-mauve text-ivory border border-soft-mauve',
+    midnight: 'bg-midnight text-ivory border border-soft-mauve',
+    ivory: 'bg-ivory text-royal-plum border border-soft-mauve',
   }[tone];
 
   return (
@@ -132,18 +132,18 @@ export const ProgressBar: React.FC<{
   value: number;
   label?: string;
   showPercent?: boolean;
-  tone?: 'sage' | 'gold' | 'forest';
+  tone?: 'plum' | 'mauve' | 'blush';
   surface?: 'light' | 'dark';
-}> = ({ value, label, showPercent = true, tone = 'sage', surface = 'light' }) => {
+}> = ({ value, label, showPercent = true, tone = 'plum', surface = 'light' }) => {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
   const fillClass = {
-    sage: 'bg-sage',
-    gold: 'bg-gold',
-    forest: 'bg-forest',
+    plum: 'bg-royal-plum',
+    mauve: 'bg-soft-mauve',
+    blush: 'bg-blush-pink',
   }[tone];
-  const trackClass = surface === 'dark' ? 'bg-obsidian/70' : 'bg-dark-pine/15';
-  const labelColor = surface === 'dark' ? 'text-sand' : 'text-obsidian';
-  const pctColor = surface === 'dark' ? 'text-gold' : 'text-forest';
+  const trackClass = surface === 'dark' ? 'bg-deep-night/80' : 'bg-royal-plum/15';
+  const labelColor = surface === 'dark' ? 'text-ivory' : 'text-deep-night';
+  const pctColor = surface === 'dark' ? 'text-blush-pink' : 'text-royal-plum';
 
   return (
     <div className="space-y-1.5">
@@ -168,11 +168,11 @@ export const PageHeader: React.FC<{
   subtitle?: string;
   action?: React.ReactNode;
 }> = ({ title, subtitle, action }) => (
-  <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-sage/60 pb-5">
+  <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-soft-mauve/40 pb-5">
     <div>
-      <h1 className="text-2xl font-bold tracking-tight text-forest sm:text-3xl">{title}</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-royal-plum sm:text-3xl">{title}</h1>
       {subtitle && (
-        <p className="mt-1 text-sm font-medium text-obsidian/80 sm:text-base">{subtitle}</p>
+        <p className="mt-1 text-sm font-medium text-deep-night/80 sm:text-base">{subtitle}</p>
       )}
     </div>
     {action && <div className="shrink-0">{action}</div>}
@@ -182,9 +182,9 @@ export const PageHeader: React.FC<{
 export const LoadingState: React.FC<{ label?: string }> = ({
   label = 'Loading SpeakFlow...',
 }) => (
-  <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-forest">
-    <Loader2 className="h-8 w-8 animate-spin text-gold" />
-    <p className="text-sm font-semibold text-obsidian/80">{label}</p>
+  <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-royal-plum">
+    <Loader2 className="h-8 w-8 animate-spin text-blush-pink" />
+    <p className="text-sm font-semibold text-soft-mauve">{label}</p>
   </div>
 );
 
@@ -193,11 +193,11 @@ export const ServiceNotice: React.FC<{
   message: string;
   envHint?: string;
 }> = ({ title, message, envHint }) => (
-  <div className="rounded-2xl border border-gold/60 bg-dark-pine p-4 text-sand shadow-card">
-    <p className="text-sm font-bold text-gold">{title}</p>
-    <p className="mt-1 text-sm text-sand/90">{message}</p>
+  <div className="rounded-2xl border border-blush-pink/60 bg-midnight p-4 text-ivory shadow-card">
+    <p className="text-sm font-bold text-blush-pink">{title}</p>
+    <p className="mt-1 text-sm text-ivory/90">{message}</p>
     {envHint && (
-      <p className="mt-2 inline-block rounded-lg bg-obsidian px-2.5 py-1 text-xs font-semibold text-sage border border-forest">
+      <p className="mt-2 inline-block rounded-lg bg-deep-night px-2.5 py-1 text-xs font-semibold text-ivory border border-soft-mauve">
         Env required: {envHint}
       </p>
     )}
@@ -220,7 +220,7 @@ export const SpeakAloudButton: React.FC<{
 
   return (
     <Button type="button" variant="secondary" size="sm" onClick={handleSpeak}>
-      <Volume2 className="h-3.5 w-3.5 text-gold" />
+      <Volume2 className="h-3.5 w-3.5 text-blush-pink" />
       {label}
     </Button>
   );
