@@ -116,10 +116,11 @@ export interface UserDictionaryWord {
   word: string;
   phonetic?: string | null;
   part_of_speech: string;
-  meaning_english: string;
+  meaning_english?: string | null;
   meaning_tamil?: string | null;
   example_sentence?: string | null;
   personal_note?: string | null;
+  is_favourite: boolean;
   is_weak_point: boolean;
   mastery_status: 'learning' | 'practiced' | 'mastered';
   practice_count: number;
@@ -132,6 +133,7 @@ export interface MyDictionaryResponse {
   weak_curriculum_words: VocabularyItem[];
   total_personal: number;
   total_weak_points: number;
+  total_favourites?: number;
 }
 
 export interface TranslationQuizQuestion {

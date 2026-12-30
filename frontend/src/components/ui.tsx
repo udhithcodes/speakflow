@@ -336,7 +336,7 @@ export const ConfidenceSelector: React.FC<{
   onChange: (level: number) => void;
   showTamil?: boolean;
   questionLabel?: string;
-}> = ({ value, onChange, showTamil = false, questionLabel = 'How confident are you with this answer?' }) => (
+}> = ({ value, onChange, questionLabel = 'How confident are you with this answer?' }) => (
   <div className="mt-3 rounded-xl border border-soft-mauve/70 bg-royal-plum/10 p-3 space-y-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <p className="text-xs font-bold text-royal-plum">{questionLabel}</p>
@@ -348,11 +348,6 @@ export const ConfidenceSelector: React.FC<{
         <span className="text-[11px] font-semibold text-soft-mauve">Select confidence level</span>
       )}
     </div>
-    {showTamil && (
-      <p className="text-[11px] font-semibold text-soft-mauve">
-        இந்தப் பதிலில் உங்களுக்கு எவ்வளவு நம்பிக்கை உள்ளது?
-      </p>
-    )}
     <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
       {CONFIDENCE_OPTIONS.map((opt) => {
         const selected = value === opt.value;

@@ -1,14 +1,10 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Award, Lock } from 'lucide-react';
-import { useAuth } from '../../contexts/AuthContext';
 import { speakflowApi } from '../../services/api';
 import { Badge, Card, LoadingState, PageHeader } from '../../components/ui';
 
 export const AchievementsPage: React.FC = () => {
-  const { auth } = useAuth();
-  const isTamil = auth?.profile.preferred_explanation_language === 'tamil';
-
   const { data, isLoading } = useQuery({
     queryKey: ['achievements'],
     queryFn: speakflowApi.getAchievements,
@@ -64,15 +60,6 @@ export const AchievementsPage: React.FC = () => {
               >
                 {ach.description}
               </p>
-              {isTamil && ach.description_tamil && (
-                <p
-                  className={`mt-1 text-xs font-medium ${
-                    ach.unlocked ? 'text-blush-pink' : 'text-soft-mauve'
-                  }`}
-                >
-                  {ach.description_tamil}
-                </p>
-              )}
             </div>
 
             <p

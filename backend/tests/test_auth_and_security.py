@@ -131,3 +131,123 @@ def test_csrf_protection_and_logout_and_account_deletion(client: TestClient):
     del_res = client.delete("/api/v1/auth/account", headers=auth2["headers"])
     assert del_res.status_code == 200
     assert client.get("/api/v1/auth/me").status_code == 401
+
+
+def test_connect_with_dns_resilience_recovers_from_errno8_preserving_host_sni(monkeypatch):
+    import socket
+    from types import SimpleNamespace
+
+    import psycopg
+
+    from app.core import database as db_mod
+
+    db_mod._clear_cached_hostaddr()
+
+    calls = []
+    fake_conn = SimpleNamespace(info=SimpleNamespace(hostaddr="54.151.200.35"))
+
+    class FakeDialect:
+        def connect(self, *args, **kwargs):
+            calls.append(kwargs)
+            if "hostaddr" not in kwargs:
+                raise psycopg.OperationalError("[Errno 8] nodename nor servname provided, or not known")
+            return fake_conn
+
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        lambda host, port, family=0, type=0: [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("54.151.200.35", port))
+        ],
+    )
+
+    conn = db_mod.connect_with_dns_resilience(
+        FakeDialect(),
+        (),
+        {"host": "ep-test.neon.tech", "port": 5432, "sslmode": "require"},
+    )
+    assert conn is fake_conn
+    assert len(calls) == 2
+    assert calls[0] == {"host": "ep-test.neon.tech", "port": 5432, "sslmode": "require"}
+    # host stays intact for Neon SNI & SSL verification while hostaddr routes the socket
+    assert calls[1]["host"] == "ep-test.neon.tech"
+    assert calls[1]["hostaddr"] == "54.151.200.35"
+    assert db_mod._get_cached_hostaddr("ep-test.neon.tech") == "54.151.200.35"
+
+    # Second call: even if both default connect and getaddrinfo fail, cached hostaddr is used
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        lambda *args, **kwargs: (_ for _ in ()).throw(socket.gaierror(8, "nodename nor servname provided, or not known")),
+    )
+    conn2 = db_mod.connect_with_dns_resilience(
+        FakeDialect(),
+        (),
+        {"host": "ep-test.neon.tech", "port": 5432, "sslmode": "require"},
+    )
+    assert conn2 is fake_conn
+    assert len(calls) == 4
+    assert calls[3]["hostaddr"] == "54.151.200.35"
+
+    # If cached hostaddr itself stops working, cache entry is evicted cleanly
+    class FailingDialect:
+        def connect(self, *args, **kwargs):
+            raise psycopg.OperationalError("[Errno 8] nodename nor servname provided, or not known")
+
+    import pytest
+
+    with pytest.raises(psycopg.OperationalError):
+        db_mod.connect_with_dns_resilience(
+            FailingDialect(),
+            (),
+            {"host": "ep-test.neon.tech", "port": 5432},
+        )
+    assert db_mod._get_cached_hostaddr("ep-test.neon.tech") is None
+
+
+def test_postgres_engine_wires_do_connect_listener(monkeypatch):
+    import pytest
+
+    from app.core import database as db_mod
+
+    observed = {}
+
+    def spy_connect(dialect, cargs, cparams):
+        observed["cparams"] = dict(cparams)
+        raise RuntimeError("do_connect_invoked")
+
+    monkeypatch.setattr(db_mod, "connect_with_dns_resilience", spy_connect)
+
+    engine = db_mod.build_engine("postgresql+psycopg://user:pass@ep-test.neon.tech/neondb?sslmode=require")
+    try:
+        with pytest.raises(RuntimeError, match="do_connect_invoked"):
+            engine.connect()
+        assert observed["cparams"]["host"] == "ep-test.neon.tech"
+        assert observed["cparams"]["connect_timeout"] == 10
+    finally:
+        engine.dispose()
+
+
+def test_database_operational_error_returns_503():
+    import psycopg
+    from fastapi.testclient import TestClient
+    from sqlalchemy.exc import OperationalError
+
+    from app.core.database import get_db
+    from app.main import create_app
+
+    app = create_app()
+
+    def broken_db():
+        raise OperationalError(
+            "SELECT 1",
+            {},
+            psycopg.OperationalError("[Errno 8] nodename nor servname provided, or not known"),
+        )
+
+    app.dependency_overrides[get_db] = broken_db
+    test_client = TestClient(app, raise_server_exceptions=False)
+    res = test_client.get("/api/v1/lessons/dashboard")
+    assert res.status_code == 503
+    payload = res.json()
+    assert payload["error"]["code"] == "DATABASE_UNAVAILABLE"

@@ -286,7 +286,7 @@ export const LessonClassroomPage: React.FC = () => {
             onClick={() => setShowTamil((v) => !v)}
           >
             <Languages className="h-4 w-4" />
-            {showTamil ? 'Tamil Support: ON' : 'Show Tamil (தமிழ்)'}
+            {showTamil ? 'Tamil Meanings: ON' : 'Show Tamil Meanings'}
           </Button>
           <Badge tone="midnight">
             Level {lesson.level_number} • Day {lesson.day_number}
@@ -304,9 +304,6 @@ export const LessonClassroomPage: React.FC = () => {
         <div className="space-y-1">
           <Badge tone="blush">1. Today’s Learning Objective</Badge>
           <p className="pt-2 text-base font-bold text-ivory">{lesson.objective}</p>
-          {showTamil && tamil && (
-            <p className="text-sm font-medium text-ivory/80">{tamil.objective}</p>
-          )}
         </div>
 
         <div className="rounded-xl border border-soft-mauve bg-deep-night p-5 space-y-2">
@@ -318,7 +315,7 @@ export const LessonClassroomPage: React.FC = () => {
           </p>
           {showTamil && tamil && (
             <p className="pt-2 border-t border-soft-mauve/50 text-sm font-medium text-ivory/80 leading-relaxed">
-              தமிழ் விளக்கம்: {tamil.concept_explanation}
+              Tamil explanation: {tamil.concept_explanation}
             </p>
           )}
         </div>
@@ -487,11 +484,6 @@ export const LessonClassroomPage: React.FC = () => {
         <Card tone="ivory" className="space-y-4 border-soft-mauve">
           <h2 className="text-lg font-bold text-royal-plum">5. Sentence Formation Practice</h2>
           <p className="text-sm font-semibold text-deep-night">{sentenceActivity.instructions}</p>
-          {showTamil && sentenceActivity.instructions_tamil && (
-            <p className="text-xs font-semibold text-soft-mauve">
-              {sentenceActivity.instructions_tamil}
-            </p>
-          )}
 
           <div className="min-h-14 rounded-xl border border-soft-mauve bg-midnight p-3 flex flex-wrap gap-2 items-center">
             {selectedTokens.length === 0 ? (
@@ -555,7 +547,9 @@ export const LessonClassroomPage: React.FC = () => {
         <h2 className="text-lg font-bold text-royal-plum">6. Grammar Through Real Examples</h2>
         <p className="text-sm font-semibold text-deep-night">{lesson.grammar_tip}</p>
         {showTamil && tamil && (
-          <p className="text-sm font-semibold text-soft-mauve">தமிழ் குறிப்பு: {tamil.grammar_tip}</p>
+          <p className="text-sm font-semibold text-soft-mauve">
+            Tamil grammar tip: {tamil.grammar_tip}
+          </p>
         )}
         <div className="grid gap-3 sm:grid-cols-2">
           {lesson.grammar_examples.map((ex, i) => (
@@ -634,9 +628,6 @@ export const LessonClassroomPage: React.FC = () => {
             <h2 className="text-lg font-bold text-ivory">8. Guided Speaking Practice</h2>
           </div>
           <p className="text-sm font-semibold text-ivory">{lesson.speaking_prompt}</p>
-          {showTamil && tamil && (
-            <p className="text-xs font-medium text-ivory/80">{tamil.speaking_prompt_note}</p>
-          )}
           <div className="flex flex-wrap gap-2">
             <Link to={`/speaking-lab?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
               <Button size="sm" variant="primary">
@@ -660,9 +651,6 @@ export const LessonClassroomPage: React.FC = () => {
             <h2 className="text-lg font-bold text-royal-plum">9. Daily Speaking Challenge</h2>
           </div>
           <p className="text-sm font-semibold text-deep-night">{lesson.daily_challenge_prompt}</p>
-          {showTamil && tamil && (
-            <p className="text-xs font-semibold text-soft-mauve">{tamil.daily_challenge_note}</p>
-          )}
           <Link to={`/speaking-lab?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
             <Button size="sm" variant="secondary">
               Open Speaking Lab Recorder

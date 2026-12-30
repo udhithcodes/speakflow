@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   BookmarkPlus,
   BookOpen,
   CheckCircle2,
+  Copy,
   Languages,
   Mic,
   Plus,
@@ -25,6 +26,7 @@ import {
   ProgressBar,
   SpeakAloudButton,
 } from '../../components/ui';
+import { buildChatGptWordPrompt, copyTextSafely } from '../../utils/promptClipboard';
 
 type ActiveTab = 'daily' | 'mydict' | 'tamilquiz' | 'library';
 
@@ -156,7 +158,7 @@ export const VocabularyPage: React.FC = () => {
       setNewMeaningTa('');
       setNewExample('');
       setNewNote('');
-      pushToast('Added to My Dictionary! +5 XP', 'success');
+      pushToast('Word saved successfully!', 'success');
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['my-dictionary'] }),
         queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
@@ -487,13 +489,13 @@ export const VocabularyPage: React.FC = () => {
 
                 <div>
                   <label className="mb-1 block text-xs font-bold text-royal-plum">
-                    Tamil Meaning (தமிழ்)
+                    Tamil Meaning (Optional)
                   </label>
                   <input
                     type="text"
                     value={newMeaningTa}
                     onChange={(e) => setNewMeaningTa(e.target.value)}
-                    placeholder="தமிழ் அர்த்தம் (விரும்பினால்)"
+                    placeholder="Optional Tamil meaning for reference"
                     className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
                   />
                 </div>
@@ -712,7 +714,14 @@ export const VocabularyPage: React.FC = () => {
           {/* Search & List Personal Words */}
           <Card tone="ivory" className="space-y-4 border-soft-mauve">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-bold text-royal-plum">Saved My Dictionary Words</h2>
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 className="text-lg font-bold text-royal-plum">Saved Vocabulary Words</h2>
+                <Link to="/my-vocabulary">
+                  <Button size="sm" variant="secondary">
+                    Open Full My Vocabulary Page
+                  </Button>
+                </Link>
+              </div>
               <div className="flex flex-wrap items-center gap-3">
                 <label className="inline-flex items-center gap-2 text-xs font-bold text-deep-night cursor-pointer">
                   <input
@@ -809,6 +818,29 @@ export const VocabularyPage: React.FC = () => {
                         {w.is_weak_point ? 'Clear Weak' : 'Flag Weak'}
                       </Button>
                     </div>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      className="w-full"
+                      onClick={() => {
+                        void copyTextSafely(buildChatGptWordPrompt(w.word)).then((ok) => {
+                          if (ok) {
+                            pushToast(
+                              'Prompt copied! Paste it into ChatGPT to understand this word.',
+                              'success'
+                            );
+                          } else {
+                            pushToast(
+                              'Clipboard permission blocked—open My Vocabulary to copy manually.'
+                            );
+                          }
+                        });
+                      }}
+                    >
+                      <Copy className="h-3.5 w-3.5 text-blush-pink" />
+                      Copy Prompt
+                    </Button>
                   </Card>
                 ))}
 

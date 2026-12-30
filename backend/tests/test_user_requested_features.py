@@ -313,3 +313,83 @@ def test_issue5_100_sentences_loud_reading_and_proctor_weekly_test(client: TestC
     # Check Dashboard reflects sentences read count
     dash = client.get("/api/v1/progress/dashboard").json()
     assert dash["sentences_read_count"] == 1
+
+
+def test_my_vocabulary_selection_save_duplicates_favourites_and_sorting(client: TestClient):
+    user = create_authenticated_user(email="myvocab@speakflow.test")
+    other = create_authenticated_user(email="othervocab@speakflow.test")
+    client.cookies.update(user["cookies"])
+
+    # 1. Save an unfamiliar word selected from text WITHOUT meaning_english
+    save1 = client.post(
+        "/api/v1/vocabulary/my-dictionary",
+        json={"word": "Improve", "is_favourite": False, "is_weak_point": False},
+        headers=user["headers"],
+    )
+    assert save1.status_code == 200
+    d1 = save1.json()
+    assert d1["word"] == "Improve"
+    assert d1["meaning_english"] is None
+    assert d1["is_favourite"] is False
+
+    # 2. Prevent case-insensitive duplicate for same user
+    dup = client.post(
+        "/api/v1/vocabulary/my-dictionary",
+        json={"word": " improve ", "is_favourite": False},
+        headers=user["headers"],
+    )
+    assert dup.status_code == 409
+    assert dup.json()["error"]["code"] == "WORD_ALREADY_SAVED"
+
+    # Another user CAN save the same word independently
+    other_client = TestClient(client.app)
+    other_client.cookies.update(other["cookies"])
+    other_save = other_client.post(
+        "/api/v1/vocabulary/my-dictionary",
+        json={"word": "Improve"},
+        headers=other["headers"],
+    )
+    assert other_save.status_code == 200
+
+    # 3. Save a second word ("Articulate") and toggle favourite
+    save2 = client.post(
+        "/api/v1/vocabulary/my-dictionary",
+        json={
+            "word": "Articulate",
+            "meaning_english": "Able to express ideas clearly",
+            "is_favourite": True,
+        },
+        headers=user["headers"],
+    )
+    assert save2.status_code == 200
+    d2_id = save2.json()["id"]
+
+    # 4. Sorting: alphabetical vs recent, plus favourites filter & search
+    alpha = client.get("/api/v1/vocabulary/my-dictionary?sort=alphabetical").json()
+    assert [w["word"] for w in alpha["personal_words"]] == ["Articulate", "Improve"]
+    assert alpha["total_favourites"] == 1
+
+    favs = client.get("/api/v1/vocabulary/my-dictionary?favourite_only=true").json()
+    assert [w["word"] for w in favs["personal_words"]] == ["Articulate"]
+
+    searched = client.get("/api/v1/vocabulary/my-dictionary?search=express").json()
+    assert [w["word"] for w in searched["personal_words"]] == ["Articulate"]
+
+    # 5. Edit saved word meaning and favourite status
+    upd = client.patch(
+        f"/api/v1/vocabulary/my-dictionary/{d1['id']}",
+        json={"meaning_english": "To get better at something", "is_favourite": True},
+        headers=user["headers"],
+    )
+    assert upd.status_code == 200
+    assert upd.json()["meaning_english"] == "To get better at something"
+    assert upd.json()["is_favourite"] is True
+
+    # Editing into an existing word fails with 409
+    dup_edit = client.patch(
+        f"/api/v1/vocabulary/my-dictionary/{d2_id}",
+        json={"word": "IMPROVE"},
+        headers=user["headers"],
+    )
+    assert dup_edit.status_code == 409
+

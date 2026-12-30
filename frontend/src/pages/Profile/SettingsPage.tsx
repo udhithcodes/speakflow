@@ -117,7 +117,7 @@ export const SettingsPage: React.FC = () => {
                     : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
                 }`}
               >
-                Tamil (தமிழ்)
+                English + Tamil Meanings
               </button>
             </div>
           </div>

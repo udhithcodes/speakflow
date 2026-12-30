@@ -217,11 +217,6 @@ export const WritingLabPage: React.FC = () => {
                 {item.explanation && (
                   <p className="text-sm font-medium text-deep-night">{item.explanation}</p>
                 )}
-                {item.explanation_tamil && (
-                  <p className="text-xs font-semibold text-soft-mauve">
-                    தமிழ் விளக்கம்: {item.explanation_tamil}
-                  </p>
-                )}
 
                 {item.grammar_feedback.length > 0 && (
                   <div className="space-y-1.5 rounded-xl border border-soft-mauve bg-midnight p-3 text-xs text-ivory">

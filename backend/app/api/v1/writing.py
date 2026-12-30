@@ -54,7 +54,7 @@ def submit_writing(
         grammar_feedback=[],
         vocabulary_suggestions=[],
         explanation=f"Saved {word_count} words to your Writing Journal.",
-        explanation_tamil=f"உங்கள் எழுத்துப் பயிற்சி ({word_count} சொற்கள்) சேமிக்கப்பட்டது.",
+        explanation_tamil=None,
         score=100.0 if word_count >= 15 else 85.0,
     )
     db.add(submission)

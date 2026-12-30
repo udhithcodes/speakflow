@@ -1,16 +1,16 @@
 """Daily 15 spoken words, weak-point tracking, and personal My Dictionary endpoints."""
 
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Literal, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
 from app.core.database import get_db
-from app.core.exceptions import AuthorizationError, NotFoundError
+from app.core.exceptions import AuthorizationError, NotFoundError, SpeakFlowError
 from app.models import (
     Course,
     Lesson,
@@ -181,14 +181,25 @@ def review_vocabulary_word(
 @router.get("/my-dictionary", response_model=MyDictionaryResponse)
 def get_my_dictionary(
     weak_only: bool = Query(default=False),
+    favourite_only: bool = Query(default=False),
+    sort: Literal["recent", "alphabetical"] = Query(default="recent"),
     search: Optional[str] = Query(default=None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> MyDictionaryResponse:
-    """List personal My Dictionary words and curriculum words flagged as weak points."""
+    """List personal My Vocabulary words (with search, filter, sort) and weak-point course words."""
+    all_user_rows = db.scalars(
+        select(UserDictionaryWord).where(UserDictionaryWord.user_id == current_user.id)
+    ).all()
+    total_personal = len(all_user_rows)
+    total_favourites = sum(1 for r in all_user_rows if r.is_favourite)
+    personal_weak_count = sum(1 for r in all_user_rows if r.is_weak_point)
+
     stmt = select(UserDictionaryWord).where(UserDictionaryWord.user_id == current_user.id)
     if weak_only:
         stmt = stmt.where(UserDictionaryWord.is_weak_point.is_(True))
+    if favourite_only:
+        stmt = stmt.where(UserDictionaryWord.is_favourite.is_(True))
     if search and search.strip():
         q = f"%{search.strip()}%"
         stmt = stmt.where(
@@ -198,9 +209,12 @@ def get_my_dictionary(
                 UserDictionaryWord.meaning_tamil.ilike(q),
             )
         )
-    personal_rows = db.scalars(
-        stmt.order_by(UserDictionaryWord.is_weak_point.desc(), UserDictionaryWord.practice_count.asc(), UserDictionaryWord.created_at.desc())
-    ).all()
+    if sort == "alphabetical":
+        stmt = stmt.order_by(func.lower(UserDictionaryWord.word).asc())
+    else:
+        stmt = stmt.order_by(UserDictionaryWord.created_at.desc())
+
+    personal_rows = db.scalars(stmt).all()
 
     weak_vp_rows = db.scalars(
         select(VocabularyProgress).where(
@@ -221,12 +235,13 @@ def get_my_dictionary(
         for v in db.scalars(v_stmt).all():
             weak_curriculum_out.append(to_vocab_item_out(v, vp_by_vid.get(v.id), today))
 
-    total_weak = sum(1 for p in personal_rows if p.is_weak_point) + len(weak_curriculum_out)
+    total_weak = personal_weak_count + len(weak_vp_rows)
     return MyDictionaryResponse(
         personal_words=[UserDictionaryWordOut.model_validate(r) for r in personal_rows],
         weak_curriculum_words=weak_curriculum_out,
-        total_personal=len(personal_rows),
+        total_personal=total_personal,
         total_weak_points=total_weak,
+        total_favourites=total_favourites,
     )
 
 
@@ -236,16 +251,42 @@ def add_my_dictionary_word(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> UserDictionaryWordOut:
-    """Add a new personal word/weak point to My Dictionary for frequent speaking practice."""
+    """Save a word into the user's personal My Vocabulary collection (prevents duplicates)."""
+    clean_word = " ".join(payload.word.strip().split())
+    if not clean_word:
+        raise SpeakFlowError("Please enter a valid English word.", status_code=400, code="INVALID_WORD")
+    normalized = clean_word.lower()
+
+    existing = db.scalar(
+        select(UserDictionaryWord).where(
+            UserDictionaryWord.user_id == current_user.id,
+            UserDictionaryWord.word_normalized == normalized,
+        )
+    )
+    if existing is not None:
+        raise SpeakFlowError(
+            f'"{existing.word}" is already saved in My Vocabulary.',
+            status_code=409,
+            code="WORD_ALREADY_SAVED",
+        )
+
+    clean_meaning_en = (
+        payload.meaning_english.strip()
+        if payload.meaning_english and payload.meaning_english.strip()
+        else None
+    )
+
     item = UserDictionaryWord(
         user_id=current_user.id,
-        word=payload.word.strip(),
-        phonetic=payload.phonetic.strip() if payload.phonetic else None,
+        word=clean_word,
+        word_normalized=normalized,
+        phonetic=payload.phonetic.strip() if payload.phonetic and payload.phonetic.strip() else None,
         part_of_speech=payload.part_of_speech.strip() or "phrase",
-        meaning_english=payload.meaning_english.strip(),
-        meaning_tamil=payload.meaning_tamil.strip() if payload.meaning_tamil else None,
-        example_sentence=payload.example_sentence.strip() if payload.example_sentence else None,
-        personal_note=payload.personal_note.strip() if payload.personal_note else None,
+        meaning_english=clean_meaning_en,
+        meaning_tamil=payload.meaning_tamil.strip() if payload.meaning_tamil and payload.meaning_tamil.strip() else None,
+        example_sentence=payload.example_sentence.strip() if payload.example_sentence and payload.example_sentence.strip() else None,
+        personal_note=payload.personal_note.strip() if payload.personal_note and payload.personal_note.strip() else None,
+        is_favourite=payload.is_favourite,
         is_weak_point=payload.is_weak_point,
         mastery_status="learning",
         practice_count=0,
@@ -269,14 +310,40 @@ def update_my_dictionary_word(
 ) -> UserDictionaryWordOut:
     item = db.scalar(select(UserDictionaryWord).where(UserDictionaryWord.id == word_id))
     if item is None:
-        raise NotFoundError("Dictionary entry not found.")
+        raise NotFoundError("Vocabulary word not found.")
     if item.user_id != current_user.id:
-        raise AuthorizationError("You may only modify your own dictionary entries.")
+        raise AuthorizationError("You may only modify your own saved words.")
 
     data = payload.model_dump(exclude_unset=True)
     practiced_now = data.pop("practiced_now", False)
+
+    if "word" in data and data["word"] is not None:
+        clean_word = " ".join(str(data.pop("word")).strip().split())
+        if not clean_word:
+            raise SpeakFlowError("Word cannot be empty.", status_code=400, code="INVALID_WORD")
+        norm = clean_word.lower()
+        duplicate = db.scalar(
+            select(UserDictionaryWord).where(
+                UserDictionaryWord.user_id == current_user.id,
+                UserDictionaryWord.word_normalized == norm,
+                UserDictionaryWord.id != item.id,
+            )
+        )
+        if duplicate is not None:
+            raise SpeakFlowError(
+                f'"{duplicate.word}" is already saved in My Vocabulary.',
+                status_code=409,
+                code="WORD_ALREADY_SAVED",
+            )
+        item.word = clean_word
+        item.word_normalized = norm
+
     for field, val in data.items():
-        setattr(item, field, val.strip() if isinstance(val, str) else val)
+        if isinstance(val, str):
+            trimmed = val.strip()
+            setattr(item, field, trimmed if trimmed else None)
+        else:
+            setattr(item, field, val)
 
     if practiced_now:
         item.practice_count += 1

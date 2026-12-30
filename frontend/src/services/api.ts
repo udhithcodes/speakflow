@@ -201,17 +201,22 @@ export const speakflowApi = {
     }
   ) => (await apiClient.post<VocabularyItem>(`/vocabulary/${vocabularyId}/review`, payload)).data,
 
-  getMyDictionary: async (params?: { weak_only?: boolean; search?: string }) =>
-    (await apiClient.get<MyDictionaryResponse>('/vocabulary/my-dictionary', { params })).data,
+  getMyDictionary: async (params?: {
+    weak_only?: boolean;
+    favourite_only?: boolean;
+    sort?: 'recent' | 'alphabetical';
+    search?: string;
+  }) => (await apiClient.get<MyDictionaryResponse>('/vocabulary/my-dictionary', { params })).data,
 
   addMyDictionaryWord: async (payload: {
     word: string;
     phonetic?: string;
     part_of_speech?: string;
-    meaning_english: string;
+    meaning_english?: string;
     meaning_tamil?: string;
     example_sentence?: string;
     personal_note?: string;
+    is_favourite?: boolean;
     is_weak_point?: boolean;
   }) => (await apiClient.post<UserDictionaryWord>('/vocabulary/my-dictionary', payload)).data,
 
@@ -223,6 +228,7 @@ export const speakflowApi = {
       meaning_tamil?: string;
       example_sentence?: string;
       personal_note?: string;
+      is_favourite?: boolean;
       is_weak_point?: boolean;
       mastery_status?: 'learning' | 'practiced' | 'mastered';
       practiced_now?: boolean;

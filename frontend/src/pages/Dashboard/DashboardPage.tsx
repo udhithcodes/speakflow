@@ -55,8 +55,14 @@ export const DashboardPage: React.FC = () => {
       icon: Compass,
     },
     {
-      title: '15 Daily Words & My Dict',
-      desc: `${data.daily_words_spoken_count ?? 0}/15 spoken • ${data.weak_points_count ?? 0} weak points`,
+      title: 'My Vocabulary',
+      desc: 'Save words & copy ChatGPT prompts',
+      to: '/my-vocabulary',
+      icon: BookmarkPlus,
+    },
+    {
+      title: '15 Daily Words',
+      desc: `${data.daily_words_spoken_count ?? 0}/15 spoken today`,
       to: '/vocabulary',
       icon: BookOpen,
     },
@@ -74,7 +80,7 @@ export const DashboardPage: React.FC = () => {
     },
     {
       title: 'Listening & Writing',
-      desc: 'Audio & writing journal',
+      desc: 'Audio dialogues & journal',
       to: '/listening-lab',
       icon: Headphones,
     },
@@ -164,10 +170,16 @@ export const DashboardPage: React.FC = () => {
           />
           <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-deep-night/80">
             <Link
-              to="/vocabulary?tab=mydict"
+              to="/my-vocabulary"
               className="inline-flex items-center gap-1 font-bold text-royal-plum underline hover:text-soft-mauve"
             >
               <BookmarkPlus className="h-3.5 w-3.5" />
+              My Vocabulary
+            </Link>
+            <Link
+              to="/vocabulary?tab=mydict"
+              className="inline-flex items-center gap-1 font-bold text-royal-plum underline hover:text-soft-mauve"
+            >
               Weak Points ({data.weak_points_count ?? 0})
             </Link>
             <Link
@@ -187,7 +199,7 @@ export const DashboardPage: React.FC = () => {
       {/* Quick Access */}
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-royal-plum">Quick Access</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
           {quickActions.map((act) => {
             const Icon = act.icon;
             return (

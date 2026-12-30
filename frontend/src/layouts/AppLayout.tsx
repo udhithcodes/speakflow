@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   Award,
   BarChart3,
+  BookmarkPlus,
   BookOpen,
   ClipboardCheck,
   Compass,
@@ -23,11 +24,13 @@ import {
 import { useAuth } from '../contexts/AuthContext';
 import { speakflowApi } from '../services/api';
 import { SpeakFlowLogo } from '../components/ui';
+import { WordSelectionSaver } from '../components/WordSelectionSaver';
 
 export const AppLayout: React.FC = () => {
   const { auth, signOut } = useAuth();
   const queryClient = useQueryClient();
   const [avatarFailed, setAvatarFailed] = useState(false);
+  const mainContentRef = useRef<HTMLElement>(null);
   const user = auth?.user;
   const profile = auth?.profile;
 
@@ -49,6 +52,13 @@ export const AppLayout: React.FC = () => {
       void queryClient.prefetchQuery({
         queryKey: ['daily-words', undefined],
         queryFn: () => speakflowApi.getDailyWords(undefined),
+        staleTime,
+      });
+    } else if (to === '/my-vocabulary') {
+      void queryClient.prefetchQuery({
+        queryKey: ['my-dictionary', 'all', 'recent', ''],
+        queryFn: () =>
+          speakflowApi.getMyDictionary({ favourite_only: false, weak_only: false, sort: 'recent' }),
         staleTime,
       });
     } else if (to === '/listening-lab') {
@@ -75,15 +85,16 @@ export const AppLayout: React.FC = () => {
   const navItems = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/roadmap', label: 'My 60-Day Journey', icon: Compass },
+    { to: '/my-vocabulary', label: 'My Vocabulary', icon: BookmarkPlus },
+    { to: '/vocabulary', label: '15 Daily Words', icon: BookOpen },
     { to: '/speaking-lab', label: 'Speaking Lab', icon: Mic },
     { to: '/reading-practice', label: '100 Sentences & Test', icon: Volume2 },
     { to: '/listening-lab', label: 'Listening Lab', icon: Headphones },
     { to: '/writing-lab', label: 'Writing Lab', icon: PenTool },
-    { to: '/vocabulary', label: '15 Words & My Dict', icon: BookOpen },
     { to: '/conversation-room', label: 'Conversation Room', icon: Users },
     { to: '/progress', label: 'Progress', icon: BarChart3 },
     { to: '/achievements', label: 'Achievements', icon: Award },
-    { to: '/profile', label: 'Profile and Settings', icon: Settings },
+    { to: '/profile', label: 'Profile & Settings', icon: Settings },
   ];
 
   if (user?.role === 'proctor' || user?.role === 'admin') {
@@ -97,7 +108,7 @@ export const AppLayout: React.FC = () => {
     { to: '/dashboard', label: 'Home', icon: Home },
     { to: '/roadmap', label: 'Learn', icon: Sparkles },
     { to: '/reading-practice', label: '100 Lines', icon: Volume2 },
-    { to: '/vocabulary', label: 'My Dict', icon: BookOpen },
+    { to: '/my-vocabulary', label: 'My Vocab', icon: BookmarkPlus },
     { to: '/profile', label: 'Profile', icon: UserIcon },
   ];
 
@@ -167,7 +178,9 @@ export const AppLayout: React.FC = () => {
                 {profile?.display_name || user?.full_name}
               </p>
               <p className="truncate text-xs font-medium text-blush-pink">
-                {profile?.preferred_explanation_language === 'tamil' ? 'EN + தமிழ்' : 'English'}
+                {profile?.preferred_explanation_language === 'tamil'
+                  ? 'English + Tamil Meanings'
+                  : 'English'}
               </p>
             </div>
           </div>
@@ -196,8 +209,12 @@ export const AppLayout: React.FC = () => {
           </NavLink>
         </header>
 
-        <main className="flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-10 lg:py-8 lg:pb-10 max-w-6xl w-full mx-auto">
+        <main
+          ref={mainContentRef}
+          className="flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-10 lg:py-8 lg:pb-10 max-w-6xl w-full mx-auto"
+        >
           <Outlet />
+          <WordSelectionSaver containerRef={mainContentRef} />
         </main>
       </div>
 

@@ -15,18 +15,23 @@ class UserDictionaryWord(UUIDTimestampMixin, Base):
     __tablename__ = "user_dictionary_words"
     __table_args__ = (
         Index("ix_user_dict_user_weak", "user_id", "is_weak_point"),
+        UniqueConstraint("user_id", "word_normalized", name="uq_user_dict_user_word_norm"),
     )
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         GUID(), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
     )
     word: Mapped[str] = mapped_column(String(160), nullable=False, index=True)
+    word_normalized: Mapped[str] = mapped_column(String(160), nullable=False, index=True)
     phonetic: Mapped[Optional[str]] = mapped_column(String(120), nullable=True)
     part_of_speech: Mapped[str] = mapped_column(String(48), default="phrase", nullable=False)
-    meaning_english: Mapped[str] = mapped_column(Text, nullable=False)
+    meaning_english: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     meaning_tamil: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     example_sentence: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     personal_note: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    is_favourite: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="false", nullable=False
+    )
     is_weak_point: Mapped[bool] = mapped_column(
         Boolean, default=True, server_default="true", nullable=False
     )

@@ -47,8 +47,8 @@ export const LandingPage: React.FC = () => {
     },
     {
       icon: Languages,
-      title: 'English + Tamil Guidance',
-      desc: 'Switch seamlessly between pure English explanations and helpful Tamil clarity whenever you need support.',
+      title: 'Simple English + Tamil Meanings',
+      desc: 'Learn in easy English with helpful Tamil meanings for vocabulary words and example sentences.',
     },
     {
       icon: Headphones,
@@ -103,7 +103,7 @@ export const LandingPage: React.FC = () => {
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-6 animate-fade-in">
                 <div className="inline-flex items-center gap-2 rounded-full border border-soft-mauve bg-royal-plum px-3.5 py-1.5 text-xs font-semibold text-blush-pink">
-                  SpeakFlow – 60 Days to Confident English • English + தமிழ்
+                  SpeakFlow – 60 Days to Confident English
                 </div>
                 <h1 className="text-4xl font-extrabold tracking-tight text-ivory sm:text-5xl leading-tight">
                   Understand English already? Start speaking it with{' '}
@@ -164,7 +164,7 @@ export const LandingPage: React.FC = () => {
                       cycling.”
                     </p>
                     <p className="text-xs font-medium text-ivory/80">
-                      தமிழ் விளக்கம்: “Myself Karthik” என்பதற்குப் பதிலாக “I’m Karthik” என்பது இயல்பானது.
+                      Tamil example explanation: “Myself Karthik” என்பதற்குப் பதிலாக “I’m Karthik” என்பது இயல்பானது.
                     </p>
                   </div>
                   <div className="grid grid-cols-3 gap-2.5 text-center">

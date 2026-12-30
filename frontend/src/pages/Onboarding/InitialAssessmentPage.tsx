@@ -8,11 +8,10 @@ import { extractErrorMessage, speakflowApi } from '../../services/api';
 import { Badge, Button, Card, ConfidenceSelector, LoadingState, SpeakFlowLogo } from '../../components/ui';
 
 export const InitialAssessmentPage: React.FC = () => {
-  const { auth, refreshAuth } = useAuth();
+  const { refreshAuth } = useAuth();
   const { pushToast } = useToast();
   const navigate = useNavigate();
 
-  const isTamil = auth?.profile.preferred_explanation_language === 'tamil';
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   const [answerConfidences, setAnswerConfidences] = useState<Record<string, number>>({});
   const [speakingSample, setSpeakingSample] = useState('');
@@ -110,9 +109,6 @@ export const InitialAssessmentPage: React.FC = () => {
                 </span>
               </div>
               <p className="text-base font-bold text-deep-night">{q.prompt}</p>
-              {isTamil && q.prompt_tamil && (
-                <p className="text-sm font-medium text-soft-mauve">{q.prompt_tamil}</p>
-              )}
               <div className="space-y-2 pt-1">
                 {q.options.map((opt) => {
                   const active = selectedAnswers[q.id] === opt;
@@ -136,7 +132,6 @@ export const InitialAssessmentPage: React.FC = () => {
               </div>
               <ConfidenceSelector
                 value={answerConfidences[q.id]}
-                showTamil={isTamil}
                 onChange={(lvl) =>
                   setAnswerConfidences((prev) => ({ ...prev, [q.id]: lvl }))
                 }

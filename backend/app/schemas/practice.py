@@ -20,19 +20,21 @@ class UserDictionaryWordCreateRequest(BaseModel):
     word: str = Field(min_length=1, max_length=160)
     phonetic: Optional[str] = Field(default=None, max_length=120)
     part_of_speech: str = Field(default="phrase", max_length=48)
-    meaning_english: str = Field(min_length=1, max_length=1000)
+    meaning_english: Optional[str] = Field(default=None, max_length=1000)
     meaning_tamil: Optional[str] = Field(default=None, max_length=1000)
     example_sentence: Optional[str] = Field(default=None, max_length=1000)
     personal_note: Optional[str] = Field(default=None, max_length=1000)
+    is_favourite: bool = False
     is_weak_point: bool = True
 
 
 class UserDictionaryWordUpdateRequest(BaseModel):
     word: Optional[str] = Field(default=None, min_length=1, max_length=160)
-    meaning_english: Optional[str] = Field(default=None, min_length=1, max_length=1000)
+    meaning_english: Optional[str] = Field(default=None, max_length=1000)
     meaning_tamil: Optional[str] = Field(default=None, max_length=1000)
     example_sentence: Optional[str] = Field(default=None, max_length=1000)
     personal_note: Optional[str] = Field(default=None, max_length=1000)
+    is_favourite: Optional[bool] = None
     is_weak_point: Optional[bool] = None
     mastery_status: Optional[Literal["learning", "practiced", "mastered"]] = None
     practiced_now: bool = False
@@ -43,10 +45,11 @@ class UserDictionaryWordOut(BaseModel):
     word: str
     phonetic: Optional[str] = None
     part_of_speech: str
-    meaning_english: str
+    meaning_english: Optional[str] = None
     meaning_tamil: Optional[str] = None
     example_sentence: Optional[str] = None
     personal_note: Optional[str] = None
+    is_favourite: bool
     is_weak_point: bool
     mastery_status: str
     practice_count: int
@@ -61,6 +64,7 @@ class MyDictionaryResponse(BaseModel):
     weak_curriculum_words: List[VocabularyItemOut]
     total_personal: int
     total_weak_points: int
+    total_favourites: int = 0
 
 
 class TranslationPracticeSubmitRequest(BaseModel):

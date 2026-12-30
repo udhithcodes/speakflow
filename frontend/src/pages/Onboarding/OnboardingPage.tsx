@@ -239,8 +239,8 @@ export const OnboardingPage: React.FC = () => {
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    { id: 'english', label: 'English Explanations' },
-                    { id: 'tamil', label: 'Tamil + English (தமிழ்)' },
+                    { id: 'english', label: 'English Only' },
+                    { id: 'tamil', label: 'English + Tamil Meanings' },
                   ].map((lang) => (
                     <button
                       type="button"

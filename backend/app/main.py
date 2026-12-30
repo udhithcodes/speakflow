@@ -84,6 +84,8 @@ def create_app() -> FastAPI:
         allow_headers=["Authorization", "Content-Type", "X-CSRF-Token"],
     )
 
+    from sqlalchemy.exc import OperationalError
+
     @app.exception_handler(SpeakFlowError)
     async def speakflow_error_handler(_: Request, exc: SpeakFlowError) -> JSONResponse:
         return JSONResponse(
@@ -93,6 +95,19 @@ def create_app() -> FastAPI:
                     "code": exc.code,
                     "message": exc.message,
                     "details": exc.details,
+                }
+            },
+        )
+
+    @app.exception_handler(OperationalError)
+    async def database_operational_error_handler(_: Request, exc: OperationalError) -> JSONResponse:
+        logger.warning("Database connection error: %s", exc)
+        return JSONResponse(
+            status_code=503,
+            content={
+                "error": {
+                    "code": "DATABASE_UNAVAILABLE",
+                    "message": "Unable to connect to the Neon PostgreSQL database right now (temporary DNS or network issue). Please try again in a few seconds.",
                 }
             },
         )

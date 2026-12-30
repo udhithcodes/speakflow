@@ -42,6 +42,9 @@ const WritingLabPage = lazy(() =>
 const VocabularyPage = lazy(() =>
   import('./pages/Vocabulary/VocabularyPage').then((m) => ({ default: m.VocabularyPage }))
 );
+const MyVocabularyPage = lazy(() =>
+  import('./pages/Vocabulary/MyVocabularyPage').then((m) => ({ default: m.MyVocabularyPage }))
+);
 const ConversationRoomPage = lazy(() =>
   import('./pages/ConversationRoom/ConversationRoomPage').then((m) => ({
     default: m.ConversationRoomPage,
@@ -107,6 +110,7 @@ export function App() {
                   <Route path="/listening-lab" element={<ListeningLabPage />} />
                   <Route path="/writing-lab" element={<WritingLabPage />} />
                   <Route path="/vocabulary" element={<VocabularyPage />} />
+                  <Route path="/my-vocabulary" element={<MyVocabularyPage />} />
                   <Route path="/conversation-room" element={<ConversationRoomPage />} />
                   <Route path="/progress" element={<ProgressPage />} />
                   <Route path="/achievements" element={<AchievementsPage />} />
