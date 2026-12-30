@@ -3,7 +3,6 @@ from fastapi import APIRouter
 from app.core.config import get_settings
 from app.core.database import check_database_health
 from app.schemas.common import HealthResponse, IntegrationStatusResponse
-from app.services.ai import AIService
 
 router = APIRouter(tags=["Health"])
 
@@ -24,9 +23,7 @@ def health_check() -> HealthResponse:
 @router.get("/integrations/status", response_model=IntegrationStatusResponse)
 def integration_status() -> IntegrationStatusResponse:
     settings = get_settings()
-    ai_caps = AIService(settings).capability_status()
     return IntegrationStatusResponse(
         database_configured=settings.is_database_configured,
         google_oauth_configured=settings.is_google_oauth_configured,
-        **ai_caps,
     )

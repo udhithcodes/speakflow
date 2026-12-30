@@ -69,3 +69,11 @@ def get_current_admin(user: User = Depends(get_current_user)) -> User:
     if user.role != "admin":
         raise AuthorizationError("Admin privileges are required.", code="ADMIN_REQUIRED")
     return user
+
+
+def get_current_proctor_or_admin(user: User = Depends(get_current_user)) -> User:
+    if user.role not in {"admin", "proctor"}:
+        raise AuthorizationError(
+            "Proctor or Admin privileges are required.", code="PROCTOR_REQUIRED"
+        )
+    return user

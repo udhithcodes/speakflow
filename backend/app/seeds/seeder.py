@@ -1,4 +1,6 @@
-"""Idempotent database seeder for SpeakFlow's 60-day curriculum, assessments, and labs."""
+"""Idempotent database seeder for SpeakFlow's 60-day curriculum, assessments, 15 daily words, and 100 sentences."""
+
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -13,18 +15,22 @@ from app.models import (
     LessonActivity,
     LessonTranslation,
     ListeningExercise,
+    ProctorWeeklySession,
+    ReadAloudSentence,
     Vocabulary,
 )
 from app.seeds.curriculum_data_1_3 import LESSONS_1_TO_30, LEVELS_1_TO_3
 from app.seeds.curriculum_data_4_6 import LESSONS_31_TO_60, LEVELS_4_TO_6
+from app.seeds.daily_words_data import DAILY_EXTRA_WORDS, RESERVE_DAILY_WORDS
 from app.seeds.extras_data import ACHIEVEMENTS, INITIAL_ASSESSMENT_QUESTIONS, LISTENING_EXERCISES
+from app.seeds.sentences_100_data import SENTENCES_100
 
 
 COURSE_SLUG = "speakflow-60-days"
 
 
 def seed_database(db: Session) -> dict:
-    """Seed SpeakFlow course, 6 levels, 60 days, Tamil translations, exercises, and achievements."""
+    """Seed SpeakFlow course, 6 levels, 60 days, 15 words/day, 100 sentences, exercises, and achievements."""
     existing_course = db.scalar(select(Course).where(Course.slug == COURSE_SLUG))
     if existing_course is None:
         course = Course(
@@ -60,21 +66,57 @@ def seed_database(db: Session) -> dict:
     all_lessons = LESSONS_1_TO_30 + LESSONS_31_TO_60
     created_lessons = 0
 
+    existing_lessons_by_day = {
+        ls.day_number: ls
+        for ls in db.scalars(select(Lesson).where(Lesson.course_id == course.id)).all()
+    }
+    existing_vocab_by_lesson: dict = {}
+    for lid, word_val in db.execute(select(Vocabulary.lesson_id, Vocabulary.word)).all():
+        if lid:
+            existing_vocab_by_lesson.setdefault(lid, set()).add(word_val.strip().lower())
+
     for item in all_lessons:
-        existing_lesson = db.scalar(
-            select(Lesson).where(
-                Lesson.course_id == course.id,
-                Lesson.day_number == item["day_number"],
-            )
+        day_num = item["day_number"]
+        existing_lesson = existing_lessons_by_day.get(day_num)
+        difficulty = (
+            "beginner"
+            if item["level_number"] <= 2
+            else ("intermediate" if item["level_number"] <= 4 else "advanced")
         )
+        combined_vocab = (
+            list(item["vocabulary"])
+            + list(DAILY_EXTRA_WORDS.get(day_num, []))
+            + RESERVE_DAILY_WORDS
+        )
+
         if existing_lesson is not None:
+            existing_words = existing_vocab_by_lesson.setdefault(existing_lesson.id, set())
+            for v in combined_vocab:
+                if len(existing_words) >= 15:
+                    break
+                w_key = v["word"].strip().lower()
+                if w_key in existing_words:
+                    continue
+                existing_words.add(w_key)
+                db.add(
+                    Vocabulary(
+                        lesson_id=existing_lesson.id,
+                        word=v["word"],
+                        phonetic=v.get("phonetic"),
+                        part_of_speech=v.get("pos", "phrase"),
+                        meaning_english=v["en"],
+                        meaning_tamil=v["ta"],
+                        example_sentence=v["example"],
+                        difficulty_level=difficulty,
+                    )
+                )
             continue
 
         level = levels_by_number[item["level_number"]]
         lesson = Lesson(
             course_id=course.id,
             level_id=level.id,
-            day_number=item["day_number"],
+            day_number=day_num,
             title=item["title"],
             objective=item["objective"],
             concept_explanation=item["concept_explanation"],
@@ -106,13 +148,16 @@ def seed_database(db: Session) -> dict:
         )
         db.add(translation)
 
-        difficulty = (
-            "beginner"
-            if item["level_number"] <= 2
-            else ("intermediate" if item["level_number"] <= 4 else "advanced")
-        )
-        for v in item["vocabulary"]:
-            db.add(
+        seen_words = set()
+        vocab_rows = []
+        for v in combined_vocab:
+            if len(vocab_rows) >= 15:
+                break
+            w_key = v["word"].strip().lower()
+            if w_key in seen_words:
+                continue
+            seen_words.add(w_key)
+            vocab_rows.append(
                 Vocabulary(
                     lesson_id=lesson.id,
                     word=v["word"],
@@ -124,8 +169,8 @@ def seed_database(db: Session) -> dict:
                     difficulty_level=difficulty,
                 )
             )
+        db.add_all(vocab_rows)
 
-        # Structured lesson activities matching Section 7 flow
         activities = [
             LessonActivity(
                 lesson_id=lesson.id,
@@ -180,29 +225,62 @@ def seed_database(db: Session) -> dict:
                 )
             )
 
-    existing_initial_count = (
-        db.query(AssessmentQuestion)
-        .filter(AssessmentQuestion.assessment_type == "initial")
-        .count()
+    existing_initial_orders = set(
+        db.scalars(
+            select(AssessmentQuestion.order_index).where(
+                AssessmentQuestion.assessment_type == "initial"
+            )
+        ).all()
     )
-    if existing_initial_count == 0:
-        for q in INITIAL_ASSESSMENT_QUESTIONS:
+    for q in INITIAL_ASSESSMENT_QUESTIONS:
+        if q["order_index"] not in existing_initial_orders:
             db.add(AssessmentQuestion(assessment_type="initial", **q))
 
-    existing_listening_count = db.query(ListeningExercise).count()
-    if existing_listening_count == 0:
+    if db.query(ListeningExercise).count() == 0:
         for ex in LISTENING_EXERCISES:
             db.add(ListeningExercise(**ex))
 
+    existing_ach_codes = set(db.scalars(select(Achievement.code)).all())
     for ach in ACHIEVEMENTS:
-        if db.scalar(select(Achievement).where(Achievement.code == ach["code"])) is None:
+        if ach["code"] not in existing_ach_codes:
             db.add(Achievement(**ach))
 
+    existing_sentence_nums = set(db.scalars(select(ReadAloudSentence.sentence_number)).all())
+    new_sentences = [
+        ReadAloudSentence(**s)
+        for s in SENTENCES_100
+        if s["sentence_number"] not in existing_sentence_nums
+    ]
+    if new_sentences:
+        db.add_all(new_sentences)
+
+    if db.query(ProctorWeeklySession).count() == 0:
+        now = datetime.now(timezone.utc)
+        for week in range(1, 11):
+            start_s = (week - 1) * 10 + 1
+            end_s = week * 10
+            db.add(
+                ProctorWeeklySession(
+                    week_number=week,
+                    title=f"Week {week} Oral & Read-Aloud Proctor Check (Sentences #{start_s}–#{end_s})",
+                    proctor_name="SpeakFlow Assigned Proctor",
+                    scheduled_at=now + timedelta(days=week * 7),
+                    meeting_info="SpeakFlow Conversation Room / Weekly Proctor Evaluation Queue",
+                    notes=f"Read sentences #{start_s} to #{end_s} loudly, record your test clips, and submit for proctor review.",
+                    is_active=True,
+                )
+            )
+
     db.commit()
+    from app.services.curriculum_cache import invalidate_curriculum_cache
+
+    invalidate_curriculum_cache()
     return {
         "course_id": str(course.id),
         "created_lessons": created_lessons,
         "total_lessons": db.query(Lesson).filter(Lesson.course_id == course.id).count(),
+        "total_vocabulary": db.query(Vocabulary).count(),
+        "total_read_aloud_sentences": db.query(ReadAloudSentence).count(),
     }
 
 

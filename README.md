@@ -1,8 +1,8 @@
 # SpeakFlow – 60 Days to Confident English
 
-**SpeakFlow** is a full-stack, AI-powered English communication learning platform designed for beginner and intermediate learners who understand English and want to speak it confidently in daily life, social conversations, and workplace environments.
+**SpeakFlow** is a full-stack English communication learning platform designed for beginner and intermediate learners who understand English and want to speak it confidently in daily life, social conversations, and workplace environments.
 
-It supports **English** and **Tamil (தமிழ்)** explanations, a structured **60-day speaking-first curriculum** across 6 progressive levels, **Google OAuth 2.0 + OpenID Connect**, **Neon Serverless PostgreSQL**, interactive **Speaking, Listening, and Writing Labs**, a **patient AI English Tutor**, and real-time **Human Conversation Rooms**.
+It supports **English** and **Tamil (தமிழ்)** explanations, a structured **60-day speaking-first curriculum** across 6 progressive levels, **Google OAuth 2.0 + OpenID Connect**, **Neon Serverless PostgreSQL**, interactive **Speaking, Listening, and Writing Labs**, and real-time **Human Conversation Rooms**.
 
 ---
 
@@ -12,7 +12,6 @@ It supports **English** and **Tamil (தமிழ்)** explanations, a structur
 - **Backend:** Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic, HTTP-only session + CSRF protection, WebSockets
 - **Database:** Neon Serverless PostgreSQL (30+ normalized tables with UUID PKs, UTC timestamps, JSONB activity payloads, and Alembic migrations)
 - **Authentication:** Google OAuth 2.0 + OpenID Connect (`openid email profile` scopes only, PKCE S256, signed `state` + `nonce` verification)
-- **AI Integration:** Provider-independent backend service supporting `openai`, `openai_compatible`, `gemini`, and `anthropic`, plus optional STT/TTS and acoustic pronunciation providers
 
 ---
 
@@ -52,7 +51,6 @@ cp .env.example .env
    - `DATABASE_URL`: Your Neon PostgreSQL connection string (e.g., `postgresql://user:pass@ep-xxx.aws.neon.tech/speakflow?sslmode=require`). Note: `postgres://` and `postgresql://` URLs are automatically normalized to `postgresql+psycopg://`.
    - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`: From Google Cloud Console (Authorized redirect URI: `http://localhost:8000/api/v1/auth/google/callback`).
    - `SESSION_SECRET` and `JWT_SECRET`: Strong random secrets.
-   - `AI_PROVIDER` (`openai` | `gemini` | `anthropic` | `openai_compatible`) and `AI_API_KEY`: Kept strictly on the backend.
    - `ADMIN_EMAILS`: Comma-separated Google emails allowed to open the Admin Dashboard.
 
 4. Run Alembic database migrations and seed the 60-day curriculum:
@@ -115,7 +113,7 @@ npm run build
 
 Production Dockerfiles and `docker-compose.yml` are included:
 
-1. Configure `backend/.env` with your Neon `DATABASE_URL`, production `GOOGLE_REDIRECT_URI`, `COOKIE_SECURE=true`, HTTPS `FRONTEND_URL`, `CORS_ORIGINS`, and `AI_API_KEY`.
+1. Configure `backend/.env` with your Neon `DATABASE_URL`, production `GOOGLE_REDIRECT_URI`, `COOKIE_SECURE=true`, HTTPS `FRONTEND_URL`, and `CORS_ORIGINS`.
 2. Build and launch:
 
 ```bash

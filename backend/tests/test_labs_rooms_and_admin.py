@@ -1,14 +1,9 @@
 from fastapi.testclient import TestClient
-import pytest
 
-from app.core.config import get_settings
-from app.services.ai.providers import LLMProviderClient
 from tests.conftest import create_authenticated_user
 
 
-def test_speaking_lab_consent_isolation_and_transcription_evaluation(
-    client: TestClient, monkeypatch: pytest.MonkeyPatch
-):
+def test_speaking_lab_consent_isolation_and_deletion(client: TestClient):
     owner = create_authenticated_user(email="owner@speakflow.test")
     other = create_authenticated_user(email="other@speakflow.test")
     client.cookies.update(owner["cookies"])
@@ -44,6 +39,7 @@ def test_speaking_lab_consent_isolation_and_transcription_evaluation(
     assert up.status_code == 200
     rec = up.json()
     rec_id = rec["id"]
+    assert rec["transcript"].startswith("Hi I am Karthik")
 
     # Owner can stream audio
     audio_res = client.get(f"/api/v1/speaking/recordings/{rec_id}/audio")
@@ -61,66 +57,20 @@ def test_speaking_lab_consent_isolation_and_transcription_evaluation(
         == 403
     )
 
-    # Unconfigured AI must fail loudly with 503 rather than inventing feedback
-    no_ai_eval = client.post(
-        f"/api/v1/speaking/recordings/{rec_id}/evaluate",
-        json={},
-        headers=owner["headers"],
-    )
-    assert no_ai_eval.status_code == 503
-    assert no_ai_eval.json()["error"]["code"] == "AI_NOT_CONFIGURED"
-
-    # Configure mocked AI provider and verify transcription-based vs acoustic distinction
-    monkeypatch.setenv("AI_PROVIDER", "openai")
-    monkeypatch.setenv("AI_API_KEY", "test-key")
-    get_settings.cache_clear()
-
-    async def fake_complete_json(self, system_prompt: str, messages: list, temperature: float = 0.4):
-        return (
-            {
-                "fluency_score": 82,
-                "grammar_score": 85,
-                "vocabulary_score": 80,
-                "relevance_score": 92,
-                "corrected_sentence": "Hi, I'm Karthik from Madurai, and I work as a software tester.",
-                "feedback_summary": "Clear, natural introduction with steady flow.",
-                "feedback_tamil": "மிகவும் தெளிவான அறிமுகம்.",
-                "suggestions": [{"focus": "Punctuation & pauses", "tip": "Pause slightly after your hometown."}],
-            },
-            "openai",
-            "gpt-4o-mini",
-        )
-
-    monkeypatch.setattr(LLMProviderClient, "complete_json", fake_complete_json)
-
-    ev = client.post(
-        f"/api/v1/speaking/recordings/{rec_id}/evaluate",
-        json={},
-        headers=owner["headers"],
-    )
-    assert ev.status_code == 200
-    ass = ev.json()["assessment"]
-    assert ass["evaluation_mode"] == "transcription_based"
-    assert ass["acoustic_provider_available"] is False
-    assert ass["pronunciation_score"] is None
-    assert ass["fluency_score"] == 82
-
     # Owner deletes recording
     del_res = client.delete(f"/api/v1/speaking/recordings/{rec_id}", headers=owner["headers"])
     assert del_res.status_code == 200
     assert client.get(f"/api/v1/speaking/recordings/{rec_id}/audio").status_code == 404
 
 
-def test_ai_tutor_writing_listening_rooms_and_admin(
-    client: TestClient, monkeypatch: pytest.MonkeyPatch
-):
+def test_writing_listening_rooms_and_admin(client: TestClient):
     learner = create_authenticated_user(email="learner2@speakflow.test", explanation_language="tamil")
     peer = create_authenticated_user(email="peer@speakflow.test")
     admin = create_authenticated_user(email="admin@speakflow.test", role="admin")
 
     client.cookies.update(learner["cookies"])
 
-    # Listening Lab works without AI keys
+    # Listening Lab grades comprehension directly
     ex_list = client.get("/api/v1/listening/exercises").json()
     assert len(ex_list) >= 3
     ex = ex_list[0]
@@ -139,79 +89,23 @@ def test_ai_tutor_writing_listening_rooms_and_admin(
     assert listen_res.status_code == 200
     assert listen_res.json()["score"] == 100.0
 
-    # AI Tutor & Writing Lab return 503 when AI is unconfigured
-    assert (
-        client.post(
-            "/api/v1/ai-tutor/sessions",
-            json={"mode": "tutor", "topic": "Daily routine"},
-            headers=learner["headers"],
-        ).status_code
-        == 503
-    )
-
-    monkeypatch.setenv("AI_PROVIDER", "gemini")
-    monkeypatch.setenv("AI_API_KEY", "test-gemini-key")
-    get_settings.cache_clear()
-
-    async def fake_ai(self, system_prompt: str, messages: list, temperature: float = 0.4):
-        if "Writing Coach" in system_prompt:
-            return (
-                {
-                    "corrected_text": "I went to college today.",
-                    "natural_rewrite": "I went to college earlier today for classes.",
-                    "grammar_feedback": [
-                        {"issue": "Verb tense", "correction": "went", "explanation": "Use past tense 'went'."}
-                    ],
-                    "vocabulary_suggestions": [],
-                    "explanation": "Use past tense 'went' for completed actions today.",
-                    "explanation_tamil": "முடிந்த செயலுக்கு 'went' பயன்படுத்தவும்.",
-                    "score": 84,
-                },
-                "gemini",
-                "gemini-2.0-flash",
-            )
-        return (
-            {
-                "reply": "Good attempt!",
-                "natural_alternative": "I went to college today.",
-                "corrections": [{"original": "I am going", "corrected": "I went", "reason": "Past action"}],
-                "explanation": "Use 'went' for past actions.",
-                "explanation_tamil": "கடந்த கால செயலுக்கு 'went' பயன்படுத்தவும்.",
-                "follow_up_question": "What did you do yesterday?",
-            },
-            "gemini",
-            "gemini-2.0-flash",
-        )
-
-    monkeypatch.setattr(LLMProviderClient, "complete_json", fake_ai)
-
-    tutor_s = client.post(
-        "/api/v1/ai-tutor/sessions",
-        json={"mode": "tutor", "topic": "Daily routine"},
-        headers=learner["headers"],
-    )
-    assert tutor_s.status_code == 200
-    sid = tutor_s.json()["id"]
-
-    turn = client.post(
-        f"/api/v1/ai-tutor/sessions/{sid}/messages",
-        json={"content": "I am going college today."},
-        headers=learner["headers"],
-    )
-    assert turn.status_code == 200
-    assert len(turn.json()["messages"]) == 3
-
+    # Writing Lab saves practice journal + self-notes directly to DB
     writing = client.post(
         "/api/v1/writing/submissions",
         json={
             "submission_type": "sentence",
             "prompt": "Tell me about your morning",
-            "original_text": "I am going college today.",
+            "original_text": "I woke up at 6:30 AM and went for a walk in the park.",
+            "self_notes": "Used simple past 'went' cleanly.",
         },
         headers=learner["headers"],
     )
     assert writing.status_code == 200
-    assert writing.json()["explanation_tamil"] is not None
+    wid = writing.json()["id"]
+    assert writing.json()["natural_rewrite"] == "Used simple past 'went' cleanly."
+
+    # Delete writing submission
+    assert client.delete(f"/api/v1/writing/submissions/{wid}", headers=learner["headers"]).status_code == 200
 
     # Human Conversation Room: create, peer join, message, block & report, admin review
     room = client.post(

@@ -1,10 +1,12 @@
 from datetime import datetime, timezone
+from typing import Optional
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.api.deps import get_current_user
+from app.api.v1.vocabulary import to_vocab_item_out
 from app.core.database import get_db
 from app.core.exceptions import NotFoundError
 from app.models import (
@@ -27,12 +29,17 @@ from app.schemas.learning import (
     LessonCompleteResponse,
     LessonDetailOut,
     LessonTranslationOut,
-    VocabularyItemOut,
+    TranslationQuizQuestionOut,
 )
+from app.schemas.practice import TranslationPracticeResultOut, TranslationPracticeSubmitRequest
 from app.services.progress_service import (
     ensure_default_enrollment,
     evaluate_and_unlock_achievements,
     record_study_activity,
+)
+from app.services.translation_quiz_service import (
+    build_lesson_translation_quiz,
+    grade_translation_answers,
 )
 
 router = APIRouter(prefix="/lessons", tags=["Daily Lessons"])
@@ -58,6 +65,44 @@ def _get_lesson_or_404(db: Session, day_number: int) -> Lesson:
     return lesson
 
 
+@router.get("/translation-practice/quiz", response_model=list[TranslationQuizQuestionOut])
+def get_translation_practice_quiz(
+    day: Optional[int] = Query(default=None, ge=1, le=60),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[TranslationQuizQuestionOut]:
+    enrollment = ensure_default_enrollment(db, current_user.id)
+    target_day = day if day is not None else (enrollment.current_day if enrollment else 1)
+    lesson = _get_lesson_or_404(db, target_day)
+    raw = build_lesson_translation_quiz(db, lesson, max_questions=4)
+    db.commit()
+    return [
+        TranslationQuizQuestionOut(
+            id=q["id"],
+            english_sentence=q["english_sentence"],
+            context=q.get("context"),
+            options=q["options"],
+        )
+        for q in raw
+    ]
+
+
+@router.post("/translation-practice/submit", response_model=TranslationPracticeResultOut)
+def submit_translation_practice(
+    payload: TranslationPracticeSubmitRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> TranslationPracticeResultOut:
+    lesson = _get_lesson_or_404(db, payload.day_number)
+    questions = build_lesson_translation_quiz(db, lesson, max_questions=4)
+    graded = grade_translation_answers(questions, payload.answers)
+    record_study_activity(
+        db, current_user.id, skill_type="translation", minutes_spent=3, xp_earned=15
+    )
+    db.commit()
+    return TranslationPracticeResultOut(day_number=lesson.day_number, **graded)
+
+
 @router.get("/{day_number}", response_model=LessonDetailOut)
 def get_lesson_detail(
     day_number: int,
@@ -72,7 +117,7 @@ def get_lesson_detail(
         )
     )
     vocab_prog = {
-        vp.vocabulary_id: vp.mastery_status
+        vp.vocabulary_id: vp
         for vp in db.scalars(
             select(VocabularyProgress).where(VocabularyProgress.user_id == current_user.id)
         ).all()
@@ -80,6 +125,8 @@ def get_lesson_detail(
     tamil_tr = next(
         (tr for tr in lesson.translations if tr.language_code == "tamil"), None
     )
+    today = datetime.now(timezone.utc).date()
+    translation_questions = build_lesson_translation_quiz(db, lesson, max_questions=4)
 
     return LessonDetailOut(
         id=lesson.id,
@@ -104,24 +151,21 @@ def get_lesson_detail(
             for act in sorted(lesson.activities, key=lambda a: a.order_index)
         ],
         vocabulary_items=[
-            VocabularyItemOut(
-                id=v.id,
-                lesson_id=v.lesson_id,
-                word=v.word,
-                phonetic=v.phonetic,
-                part_of_speech=v.part_of_speech,
-                meaning_english=v.meaning_english,
-                meaning_tamil=v.meaning_tamil,
-                example_sentence=v.example_sentence,
-                example_tamil=v.example_tamil,
-                difficulty_level=v.difficulty_level,
-                mastery_status=vocab_prog.get(v.id, "learning"),
-            )
-            for v in lesson.vocabulary_items
+            to_vocab_item_out(v, vocab_prog.get(v.id), today)
+            for v in sorted(lesson.vocabulary_items, key=lambda x: x.created_at)
         ],
         assessment_questions=[
             AssessmentQuestionOut.model_validate(q)
             for q in sorted(lesson.assessment_questions, key=lambda q: q.order_index)
+        ],
+        translation_quiz=[
+            TranslationQuizQuestionOut(
+                id=q["id"],
+                english_sentence=q["english_sentence"],
+                context=q.get("context"),
+                options=q["options"],
+            )
+            for q in translation_questions
         ],
         progress_status=progress.status if progress else "not_started",
         completed_sections=list(progress.completed_sections) if progress else [],
@@ -192,7 +236,21 @@ def submit_lesson_activity(
         score = 100.0 if is_correct else 40.0
         feedback = {
             "correct_answer": correct,
+            "confidence": payload.user_response.get("confidence"),
             "message": "Spot on! You caught the key detail." if is_correct else f"The answer is: '{correct}'. Replay the dialogue once more.",
+        }
+    elif payload.activity_type == "english_to_tamil":
+        questions = build_lesson_translation_quiz(db, lesson, max_questions=4)
+        submitted = list(payload.user_response.get("answers", []))
+        graded = grade_translation_answers(questions, submitted)
+        score = graded["score"]
+        is_correct = graded["correct_count"] == graded["total_questions"] and graded["total_questions"] > 0
+        feedback = {
+            "correct_count": graded["correct_count"],
+            "total_questions": graded["total_questions"],
+            "average_confidence": graded["average_confidence"],
+            "results": graded["results"],
+            "message": f"English → Tamil Match: {graded['correct_count']}/{graded['total_questions']} correct ({score}%).",
         }
     else:
         score = 100.0
@@ -252,9 +310,21 @@ def complete_lesson(
 
     correct_count = 0
     quiz_results = []
+    confidences = []
     for item in payload.quiz_answers:
         qid = str(item.get("question_id", ""))
         selected = str(item.get("selected_answer", "")).strip()
+        raw_conf = item.get("confidence")
+        conf = None
+        if raw_conf is not None:
+            try:
+                parsed = int(raw_conf)
+                if 1 <= parsed <= 5:
+                    conf = parsed
+                    confidences.append(parsed)
+            except (TypeError, ValueError):
+                conf = None
+
         q = q_by_id.get(qid)
         if not q:
             continue
@@ -267,6 +337,7 @@ def complete_lesson(
                 "selected_answer": selected,
                 "correct_answer": q.correct_answer,
                 "is_correct": ok,
+                "confidence": conf,
                 "explanation": q.explanation,
             }
         )
@@ -281,7 +352,13 @@ def complete_lesson(
     )
     first_completion = progress is None or progress.status != "completed"
     if progress is None:
-        progress = LessonProgress(user_id=current_user.id, lesson_id=lesson.id)
+        progress = LessonProgress(
+            user_id=current_user.id,
+            lesson_id=lesson.id,
+            completed_sections=[],
+            xp_earned=0,
+            time_spent_seconds=0,
+        )
         db.add(progress)
 
     sections = list(progress.completed_sections or [])
@@ -290,14 +367,17 @@ def complete_lesson(
     progress.completed_sections = sections
     progress.status = "completed"
     progress.score = score
-    progress.time_spent_seconds += payload.time_spent_seconds
+    progress.time_spent_seconds = (progress.time_spent_seconds or 0) + payload.time_spent_seconds
     progress.completed_at = datetime.now(timezone.utc)
 
     xp_gain = 40 if first_completion else 10
-    progress.xp_earned += xp_gain
+    progress.xp_earned = (progress.xp_earned or 0) + xp_gain
 
     if lesson.is_assessment_day:
         rec_level = "intermediate" if score >= 80 else ("elementary" if score >= 50 else "beginner")
+        breakdown = {"day": day_number, "quiz_score": score}
+        if confidences:
+            breakdown["average_confidence"] = round(sum(confidences) / len(confidences), 2)
         db.add(
             SkillAssessment(
                 user_id=current_user.id,
@@ -305,7 +385,7 @@ def complete_lesson(
                 lesson_id=lesson.id,
                 overall_score=score,
                 recommended_level=rec_level,
-                skill_breakdown={"day": day_number, "quiz_score": score},
+                skill_breakdown=breakdown,
                 answers=quiz_results,
             )
         )

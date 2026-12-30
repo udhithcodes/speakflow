@@ -29,8 +29,6 @@ def isolated_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[P
     monkeypatch.setenv("JWT_SECRET", "test-jwt-secret-1234567890")
     monkeypatch.setenv("GOOGLE_CLIENT_ID", "")
     monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "")
-    monkeypatch.setenv("AI_PROVIDER", "")
-    monkeypatch.setenv("AI_API_KEY", "")
     monkeypatch.setenv("ADMIN_EMAILS", "admin@speakflow.test")
 
     get_settings.cache_clear()

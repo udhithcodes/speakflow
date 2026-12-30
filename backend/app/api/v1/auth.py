@@ -238,17 +238,24 @@ def get_me(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> AuthMeResponse:
-    profile = db.scalar(select(UserProfile).where(UserProfile.user_id == current_user.id))
-    prefs = db.scalar(select(UserPreference).where(UserPreference.user_id == current_user.id))
+    row = db.execute(
+        select(UserProfile, UserPreference)
+        .outerjoin(UserPreference, UserPreference.user_id == UserProfile.user_id)
+        .where(UserProfile.user_id == current_user.id)
+    ).first()
+    profile = row[0] if row else None
+    prefs = row[1] if row else None
     if profile is None:
         profile = UserProfile(user_id=current_user.id, display_name=current_user.full_name)
         db.add(profile)
-        db.commit()
-        db.refresh(profile)
+    if prefs is None:
+        prefs = db.scalar(select(UserPreference).where(UserPreference.user_id == current_user.id))
     if prefs is None:
         prefs = UserPreference(user_id=current_user.id)
         db.add(prefs)
+    if db.new:
         db.commit()
+        db.refresh(profile)
         db.refresh(prefs)
 
     return AuthMeResponse(

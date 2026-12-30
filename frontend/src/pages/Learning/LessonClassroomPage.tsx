@@ -1,11 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowLeft,
   ArrowRight,
+  BookmarkPlus,
   BookOpen,
-  Bot,
   CheckCircle2,
   Headphones,
   Languages,
@@ -21,6 +21,7 @@ import {
   Badge,
   Button,
   Card,
+  ConfidenceSelector,
   LoadingState,
   PageHeader,
   SpeakAloudButton,
@@ -39,9 +40,24 @@ export const LessonClassroomPage: React.FC = () => {
   const [selectedTokens, setSelectedTokens] = useState<string[]>([]);
   const [sentenceFeedback, setSentenceFeedback] = useState<string | null>(null);
   const [listeningChoice, setListeningChoice] = useState('');
+  const [listeningConfidence, setListeningConfidence] = useState<number | undefined>();
   const [listeningFeedback, setListeningFeedback] = useState<string | null>(null);
+  const [translationChoices, setTranslationChoices] = useState<Record<string, string>>({});
+  const [translationConfidences, setTranslationConfidences] = useState<Record<string, number>>({});
+  const [translationFeedback, setTranslationFeedback] = useState<{
+    message: string;
+    results: Array<{
+      question_id: string;
+      english_sentence: string;
+      selected_tamil: string;
+      correct_tamil: string;
+      is_correct: boolean;
+      confidence?: number | null;
+    }>;
+  } | null>(null);
   const [writingDraft, setWritingDraft] = useState('');
   const [quizChoices, setQuizChoices] = useState<Record<string, string>>({});
+  const [quizConfidences, setQuizConfidences] = useState<Record<string, number>>({});
   const [completionResult, setCompletionResult] = useState<{
     score: number;
     xp_earned: number;
@@ -49,6 +65,20 @@ export const LessonClassroomPage: React.FC = () => {
     newly_unlocked_achievements: string[];
   } | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    setSelectedTokens([]);
+    setSentenceFeedback(null);
+    setListeningChoice('');
+    setListeningConfidence(undefined);
+    setListeningFeedback(null);
+    setTranslationChoices({});
+    setTranslationConfidences({});
+    setTranslationFeedback(null);
+    setQuizChoices({});
+    setQuizConfidences({});
+    setCompletionResult(null);
+  }, [day]);
 
   const lessonQuery = useQuery({
     queryKey: ['lesson', day],
@@ -106,15 +136,83 @@ export const LessonClassroomPage: React.FC = () => {
 
   const handleListeningCheck = async () => {
     if (!listeningChoice) return;
+    if (!listeningConfidence) {
+      pushToast('Please select how confident you are with your listening answer.');
+      return;
+    }
     try {
       const act = lesson.activities.find((a) => a.activity_type === 'listening');
       const res = await speakflowApi.submitLessonActivity(day, {
         activity_id: act?.id,
         activity_type: 'listening',
-        user_response: { answer: listeningChoice },
+        user_response: { answer: listeningChoice, confidence: listeningConfidence },
       });
       setListeningFeedback(res.feedback?.message || 'Submitted!');
       await queryClient.invalidateQueries({ queryKey: ['lesson', day] });
+    } catch (err) {
+      pushToast(extractErrorMessage(err));
+    }
+  };
+
+  const handleTranslationQuizCheck = async () => {
+    const answeredIds = Object.keys(translationChoices);
+    if (answeredIds.length === 0) {
+      pushToast('Select at least one Tamil translation option first.');
+      return;
+    }
+    if (answeredIds.some((qid) => !translationConfidences[qid])) {
+      pushToast('Please select how confident you are for each answered Tamil question.');
+      return;
+    }
+    try {
+      const answers = answeredIds.map((qid) => ({
+        question_id: qid,
+        selected_tamil: translationChoices[qid],
+        confidence: translationConfidences[qid],
+      }));
+      const res = await speakflowApi.submitLessonActivity(day, {
+        activity_type: 'english_to_tamil',
+        user_response: { answers },
+      });
+      setTranslationFeedback({
+        message: res.feedback?.message || 'Checked!',
+        results: Array.isArray(res.feedback?.results) ? res.feedback.results : [],
+      });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['lesson', day] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+      ]);
+    } catch (err) {
+      pushToast(extractErrorMessage(err));
+    }
+  };
+
+  const handleVocabSpeak = async (vocabId: string) => {
+    try {
+      await speakflowApi.reviewVocabulary(vocabId, { spoken_practiced: true });
+      pushToast('Spoken aloud recorded! +3 XP', 'success');
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['lesson', day] }),
+        queryClient.invalidateQueries({ queryKey: ['daily-words'] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+      ]);
+    } catch (err) {
+      pushToast(extractErrorMessage(err));
+    }
+  };
+
+  const handleVocabWeakPointToggle = async (vocabId: string, nextWeak: boolean) => {
+    try {
+      await speakflowApi.reviewVocabulary(vocabId, { is_weak_point: nextWeak });
+      pushToast(
+        nextWeak ? 'Saved to My Weak Points for frequent practice!' : 'Removed from Weak Points.',
+        'success'
+      );
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['lesson', day] }),
+        queryClient.invalidateQueries({ queryKey: ['my-dictionary'] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+      ]);
     } catch (err) {
       pushToast(extractErrorMessage(err));
     }
@@ -136,11 +234,17 @@ export const LessonClassroomPage: React.FC = () => {
   };
 
   const handleCompleteLesson = async () => {
+    const answeredIds = Object.keys(quizChoices);
+    if (answeredIds.some((qid) => !quizConfidences[qid])) {
+      pushToast('Please rate your confidence for each answered assessment question.');
+      return;
+    }
     setSubmitting(true);
     try {
       const quiz_answers = Object.entries(quizChoices).map(([question_id, selected_answer]) => ({
         question_id,
         selected_answer,
+        confidence: quizConfidences[question_id],
       }));
       const res = await speakflowApi.completeLesson(day, {
         time_spent_seconds: lesson.estimated_minutes * 60,
@@ -243,38 +347,140 @@ export const LessonClassroomPage: React.FC = () => {
         </div>
       </Card>
 
-      {/* 6: Practical Vocabulary */}
+      {/* 6: 15 Daily Speaking Words */}
       <Card tone="ivory" className="space-y-4 border-soft-mauve">
-        <div className="flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-royal-plum" />
-          <h2 className="text-lg font-bold text-royal-plum">4. Practical Vocabulary</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <BookOpen className="h-5 w-5 text-royal-plum" />
+            <h2 className="text-lg font-bold text-royal-plum">
+              4. Today&apos;s {lesson.vocabulary_items.length} Speaking Words &amp; Meanings
+            </h2>
+          </div>
+          <Badge tone="blush">
+            {lesson.vocabulary_items.filter((v) => v.spoken_count > 0).length} /{' '}
+            {lesson.vocabulary_items.length} spoken
+          </Badge>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {lesson.vocabulary_items.map((v) => (
             <div
               key={v.id}
-              className="rounded-xl border border-soft-mauve bg-ivory p-4 space-y-2"
+              className="rounded-xl border border-soft-mauve bg-ivory p-4 space-y-2 flex flex-col justify-between"
             >
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-base font-extrabold text-royal-plum">{v.word}</span>
-                  {v.phonetic && (
-                    <span className="ml-2 text-xs font-medium text-soft-mauve">
-                      {v.phonetic}
-                    </span>
-                  )}
+              <div className="space-y-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-base font-extrabold text-royal-plum">{v.word}</span>
+                    {v.phonetic && (
+                      <span className="block text-xs font-medium text-soft-mauve">
+                        {v.phonetic}
+                      </span>
+                    )}
+                  </div>
+                  <SpeakAloudButton text={`${v.word}. ${v.example_sentence}`} />
                 </div>
-                <SpeakAloudButton text={`${v.word}. ${v.example_sentence}`} />
+                <p className="text-xs font-semibold text-deep-night">{v.meaning_english}</p>
+                <p className="text-xs font-semibold text-soft-mauve">{v.meaning_tamil}</p>
+                <p className="rounded-xl bg-midnight px-3 py-2 text-xs font-medium text-ivory border border-soft-mauve">
+                  “{v.example_sentence}”
+                </p>
               </div>
-              <p className="text-sm font-semibold text-deep-night">{v.meaning_english}</p>
-              {showTamil && <p className="text-xs font-semibold text-soft-mauve">{v.meaning_tamil}</p>}
-              <p className="rounded-xl bg-midnight px-3 py-2 text-xs font-medium text-ivory border border-soft-mauve">
-                “{v.example_sentence}”
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={v.spoken_count > 0 ? 'primary' : 'outline'}
+                  onClick={() => void handleVocabSpeak(v.id)}
+                >
+                  <Mic className="h-3 w-3" />
+                  {v.spoken_count > 0 ? `Spoke (${v.spoken_count})` : 'Mark Spoke'}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={v.is_weak_point ? 'secondary' : 'outline'}
+                  onClick={() => void handleVocabWeakPointToggle(v.id, !v.is_weak_point)}
+                >
+                  <BookmarkPlus className="h-3 w-3" />
+                  {v.is_weak_point ? 'Weak Point' : '+ Weak'}
+                </Button>
+              </div>
             </div>
           ))}
         </div>
       </Card>
+
+      {/* English -> Tamil: Choose the Best Answer */}
+      {lesson.translation_quiz && lesson.translation_quiz.length > 0 && (
+        <Card tone="ivory" className="space-y-4 border-soft-mauve">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="flex items-center gap-2">
+              <Languages className="h-5 w-5 text-royal-plum" />
+              <h2 className="text-lg font-bold text-royal-plum">
+                English → Tamil: Choose the Best Answer
+              </h2>
+            </div>
+            <Badge tone="plum">Sentence Meaning Check</Badge>
+          </div>
+
+          {lesson.translation_quiz.map((tq, idx) => (
+            <div key={tq.id} className="space-y-2 rounded-xl border border-soft-mauve bg-ivory p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-bold text-deep-night">
+                  {idx + 1}. “{tq.english_sentence}”
+                </p>
+                <SpeakAloudButton text={tq.english_sentence} />
+              </div>
+              <div className="space-y-1.5">
+                {tq.options.map((opt) => (
+                  <button
+                    type="button"
+                    key={opt}
+                    onClick={() => setTranslationChoices((prev) => ({ ...prev, [tq.id]: opt }))}
+                    className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold cursor-pointer ${
+                      translationChoices[tq.id] === opt
+                        ? 'border-blush-pink bg-blush-pink text-deep-night'
+                        : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                    }`}
+                  >
+                    {opt}
+                  </button>
+                ))}
+              </div>
+              <ConfidenceSelector
+                value={translationConfidences[tq.id]}
+                showTamil={showTamil}
+                onChange={(lvl) =>
+                  setTranslationConfidences((prev) => ({ ...prev, [tq.id]: lvl }))
+                }
+              />
+            </div>
+          ))}
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="button" size="sm" onClick={handleTranslationQuizCheck}>
+              Check Tamil Translations
+            </Button>
+            {translationFeedback && (
+              <span className="text-sm font-bold text-royal-plum">
+                {translationFeedback.message}
+              </span>
+            )}
+          </div>
+
+          {translationFeedback && translationFeedback.results.length > 0 && (
+            <div className="rounded-xl border border-soft-mauve bg-midnight p-4 space-y-2 text-xs text-ivory">
+              {translationFeedback.results.map((r, i) => (
+                <p key={r.question_id}>
+                  <strong className="text-blush-pink">#{i + 1}:</strong>{' '}
+                  {r.is_correct ? 'Correct Tamil match!' : `Best Tamil match: "${r.correct_tamil}"`}
+                  {r.confidence ? ` • Confidence: ${r.confidence}/5` : ''}
+                </p>
+              ))}
+            </div>
+          )}
+        </Card>
+      )}
 
       {/* 7: Sentence Formation Practice */}
       {sentenceActivity && (
@@ -404,6 +610,11 @@ export const LessonClassroomPage: React.FC = () => {
               </button>
             ))}
           </div>
+          <ConfidenceSelector
+            value={listeningConfidence}
+            showTamil={showTamil}
+            onChange={setListeningConfidence}
+          />
           <div className="flex items-center gap-3 pt-1">
             <Button type="button" size="sm" onClick={handleListeningCheck}>
               Check Listening Answer
@@ -415,21 +626,21 @@ export const LessonClassroomPage: React.FC = () => {
         </div>
       </Card>
 
-      {/* 10 & 11: AI Speaking Practice & Daily Speaking Challenge */}
+      {/* 8 & 9: Guided Speaking Practice & Daily Speaking Challenge */}
       <div className="grid gap-5 lg:grid-cols-2">
         <Card tone="midnight" className="space-y-4 border-soft-mauve">
           <div className="flex items-center gap-2">
-            <Bot className="h-5 w-5 text-blush-pink" />
-            <h2 className="text-lg font-bold text-ivory">8. AI Speaking Practice</h2>
+            <Mic className="h-5 w-5 text-blush-pink" />
+            <h2 className="text-lg font-bold text-ivory">8. Guided Speaking Practice</h2>
           </div>
           <p className="text-sm font-semibold text-ivory">{lesson.speaking_prompt}</p>
           {showTamil && tamil && (
             <p className="text-xs font-medium text-ivory/80">{tamil.speaking_prompt_note}</p>
           )}
           <div className="flex flex-wrap gap-2">
-            <Link to={`/ai-tutor?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
+            <Link to={`/speaking-lab?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
               <Button size="sm" variant="primary">
-                Practice with AI Tutor
+                Open Speaking Lab
               </Button>
             </Link>
             <Button
@@ -471,7 +682,7 @@ export const LessonClassroomPage: React.FC = () => {
             to={`/writing-lab?prompt=${encodeURIComponent(lesson.writing_prompt)}&lessonId=${lesson.id}`}
           >
             <Button size="sm" variant="secondary">
-              Get AI Writing Feedback
+              Open Writing Lab
             </Button>
           </Link>
         </div>
@@ -509,6 +720,11 @@ export const LessonClassroomPage: React.FC = () => {
                 </button>
               ))}
             </div>
+            <ConfidenceSelector
+              value={quizConfidences[q.id]}
+              showTamil={showTamil}
+              onChange={(lvl) => setQuizConfidences((prev) => ({ ...prev, [q.id]: lvl }))}
+            />
           </div>
         ))}
 

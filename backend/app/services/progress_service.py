@@ -14,9 +14,13 @@ from app.models import (
     LearningStreak,
     LessonProgress,
     ListeningAttempt,
+    ProctorWeeklyTest,
     SpeakingRecording,
+    StudentSentenceProgress,
     StudyActivityLog,
     UserAchievement,
+    UserDictionaryWord,
+    VocabularyProgress,
     WritingSubmission,
 )
 
@@ -115,6 +119,41 @@ def evaluate_and_unlock_achievements(db: Session, user_id: uuid.UUID) -> List[st
     )
     streak = db.scalar(select(LearningStreak).where(LearningStreak.user_id == user_id))
     longest_streak = streak.longest_streak if streak else 0
+    spoken_words = (
+        db.scalar(
+            select(func.count(VocabularyProgress.id)).where(
+                VocabularyProgress.user_id == user_id,
+                VocabularyProgress.spoken_count >= 1,
+            )
+        )
+        or 0
+    )
+    custom_words = (
+        db.scalar(
+            select(func.count(UserDictionaryWord.id)).where(
+                UserDictionaryWord.user_id == user_id
+            )
+        )
+        or 0
+    )
+    sentences_read = (
+        db.scalar(
+            select(func.count(StudentSentenceProgress.id)).where(
+                StudentSentenceProgress.user_id == user_id,
+                StudentSentenceProgress.is_completed.is_(True),
+            )
+        )
+        or 0
+    )
+    proctor_passed = (
+        db.scalar(
+            select(func.count(ProctorWeeklyTest.id)).where(
+                ProctorWeeklyTest.user_id == user_id,
+                ProctorWeeklyTest.status == "passed",
+            )
+        )
+        or 0
+    )
 
     existing_ids = set(
         db.scalars(
@@ -145,6 +184,14 @@ def evaluate_and_unlock_achievements(db: Session, user_id: uuid.UUID) -> List[st
             criteria["listening_attempts"]
         ):
             qualified = True
+        elif "spoken_words" in criteria and spoken_words >= int(criteria["spoken_words"]):
+            qualified = True
+        elif "custom_words" in criteria and custom_words >= int(criteria["custom_words"]):
+            qualified = True
+        elif "sentences_read" in criteria and sentences_read >= int(criteria["sentences_read"]):
+            qualified = True
+        elif "proctor_passed" in criteria and proctor_passed >= int(criteria["proctor_passed"]):
+            qualified = True
 
         if qualified:
             db.add(UserAchievement(user_id=user_id, achievement_id=ach.id))
@@ -157,19 +204,18 @@ def evaluate_and_unlock_achievements(db: Session, user_id: uuid.UUID) -> List[st
 
 
 def ensure_default_enrollment(db: Session, user_id: uuid.UUID) -> Enrollment | None:
+    enrollment = db.scalar(
+        select(Enrollment).where(Enrollment.user_id == user_id).limit(1)
+    )
+    if enrollment is not None:
+        return enrollment
+
     course = db.scalar(select(Course).where(Course.is_published.is_(True)).limit(1))
     if course is None:
         return None
-    enrollment = db.scalar(
-        select(Enrollment).where(
-            Enrollment.user_id == user_id,
-            Enrollment.course_id == course.id,
-        )
-    )
-    if enrollment is None:
-        enrollment = Enrollment(user_id=user_id, course_id=course.id, current_day=1, status="active")
-        db.add(enrollment)
-        db.flush()
+    enrollment = Enrollment(user_id=user_id, course_id=course.id, current_day=1, status="active")
+    db.add(enrollment)
+    db.flush()
     return enrollment
 
 

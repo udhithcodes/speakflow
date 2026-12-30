@@ -34,18 +34,6 @@ class Settings(BaseSettings):
     COOKIE_SECURE: bool = False
     COOKIE_SAMESITE: str = "lax"
 
-    AI_PROVIDER: str = ""
-    AI_API_KEY: str = ""
-    AI_MODEL: str = ""
-    AI_BASE_URL: str = ""
-
-    STT_PROVIDER: str = ""
-    STT_API_KEY: str = ""
-    TTS_PROVIDER: str = ""
-    TTS_API_KEY: str = ""
-    PRONUNCIATION_PROVIDER: str = ""
-    PRONUNCIATION_API_KEY: str = ""
-
     STORAGE_BACKEND: str = "local"
     LOCAL_STORAGE_DIR: str = str(BACKEND_DIR / "storage" / "recordings")
     S3_BUCKET: str = ""
@@ -88,32 +76,6 @@ class Settings(BaseSettings):
             self.GOOGLE_CLIENT_ID.strip()
             and self.GOOGLE_CLIENT_SECRET.strip()
             and self.GOOGLE_REDIRECT_URI.strip()
-        )
-
-    @property
-    def is_ai_configured(self) -> bool:
-        return bool(self.AI_PROVIDER.strip() and self.AI_API_KEY.strip())
-
-    @property
-    def is_stt_configured(self) -> bool:
-        if self.STT_PROVIDER.strip() and self.STT_API_KEY.strip():
-            return True
-        return self.AI_PROVIDER.strip().lower() in {"openai", "openai_compatible"} and bool(
-            self.AI_API_KEY.strip()
-        )
-
-    @property
-    def is_tts_configured(self) -> bool:
-        if self.TTS_PROVIDER.strip() and self.TTS_API_KEY.strip():
-            return True
-        return self.AI_PROVIDER.strip().lower() in {"openai", "openai_compatible"} and bool(
-            self.AI_API_KEY.strip()
-        )
-
-    @property
-    def is_pronunciation_configured(self) -> bool:
-        return bool(
-            self.PRONUNCIATION_PROVIDER.strip() and self.PRONUNCIATION_API_KEY.strip()
         )
 
 

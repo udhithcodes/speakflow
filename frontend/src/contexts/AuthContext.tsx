@@ -27,6 +27,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const integrationQuery = useQuery({
     queryKey: ['integrations-status'],
     queryFn: speakflowApi.getIntegrationStatus,
+    enabled: !authQuery.isLoading && !authQuery.data?.user,
     staleTime: 120_000,
   });
 

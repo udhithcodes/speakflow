@@ -125,6 +125,14 @@ class VocabularyProgress(UUIDTimestampMixin, Base):
     )
     mastery_status: Mapped[str] = mapped_column(String(24), default="learning", nullable=False)
     review_count: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    is_weak_point: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="false", nullable=False
+    )
+    weak_note: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    spoken_count: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", nullable=False
+    )
+    last_spoken_at: Mapped[Optional[datetime]] = mapped_column(UTCDateTime(), nullable=True)
     last_reviewed_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utc_now, nullable=False)
 
 

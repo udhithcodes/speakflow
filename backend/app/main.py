@@ -1,29 +1,33 @@
 """SpeakFlow FastAPI application entry point."""
 
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.v1 import (
     admin,
-    ai_tutor,
     assessments,
     auth,
     courses,
     health,
     lessons,
     listening,
+    proctor,
     progress,
+    read_aloud,
     rooms,
     speaking,
     users,
+    vocabulary,
     writing,
 )
 from app.core.config import get_settings
-from app.core.database import init_engine
+from app.core.database import get_session_factory, init_engine
 from app.core.exceptions import SpeakFlowError
 
 logging.basicConfig(
@@ -39,6 +43,22 @@ async def lifespan(_: FastAPI):
     if settings.is_database_configured:
         init_engine(settings.sqlalchemy_database_url)
         logger.info("SpeakFlow database engine initialized.")
+        if settings.APP_ENV != "test" and not os.environ.get("VERCEL"):
+            try:
+                from app.services.curriculum_cache import (
+                    get_day_lookup_map,
+                    get_read_aloud_template,
+                    get_roadmap_template,
+                )
+
+                factory = get_session_factory()
+                with factory() as db:
+                    get_roadmap_template(db)
+                    get_day_lookup_map(db)
+                    get_read_aloud_template(db)
+                logger.info("SpeakFlow DB connection pool & curriculum cache pre-warmed.")
+            except Exception as exc:
+                logger.warning("Curriculum warmup skipped: %s", exc)
     else:
         logger.warning("DATABASE_URL is not set; database endpoints will return 503 until configured.")
     yield
@@ -55,6 +75,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    app.add_middleware(GZipMiddleware, minimum_size=500)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
@@ -108,10 +129,12 @@ def create_app() -> FastAPI:
         lessons.router,
         assessments.router,
         progress.router,
+        vocabulary.router,
+        read_aloud.router,
+        proctor.router,
         speaking.router,
         listening.router,
         writing.router,
-        ai_tutor.router,
         rooms.router,
         admin.router,
     ):

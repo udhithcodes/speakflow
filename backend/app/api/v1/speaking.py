@@ -10,21 +10,9 @@ from app.api.deps import get_current_user
 from app.core.database import get_db
 from app.core.exceptions import AuthorizationError, NotFoundError, SpeakFlowError
 from app.core.rate_limit import rate_limit_dependency
-from app.models import (
-    AIFeedback,
-    SpeakingAssessment,
-    SpeakingRecording,
-    User,
-    UserPreference,
-    UserProfile,
-)
+from app.models import SpeakingRecording, User, UserPreference
 from app.schemas.common import MessageResponse
-from app.schemas.labs import (
-    SpeakingAssessmentOut,
-    SpeakingEvaluateRequest,
-    SpeakingRecordingOut,
-)
-from app.services.ai import AIService
+from app.schemas.labs import SpeakingRecordingOut
 from app.services.progress_service import evaluate_and_unlock_achievements, record_study_activity
 from app.services.storage import PrivateAudioStorage
 
@@ -44,9 +32,6 @@ def _to_recording_out(rec: SpeakingRecording) -> SpeakingRecordingOut:
         consent_confirmed=rec.consent_confirmed,
         audio_url=f"/api/v1/speaking/recordings/{rec.id}/audio",
         created_at=rec.created_at,
-        assessment=(
-            SpeakingAssessmentOut.model_validate(rec.assessment) if rec.assessment else None
-        ),
     )
 
 
@@ -103,14 +88,6 @@ async def upload_recording(
     )
 
     cleaned_transcript = transcript.strip() if transcript and transcript.strip() else None
-    if cleaned_transcript is None:
-        ai_svc = AIService()
-        if ai_svc.settings.is_stt_configured:
-            cleaned_transcript = await ai_svc.speech.transcribe_audio(
-                raw_bytes,
-                filename=audio.filename or "recording.webm",
-                mime_type=normalized_mime,
-            )
 
     rec = SpeakingRecording(
         user_id=current_user.id,
@@ -152,96 +129,6 @@ def stream_recording_audio(
 
     audio_bytes = PrivateAudioStorage().read_audio(rec.storage_key)
     return Response(content=audio_bytes, media_type=rec.mime_type)
-
-
-@router.post(
-    "/recordings/{recording_id}/evaluate",
-    response_model=SpeakingRecordingOut,
-    dependencies=[Depends(rate_limit_dependency("speaking_eval", max_requests=20, window_seconds=60))],
-)
-async def evaluate_recording(
-    recording_id: UUID,
-    payload: SpeakingEvaluateRequest,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-) -> SpeakingRecordingOut:
-    rec = db.scalar(
-        select(SpeakingRecording)
-        .options(selectinload(SpeakingRecording.assessment))
-        .where(SpeakingRecording.id == recording_id)
-    )
-    if rec is None:
-        raise NotFoundError("Speaking recording not found.")
-    if rec.user_id != current_user.id:
-        raise AuthorizationError("You may only evaluate your own recordings.")
-
-    transcript_text = (payload.transcript or rec.transcript or "").strip()
-    if not transcript_text:
-        ai_svc = AIService()
-        if ai_svc.settings.is_stt_configured:
-            audio_bytes = PrivateAudioStorage().read_audio(rec.storage_key)
-            transcribed = await ai_svc.speech.transcribe_audio(
-                audio_bytes, filename="recording.webm", mime_type=rec.mime_type
-            )
-            transcript_text = (transcribed or "").strip()
-
-    if not transcript_text:
-        raise SpeakFlowError(
-            "No transcript is available yet for this recording. Configure STT_PROVIDER/AI_API_KEY or type/confirm your spoken transcript before requesting AI evaluation.",
-            status_code=400,
-            code="TRANSCRIPT_REQUIRED",
-        )
-
-    rec.transcript = transcript_text
-    profile = db.scalar(select(UserProfile).where(UserProfile.user_id == current_user.id))
-    ai_svc = AIService()
-    result = await ai_svc.evaluate_speaking_transcript(
-        prompt=rec.prompt,
-        transcript=transcript_text,
-        duration_seconds=rec.duration_seconds,
-        learner_level=profile.current_level if profile else "beginner",
-        explanation_language=profile.preferred_explanation_language if profile else "english",
-    )
-
-    if rec.assessment is not None:
-        db.delete(rec.assessment)
-        db.flush()
-
-    assessment = SpeakingAssessment(
-        recording_id=rec.id,
-        user_id=current_user.id,
-        evaluation_mode=result.evaluation_mode,
-        acoustic_provider_available=result.acoustic_provider_available,
-        fluency_score=result.fluency_score,
-        grammar_score=result.grammar_score,
-        vocabulary_score=result.vocabulary_score,
-        relevance_score=result.relevance_score,
-        pronunciation_score=result.pronunciation_score,
-        wpm=result.wpm,
-        corrected_sentence=result.corrected_sentence,
-        feedback_summary=result.feedback_summary,
-        feedback_tamil=result.feedback_tamil,
-        suggestions=result.suggestions,
-    )
-    db.add(assessment)
-    db.flush()
-    db.add(
-        AIFeedback(
-            user_id=current_user.id,
-            source_type="speaking",
-            source_id=rec.id,
-            provider=result.provider,
-            model=result.model,
-            feedback_data={
-                "evaluation_mode": result.evaluation_mode,
-                "fluency_score": result.fluency_score,
-                "grammar_score": result.grammar_score,
-            },
-        )
-    )
-    db.commit()
-    db.refresh(rec)
-    return _to_recording_out(rec)
 
 
 @router.delete("/recordings/{recording_id}", response_model=MessageResponse)

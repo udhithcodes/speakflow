@@ -6,13 +6,14 @@ import { LoadingState } from '../components/ui';
 export const ProtectedRoute: React.FC<{
   requireOnboardingComplete?: boolean;
   requireAdmin?: boolean;
-}> = ({ requireOnboardingComplete = true, requireAdmin = false }) => {
+  requireProctor?: boolean;
+}> = ({ requireOnboardingComplete = true, requireAdmin = false, requireProctor = false }) => {
   const { auth, isLoading, isAuthenticated } = useAuth();
 
   if (isLoading) {
     return (
       <div className="min-h-screen bg-ivory flex items-center justify-center">
-        <LoadingState />
+        <LoadingState fullscreen label="Restoring your SpeakFlow session..." />
       </div>
     );
   }
@@ -26,6 +27,10 @@ export const ProtectedRoute: React.FC<{
   }
 
   if (requireAdmin && auth.user.role !== 'admin') {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  if (requireProctor && !['admin', 'proctor'].includes(auth.user.role)) {
     return <Navigate to="/dashboard" replace />;
   }
 

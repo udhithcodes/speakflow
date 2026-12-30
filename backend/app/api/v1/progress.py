@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -6,17 +8,16 @@ from app.api.deps import get_current_user
 from app.core.database import get_db
 from app.models import (
     Achievement,
-    Course,
-    CourseLevel,
     LearningStreak,
-    Lesson,
     LessonProgress,
     ListeningAttempt,
     SkillAssessment,
     SpeakingAssessment,
     SpeakingRecording,
+    StudentSentenceProgress,
     User,
     UserAchievement,
+    UserDictionaryWord,
     UserProfile,
     VocabularyProgress,
     WritingSubmission,
@@ -28,6 +29,7 @@ from app.schemas.progress import (
     ProgressReportResponse,
     SkillProgressSummary,
 )
+from app.services.curriculum_cache import get_day_lookup_map
 from app.services.progress_service import build_weekly_activity, ensure_default_enrollment
 
 router = APIRouter(prefix="/progress", tags=["Progress & Achievements"])
@@ -82,47 +84,62 @@ def get_dashboard(
     profile = db.scalar(select(UserProfile).where(UserProfile.user_id == current_user.id))
     streak = db.scalar(select(LearningStreak).where(LearningStreak.user_id == current_user.id))
     enrollment = ensure_default_enrollment(db, current_user.id)
-    db.commit()
+    if db.new or db.dirty:
+        db.commit()
 
     current_day = enrollment.current_day if enrollment else 1
-    course = db.scalar(select(Course).where(Course.is_published.is_(True)).limit(1))
-    today_lesson = None
-    today_status = "not_started"
-    level_number = 1
-    level_title = "English Foundations"
+    day_map = get_day_lookup_map(db)
+    day_info = day_map.get(current_day)
+    today_lesson_id = day_info["lesson_id"] if day_info else None
+    today_topic = day_info["title"] if day_info else "Introducing Yourself"
+    level_number = day_info["level_number"] if day_info else 1
+    level_title = day_info["level_title"] if day_info else "English Foundations"
 
-    if course:
-        today_lesson = db.scalar(
-            select(Lesson).where(
-                Lesson.course_id == course.id,
-                Lesson.day_number == current_day,
-            )
+    lesson_prog_rows = db.execute(
+        select(LessonProgress.lesson_id, LessonProgress.status).where(
+            LessonProgress.user_id == current_user.id
         )
-        if today_lesson:
-            lvl = db.scalar(select(CourseLevel).where(CourseLevel.id == today_lesson.level_id))
-            if lvl:
-                level_number = lvl.level_number
-                level_title = lvl.title
-            lp = db.scalar(
-                select(LessonProgress).where(
-                    LessonProgress.user_id == current_user.id,
-                    LessonProgress.lesson_id == today_lesson.id,
-                )
-            )
-            if lp:
-                today_status = lp.status
+    ).all()
+    completed_days = sum(1 for _, st in lesson_prog_rows if st == "completed")
+    today_status = next(
+        (st for lid, st in lesson_prog_rows if lid == today_lesson_id),
+        "not_started",
+    )
 
-    completed_days = (
+    summary = _compute_skill_summary(db, current_user.id, completed_days)
+    weekly = build_weekly_activity(db, current_user.id)
+
+    vocab_prog_rows = db.execute(
+        select(
+            VocabularyProgress.vocabulary_id,
+            VocabularyProgress.spoken_count,
+            VocabularyProgress.is_weak_point,
+        ).where(VocabularyProgress.user_id == current_user.id)
+    ).all()
+    today_vocab_set = set(day_info["vocab_ids"]) if day_info else set()
+    today_vocab_spoken = sum(
+        1 for vid, spoken_cnt, _ in vocab_prog_rows if vid in today_vocab_set and spoken_cnt >= 1
+    )
+    weak_vocab = sum(1 for _, _, is_weak in vocab_prog_rows if is_weak)
+
+    sentences_read_count = (
         db.scalar(
-            select(func.count(LessonProgress.id)).where(
-                LessonProgress.user_id == current_user.id,
-                LessonProgress.status == "completed",
+            select(func.count(StudentSentenceProgress.id)).where(
+                StudentSentenceProgress.user_id == current_user.id,
+                StudentSentenceProgress.is_completed.is_(True),
             )
         )
         or 0
     )
-    summary = _compute_skill_summary(db, current_user.id, completed_days)
-    weekly = build_weekly_activity(db, current_user.id)
+    weak_personal = (
+        db.scalar(
+            select(func.count(UserDictionaryWord.id)).where(
+                UserDictionaryWord.user_id == current_user.id,
+                UserDictionaryWord.is_weak_point.is_(True),
+            )
+        )
+        or 0
+    )
 
     return DashboardResponse(
         user_display_name=profile.display_name if profile else current_user.full_name,
@@ -135,8 +152,8 @@ def get_dashboard(
         current_day=current_day,
         current_level_number=level_number,
         current_level_title=level_title,
-        today_lesson_id=today_lesson.id if today_lesson else None,
-        today_topic=today_lesson.title if today_lesson else "Introducing Yourself",
+        today_lesson_id=today_lesson_id,
+        today_topic=today_topic,
         today_lesson_status=today_status,
         completed_days=completed_days,
         total_days=60,
@@ -144,6 +161,9 @@ def get_dashboard(
         longest_streak=streak.longest_streak if streak else 0,
         total_xp=streak.total_xp if streak else 0,
         total_study_minutes=streak.total_study_minutes if streak else 0,
+        daily_words_spoken_count=today_vocab_spoken,
+        sentences_read_count=sentences_read_count,
+        weak_points_count=weak_personal + weak_vocab,
         progress=summary,
         weekly_activity=weekly,
     )

@@ -57,3 +57,7 @@ class AdminLessonUpdateRequest(BaseModel):
     title: Optional[str] = Field(default=None, min_length=3, max_length=255)
     objective: Optional[str] = Field(default=None, min_length=5)
     speaking_prompt: Optional[str] = Field(default=None, min_length=5)
+
+
+class AdminUserRoleUpdateRequest(BaseModel):
+    role: Literal["learner", "proctor", "admin"]

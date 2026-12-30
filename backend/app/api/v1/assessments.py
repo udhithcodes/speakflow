@@ -44,10 +44,22 @@ def submit_initial_assessment(
     by_category: dict[str, dict[str, int]] = {}
     feedback_list = []
     correct_total = 0
+    confidence_values = []
 
     for ans in payload.answers:
         qid = str(ans.get("question_id", ""))
         selected = str(ans.get("selected_answer", "")).strip()
+        raw_conf = ans.get("confidence")
+        conf = None
+        if raw_conf is not None:
+            try:
+                parsed = int(raw_conf)
+                if 1 <= parsed <= 5:
+                    conf = parsed
+                    confidence_values.append(parsed)
+            except (TypeError, ValueError):
+                conf = None
+
         q = q_map.get(qid)
         if not q:
             continue
@@ -65,6 +77,7 @@ def submit_initial_assessment(
                 "selected_answer": selected,
                 "correct_answer": q.correct_answer,
                 "is_correct": is_ok,
+                "confidence": conf,
                 "explanation": q.explanation,
                 "explanation_tamil": q.explanation_tamil,
             }
@@ -91,6 +104,10 @@ def submit_initial_assessment(
         if counts["total"] > 0
     }
     skill_breakdown["speaking_sample"] = speaking_bonus
+    if confidence_values:
+        skill_breakdown["average_answer_confidence"] = round(
+            sum(confidence_values) / len(confidence_values), 2
+        )
 
     record = SkillAssessment(
         user_id=current_user.id,

@@ -263,7 +263,7 @@ export const ConversationRoomPage: React.FC = () => {
           <Card tone="ivory" className="space-y-3 border-soft-mauve">
             <h2 className="text-sm font-bold text-royal-plum">Active Rooms</h2>
             {roomsQuery.isLoading ? (
-              <LoadingState label="Loading rooms..." />
+              <LoadingState compact label="Loading rooms..." />
             ) : rooms.length === 0 ? (
               <p className="text-xs font-medium text-deep-night/75">
                 No active rooms yet—create the first conversation room above!

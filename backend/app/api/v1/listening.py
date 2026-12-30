@@ -45,7 +45,10 @@ def submit_listening_attempt(
 
     questions = exercise.questions or []
     submitted_by_index = {
-        int(a.get("question_index")): str(a.get("selected_answer", "")).strip()
+        int(a.get("question_index")): {
+            "selected_answer": str(a.get("selected_answer", "")).strip(),
+            "confidence": a.get("confidence"),
+        }
         for a in payload.answers
         if "question_index" in a
     }
@@ -54,7 +57,17 @@ def submit_listening_attempt(
     results = []
     for idx, q in enumerate(questions):
         expected = str(q.get("answer", "")).strip()
-        chosen = submitted_by_index.get(idx, "")
+        ans_entry = submitted_by_index.get(idx, {})
+        chosen = ans_entry.get("selected_answer", "")
+        raw_conf = ans_entry.get("confidence")
+        conf = None
+        if raw_conf is not None:
+            try:
+                parsed = int(raw_conf)
+                if 1 <= parsed <= 5:
+                    conf = parsed
+            except (TypeError, ValueError):
+                conf = None
         ok = chosen == expected
         if ok:
             correct += 1
@@ -65,6 +78,7 @@ def submit_listening_attempt(
                 "selected_answer": chosen,
                 "correct_answer": expected,
                 "is_correct": ok,
+                "confidence": conf,
             }
         )
 

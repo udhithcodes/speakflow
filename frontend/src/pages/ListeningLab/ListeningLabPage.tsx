@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Eye, EyeOff, Headphones, RotateCcw, Volume2 } from 'lucide-react';
 import { useToast } from '../../contexts/ToastContext';
 import { extractErrorMessage, speakflowApi } from '../../services/api';
-import { Badge, Button, Card, LoadingState, PageHeader } from '../../components/ui';
+import { Badge, Button, Card, ConfidenceSelector, LoadingState, PageHeader } from '../../components/ui';
 
 export const ListeningLabPage: React.FC = () => {
   const { pushToast } = useToast();
@@ -15,6 +15,7 @@ export const ListeningLabPage: React.FC = () => {
   const [replayCount, setReplayCount] = useState<number>(1);
   const [showTranscript, setShowTranscript] = useState<boolean>(false);
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [confidences, setConfidences] = useState<Record<number, number>>({});
   const [result, setResult] = useState<{
     score: number;
     results: Array<{
@@ -22,6 +23,7 @@ export const ListeningLabPage: React.FC = () => {
       selected_answer: string;
       correct_answer: string;
       is_correct: boolean;
+      confidence?: number | null;
     }>;
   } | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -49,11 +51,17 @@ export const ListeningLabPage: React.FC = () => {
 
   const handleSubmit = async () => {
     if (!active) return;
+    const answeredIndices = Object.keys(answers).map(Number);
+    if (answeredIndices.some((idx) => !confidences[idx])) {
+      pushToast('Please select how confident you are for each answered question.');
+      return;
+    }
     setSubmitting(true);
     try {
       const payloadAnswers = Object.entries(answers).map(([idx, selected_answer]) => ({
         question_index: Number(idx),
         selected_answer,
+        confidence: confidences[Number(idx)],
       }));
       const res = await speakflowApi.submitListeningAttempt(active.id, {
         answers: payloadAnswers,
@@ -92,6 +100,7 @@ export const ListeningLabPage: React.FC = () => {
               setSelectedId(null);
               setResult(null);
               setAnswers({});
+              setConfidences({});
             }}
             className={`rounded-xl border px-4 py-2 text-xs font-bold cursor-pointer ${
               difficulty === f.val
@@ -105,7 +114,7 @@ export const ListeningLabPage: React.FC = () => {
       </div>
 
       {exercisesQuery.isLoading ? (
-        <LoadingState label="Loading listening dialogues..." />
+        <LoadingState compact label="Loading listening dialogues..." />
       ) : !active ? (
         <Card tone="ivory" className="border-soft-mauve">
           <p className="text-sm font-semibold text-deep-night/80">No listening exercises found.</p>
@@ -120,6 +129,7 @@ export const ListeningLabPage: React.FC = () => {
                 onClick={() => {
                   setSelectedId(ex.id);
                   setAnswers({});
+                  setConfidences({});
                   setResult(null);
                   setReplayCount(1);
                 }}
@@ -270,6 +280,10 @@ export const ListeningLabPage: React.FC = () => {
                       </button>
                     ))}
                   </div>
+                  <ConfidenceSelector
+                    value={confidences[idx]}
+                    onChange={(lvl) => setConfidences((prev) => ({ ...prev, [idx]: lvl }))}
+                  />
                 </div>
               ))}
             </div>
@@ -286,6 +300,18 @@ export const ListeningLabPage: React.FC = () => {
               </Button>
               {result && <Badge tone="blush">Score: {result.score}%</Badge>}
             </div>
+
+            {result && result.results.length > 0 && (
+              <div className="space-y-2 rounded-xl border border-soft-mauve bg-midnight p-4 text-xs text-ivory">
+                {result.results.map((r, i) => (
+                  <p key={i}>
+                    <strong className="text-blush-pink">Q{i + 1}:</strong>{' '}
+                    {r.is_correct ? 'Correct' : `Expected: "${r.correct_answer}"`}
+                    {r.confidence ? ` • Confidence: ${r.confidence}/5` : ''}
+                  </p>
+                ))}
+              </div>
+            )}
           </Card>
         </div>
       )}

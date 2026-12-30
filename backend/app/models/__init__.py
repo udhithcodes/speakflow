@@ -26,6 +26,13 @@ from app.models.labs import (
     SpeakingRecording,
     WritingSubmission,
 )
+from app.models.practice import (
+    ProctorWeeklySession,
+    ProctorWeeklyTest,
+    ReadAloudSentence,
+    StudentSentenceProgress,
+    UserDictionaryWord,
+)
 from app.models.progress import (
     Achievement,
     ActivityAttempt,
@@ -63,6 +70,11 @@ __all__ = [
     "VocabularyProgress",
     "Achievement",
     "UserAchievement",
+    "UserDictionaryWord",
+    "ReadAloudSentence",
+    "StudentSentenceProgress",
+    "ProctorWeeklySession",
+    "ProctorWeeklyTest",
     "AISession",
     "AIMessage",
     "AIFeedback",

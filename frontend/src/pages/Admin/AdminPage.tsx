@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Search, Shield, Users } from 'lucide-react';
 import { useToast } from '../../contexts/ToastContext';
@@ -58,6 +59,16 @@ export const AdminPage: React.FC = () => {
     }
   };
 
+  const handleRoleChange = async (userId: string, role: 'learner' | 'proctor' | 'admin') => {
+    try {
+      await speakflowApi.updateAdminUserRole(userId, role);
+      pushToast(`Role updated to ${role}.`, 'success');
+      await queryClient.invalidateQueries({ queryKey: ['admin-users'] });
+    } catch (err) {
+      pushToast(extractErrorMessage(err));
+    }
+  };
+
   if (overviewQuery.isLoading) {
     return <LoadingState label="Loading SpeakFlow Admin Console..." />;
   }
@@ -76,12 +87,19 @@ export const AdminPage: React.FC = () => {
     <div className="space-y-6 animate-fade-in">
       <PageHeader
         title="Admin Dashboard"
-        subtitle="Track learner progress, platform metrics, and community safety moderation."
+        subtitle="Track learner progress, assign proctors, monitor platform metrics, and handle safety moderation."
         action={
-          <Badge tone="blush">
-            <Shield className="h-3.5 w-3.5" />
-            Admin Access
-          </Badge>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link to="/proctor">
+              <Button size="sm" variant="primary">
+                Proctor Grading Console
+              </Button>
+            </Link>
+            <Badge tone="blush">
+              <Shield className="h-3.5 w-3.5" />
+              Admin Access
+            </Badge>
+          </div>
         }
       />
 
@@ -134,7 +152,7 @@ export const AdminPage: React.FC = () => {
         </div>
 
         {usersQuery.isLoading ? (
-          <LoadingState label="Loading learners..." />
+          <LoadingState compact label="Loading learners..." />
         ) : users.length === 0 ? (
           <p className="text-sm font-medium text-deep-night/80">No users matched your search.</p>
         ) : (
@@ -174,7 +192,21 @@ export const AdminPage: React.FC = () => {
                       </div>
                     </td>
                     <td className="py-3 pr-4 space-y-1">
-                      <Badge tone={u.role === 'admin' ? 'blush' : 'plum'}>{u.role}</Badge>
+                      <select
+                        value={u.role}
+                        onChange={(e) =>
+                          void handleRoleChange(
+                            u.id,
+                            e.target.value as 'learner' | 'proctor' | 'admin'
+                          )
+                        }
+                        aria-label={`Role for ${u.email}`}
+                        className="rounded-lg border border-soft-mauve bg-ivory px-2 py-1 text-xs font-bold text-deep-night focus:border-blush-pink focus:outline-none"
+                      >
+                        <option value="learner">learner</option>
+                        <option value="proctor">proctor</option>
+                        <option value="admin">admin</option>
+                      </select>
                       <span className="block font-semibold text-deep-night/75">
                         {u.onboarding_completed ? 'Onboarded' : 'Onboarding'}
                       </span>

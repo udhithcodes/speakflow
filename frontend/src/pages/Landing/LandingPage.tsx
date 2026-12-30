@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Bot,
+  BookOpen,
   CheckCircle2,
   Compass,
   Headphones,
@@ -38,12 +38,12 @@ export const LandingPage: React.FC = () => {
     {
       icon: Mic,
       title: 'Speaking-First Daily Practice',
-      desc: 'Practice real-world sentences aloud from Day 1 with private audio recording and structured fluency feedback.',
+      desc: 'Practice real-world sentences aloud from Day 1 with private audio recording and playback.',
     },
     {
-      icon: Bot,
-      title: 'Patient AI English Tutor',
-      desc: 'Have natural back-and-forth conversations one question at a time with gentle grammar improvements.',
+      icon: BookOpen,
+      title: 'Guided Sentence Practice',
+      desc: 'Learn practical vocabulary and everyday grammar through real conversation examples.',
     },
     {
       icon: Languages,
@@ -111,8 +111,8 @@ export const LandingPage: React.FC = () => {
                 </h1>
                 <p className="max-w-2xl text-base sm:text-lg font-medium text-ivory/90 leading-relaxed">
                   SpeakFlow turns passive English knowledge into natural everyday speech through 60
-                  daily communication lessons, an encouraging AI Tutor, interactive speaking and
-                  listening labs, and real learner conversation rooms.
+                  daily communication lessons, interactive speaking and listening labs, practical
+                  writing practice, and real learner conversation rooms.
                 </p>
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <Link to={primaryHref}>
@@ -157,7 +157,7 @@ export const LandingPage: React.FC = () => {
                   </div>
                   <div className="rounded-xl border border-soft-mauve bg-midnight p-4 space-y-2">
                     <p className="text-xs font-bold uppercase tracking-wider text-blush-pink">
-                      AI Tutor Example
+                      Natural Example
                     </p>
                     <p className="text-sm font-semibold text-ivory">
                       “Hi, I’m Karthik from Madurai. I work as a software tester, and I love weekend

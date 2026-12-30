@@ -26,9 +26,11 @@ from app.schemas.admin import (
     AdminOverviewOut,
     AdminReportOut,
     AdminReportUpdateRequest,
+    AdminUserRoleUpdateRequest,
     AdminUserSummaryOut,
 )
 from app.schemas.common import MessageResponse
+from app.services.curriculum_cache import invalidate_curriculum_cache
 
 router = APIRouter(prefix="/admin", tags=["Admin"])
 
@@ -190,4 +192,20 @@ def update_lesson_content(
     for field, val in payload.model_dump(exclude_unset=True).items():
         setattr(lesson, field, val)
     db.commit()
+    invalidate_curriculum_cache()
     return MessageResponse(message=f"Updated Lesson Day {day_number}.")
+
+
+@router.patch("/users/{user_id}/role", response_model=MessageResponse)
+def update_user_role(
+    user_id: UUID,
+    payload: AdminUserRoleUpdateRequest,
+    _: User = Depends(get_current_admin),
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    user = db.scalar(select(User).where(User.id == user_id))
+    if user is None:
+        raise NotFoundError("User not found.")
+    user.role = payload.role
+    db.commit()
+    return MessageResponse(message=f"Updated role for {user.email} to {payload.role}.")

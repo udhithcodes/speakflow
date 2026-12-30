@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Mic, ShieldCheck, Sparkles, Square, Trash2, Volume2 } from 'lucide-react';
+import { Mic, ShieldCheck, Square, Trash2, Volume2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { BACKEND_ORIGIN, extractErrorMessage, speakflowApi } from '../../services/api';
@@ -11,7 +11,6 @@ import {
   Card,
   LoadingState,
   PageHeader,
-  ServiceNotice,
 } from '../../components/ui';
 
 const SPEAKING_PROMPTS = [
@@ -35,7 +34,7 @@ const SPEAKING_PROMPTS = [
 
 export const SpeakingLabPage: React.FC = () => {
   const [params] = useSearchParams();
-  const { auth, integrations, refreshAuth } = useAuth();
+  const { auth, refreshAuth } = useAuth();
   const { pushToast } = useToast();
   const queryClient = useQueryClient();
 
@@ -56,7 +55,6 @@ export const SpeakingLabPage: React.FC = () => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [transcriptInput, setTranscriptInput] = useState('');
   const [uploading, setUploading] = useState(false);
-  const [evaluatingId, setEvaluatingId] = useState<string | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -153,26 +151,6 @@ export const SpeakingLabPage: React.FC = () => {
     }
   };
 
-  const handleEvaluate = async (recordingId: string, existingTranscript?: string | null) => {
-    setEvaluatingId(recordingId);
-    try {
-      const text =
-        existingTranscript ||
-        window.prompt('Confirm or type what you spoke for transcript-based analysis:');
-      if (!text) {
-        setEvaluatingId(null);
-        return;
-      }
-      await speakflowApi.evaluateSpeakingRecording(recordingId, text);
-      pushToast('AI speaking feedback generated!', 'success');
-      await queryClient.invalidateQueries({ queryKey: ['speaking-recordings'] });
-    } catch (err) {
-      pushToast(extractErrorMessage(err));
-    } finally {
-      setEvaluatingId(null);
-    }
-  };
-
   const handleDelete = async (recordingId: string) => {
     try {
       await speakflowApi.deleteSpeakingRecording(recordingId);
@@ -187,16 +165,8 @@ export const SpeakingLabPage: React.FC = () => {
     <div className="space-y-6 animate-fade-in">
       <PageHeader
         title="Speaking Lab"
-        subtitle="Record real English answers, replay your voice, and review fluency & grammar feedback."
+        subtitle="Record real English answers, replay your voice privately, and build spoken confidence daily."
       />
-
-      {integrations && !integrations.ai_configured && (
-        <ServiceNotice
-          title="AI Speaking Evaluation Not Configured"
-          message="You can still record, play back, and delete your private audio recordings. To enable automated AI transcription & fluency scoring, configure AI settings on the backend."
-          envHint="AI_PROVIDER, AI_API_KEY (and optional STT_PROVIDER)"
-        />
-      )}
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Recorder Studio */}
@@ -268,13 +238,13 @@ export const SpeakingLabPage: React.FC = () => {
               <audio controls src={previewUrl} className="w-full" />
               <div>
                 <label className="mb-1 block text-xs font-bold text-ivory/80">
-                  What you spoke (optional if STT is configured; helps instant evaluation)
+                  Self-Transcript / Notes (optional)
                 </label>
                 <textarea
                   rows={2}
                   value={transcriptInput}
                   onChange={(e) => setTranscriptInput(e.target.value)}
-                  placeholder="Type or paste what you said if backend speech-to-text is not configured..."
+                  placeholder="Write or paste what you practiced saying for your own review..."
                   className="w-full rounded-xl border border-soft-mauve bg-ivory p-3 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
                 />
               </div>
@@ -290,33 +260,20 @@ export const SpeakingLabPage: React.FC = () => {
           )}
         </Card>
 
-        {/* Pronunciation Transparency Card */}
+        {/* Self-Review Speaking Guide */}
         <Card tone="midnight" className="lg:col-span-5 space-y-4 border-soft-mauve">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-blush-pink" />
-            <h2 className="text-lg font-bold text-ivory">How SpeakFlow Evaluates Speech</h2>
+            <h2 className="text-lg font-bold text-ivory">Self-Review Speaking Checklist</h2>
           </div>
           <p className="text-sm font-medium text-ivory/85 leading-relaxed">
-            SpeakFlow clearly separates{' '}
-            <strong className="text-blush-pink">transcription-based feedback</strong> (sentence
-            structure, grammar, vocabulary, relevance, speaking rate) from{' '}
-            <strong className="text-blush-pink">acoustic pronunciation analysis</strong>.
+            Listening to your own voice is one of the fastest ways to replace hesitation with
+            natural rhythm.
           </p>
           <div className="rounded-xl border border-soft-mauve bg-deep-night p-4 space-y-2 text-xs font-semibold text-ivory">
-            <p>
-              • Transcription-Based Feedback:{' '}
-              <span className="text-blush-pink">
-                {integrations?.ai_configured ? 'Active' : 'Requires AI_API_KEY'}
-              </span>
-            </p>
-            <p>
-              • Acoustic Pronunciation Analysis:{' '}
-              <span className="text-ivory/80">
-                {integrations?.acoustic_pronunciation_configured
-                  ? 'Active'
-                  : 'Not configured (no acoustic score is fabricated)'}
-              </span>
-            </p>
+            <p>• Speak continuously for 30–60 seconds without stopping to translate.</p>
+            <p>• Replay your recording and check clear pacing and complete sentences.</p>
+            <p>• Your audio stays private to your account and can be deleted anytime.</p>
           </div>
         </Card>
       </div>
@@ -325,7 +282,7 @@ export const SpeakingLabPage: React.FC = () => {
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-royal-plum">Your Speaking History</h2>
         {recordingsQuery.isLoading ? (
-          <LoadingState label="Loading recordings..." />
+          <LoadingState compact label="Loading recordings..." />
         ) : (recordingsQuery.data || []).length === 0 ? (
           <Card tone="ivory" className="border-soft-mauve">
             <p className="text-sm font-semibold text-deep-night/80">
@@ -352,16 +309,6 @@ export const SpeakingLabPage: React.FC = () => {
                     <Button
                       type="button"
                       size="sm"
-                      variant="primary"
-                      loading={evaluatingId === rec.id}
-                      onClick={() => void handleEvaluate(rec.id, rec.transcript)}
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      Analyze Fluency
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
                       variant="secondary"
                       onClick={() => void handleDelete(rec.id)}
                       aria-label="Delete recording"
@@ -380,52 +327,9 @@ export const SpeakingLabPage: React.FC = () => {
 
                 {rec.transcript && (
                   <p className="rounded-xl border border-soft-mauve bg-ivory p-3 text-sm font-medium text-deep-night">
-                    <span className="font-bold text-royal-plum">Transcript:</span> {rec.transcript}
+                    <span className="font-bold text-royal-plum">Notes / Transcript:</span>{' '}
+                    {rec.transcript}
                   </p>
-                )}
-
-                {rec.assessment && (
-                  <div className="rounded-xl border border-soft-mauve bg-midnight p-4 space-y-3 text-ivory">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge tone="blush">
-                        {rec.assessment.evaluation_mode === 'acoustic_pronunciation'
-                          ? 'Acoustic + Transcription Evaluation'
-                          : 'Transcription-Based Evaluation Only'}
-                      </Badge>
-                      {rec.assessment.wpm && (
-                        <span className="text-xs font-bold text-blush-pink">
-                          Pace: {rec.assessment.wpm} WPM
-                        </span>
-                      )}
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
-                      <div className="rounded-xl bg-deep-night p-2.5 border border-soft-mauve text-ivory">
-                        Fluency: {rec.assessment.fluency_score ?? '—'}%
-                      </div>
-                      <div className="rounded-xl bg-deep-night p-2.5 border border-soft-mauve text-ivory">
-                        Grammar: {rec.assessment.grammar_score ?? '—'}%
-                      </div>
-                      <div className="rounded-xl bg-deep-night p-2.5 border border-soft-mauve text-ivory">
-                        Vocabulary: {rec.assessment.vocabulary_score ?? '—'}%
-                      </div>
-                      <div className="rounded-xl bg-deep-night p-2.5 border border-soft-mauve text-ivory">
-                        Relevance: {rec.assessment.relevance_score ?? '—'}%
-                      </div>
-                    </div>
-                    {rec.assessment.corrected_sentence && (
-                      <p className="text-sm font-bold text-blush-pink">
-                        More natural phrasing: “{rec.assessment.corrected_sentence}”
-                      </p>
-                    )}
-                    <p className="text-sm font-medium text-ivory">
-                      {rec.assessment.feedback_summary}
-                    </p>
-                    {rec.assessment.feedback_tamil && (
-                      <p className="text-xs font-medium text-ivory/80">
-                        தமிழ்: {rec.assessment.feedback_tamil}
-                      </p>
-                    )}
-                  </div>
                 )}
               </Card>
             ))}

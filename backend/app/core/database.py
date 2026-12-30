@@ -70,6 +70,9 @@ def get_session_factory() -> sessionmaker[Session]:
 def reset_engine() -> None:
     """Reset cached engine and session factory (used in tests)."""
     global _engine, _session_factory
+    from app.services.curriculum_cache import invalidate_curriculum_cache
+
+    invalidate_curriculum_cache()
     if _engine is not None:
         _engine.dispose()
     _engine = None

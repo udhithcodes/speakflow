@@ -1,22 +1,33 @@
 import axios, { AxiosError } from 'axios';
 import type {
   Achievement,
-  AISession,
   AssessmentQuestion,
   AuthMeResponse,
   ConversationRoom,
   CourseRoadmap,
+  DailyWordsResponse,
   DashboardData,
   IntegrationStatus,
   LessonDetail,
   ListeningExercise,
+  MyDictionaryResponse,
+  ProctorStudentProgress,
+  ProctorWeeklySession,
+  ProctorWeeklyTest,
   ProgressReport,
+  ReadAloudOverview,
+  ReadAloudSentence,
   RoomMessage,
   SpeakingRecording,
+  TranslationPracticeResult,
+  TranslationQuizQuestion,
+  UserDictionaryWord,
   UserPreference,
   UserProfile,
   VocabularyItem,
   VoiceMessage,
+  WeeklyTestClipMeta,
+  WeeklyTestOverview,
   WritingSubmission,
 } from '../types/api';
 
@@ -119,7 +130,7 @@ export const speakflowApi = {
     (await apiClient.get<AssessmentQuestion[]>('/assessments/initial')).data,
 
   submitInitialAssessment: async (payload: {
-    answers: Array<{ question_id: string; selected_answer: string }>;
+    answers: Array<{ question_id: string; selected_answer: string; confidence?: number }>;
     short_speaking_response: string;
     self_reported_confidence: number;
   }) => (await apiClient.post('/assessments/initial', payload)).data,
@@ -148,32 +159,125 @@ export const speakflowApi = {
     dayNumber: number,
     payload: {
       time_spent_seconds: number;
-      quiz_answers: Array<{ question_id: string; selected_answer: string }>;
+      quiz_answers: Array<{
+        question_id: string;
+        selected_answer: string;
+        confidence?: number;
+      }>;
     }
   ) => (await apiClient.post(`/lessons/${dayNumber}/complete`, payload)).data,
+
+  getTranslationQuiz: async (day?: number) =>
+    (
+      await apiClient.get<TranslationQuizQuestion[]>('/lessons/translation-practice/quiz', {
+        params: day ? { day } : undefined,
+      })
+    ).data,
+
+  submitTranslationQuiz: async (payload: {
+    day_number: number;
+    answers: Array<{ question_id: string; selected_tamil: string; confidence?: number }>;
+  }) =>
+    (await apiClient.post<TranslationPracticeResult>('/lessons/translation-practice/submit', payload))
+      .data,
 
   listVocabulary: async (params?: { difficulty?: string; search?: string }) =>
     (await apiClient.get<VocabularyItem[]>('/courses/vocabulary', { params })).data,
 
-  reviewVocabulary: async (vocabularyId: string, mastery_status: string) =>
+  getDailyWords: async (day?: number) =>
     (
-      await apiClient.post<VocabularyItem>(`/courses/vocabulary/${vocabularyId}/review`, {
-        mastery_status,
+      await apiClient.get<DailyWordsResponse>('/vocabulary/daily', {
+        params: day ? { day } : undefined,
       })
     ).data,
+
+  reviewVocabulary: async (
+    vocabularyId: string,
+    payload: {
+      mastery_status?: 'learning' | 'practiced' | 'mastered';
+      is_weak_point?: boolean;
+      weak_note?: string;
+      spoken_practiced?: boolean;
+    }
+  ) => (await apiClient.post<VocabularyItem>(`/vocabulary/${vocabularyId}/review`, payload)).data,
+
+  getMyDictionary: async (params?: { weak_only?: boolean; search?: string }) =>
+    (await apiClient.get<MyDictionaryResponse>('/vocabulary/my-dictionary', { params })).data,
+
+  addMyDictionaryWord: async (payload: {
+    word: string;
+    phonetic?: string;
+    part_of_speech?: string;
+    meaning_english: string;
+    meaning_tamil?: string;
+    example_sentence?: string;
+    personal_note?: string;
+    is_weak_point?: boolean;
+  }) => (await apiClient.post<UserDictionaryWord>('/vocabulary/my-dictionary', payload)).data,
+
+  updateMyDictionaryWord: async (
+    wordId: string,
+    payload: {
+      word?: string;
+      meaning_english?: string;
+      meaning_tamil?: string;
+      example_sentence?: string;
+      personal_note?: string;
+      is_weak_point?: boolean;
+      mastery_status?: 'learning' | 'practiced' | 'mastered';
+      practiced_now?: boolean;
+    }
+  ) =>
+    (await apiClient.patch<UserDictionaryWord>(`/vocabulary/my-dictionary/${wordId}`, payload))
+      .data,
+
+  deleteMyDictionaryWord: async (wordId: string) =>
+    (await apiClient.delete(`/vocabulary/my-dictionary/${wordId}`)).data,
+
+  listReadAloudSentences: async (week?: number) =>
+    (
+      await apiClient.get<ReadAloudOverview>('/read-aloud/sentences', {
+        params: week ? { week } : undefined,
+      })
+    ).data,
+
+  practiceReadAloudSentence: async (sentenceNumber: number, formData: FormData) =>
+    (
+      await apiClient.post<ReadAloudSentence>(
+        `/read-aloud/sentences/${sentenceNumber}/practice`,
+        formData
+      )
+    ).data,
+
+  getWeeklyTests: async (week: number) =>
+    (await apiClient.get<WeeklyTestOverview>('/read-aloud/weekly-tests', { params: { week } })).data,
+
+  uploadWeeklyTestClip: async (weekNumber: number, formData: FormData) =>
+    (
+      await apiClient.post<WeeklyTestClipMeta>(
+        `/read-aloud/weekly-tests/${weekNumber}/upload-clip`,
+        formData
+      )
+    ).data,
+
+  submitWeeklyTest: async (
+    weekNumber: number,
+    payload: {
+      session_id?: string;
+      sentence_numbers: number[];
+      clips: WeeklyTestClipMeta[];
+      quiz_answers: Array<{ question_id: string; selected_tamil: string; confidence?: number }>;
+      student_notes?: string;
+    }
+  ) =>
+    (await apiClient.post<ProctorWeeklyTest>(`/read-aloud/weekly-tests/${weekNumber}/submit`, payload))
+      .data,
 
   listSpeakingRecordings: async () =>
     (await apiClient.get<SpeakingRecording[]>('/speaking/recordings')).data,
 
   uploadSpeakingRecording: async (formData: FormData) =>
     (await apiClient.post<SpeakingRecording>('/speaking/recordings', formData)).data,
-
-  evaluateSpeakingRecording: async (recordingId: string, transcript?: string) =>
-    (
-      await apiClient.post<SpeakingRecording>(`/speaking/recordings/${recordingId}/evaluate`, {
-        transcript,
-      })
-    ).data,
 
   deleteSpeakingRecording: async (recordingId: string) =>
     (await apiClient.delete(`/speaking/recordings/${recordingId}`)).data,
@@ -188,7 +292,7 @@ export const speakflowApi = {
   submitListeningAttempt: async (
     exerciseId: string,
     payload: {
-      answers: Array<{ question_index: number; selected_answer: string }>;
+      answers: Array<{ question_index: number; selected_answer: string; confidence?: number }>;
       playback_speed: number;
       replay_count: number;
     }
@@ -202,22 +306,11 @@ export const speakflowApi = {
     submission_type: 'sentence' | 'paragraph' | 'daily_exercise';
     prompt: string;
     original_text: string;
+    self_notes?: string;
   }) => (await apiClient.post<WritingSubmission>('/writing/submissions', payload)).data,
 
   deleteWritingSubmission: async (submissionId: string) =>
     (await apiClient.delete(`/writing/submissions/${submissionId}`)).data,
-
-  listAISessions: async () =>
-    (await apiClient.get<AISession[]>('/ai-tutor/sessions')).data,
-
-  createAISession: async (payload: {
-    lesson_id?: string;
-    mode: 'tutor' | 'speaking_practice' | 'roleplay' | 'interview';
-    topic: string;
-  }) => (await apiClient.post<AISession>('/ai-tutor/sessions', payload)).data,
-
-  sendTutorMessage: async (sessionId: string, content: string) =>
-    (await apiClient.post<AISession>(`/ai-tutor/sessions/${sessionId}/messages`, { content })).data,
 
   listRooms: async () => (await apiClient.get<ConversationRoom[]>('/rooms')).data,
   createRoom: async (payload: {
@@ -254,7 +347,34 @@ export const speakflowApi = {
         params: search ? { search } : undefined,
       })
     ).data,
+  updateAdminUserRole: async (userId: string, role: 'learner' | 'proctor' | 'admin') =>
+    (await apiClient.patch(`/admin/users/${userId}/role`, { role })).data,
   getAdminReports: async () => (await apiClient.get('/admin/reports')).data,
   updateAdminReport: async (reportId: string, status: string) =>
     (await apiClient.patch(`/admin/reports/${reportId}`, { status })).data,
+
+  getProctorTests: async (params?: { status?: string; week?: number }) =>
+    (await apiClient.get<ProctorWeeklyTest[]>('/proctor/tests', { params })).data,
+  gradeProctorTest: async (
+    testId: string,
+    payload: {
+      status: 'passed' | 'needs_retry';
+      clarity_score: number;
+      fluency_score: number;
+      overall_score: number;
+      proctor_remarks: string;
+    }
+  ) => (await apiClient.patch<ProctorWeeklyTest>(`/proctor/tests/${testId}/grade`, payload)).data,
+  getProctorSessions: async () =>
+    (await apiClient.get<ProctorWeeklySession[]>('/proctor/sessions')).data,
+  createProctorSession: async (payload: {
+    week_number: number;
+    title: string;
+    proctor_name?: string;
+    scheduled_at: string;
+    meeting_info?: string;
+    notes?: string;
+  }) => (await apiClient.post<ProctorWeeklySession>('/proctor/sessions', payload)).data,
+  getProctorStudents: async () =>
+    (await apiClient.get<ProctorStudentProgress[]>('/proctor/students')).data,
 };

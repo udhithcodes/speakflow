@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { extractErrorMessage, speakflowApi } from '../../services/api';
-import { Badge, Button, Card, LoadingState, SpeakFlowLogo } from '../../components/ui';
+import { Badge, Button, Card, ConfidenceSelector, LoadingState, SpeakFlowLogo } from '../../components/ui';
 
 export const InitialAssessmentPage: React.FC = () => {
   const { auth, refreshAuth } = useAuth();
@@ -14,6 +14,7 @@ export const InitialAssessmentPage: React.FC = () => {
 
   const isTamil = auth?.profile.preferred_explanation_language === 'tamil';
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
+  const [answerConfidences, setAnswerConfidences] = useState<Record<string, number>>({});
   const [speakingSample, setSpeakingSample] = useState('');
   const [confidence, setConfidence] = useState(3);
   const [submitting, setSubmitting] = useState(false);
@@ -25,11 +26,19 @@ export const InitialAssessmentPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const answeredIds = Object.keys(selectedAnswers);
+    const missingConfidence = answeredIds.some((qid) => !answerConfidences[qid]);
+    if (missingConfidence) {
+      pushToast('Please select how confident you are for each answered question.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const answers = Object.entries(selectedAnswers).map(([question_id, selected_answer]) => ({
         question_id,
         selected_answer,
+        confidence: answerConfidences[question_id],
       }));
       await speakflowApi.submitInitialAssessment({
         answers,
@@ -125,6 +134,13 @@ export const InitialAssessmentPage: React.FC = () => {
                   );
                 })}
               </div>
+              <ConfidenceSelector
+                value={answerConfidences[q.id]}
+                showTamil={isTamil}
+                onChange={(lvl) =>
+                  setAnswerConfidences((prev) => ({ ...prev, [q.id]: lvl }))
+                }
+              />
             </Card>
           ))}
 

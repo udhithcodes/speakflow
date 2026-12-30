@@ -179,14 +179,111 @@ export const PageHeader: React.FC<{
   </div>
 );
 
-export const LoadingState: React.FC<{ label?: string }> = ({
-  label = 'Loading SpeakFlow...',
-}) => (
-  <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-royal-plum">
-    <Loader2 className="h-8 w-8 animate-spin text-blush-pink" />
-    <p className="text-sm font-semibold text-soft-mauve">{label}</p>
-  </div>
-);
+export const LoadingState: React.FC<{
+  label?: string;
+  compact?: boolean;
+  fullscreen?: boolean;
+}> = ({ label = 'Preparing your SpeakFlow space...', compact = false, fullscreen = false }) => {
+  const waveHeights = ['h-3', 'h-5', 'h-7', 'h-4', 'h-6'];
+
+  if (compact) {
+    return (
+      <div className="rounded-2xl border border-soft-mauve/70 bg-midnight p-5 text-ivory shadow-card space-y-3 animate-fade-in">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 items-end gap-1 rounded-xl bg-royal-plum px-2.5 py-2 border border-blush-pink/50">
+            {waveHeights.map((h, i) => (
+              <span
+                key={i}
+                className={`speakflow-wave-bar w-1 rounded-full bg-blush-pink ${h}`}
+                style={{ animationDelay: `${i * 110}ms` }}
+              />
+            ))}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-bold text-ivory truncate">{label}</p>
+            <p className="text-[11px] font-medium text-blush-pink">
+              SpeakFlow • 60 Days to Confident English
+            </p>
+          </div>
+        </div>
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-deep-night border border-soft-mauve/40">
+          <div className="speakflow-glide-bar h-full w-2/5 rounded-full bg-blush-pink" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`space-y-6 animate-fade-in ${
+        fullscreen ? 'mx-auto w-full max-w-4xl px-4 py-12' : ''
+      }`}
+    >
+      {/* Sleek Branded Voice-Wave Loader Header */}
+      <div className="rounded-2xl border border-soft-mauve bg-midnight p-6 text-ivory shadow-soft space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 items-end gap-1 rounded-xl bg-royal-plum px-3 py-2.5 border border-blush-pink/60">
+              {waveHeights.map((h, i) => (
+                <span
+                  key={i}
+                  className={`speakflow-wave-bar w-1.5 rounded-full bg-blush-pink ${h}`}
+                  style={{ animationDelay: `${i * 120}ms` }}
+                />
+              ))}
+            </div>
+            <div>
+              <p className="text-base font-extrabold text-ivory">{label}</p>
+              <p className="text-xs font-semibold text-blush-pink">
+                Syncing your lessons &amp; progress...
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full border border-soft-mauve bg-royal-plum px-3 py-1 text-[11px] font-bold text-ivory">
+            SpeakFlow
+          </span>
+        </div>
+
+        <div className="h-2 w-full overflow-hidden rounded-full bg-deep-night border border-soft-mauve/50">
+          <div className="speakflow-glide-bar h-full w-1/3 rounded-full bg-blush-pink" />
+        </div>
+      </div>
+
+      {/* Calibrated Skeleton Layout Preview */}
+      <div className="grid gap-4 lg:grid-cols-12">
+        <div className="lg:col-span-7 rounded-2xl border border-soft-mauve/50 bg-midnight p-6 space-y-4">
+          <div className="speakflow-shimmer-dark h-4 w-32 rounded-full" />
+          <div className="speakflow-shimmer-dark h-7 w-3/4 rounded-xl" />
+          <div className="speakflow-shimmer-dark h-4 w-1/2 rounded-full" />
+          <div className="pt-2 flex gap-3">
+            <div className="speakflow-shimmer-dark h-10 w-36 rounded-xl" />
+            <div className="speakflow-shimmer-dark h-10 w-32 rounded-xl" />
+          </div>
+        </div>
+        <div className="lg:col-span-5 rounded-2xl border border-soft-mauve/50 bg-ivory p-6 space-y-3">
+          <div className="speakflow-shimmer h-5 w-40 rounded-full" />
+          <div className="speakflow-shimmer h-3 w-full rounded-full" />
+          <div className="speakflow-shimmer h-3 w-5/6 rounded-full" />
+          <div className="speakflow-shimmer h-3 w-4/5 rounded-full" />
+          <div className="speakflow-shimmer h-3 w-3/4 rounded-full" />
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((idx) => (
+          <div
+            key={idx}
+            className="rounded-2xl border border-soft-mauve/50 bg-ivory p-5 space-y-3"
+          >
+            <div className="speakflow-shimmer h-8 w-8 rounded-xl" />
+            <div className="speakflow-shimmer h-4 w-2/3 rounded-full" />
+            <div className="speakflow-shimmer h-3 w-full rounded-full" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 export const ServiceNotice: React.FC<{
   title: string;
@@ -225,3 +322,55 @@ export const SpeakAloudButton: React.FC<{
     </Button>
   );
 };
+
+export const CONFIDENCE_OPTIONS = [
+  { value: 1, label: '1 • Guessing' },
+  { value: 2, label: '2 • Unsure' },
+  { value: 3, label: '3 • Okay' },
+  { value: 4, label: '4 • Confident' },
+  { value: 5, label: '5 • 100% Sure' },
+] as const;
+
+export const ConfidenceSelector: React.FC<{
+  value?: number | null;
+  onChange: (level: number) => void;
+  showTamil?: boolean;
+  questionLabel?: string;
+}> = ({ value, onChange, showTamil = false, questionLabel = 'How confident are you with this answer?' }) => (
+  <div className="mt-3 rounded-xl border border-soft-mauve/70 bg-royal-plum/10 p-3 space-y-2">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <p className="text-xs font-bold text-royal-plum">{questionLabel}</p>
+      {value ? (
+        <span className="rounded-full bg-midnight px-2.5 py-0.5 text-[11px] font-bold text-blush-pink">
+          {CONFIDENCE_OPTIONS.find((o) => o.value === value)?.label}
+        </span>
+      ) : (
+        <span className="text-[11px] font-semibold text-soft-mauve">Select confidence level</span>
+      )}
+    </div>
+    {showTamil && (
+      <p className="text-[11px] font-semibold text-soft-mauve">
+        இந்தப் பதிலில் உங்களுக்கு எவ்வளவு நம்பிக்கை உள்ளது?
+      </p>
+    )}
+    <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+      {CONFIDENCE_OPTIONS.map((opt) => {
+        const selected = value === opt.value;
+        return (
+          <button
+            type="button"
+            key={opt.value}
+            onClick={() => onChange(opt.value)}
+            className={`rounded-lg border px-2 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
+              selected
+                ? 'border-blush-pink bg-blush-pink text-deep-night'
+                : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+            }`}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+);

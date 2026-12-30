@@ -38,6 +38,9 @@ class DashboardResponse(BaseModel):
     longest_streak: int
     total_xp: int
     total_study_minutes: int
+    daily_words_spoken_count: int = 0
+    sentences_read_count: int = 0
+    weak_points_count: int = 0
     progress: SkillProgressSummary
     weekly_activity: List[WeeklyDayActivity]
 

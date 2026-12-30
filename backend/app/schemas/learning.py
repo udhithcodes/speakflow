@@ -63,10 +63,24 @@ class VocabularyItemOut(BaseModel):
     example_tamil: Optional[str] = None
     difficulty_level: str
     mastery_status: str = "learning"
+    is_weak_point: bool = False
+    weak_note: Optional[str] = None
+    spoken_count: int = 0
+    spoken_today: bool = False
 
 
 class VocabularyReviewRequest(BaseModel):
-    mastery_status: Literal["learning", "practiced", "mastered"]
+    mastery_status: Optional[Literal["learning", "practiced", "mastered"]] = None
+    is_weak_point: Optional[bool] = None
+    weak_note: Optional[str] = Field(default=None, max_length=300)
+    spoken_practiced: bool = False
+
+
+class TranslationQuizQuestionOut(BaseModel):
+    id: str
+    english_sentence: str
+    context: Optional[str] = None
+    options: List[str]
 
 
 class AssessmentQuestionOut(BaseModel):
@@ -114,6 +128,7 @@ class LessonDetailOut(BaseModel):
     activities: List[LessonActivityOut]
     vocabulary_items: List[VocabularyItemOut]
     assessment_questions: List[AssessmentQuestionOut]
+    translation_quiz: List[TranslationQuizQuestionOut] = Field(default_factory=list)
     progress_status: str
     completed_sections: List[str]
     score: Optional[float] = None

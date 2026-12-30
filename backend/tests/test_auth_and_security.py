@@ -22,7 +22,6 @@ def test_health_and_integration_status(client: TestClient):
     status_res = client.get("/api/v1/integrations/status")
     assert status_res.status_code == 200
     assert status_res.json()["google_oauth_configured"] is False
-    assert status_res.json()["ai_configured"] is False
 
 
 def test_vercel_entrypoint_exports_fastapi_app():

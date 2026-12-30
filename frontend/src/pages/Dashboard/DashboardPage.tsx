@@ -3,13 +3,16 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
-  Bot,
+  BookmarkPlus,
+  BookOpen,
   Compass,
   Flame,
   Headphones,
   Mic,
   PenTool,
   Sparkles,
+  Users,
+  Volume2,
 } from 'lucide-react';
 import { speakflowApi } from '../../services/api';
 import {
@@ -52,28 +55,34 @@ export const DashboardPage: React.FC = () => {
       icon: Compass,
     },
     {
+      title: '15 Daily Words & My Dict',
+      desc: `${data.daily_words_spoken_count ?? 0}/15 spoken • ${data.weak_points_count ?? 0} weak points`,
+      to: '/vocabulary',
+      icon: BookOpen,
+    },
+    {
+      title: '100 Sentences & Proctor Test',
+      desc: `${data.sentences_read_count ?? 0}/100 read loudly`,
+      to: '/reading-practice',
+      icon: Volume2,
+    },
+    {
       title: 'Practice Speaking',
-      desc: 'Record & analyze fluency',
+      desc: 'Record & replay aloud',
       to: '/speaking-lab',
       icon: Mic,
     },
     {
-      title: 'Listening Lab',
-      desc: 'Real-world dialogues',
+      title: 'Listening & Writing',
+      desc: 'Audio & writing journal',
       to: '/listening-lab',
       icon: Headphones,
     },
     {
-      title: 'Writing Lab',
-      desc: 'Sentence & paragraph coach',
-      to: '/writing-lab',
-      icon: PenTool,
-    },
-    {
-      title: 'AI Tutor',
-      desc: 'Speak one question at a time',
-      to: '/ai-tutor',
-      icon: Bot,
+      title: 'Conversation Room',
+      desc: 'Practice with fellow learners',
+      to: '/conversation-room',
+      icon: Users,
     },
   ];
 
@@ -148,8 +157,26 @@ export const DashboardPage: React.FC = () => {
           <ProgressBar value={data.progress.speaking} label="Speaking" tone="plum" />
           <ProgressBar value={data.progress.listening} label="Listening" tone="mauve" />
           <ProgressBar value={data.progress.writing} label="Writing" tone="mauve" />
-          <div className="pt-1 flex items-center justify-between text-xs font-semibold text-deep-night/80">
-            <span>Total study time: {data.total_study_minutes} mins</span>
+          <ProgressBar
+            value={Math.min(100, data.sentences_read_count ?? 0)}
+            label={`100 Read-Aloud Sentences (${data.sentences_read_count ?? 0}/100)`}
+            tone="blush"
+          />
+          <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-deep-night/80">
+            <Link
+              to="/vocabulary?tab=mydict"
+              className="inline-flex items-center gap-1 font-bold text-royal-plum underline hover:text-soft-mauve"
+            >
+              <BookmarkPlus className="h-3.5 w-3.5" />
+              Weak Points ({data.weak_points_count ?? 0})
+            </Link>
+            <Link
+              to="/reading-practice"
+              className="inline-flex items-center gap-1 font-bold text-royal-plum underline hover:text-soft-mauve"
+            >
+              <PenTool className="h-3.5 w-3.5" />
+              Weekly Proctor Test
+            </Link>
             <Link to="/progress" className="font-bold text-royal-plum underline hover:text-soft-mauve">
               Full Report
             </Link>

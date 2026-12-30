@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PenTool, Sparkles, Trash2 } from 'lucide-react';
-import { useAuth } from '../../contexts/AuthContext';
+import { PenTool, Trash2 } from 'lucide-react';
 import { useToast } from '../../contexts/ToastContext';
 import { extractErrorMessage, speakflowApi } from '../../services/api';
 import {
@@ -11,7 +10,6 @@ import {
   Card,
   LoadingState,
   PageHeader,
-  ServiceNotice,
 } from '../../components/ui';
 
 const DAILY_WRITING_PROMPTS = [
@@ -22,7 +20,6 @@ const DAILY_WRITING_PROMPTS = [
 
 export const WritingLabPage: React.FC = () => {
   const [params] = useSearchParams();
-  const { integrations } = useAuth();
   const { pushToast } = useToast();
   const queryClient = useQueryClient();
 
@@ -31,6 +28,7 @@ export const WritingLabPage: React.FC = () => {
   );
   const [prompt, setPrompt] = useState(params.get('prompt') || DAILY_WRITING_PROMPTS[0]);
   const [originalText, setOriginalText] = useState('');
+  const [selfNotes, setSelfNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const submissionsQuery = useQuery({
@@ -48,9 +46,11 @@ export const WritingLabPage: React.FC = () => {
         submission_type: submissionType,
         prompt,
         original_text: originalText.trim(),
+        self_notes: selfNotes.trim() || undefined,
       });
       setOriginalText('');
-      pushToast('Writing feedback saved! +20 XP', 'success');
+      setSelfNotes('');
+      pushToast('Writing entry saved! +20 XP', 'success');
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['writing-submissions'] }),
         queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
@@ -76,16 +76,8 @@ export const WritingLabPage: React.FC = () => {
     <div className="space-y-6 animate-fade-in">
       <PageHeader
         title="Writing Lab"
-        subtitle="Practice clear sentences and paragraphs with detailed grammar explanations and natural rewrites."
+        subtitle="Practice clear English sentences and paragraphs, add self-review notes, and track your writing journal."
       />
-
-      {integrations && !integrations.ai_configured && (
-        <ServiceNotice
-          title="AI Writing Coach Not Configured"
-          message="AI sentence correction, natural rewriting, and grammar explanations require backend AI credentials."
-          envHint="AI_PROVIDER and AI_API_KEY"
-        />
-      )}
 
       <Card tone="ivory" className="space-y-4 border-soft-mauve">
         <div className="flex flex-wrap gap-2">
@@ -144,9 +136,22 @@ export const WritingLabPage: React.FC = () => {
             />
           </div>
 
+          <div>
+            <label className="mb-1 block text-xs font-bold text-royal-plum">
+              Self-Review Notes or Alternate Phrasing (Optional)
+            </label>
+            <textarea
+              rows={2}
+              value={selfNotes}
+              onChange={(e) => setSelfNotes(e.target.value)}
+              placeholder="Write a second way to phrase it or note grammar rules you want to remember..."
+              className="w-full rounded-xl border border-soft-mauve bg-ivory p-3 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
+            />
+          </div>
+
           <Button type="submit" variant="primary" loading={submitting}>
-            <Sparkles className="h-4 w-4" />
-            Review & Explain My Writing
+            <PenTool className="h-4 w-4" />
+            Save Writing Entry
           </Button>
         </form>
       </Card>
@@ -158,7 +163,7 @@ export const WritingLabPage: React.FC = () => {
         </div>
 
         {submissionsQuery.isLoading ? (
-          <LoadingState label="Loading writing history..." />
+          <LoadingState compact label="Loading writing history..." />
         ) : (submissionsQuery.data || []).length === 0 ? (
           <Card tone="ivory" className="border-soft-mauve">
             <p className="text-sm font-semibold text-deep-night/80">
@@ -200,9 +205,11 @@ export const WritingLabPage: React.FC = () => {
                     </p>
                   </div>
                   <div className="rounded-xl border border-soft-mauve bg-midnight p-3 text-ivory">
-                    <p className="text-xs font-bold text-blush-pink">Natural Rewrite</p>
+                    <p className="text-xs font-bold text-blush-pink">Your Self-Review / Notes</p>
                     <p className="mt-1 text-sm font-bold text-ivory">
-                      {item.natural_rewrite || item.corrected_text}
+                      {item.natural_rewrite ||
+                        item.corrected_text ||
+                        'Saved to your Writing Journal.'}
                     </p>
                   </div>
                 </div>

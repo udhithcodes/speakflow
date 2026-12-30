@@ -50,6 +50,7 @@ body {
     opacity: 0;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -58,6 +59,67 @@ body {
 
 .animate-fade-in {
   animation: speakflowFadeIn 0.25s ease-out both;
+}
+
+@keyframes speakflowWave {
+
+  0%,
+  100% {
+    transform: scaleY(0.32);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes speakflowGlide {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes speakflowShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.speakflow-wave-bar {
+  animation: speakflowWave 1s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.speakflow-glide-bar {
+  animation: speakflowGlide 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.speakflow-shimmer {
+  background: linear-gradient(90deg,
+      rgba(94, 58, 92, 0.1) 20%,
+      rgba(180, 122, 154, 0.26) 50%,
+      rgba(94, 58, 92, 0.1) 80%);
+  background-size: 200% 100%;
+  animation: speakflowShimmer 1.5s linear infinite;
+}
+
+.speakflow-shimmer-dark {
+  background: linear-gradient(90deg,
+      rgba(94, 58, 92, 0.24) 20%,
+      rgba(180, 122, 154, 0.38) 50%,
+      rgba(94, 58, 92, 0.24) 80%);
+  background-size: 200% 100%;
+  animation: speakflowShimmer 1.5s linear infinite;
 }
 
 /* Custom scrollbar using strictly approved tokens */
@@ -77,4 +139,26 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-royal-plum);
+}
+
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 122, 154, 0.55) var(--color-midnight);
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: var(--color-midnight);
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(180, 122, 154, 0.55);
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-blush-pink);
 }

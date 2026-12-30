@@ -4,25 +4,6 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 
-class SpeakingAssessmentOut(BaseModel):
-    id: UUID
-    evaluation_mode: str
-    acoustic_provider_available: bool
-    fluency_score: Optional[float] = None
-    grammar_score: Optional[float] = None
-    vocabulary_score: Optional[float] = None
-    relevance_score: Optional[float] = None
-    pronunciation_score: Optional[float] = None
-    wpm: Optional[float] = None
-    corrected_sentence: Optional[str] = None
-    feedback_summary: str
-    feedback_tamil: Optional[str] = None
-    suggestions: List[Dict[str, Any]]
-    created_at: datetime
-
-    model_config = {"from_attributes": True}
-
-
 class SpeakingRecordingOut(BaseModel):
     id: UUID
     lesson_id: Optional[UUID] = None
@@ -35,11 +16,6 @@ class SpeakingRecordingOut(BaseModel):
     consent_confirmed: bool
     audio_url: str
     created_at: datetime
-    assessment: Optional[SpeakingAssessmentOut] = None
-
-
-class SpeakingEvaluateRequest(BaseModel):
-    transcript: Optional[str] = Field(default=None, max_length=4000)
 
 
 class ListeningExerciseOut(BaseModel):
@@ -77,6 +53,7 @@ class WritingSubmitRequest(BaseModel):
     submission_type: Literal["sentence", "paragraph", "daily_exercise"] = "sentence"
     prompt: str = Field(min_length=3, max_length=1000)
     original_text: str = Field(min_length=3, max_length=5000)
+    self_notes: Optional[str] = Field(default=None, max_length=5000)
 
 
 class WritingSubmissionOut(BaseModel):
@@ -95,45 +72,3 @@ class WritingSubmissionOut(BaseModel):
     created_at: datetime
 
     model_config = {"from_attributes": True}
-
-
-class AISessionCreateRequest(BaseModel):
-    lesson_id: Optional[UUID] = None
-    mode: Literal["tutor", "speaking_practice", "roleplay", "interview"] = "tutor"
-    topic: str = Field(min_length=2, max_length=255)
-
-
-class AIMessageOut(BaseModel):
-    id: UUID
-    role: str
-    content: str
-    transcript: Optional[str] = None
-    corrections: List[Dict[str, Any]]
-    explanation: Optional[str] = None
-    explanation_tamil: Optional[str] = None
-    created_at: datetime
-
-    model_config = {"from_attributes": True}
-
-
-class AISessionOut(BaseModel):
-    id: UUID
-    lesson_id: Optional[UUID] = None
-    mode: str
-    topic: str
-    explanation_language: str
-    difficulty_level: str
-    status: str
-    created_at: datetime
-    messages: List[AIMessageOut] = []
-
-    model_config = {"from_attributes": True}
-
-
-class AIMessageCreateRequest(BaseModel):
-    content: str = Field(min_length=1, max_length=2500)
-
-
-class TTSSpeakRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=1500)
-    speed: float = Field(default=1.0, ge=0.7, le=1.3)

@@ -10,7 +10,7 @@ export interface User {
   first_name?: string | null;
   last_name?: string | null;
   avatar_url?: string | null;
-  role: 'learner' | 'admin' | string;
+  role: 'learner' | 'proctor' | 'admin' | string;
   onboarding_completed: boolean;
   created_at: string;
 }
@@ -48,11 +48,6 @@ export interface AuthMeResponse {
 export interface IntegrationStatus {
   database_configured: boolean;
   google_oauth_configured: boolean;
-  ai_configured: boolean;
-  ai_provider?: string | null;
-  stt_configured: boolean;
-  tts_configured: boolean;
-  acoustic_pronunciation_configured: boolean;
 }
 
 export interface LessonSummary {
@@ -102,6 +97,153 @@ export interface VocabularyItem {
   example_tamil?: string | null;
   difficulty_level: string;
   mastery_status: 'learning' | 'practiced' | 'mastered';
+  is_weak_point: boolean;
+  weak_note?: string | null;
+  spoken_count: number;
+  spoken_today: boolean;
+}
+
+export interface DailyWordsResponse {
+  day_number: number;
+  lesson_title: string;
+  total_words: number;
+  spoken_today_count: number;
+  words: VocabularyItem[];
+}
+
+export interface UserDictionaryWord {
+  id: string;
+  word: string;
+  phonetic?: string | null;
+  part_of_speech: string;
+  meaning_english: string;
+  meaning_tamil?: string | null;
+  example_sentence?: string | null;
+  personal_note?: string | null;
+  is_weak_point: boolean;
+  mastery_status: 'learning' | 'practiced' | 'mastered';
+  practice_count: number;
+  last_practiced_at?: string | null;
+  created_at: string;
+}
+
+export interface MyDictionaryResponse {
+  personal_words: UserDictionaryWord[];
+  weak_curriculum_words: VocabularyItem[];
+  total_personal: number;
+  total_weak_points: number;
+}
+
+export interface TranslationQuizQuestion {
+  id: string;
+  english_sentence: string;
+  context?: string | null;
+  options: string[];
+}
+
+export interface TranslationPracticeResult {
+  day_number: number;
+  score: number;
+  correct_count: number;
+  total_questions: number;
+  average_confidence?: number | null;
+  results: Array<{
+    question_id: string;
+    english_sentence: string;
+    selected_tamil: string;
+    correct_tamil: string;
+    is_correct: boolean;
+    confidence?: number | null;
+  }>;
+}
+
+export interface ReadAloudSentence {
+  id: string;
+  sentence_number: number;
+  week_number: number;
+  lesson_day?: number | null;
+  category: string;
+  english_text: string;
+  tamil_meaning: string;
+  pronunciation_tip?: string | null;
+  difficulty_level: string;
+  is_completed: boolean;
+  read_aloud_count: number;
+  last_peak_volume?: number | null;
+  has_audio: boolean;
+  audio_url?: string | null;
+  last_read_at?: string | null;
+}
+
+export interface ReadAloudOverview {
+  total_sentences: number;
+  completed_count: number;
+  sentences: ReadAloudSentence[];
+}
+
+export interface ProctorWeeklySession {
+  id: string;
+  week_number: number;
+  title: string;
+  proctor_name: string;
+  scheduled_at: string;
+  meeting_info?: string | null;
+  notes?: string | null;
+  is_active: boolean;
+}
+
+export interface WeeklyTestClipMeta {
+  sentence_number: number;
+  english_text: string;
+  storage_key: string;
+  mime_type: string;
+  duration_seconds: number;
+  audio_url?: string | null;
+}
+
+export interface ProctorWeeklyTest {
+  id: string;
+  user_id: string;
+  student_name?: string | null;
+  student_email?: string | null;
+  week_number: number;
+  session_id?: string | null;
+  status: 'submitted' | 'passed' | 'needs_retry' | string;
+  sentence_numbers: number[];
+  clips: WeeklyTestClipMeta[];
+  quiz_answers: Array<{
+    question_id: string;
+    english_sentence: string;
+    selected_tamil: string;
+    correct_tamil: string;
+    is_correct: boolean;
+    confidence?: number | null;
+  }>;
+  student_notes?: string | null;
+  clarity_score?: number | null;
+  fluency_score?: number | null;
+  overall_score?: number | null;
+  proctor_remarks?: string | null;
+  proctor_name?: string | null;
+  submitted_at: string;
+  reviewed_at?: string | null;
+}
+
+export interface WeeklyTestOverview {
+  week_number: number;
+  sentences: ReadAloudSentence[];
+  translation_quiz: TranslationQuizQuestion[];
+  sessions: ProctorWeeklySession[];
+  my_tests: ProctorWeeklyTest[];
+}
+
+export interface ProctorStudentProgress {
+  user_id: string;
+  display_name: string;
+  email: string;
+  sentences_read_count: number;
+  passed_weekly_tests: number;
+  pending_weekly_tests: number;
 }
 
 export interface AssessmentQuestion {
@@ -158,6 +300,7 @@ export interface LessonDetail {
   }>;
   vocabulary_items: VocabularyItem[];
   assessment_questions: AssessmentQuestion[];
+  translation_quiz: TranslationQuizQuestion[];
   progress_status: 'not_started' | 'in_progress' | 'completed';
   completed_sections: string[];
   score?: number | null;
@@ -182,6 +325,9 @@ export interface DashboardData {
   longest_streak: number;
   total_xp: number;
   total_study_minutes: number;
+  daily_words_spoken_count?: number;
+  sentences_read_count?: number;
+  weak_points_count?: number;
   progress: {
     speaking: number;
     listening: number;
@@ -247,22 +393,6 @@ export interface SpeakingRecording {
   consent_confirmed: boolean;
   audio_url: string;
   created_at: string;
-  assessment?: {
-    id: string;
-    evaluation_mode: 'transcription_based' | 'acoustic_pronunciation';
-    acoustic_provider_available: boolean;
-    fluency_score?: number | null;
-    grammar_score?: number | null;
-    vocabulary_score?: number | null;
-    relevance_score?: number | null;
-    pronunciation_score?: number | null;
-    wpm?: number | null;
-    corrected_sentence?: string | null;
-    feedback_summary: string;
-    feedback_tamil?: string | null;
-    suggestions: Array<{ focus: string; tip: string }>;
-    created_at: string;
-  } | null;
 }
 
 export interface ListeningExercise {
@@ -291,29 +421,6 @@ export interface WritingSubmission {
   explanation_tamil?: string | null;
   score?: number | null;
   created_at: string;
-}
-
-export interface AIMessage {
-  id: string;
-  role: 'user' | 'assistant' | 'system';
-  content: string;
-  transcript?: string | null;
-  corrections: Array<{ original: string; corrected: string; reason: string }>;
-  explanation?: string | null;
-  explanation_tamil?: string | null;
-  created_at: string;
-}
-
-export interface AISession {
-  id: string;
-  lesson_id?: string | null;
-  mode: 'tutor' | 'speaking_practice' | 'roleplay' | 'interview';
-  topic: string;
-  explanation_language: string;
-  difficulty_level: string;
-  status: string;
-  created_at: string;
-  messages: AIMessage[];
 }
 
 export interface ConversationRoom {

@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   Award,
   BarChart3,
   BookOpen,
-  Bot,
+  ClipboardCheck,
   Compass,
   Headphones,
   Home,
@@ -17,29 +18,77 @@ import {
   Sparkles,
   User as UserIcon,
   Users,
+  Volume2,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { speakflowApi } from '../services/api';
 import { SpeakFlowLogo } from '../components/ui';
 
 export const AppLayout: React.FC = () => {
   const { auth, signOut } = useAuth();
+  const queryClient = useQueryClient();
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const user = auth?.user;
   const profile = auth?.profile;
+
+  const prefetchRouteData = (to: string) => {
+    const staleTime = 60_000;
+    if (to === '/dashboard') {
+      void queryClient.prefetchQuery({
+        queryKey: ['dashboard'],
+        queryFn: speakflowApi.getDashboard,
+        staleTime,
+      });
+    } else if (to === '/roadmap') {
+      void queryClient.prefetchQuery({
+        queryKey: ['roadmap'],
+        queryFn: speakflowApi.getRoadmap,
+        staleTime,
+      });
+    } else if (to === '/vocabulary') {
+      void queryClient.prefetchQuery({
+        queryKey: ['daily-words', undefined],
+        queryFn: () => speakflowApi.getDailyWords(undefined),
+        staleTime,
+      });
+    } else if (to === '/listening-lab') {
+      void queryClient.prefetchQuery({
+        queryKey: ['listening-exercises', ''],
+        queryFn: () => speakflowApi.listListeningExercises(undefined),
+        staleTime,
+      });
+    } else if (to === '/progress') {
+      void queryClient.prefetchQuery({
+        queryKey: ['progress-report'],
+        queryFn: speakflowApi.getProgressReport,
+        staleTime,
+      });
+    } else if (to === '/achievements') {
+      void queryClient.prefetchQuery({
+        queryKey: ['achievements'],
+        queryFn: speakflowApi.getAchievements,
+        staleTime,
+      });
+    }
+  };
 
   const navItems = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/roadmap', label: 'My 60-Day Journey', icon: Compass },
     { to: '/speaking-lab', label: 'Speaking Lab', icon: Mic },
-    { to: '/ai-tutor', label: 'AI Tutor', icon: Bot },
+    { to: '/reading-practice', label: '100 Sentences & Test', icon: Volume2 },
     { to: '/listening-lab', label: 'Listening Lab', icon: Headphones },
     { to: '/writing-lab', label: 'Writing Lab', icon: PenTool },
-    { to: '/vocabulary', label: 'Vocabulary', icon: BookOpen },
+    { to: '/vocabulary', label: '15 Words & My Dict', icon: BookOpen },
     { to: '/conversation-room', label: 'Conversation Room', icon: Users },
     { to: '/progress', label: 'Progress', icon: BarChart3 },
     { to: '/achievements', label: 'Achievements', icon: Award },
     { to: '/profile', label: 'Profile and Settings', icon: Settings },
   ];
 
+  if (user?.role === 'proctor' || user?.role === 'admin') {
+    navItems.push({ to: '/proctor', label: 'Proctor Console', icon: ClipboardCheck });
+  }
   if (user?.role === 'admin') {
     navItems.push({ to: '/admin', label: 'Admin Dashboard', icon: Shield });
   }
@@ -47,7 +96,8 @@ export const AppLayout: React.FC = () => {
   const mobileNav = [
     { to: '/dashboard', label: 'Home', icon: Home },
     { to: '/roadmap', label: 'Learn', icon: Sparkles },
-    { to: '/speaking-lab', label: 'Speak', icon: Mic },
+    { to: '/reading-practice', label: '100 Lines', icon: Volume2 },
+    { to: '/vocabulary', label: 'My Dict', icon: BookOpen },
     { to: '/profile', label: 'Profile', icon: UserIcon },
   ];
 
@@ -59,18 +109,23 @@ export const AppLayout: React.FC = () => {
           <SpeakFlowLogo tone="dark" />
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto pr-1" aria-label="Main navigation">
+        <nav
+          className="sidebar-scroll flex-1 space-y-1 overflow-y-auto pr-1"
+          aria-label="Main navigation"
+        >
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
                 key={item.to}
                 to={item.to}
+                onMouseEnter={() => prefetchRouteData(item.to)}
+                onFocus={() => prefetchRouteData(item.to)}
                 className={({ isActive }) =>
                   `group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
                     isActive
-                      ? 'bg-royal-plum text-ivory border-l-4 border-blush-pink shadow-card'
-                      : 'text-ivory/85 hover:bg-soft-mauve/40 hover:text-ivory'
+                      ? 'bg-blush-pink/15 text-ivory border-l-4 border-blush-pink shadow-card'
+                      : 'text-ivory/90 hover:bg-royal-plum/60 hover:text-ivory'
                   }`
                 }
               >
@@ -78,7 +133,9 @@ export const AppLayout: React.FC = () => {
                   <>
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
-                        isActive ? 'text-blush-pink' : 'text-soft-mauve group-hover:text-blush-pink'
+                        isActive
+                          ? 'text-blush-pink'
+                          : 'text-blush-pink/80 group-hover:text-blush-pink'
                       }`}
                     />
                     <span className="flex-1">{item.label}</span>
@@ -92,10 +149,12 @@ export const AppLayout: React.FC = () => {
 
         <div className="mt-4 border-t border-soft-mauve/50 pt-4">
           <div className="mb-3 flex items-center gap-3 rounded-xl bg-deep-night p-3 border border-soft-mauve/60">
-            {user?.avatar_url ? (
+            {user?.avatar_url && !avatarFailed ? (
               <img
                 src={user.avatar_url}
                 alt={profile?.display_name || user.full_name}
+                referrerPolicy="no-referrer"
+                onError={() => setAvatarFailed(true)}
                 className="h-9 w-9 rounded-full object-cover border border-blush-pink"
               />
             ) : (
@@ -145,7 +204,7 @@ export const AppLayout: React.FC = () => {
       {/* Mobile Bottom Navigation — Midnight */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-soft-mauve bg-midnight px-2 py-2 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-soft-mauve bg-midnight px-2 py-2 lg:hidden"
       >
         {mobileNav.map((item) => {
           const Icon = item.icon;
