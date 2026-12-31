@@ -211,6 +211,7 @@ class Level1DayStateOut(BaseModel):
     reading_title: str
     reading_passage: str
     reading_word_count: int
+    reading_points: List[Dict[str, Any]] = Field(default_factory=list)
     highlights: List[Dict[str, Any]] = Field(default_factory=list)
     speakers: List[str] = Field(default_factory=list)
     conversation_lines: List[Dict[str, Any]] = Field(default_factory=list)

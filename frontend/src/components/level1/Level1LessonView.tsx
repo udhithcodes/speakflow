@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -8,7 +8,10 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
+  Eye,
+  EyeOff,
   Keyboard,
+  Languages,
   Mic,
   Pause,
   Play,
@@ -20,9 +23,9 @@ import {
 import { useToast } from '../../contexts/ToastContext';
 import { useWordByWordSpeaking } from '../../hooks/useWordByWordSpeaking';
 import { extractErrorMessage, speakflowApi } from '../../services/api';
-import type { LessonDetail, Level1DayState } from '../../types/api';
+import type { LessonDetail, Level1DayState, Level1ReadingPoint } from '../../types/api';
 import { Badge, Button, Card, PageHeader } from '../ui';
-import { VoiceListenButton } from '../TamilVoiceButton';
+import { TamilVoiceButton, VoiceListenButton } from '../TamilVoiceButton';
 import {
   TypingPracticeTrainer,
   type TypingCompletionPayload,
@@ -50,7 +53,56 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
   const [savingTyping, setSavingTyping] = useState(false);
   const [completingDay, setCompletingDay] = useState(false);
   const [dayCompletionToast, setDayCompletionToast] = useState<string | null>(null);
+  const [visibleTamilPoints, setVisibleTamilPoints] = useState<Record<number, boolean>>({});
+  const [visibleTanglishPoints, setVisibleTanglishPoints] = useState<Record<number, boolean>>({});
   const activeWordRef = useRef<HTMLSpanElement | null>(null);
+
+  const readingPoints = useMemo<Level1ReadingPoint[]>(() => {
+    if (level1.reading_points && level1.reading_points.length > 0) {
+      return level1.reading_points;
+    }
+    const sentences = level1.reading_passage
+      .replace(/\s+/g, ' ')
+      .trim()
+      .match(/[^.!?]+[.!?]+/g) || [level1.reading_passage];
+    return sentences.map((s, idx) => ({
+      point_number: idx + 1,
+      english: s.trim(),
+      tamil: '',
+      tanglish: '',
+    }));
+  }, [level1.reading_passage, level1.reading_points]);
+
+  const allTamilShown =
+    readingPoints.length > 0 &&
+    readingPoints.every((pt) => !pt.tamil || Boolean(visibleTamilPoints[pt.point_number]));
+  const allTanglishShown =
+    readingPoints.length > 0 &&
+    readingPoints.every((pt) => !pt.tanglish || Boolean(visibleTanglishPoints[pt.point_number]));
+
+  const toggleAllTamil = () => {
+    if (allTamilShown) {
+      setVisibleTamilPoints({});
+      return;
+    }
+    const next: Record<number, boolean> = {};
+    readingPoints.forEach((pt) => {
+      if (pt.tamil) next[pt.point_number] = true;
+    });
+    setVisibleTamilPoints(next);
+  };
+
+  const toggleAllTanglish = () => {
+    if (allTanglishShown) {
+      setVisibleTanglishPoints({});
+      return;
+    }
+    const next: Record<number, boolean> = {};
+    readingPoints.forEach((pt) => {
+      if (pt.tanglish) next[pt.point_number] = true;
+    });
+    setVisibleTanglishPoints(next);
+  };
 
   const refreshLesson = async () => {
     await Promise.all([
@@ -72,9 +124,21 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
     },
   });
 
+  const pointTokenRanges = useMemo(() => {
+    let cursor = 0;
+    return readingPoints.map((pt) => {
+      const count = pt.english.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length;
+      const start = cursor;
+      cursor += count;
+      return { pointNumber: pt.point_number, start, count };
+    });
+  }, [readingPoints]);
+
   useEffect(() => {
     setSpeakingMode(false);
     setShowTypingTrainer(false);
+    setVisibleTamilPoints({});
+    setVisibleTanglishPoints({});
   }, [day]);
 
   useEffect(() => {
@@ -240,7 +304,9 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="steel">PART 1 – READING &amp; TYPING</Badge>
-                <Badge tone="sky">{level1.reading_word_count} words</Badge>
+                <Badge tone="sky">
+                  {readingPoints.length} Points • {level1.reading_word_count} Words
+                </Badge>
                 {level1.part1_completed && (
                   <Badge tone="espresso">
                     <CheckCircle2 className="h-3.5 w-3.5 text-sky-blue" /> Completed
@@ -252,63 +318,238 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                 {level1.reading_title}
               </h2>
               <p className="text-xs font-medium text-steel-blue">
-                Read the passage below, select any unfamiliar word to save it to My Vocabulary, then
-                type the complete summary cleanly.
+                Read point by point below. Use Listen, Tamil, or Tanglish beside each point to
+                understand easily, or select any English word to save it to My Vocabulary.
               </p>
             </div>
 
-            <VoiceListenButton
-              itemId={`day-${day}-reading-audio`}
-              language="en"
-              text={level1.reading_passage}
-              label="Listen to Passage"
-            />
+            <div className="flex flex-wrap items-center gap-2">
+              <VoiceListenButton
+                itemId={`day-${day}-reading-audio`}
+                language="en"
+                text={level1.reading_passage}
+                label="Listen Full Passage"
+              />
+              {readingPoints.some((p) => p.tamil) && (
+                <button
+                  type="button"
+                  onClick={toggleAllTamil}
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                    allTamilShown
+                      ? 'border-steel-blue bg-sky-blue/40 text-espresso'
+                      : 'border-mocha bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
+                  }`}
+                >
+                  {allTamilShown ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                  {allTamilShown ? 'Hide All Tamil' : 'Show All Tamil'}
+                </button>
+              )}
+              {readingPoints.some((p) => p.tanglish) && (
+                <button
+                  type="button"
+                  onClick={toggleAllTanglish}
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                    allTanglishShown
+                      ? 'border-steel-blue bg-steel-blue text-ice-white'
+                      : 'border-mocha bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
+                  }`}
+                >
+                  <Languages className="h-3.5 w-3.5" />
+                  {allTanglishShown ? 'Hide All Tanglish' : 'Show All Tanglish'}
+                </button>
+              )}
+            </div>
           </div>
 
-          {/* Clean Reading Area (switches smoothly to inline word-by-word speaking mode when enabled) */}
-          <div className="rounded-2xl border border-mocha/45 bg-ice-white p-5 sm:p-7 space-y-4">
-            {speakingMode ? (
-              <p
-                className="text-base sm:text-lg font-medium text-espresso leading-relaxed"
-                aria-label="Reading passage word-by-word speaking practice"
-              >
-                {wordSpeech.tokens.map((tok, i) => {
-                  const isSpeakable = tok.isSpeakable;
-                  const isCompleted =
-                    isSpeakable && tok.speakableIndex < wordSpeech.currentSpeakableIdx;
-                  const isCurrent =
-                    isSpeakable && tok.speakableIndex === wordSpeech.currentSpeakableIdx;
+          {/* Point-by-Point Reading Area (switches smoothly to inline word-by-word speaking mode when enabled) */}
+          <div className="space-y-3">
+            {readingPoints.map((pt, idx) => {
+              const range = pointTokenRanges[idx];
+              const sliceTokens = range
+                ? wordSpeech.tokens.slice(range.start, range.start + range.count)
+                : [];
+              const speakableInSlice = sliceTokens.filter((t) => t.isSpeakable);
+              const isPointCompleted =
+                speakingMode &&
+                speakableInSlice.length > 0 &&
+                speakableInSlice.every((t) => t.speakableIndex < wordSpeech.currentSpeakableIdx);
+              const isPointActive =
+                speakingMode &&
+                speakableInSlice.some((t) => t.speakableIndex === wordSpeech.currentSpeakableIdx);
 
-                  let spanClass = 'inline transition-colors duration-150';
-                  if (isCompleted) {
-                    spanClass = 'inline word-speech-correct text-espresso';
-                  } else if (isCurrent) {
-                    spanClass = wordSpeech.isCurrentIncorrect
-                      ? 'inline word-speech-incorrect text-espresso'
-                      : 'inline bg-sky-blue/55 outline outline-2 outline-steel-blue outline-offset-1 rounded-xs text-espresso';
-                  }
+              const showTamil = Boolean(visibleTamilPoints[pt.point_number]);
+              const showTanglish = Boolean(visibleTanglishPoints[pt.point_number]);
 
-                  return (
-                    <React.Fragment key={tok.index}>
+              return (
+                <div
+                  key={pt.point_number}
+                  className={`rounded-2xl border p-4 sm:p-5 space-y-3 transition-all ${
+                    isPointActive
+                      ? 'border-2 border-steel-blue bg-sky-blue/15 shadow-card'
+                      : isPointCompleted
+                        ? 'border-steel-blue/70 bg-sky-blue/10'
+                        : 'border-mocha/45 bg-ice-white'
+                  }`}
+                >
+                  <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                    <div className="flex items-start gap-3 flex-1 min-w-0">
                       <span
-                        ref={isCurrent ? activeWordRef : undefined}
-                        className={spanClass}
+                        className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border text-xs font-extrabold ${
+                          isPointActive || isPointCompleted
+                            ? 'border-steel-blue bg-steel-blue text-ice-white'
+                            : 'border-mocha/60 bg-sky-blue/30 text-espresso'
+                        }`}
                       >
-                        {tok.raw}
+                        {pt.point_number}
                       </span>
-                      {i < wordSpeech.tokens.length - 1 ? ' ' : ''}
-                    </React.Fragment>
-                  );
-                })}
-              </p>
-            ) : (
-              <p className="text-base sm:text-lg font-medium text-espresso leading-relaxed">
-                {level1.reading_passage}
-              </p>
-            )}
+
+                      <div className="flex-1 min-w-0">
+                        {speakingMode && sliceTokens.length > 0 ? (
+                          <p
+                            className="text-base sm:text-lg font-medium text-espresso leading-relaxed"
+                            aria-label={`Point ${pt.point_number} word-by-word speaking practice`}
+                          >
+                            {sliceTokens.map((tok, tokenOffset) => {
+                              const isSpeakable = tok.isSpeakable;
+                              const isCompleted =
+                                isSpeakable && tok.speakableIndex < wordSpeech.currentSpeakableIdx;
+                              const isCurrent =
+                                isSpeakable &&
+                                tok.speakableIndex === wordSpeech.currentSpeakableIdx;
+
+                              let spanClass = 'inline transition-colors duration-150';
+                              if (isCompleted) {
+                                spanClass = 'inline word-speech-correct text-espresso';
+                              } else if (isCurrent) {
+                                spanClass = wordSpeech.isCurrentIncorrect
+                                  ? 'inline word-speech-incorrect text-espresso'
+                                  : 'inline bg-sky-blue/55 outline outline-2 outline-steel-blue outline-offset-1 rounded-xs text-espresso';
+                              }
+
+                              return (
+                                <React.Fragment key={tok.index}>
+                                  <span
+                                    ref={isCurrent ? activeWordRef : undefined}
+                                    className={spanClass}
+                                  >
+                                    {tok.raw}
+                                  </span>
+                                  {tokenOffset < sliceTokens.length - 1 ? ' ' : ''}
+                                </React.Fragment>
+                              );
+                            })}
+                          </p>
+                        ) : (
+                          <p className="text-base sm:text-lg font-medium text-espresso leading-relaxed">
+                            {pt.english}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Per-Point Listen + Translation Buttons */}
+                    <div className="flex flex-wrap items-center gap-2 shrink-0 pl-0 sm:pl-10 lg:pl-0">
+                      <VoiceListenButton
+                        itemId={`day-${day}-point-${pt.point_number}-en`}
+                        language="en"
+                        text={pt.english}
+                        label="Listen"
+                      />
+
+                      {pt.tamil && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setVisibleTamilPoints((prev) => ({
+                              ...prev,
+                              [pt.point_number]: !prev[pt.point_number],
+                            }))
+                          }
+                          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                            showTamil
+                              ? 'border-steel-blue bg-sky-blue/40 text-espresso'
+                              : 'border-mocha bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
+                          }`}
+                        >
+                          <Languages className="h-3.5 w-3.5 text-steel-blue" />
+                          <span>
+                            {showTamil ? 'Hide Tamil Translation' : 'Show Tamil Translation'}
+                          </span>
+                        </button>
+                      )}
+
+                      {pt.tanglish && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setVisibleTanglishPoints((prev) => ({
+                              ...prev,
+                              [pt.point_number]: !prev[pt.point_number],
+                            }))
+                          }
+                          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                            showTanglish
+                              ? 'border-steel-blue bg-steel-blue text-ice-white'
+                              : 'border-mocha bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
+                          }`}
+                        >
+                          <Languages
+                            className={`h-3.5 w-3.5 ${
+                              showTanglish ? 'text-sky-blue' : 'text-steel-blue'
+                            }`}
+                          />
+                          <span>
+                            {showTanglish
+                              ? 'Hide Tanglish Translation'
+                              : 'Show Tanglish Translation'}
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Revealed Translations (excluded from English WordSelectionSaver) */}
+                  {(showTamil || showTanglish) && (
+                    <div
+                      data-no-word-saver="true"
+                      className="grid gap-2 sm:pl-10"
+                    >
+                      {showTamil && pt.tamil && (
+                        <div className="rounded-xl border border-mocha/45 bg-sky-blue/20 p-3 flex flex-wrap items-center justify-between gap-2">
+                          <div className="space-y-0.5 flex-1 min-w-0">
+                            <span className="block text-[11px] font-extrabold uppercase tracking-wide text-steel-blue">
+                              Tamil Meaning
+                            </span>
+                            <p className="text-sm font-semibold text-espresso leading-relaxed">
+                              {pt.tamil}
+                            </p>
+                          </div>
+                          <TamilVoiceButton
+                            itemId={`day-${day}-point-${pt.point_number}-ta`}
+                            text={pt.tamil}
+                            label="Listen Tamil"
+                          />
+                        </div>
+                      )}
+
+                      {showTanglish && pt.tanglish && (
+                        <div className="rounded-xl border border-steel-blue/50 bg-espresso p-3 space-y-0.5">
+                          <span className="block text-[11px] font-extrabold uppercase tracking-wide text-sky-blue">
+                            Tanglish (Easy Spoken Meaning)
+                          </span>
+                          <p className="text-sm font-semibold text-ice-white leading-relaxed">
+                            {pt.tanglish}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
 
             {speakingMode && (
-              <div className="border-t border-mocha/35 pt-4 space-y-4">
+              <div className="rounded-2xl border border-mocha/45 bg-ice-white p-4 sm:p-5 space-y-4">
                 {/* Inline Word Legend & Live Listening Status */}
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex flex-wrap items-center gap-3 font-semibold text-steel-blue">

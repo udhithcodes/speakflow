@@ -903,5 +903,73 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": false
+  "is_assessment_day": false,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "Visiting a new city can feel exciting and slightly unfamiliar at first.",
+      "tamil": "ஒரு புதிய நகரத்திற்குச் செல்வது முதலில் உற்சாகமாகவும் சற்றுப் பழக்கமில்லாததாகவும் தோன்றலாம்.",
+      "tanglish": "Oru pudhiya nagarathirku selvadhu mudhalil urchaagamaagavum satru pazhakkamillaadhadhaagavum thondralaam."
+    },
+    {
+      "point_number": 2,
+      "english": "Before your journey begins, take a few quiet minutes to check train and bus schedules and study a simple map of the area.",
+      "tamil": "உங்கள் பயணம் தொடங்கும் முன், ரயில் மற்றும் பேருந்து நேரங்களைப் பார்க்கவும், அந்தப் பகுதியின் எளிய வரைபடத்தைக் கவனிக்கவும் சில நிமிடங்கள் எடுத்துக்கொள்ளுங்கள்.",
+      "tanglish": "Ungal payanam thodangum mun, rail matrum perundhu nerangalai paarkkavum, andha pagudhiyin eliya varaipadathai kavanikkavum sila nimidangal eduthukkollungal."
+    },
+    {
+      "point_number": 3,
+      "english": "Knowing your main routes helps you move around smoothly without feeling rushed or confused.",
+      "tamil": "முக்கிய வழிகளைத் தெரிந்து வைத்திருப்பது, அவசரமோ குழப்பமோ இல்லாமல் சுலபமாகச் சென்று வர உதவும்.",
+      "tanglish": "Mukkiya vazhigalai therindhu vaithiruppadhu, avasaramo kuzhappamo illaamal sulabamaaga sendru vara udhavum."
+    },
+    {
+      "point_number": 4,
+      "english": "Every destination offers a wonderful chance to learn from different cultures and daily customs.",
+      "tamil": "ஒவ்வொரு ஊரும் வெவ்வேறு கலாச்சாரங்கள் மற்றும் தினசரி பழக்கவழக்கங்களைக் கற்றுக்கொள்ள ஒரு அருமையான வாய்ப்பைத் தருகிறது.",
+      "tanglish": "Ovvoru oorum vevveru kalaacharangal matrum dhinachari pazhakkavazhakkangalai katrukkolla oru arumaiyaana vaaippai tharugiradhu."
+    },
+    {
+      "point_number": 5,
+      "english": "Notice how people greet one another, taste fresh traditional food, and listen politely to local stories.",
+      "tamil": "மக்கள் ஒருவரையொருவர் எப்படி வரவேற்கிறார்கள் என்பதைக் கவனியுங்கள், புதிய பாரம்பரிய உணவுகளைச் சுவைத்துப் பாருங்கள், உள்ளூர் கதைகளை மரியாதையுடன் கேளுங்கள்.",
+      "tanglish": "Makkal oruvaraiyoruvar eppadi varaverkiraargal enbadhai kavaniyungal, pudhiya paarambariya unavugalai suvaithu paarungal, ulloor kadhaigalai mariyaadhaiyudan kelungal."
+    },
+    {
+      "point_number": 6,
+      "english": "When you meet new people, stay calm, smile warmly, and ask clear questions if you need directions.",
+      "tamil": "புதிய மனிதர்களைச் சந்திக்கும்போது, அமைதியாக இருந்து, அன்புடன் புன்னகைத்து, வழி தேவைப்பட்டால் தெளிவான கேள்விகளைக் கேளுங்கள்.",
+      "tanglish": "Pudhiya manidhargalai sandhikkumbodhu, amaidhiyaaga irundhu, anbudan punnagaithu, vazhi thevaipattaal thelivaana kelvigalai kelungal."
+    },
+    {
+      "point_number": 7,
+      "english": "Most locals are happy to guide respectful travelers who show genuine interest in their neighborhood.",
+      "tamil": "தங்கள் பகுதியின் மீது உண்மையான ஆர்வமும் மரியாதையும் காட்டும் பயணிகளுக்கு வழிகாட்ட பெரும்பாலான உள்ளூர் மக்கள் மகிழ்ச்சியடைவார்கள்.",
+      "tanglish": "Thangal pagudhiyin meedhu unmaiyaana aarvamum mariyaadhaiyum kaattum payanigalukku vazhikaatta perumbaalaana ulloor makkal magizhchi adaivaargal."
+    },
+    {
+      "point_number": 8,
+      "english": "Traveling alone or with friends also teaches valuable lessons in personal independence.",
+      "tamil": "தனியாகவோ அல்லது நண்பர்களுடனோ பயணம் செய்வது சுயசார்பு பற்றிய மதிப்புமிக்க பாடங்களைக் கற்றுக்கொடுக்கிறது.",
+      "tanglish": "Thaniyaagavo alladhu nanbargaludano payanam seyvadhu suyasaarpu patriya madhippumikka paadangalai katrukkodukkiradhu."
+    },
+    {
+      "point_number": 9,
+      "english": "You may miss a bus or take a wrong turn, yet each small challenge builds steady confidence.",
+      "tamil": "நீங்கள் ஒரு பேருந்தைத் தவறவிடலாம் அல்லது தவறான திருப்பத்தில் செல்லலாம், ஆனால் ஒவ்வொரு சிறிய சவாலும் நிலையான தன்னம்பிக்கையை வளர்க்கும்.",
+      "tanglish": "Neengal oru perundhai thavaravidalaam alladhu thavaraana thiruppathil sellalaam, aanaal ovvoru siriya savaalum nilaiyaana thannambikkaiyai valarkkum."
+    },
+    {
+      "point_number": 10,
+      "english": "Step by step, you learn to solve everyday problems on your own and trust your own judgment.",
+      "tamil": "படிப்படியாக, தினசரி பிரச்சனைகளை நீங்களே தீர்க்கவும் உங்கள் சொந்த முடிவை நம்பவும் கற்றுக்கொள்கிறீர்கள்.",
+      "tanglish": "Padippadiyaaga, dhinachari prachanaigalai neengale theerkkavum ungal sondha mudivai nambavum katrukkolgireergal."
+    },
+    {
+      "point_number": 11,
+      "english": "Exploring new places opens your mind, creates lasting memories, and reminds you how capable you truly are.",
+      "tamil": "புதிய இடங்களைச் சுற்றிப் பார்ப்பது உங்கள் மனதைத் திறக்கும், நீடித்த நினைவுகளை உருவாக்கும், மேலும் நீங்கள் எவ்வளவு திறமையானவர் என்பதை நினைவூட்டும்.",
+      "tanglish": "Pudhiya idangalai sutri paarppadhu ungal manadhai thirakkum, needitha ninaivugalai uruvaakkum, melum neengal evvalavu thiramaiyaanavar enbadhai ninaivoottum."
+    }
+  ]
 }

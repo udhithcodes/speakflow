@@ -54,6 +54,7 @@ from app.services.progress_service import (
     evaluate_and_unlock_achievements,
     record_study_activity,
 )
+from app.seeds.level1_loader import get_level1_day_content
 from app.services.storage import PrivateAudioStorage
 from app.services.translation_quiz_service import (
     build_lesson_translation_quiz,
@@ -289,10 +290,17 @@ def _build_level1_state(
             total_reflection_words=sum(r.word_count for r in all_refs),
         )
 
+    reading_points = list(
+        sc.get("reading_points")
+        or (get_level1_day_content(lesson.day_number) or {}).get("reading_points")
+        or []
+    )
+
     return Level1DayStateOut(
         reading_title=str(sc.get("reading_title", lesson.title)),
         reading_passage=str(sc.get("reading_passage", "")),
         reading_word_count=int(sc.get("reading_word_count", 0) or 0),
+        reading_points=reading_points,
         highlights=list(sc.get("highlights", [])),
         speakers=list(sc.get("speakers", ["Person A", "Person B"])),
         conversation_lines=list(sc.get("conversation_lines", [])),

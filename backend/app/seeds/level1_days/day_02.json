@@ -903,5 +903,79 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": false
+  "is_assessment_day": false,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "My family is the heart of my daily life.",
+      "tamil": "என் குடும்பம் என் தினசரி வாழ்க்கையின் இதயம் போன்றது.",
+      "tanglish": "En kudumbam en dhinachari vaazhkaiyin idhayam pondradhu."
+    },
+    {
+      "point_number": 2,
+      "english": "Even though everyone has a busy schedule, we always make time to talk and support one another.",
+      "tamil": "எல்லோருக்கும் பிஸியான வேலைகள் இருந்தாலும், நாங்கள் எப்போதும் பேசவும் ஒருவருக்கொருவர் ஆதரவாக இருக்கவும் நேரம் ஒதுக்குவோம்.",
+      "tanglish": "Ellorukkum busy-aana velaigal irundhaalum, naangal eppodhum pesavum oruvarukkoruvar aadharavaaga irukkavum neram odhukkuvom."
+    },
+    {
+      "point_number": 3,
+      "english": "In the morning, we share small chores so nobody feels tired or stressed.",
+      "tamil": "காலையில், யாரும் சோர்வோ மன அழுத்தமோ அடையாமல் இருக்க சிறிய வீட்டு வேலைகளைப் பகிர்ந்து கொள்வோம்.",
+      "tanglish": "Kaalaiyil, yaarum sorvo mana azhuthamo adaiyaamal irukka siriya veettu velaigalai pagirndhu kolvom."
+    },
+    {
+      "point_number": 4,
+      "english": "My mother prepares warm tea, while my father packs lunch boxes, and I sweep the living room before work.",
+      "tamil": "என் அம்மா சூடான டீ போடுவார், என் அப்பா மதிய உணவுப் பெட்டிகளை அடுக்குவார், நான் வேலைக்கு முன் ஹாலை கூட்டுவேன்.",
+      "tanglish": "En amma soodaana tea poduvaar, en appa madhiya unavu pettigalai adukkuvaar, naan velaikku mun hall-ai koottuven."
+    },
+    {
+      "point_number": 5,
+      "english": "Growing up in this home taught me important values like honesty, patience, and kindness.",
+      "tamil": "இந்த வீட்டில் வளர்ந்தது எனக்கு நேர்மை, பொறுமை, அன்பு போன்ற முக்கியமான நற்பண்புகளைக் கற்றுக் கொடுத்தது.",
+      "tanglish": "Indha veettil valarndhadhu enakku nermai, porumai, anbu pondra mukkiyamaana narpanbugalai katru koduthadhu."
+    },
+    {
+      "point_number": 6,
+      "english": "My parents believe that every family member has a responsibility to care for the house and respect each other's feelings.",
+      "tamil": "வீட்டைப் பார்த்துக்கொள்வதும் ஒருவரின் உணர்வுகளுக்கு மற்றவர் மதிப்பளிப்பதும் குடும்பத்தில் உள்ள அனைவரின் பொறுப்பு என்று என் பெற்றோர் நம்புகிறார்கள்.",
+      "tanglish": "Veettai paarthukolvadhum oruvarin unarvugalukku matravar madhippalippadhum kudumbathil ulla anaivarin poruppu endru en petror nambugiraargal."
+    },
+    {
+      "point_number": 7,
+      "english": "When someone faces a difficult problem, we listen carefully without judging.",
+      "tamil": "யாருக்காவது கடினமான பிரச்சனை வரும்போது, குறை சொல்லாமல் கவனமாகக் காது கொடுத்துக் கேட்போம்.",
+      "tanglish": "Yaarukkaavadhu kadinamaana prachanai varumbodhu, kurai sollaamal kavanamaaga kaadhu koduthu ketpom."
+    },
+    {
+      "point_number": 8,
+      "english": "Helping at home is not just a duty; it shows love and builds strong trust among us.",
+      "tamil": "வீட்டில் உதவி செய்வது வெறும் கடமை மட்டுமல்ல; அது அன்பைக் காட்டுகிறது மற்றும் நமக்குள் வலுவான நம்பிக்கையை வளர்க்கிறது.",
+      "tanglish": "Veettil udhavi seyvadhu verum kadamai mattumalla; adhu anbai kaattugiradhu matrum namakkul valuvaana nambikkaiyai valarkkiradhu."
+    },
+    {
+      "point_number": 9,
+      "english": "At the same time, I protect my personal balance.",
+      "tamil": "அதே நேரத்தில், என் தனிப்பட்ட நேர சமநிலையையும் நான் பாதுகாக்கிறேன்.",
+      "tanglish": "Adhe nerathil, en thanippatta nera samanilaiyaiyum naan paadhugaakkiren."
+    },
+    {
+      "point_number": 10,
+      "english": "After finishing my duties, I take thirty quiet minutes to read, stretch, or enjoy a peaceful walk outside.",
+      "tamil": "என் கடமைகளை முடித்த பிறகு, படிக்கவோ, உடற்பயிற்சி செய்யவோ, அல்லது வெளியில் அமைதியாக நடக்கவோ 30 நிமிடங்கள் எடுத்துக்கொள்வேன்.",
+      "tanglish": "En kadamaigalai muditha piragu, padikkavo, udarpayirchi seyyavo, alladhu veliyil amaidhiyaaga nadakkavo 30 nimidangal eduthukkolven."
+    },
+    {
+      "point_number": 11,
+      "english": "My family respects my private space, just as I respect theirs.",
+      "tamil": "நான் என் குடும்பத்தினரின் தனிப்பட்ட நேரத்தை மதிப்பது போல, அவர்களும் என் தனிப்பட்ட இடத்தை மதிக்கிறார்கள்.",
+      "tanglish": "Naan en kudumbathinarin thanippatta nerathai madhippadhu pola, avargalum en thanippatta idathai madhikkiraargal."
+    },
+    {
+      "point_number": 12,
+      "english": "Having both loving relationships and healthy personal time keeps me calm, confident, and ready for each new day.",
+      "tamil": "அன்பான உறவுகளும் ஆரோக்கியமான தனிப்பட்ட நேரமும் இருப்பது என்னை அமைதியாகவும், தன்னம்பிக்கையுடனும், ஒவ்வொரு புதிய நாளுக்கும் தயாராகவும் வைக்கிறது.",
+      "tanglish": "Anbaana uravugalum aarokkiyamaana thanippatta neramum iruppadhu ennai amaidhiyaagavum, thannambikkaiyudanum, ovvoru pudhiya naalukkum thayaaraagavum vaikkiradhu."
+    }
+  ]
 }

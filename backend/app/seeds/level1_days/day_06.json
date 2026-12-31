@@ -903,5 +903,79 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": false
+  "is_assessment_day": false,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "Smart shopping begins long before you enter a busy store.",
+      "tamil": "புத்திசாலித்தனமான ஷாப்பிங் நீங்கள் ஒரு கூட்டமான கடைக்குள் நுழைவதற்கு நீண்ட நேரத்திற்கு முன்பே தொடங்குகிறது.",
+      "tanglish": "Budhisaalithanamaana shopping neengal oru koottamaana kadaikkul nuzhaivadharku neenda nerathirku munbe thodangugiradhu."
+    },
+    {
+      "point_number": 2,
+      "english": "Planning a weekly budget helps you spend money wisely and avoid sudden regrets later.",
+      "tamil": "வாராந்திர பட்ஜெட் போடுவது பணத்தை அறிவுப்பூர்வமாகச் செலவழிக்கவும், பின்னர் திடீரென வருத்தப்படுவதைத் தவிர்க்கவும் உதவும்.",
+      "tanglish": "Vaaraandhira budget poduvadhu panathai arivupoorvamaaga selavazhikkavum, pinnar thideerena varuthappaduvadhai thavirkkavum udhavum."
+    },
+    {
+      "point_number": 3,
+      "english": "Before buying groceries or clothes, write a clear list of items you truly need.",
+      "tamil": "மளிகைப் பொருட்கள் அல்லது துணிகள் வாங்கும் முன், உங்களுக்கு உண்மையிலேயே தேவையான பொருட்களின் தெளிவான பட்டியலை எழுதுங்கள்.",
+      "tanglish": "Maligai porutkal alladhu thunigal vaangum mun, ungalukku unmaiyileye thevaiyaana porutkalin thelivaana pattiyalai ezhudhungal."
+    },
+    {
+      "point_number": 4,
+      "english": "When you compare prices calmly, you protect your personal savings.",
+      "tamil": "விலைகளை அமைதியாக ஒப்பிட்டுப் பார்க்கும்போது, உங்கள் தனிப்பட்ட சேமிப்பைப் பாதுகாக்கிறீர்கள்.",
+      "tanglish": "Vilaigalai amaidhiyaaga oppittu paarkkumbodhu, ungal thanippatta semippai paadhugaakkireergal."
+    },
+    {
+      "point_number": 5,
+      "english": "Inside the shop, always inspect the quality of each product carefully.",
+      "tamil": "கடைக்குள், எப்போதும் ஒவ்வொரு பொருளின் தரத்தையும் கவனமாகப் பரிசோதியுங்கள்.",
+      "tanglish": "Kadaikkul, eppodhum ovvoru porulin tharathaiyum kavanamaaga parisodhiyungal."
+    },
+    {
+      "point_number": 6,
+      "english": "Check expiration dates on food, examine fabric seams on clothing, and ask about return policies before paying.",
+      "tamil": "பணம் செலுத்தும் முன் உணவுப் பொருட்களின் காலாவதி தேதியையும், துணிகளின் தையல்களையும் சரிபார்த்து, பொருளைத் திருப்பித் தரும் விதிகளைக் கேளுங்கள்.",
+      "tanglish": "Panam seluthum mun unavu porutkalin kaalaavadhi thedhiyaiyum, thunigalin thaiyalgalaiyum saripaarthu, porulai thiruppi tharum vidhigalai kelungal."
+    },
+    {
+      "point_number": 7,
+      "english": "Knowing whether you can exchange a damaged item saves both time and stress.",
+      "tamil": "சேதமடைந்த பொருளை மாற்ற முடியுமா என்பதைத் தெரிந்துகொள்வது நேரத்தையும் மன அழுத்தத்தையும் சேமிக்கும்.",
+      "tanglish": "Sedhamadaindha porulai maatra mudiyumaa enbadhai therindhukolvadhu nerathaiyum mana azhuththathaiyum semikkum."
+    },
+    {
+      "point_number": 8,
+      "english": "At the billing counter, polite everyday communication makes every interaction pleasant.",
+      "tamil": "பில்லிங் கவுண்டரில், மரியாதையான தினசரி பேச்சு ஒவ்வொரு உரையாடலையும் இனிமையானதாக்கும்.",
+      "tanglish": "Billing counter-il, mariyaadhaiyaana dhinachari pechu ovvoru uraiyaadalaiyum inimaiyaanadhaakkum."
+    },
+    {
+      "point_number": 9,
+      "english": "A warm greeting, a clear question, and a sincere thank you build mutual respect between customers and staff.",
+      "tamil": "ஒரு அன்பான வணக்கம், தெளிவான கேள்வி, மற்றும் மனமார்ந்த நன்றி ஆகியவை வாடிக்கையாளர்களுக்கும் ஊழியர்களுக்கும் இடையே பரஸ்பர மரியாதையை வளர்க்கும்.",
+      "tanglish": "Oru anbaana vanakkam, thelivaana kelvi, matrum manamaarndha nandri aagiyavai vaadikkaiyaalargalukkum oozhiyargalukkum idaiye paraspara mariyaadhaiyai valarkkum."
+    },
+    {
+      "point_number": 10,
+      "english": "Today, digital payments make shopping faster and easier than ever before.",
+      "tamil": "இன்று, டிஜிட்டல் பணம் செலுத்தும் முறைகள் ஷாப்பிங்கை முன்பை விட வேகமாகவும் எளிதாகவும் ஆக்குகின்றன.",
+      "tanglish": "Indru, digital panam seluthum muraigal shopping-ai munbai vida vegamaagavum elidhaagavum aakkugindrana."
+    },
+    {
+      "point_number": 11,
+      "english": "Whether you tap a card or scan a mobile code, always verify the total amount on the screen and keep your receipt.",
+      "tamil": "நீங்கள் கார்டைப் பயன்படுத்தினாலும் அல்லது மொபைல் QR கோடை ஸ்கேன் செய்தாலும், எப்போதும் திரையில் மொத்தத் தொகையைச் சரிபார்த்து ரசீதை வைத்துக்கொள்ளுங்கள்.",
+      "tanglish": "Neengal card-ai payanpaduthinaalum alladhu mobile QR code-ai scan seidhaalum, eppodhum thiraiyil motha thogaiyai saripaarthu raseedhai vaithukkollungal."
+    },
+    {
+      "point_number": 12,
+      "english": "By combining thoughtful choices with courteous manners, your everyday errands become calm, confident, and truly rewarding experiences every single week.",
+      "tamil": "சிந்தித்து எடுக்கும் முடிவுகளையும் மரியாதையான பண்புகளையும் இணைப்பதன் மூலம், உங்கள் வாராந்திர வேலைகள் அமைதியாகவும், நம்பிக்கையுடனும், மனநிறைவான அனுபவமாகவும் மாறும்.",
+      "tanglish": "Sindhithu edukum mudivugalaiyum mariyaadhaiyaana panbugalaiyum inaippadhan moolam, ungal vaaraandhira velaigal amaidhiyaagavum, nambikkaiyudanum, mananiraivaana anubavamaagavum maarum."
+    }
+  ]
 }

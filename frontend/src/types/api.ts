@@ -320,10 +320,18 @@ export interface Level1HighlightWord {
   tamil: string;
 }
 
+export interface Level1ReadingPoint {
+  point_number: number;
+  english: string;
+  tamil: string;
+  tanglish: string;
+}
+
 export interface Level1DayState {
   reading_title: string;
   reading_passage: string;
   reading_word_count: number;
+  reading_points?: Level1ReadingPoint[];
   highlights: Level1HighlightWord[];
   speakers: string[];
   conversation_lines: Level1ConversationLine[];

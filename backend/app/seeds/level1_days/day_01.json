@@ -903,5 +903,85 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": false
+  "is_assessment_day": false,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "Meeting new people is a wonderful opportunity to share your story.",
+      "tamil": "புதிய மனிதர்களைச் சந்திப்பது உங்கள் கதையைப் பகிர்ந்துகொள்ள ஒரு அற்புதமான வாய்ப்பு.",
+      "tanglish": "Pudhiya manidhargalai sandhippadhu ungal kadhaiyai pagirndhukolla oru arpudhamana vaaippu."
+    },
+    {
+      "point_number": 2,
+      "english": "When you introduce yourself clearly, you make a warm and positive first impression.",
+      "tamil": "நீங்கள் உங்களைத் தெளிவாக அறிமுகப்படுத்தும்போது, இனிமையான மற்றும் நல்ல முதல் எண்ணத்தை உருவாக்குகிறீர்கள்.",
+      "tanglish": "Neengal ungalai thelivaaga arimugappaduthumbodhu, inimaiyaana matrum nalla mudhal ennathai uruvaakkugireergal."
+    },
+    {
+      "point_number": 3,
+      "english": "Start with your name, where you live, and a brief detail about your education or work background.",
+      "tamil": "உங்கள் பெயர், நீங்கள் வசிக்கும் இடம், மற்றும் உங்கள் கல்வி அல்லது வேலை பின்னணி பற்றிய சிறிய விவரத்துடன் தொடங்குங்கள்.",
+      "tanglish": "Ungal peyar, neengal vasikkum idam, matrum ungal kalvi alladhu velai pinnani patriya siriya vivarathudan thodangungal."
+    },
+    {
+      "point_number": 4,
+      "english": "Describing your personality honestly also helps others connect with you.",
+      "tamil": "உங்கள் குணநலனை நேர்மையாகச் சொல்வதும் மற்றவர்கள் உங்களுடன் நெருங்கிப் பழக உதவும்.",
+      "tanglish": "Ungal kunanalanai nermaiyaaga solvadhum matravargal ungaludan nerungi pazhaga udhavum."
+    },
+    {
+      "point_number": 5,
+      "english": "For example, you might say that you are curious, patient, and always eager to learn new skills.",
+      "tamil": "உதாரணமாக, நீங்கள் ஆர்வமுள்ளவர், பொறுமையானவர், மற்றும் புதிய திறன்களைக் கற்க எப்போதும் ஆவலாக இருப்பவர் என்று சொல்லலாம்.",
+      "tanglish": "Udhaaranamaaga, neengal aarvamullavar, porumaiyaanavar, matrum pudhiya thirangalai karka eppodhum aavalaaga iruppavar endru sollalaam."
+    },
+    {
+      "point_number": 6,
+      "english": "Sharing your hobbies and interests makes conversations lively and memorable.",
+      "tamil": "உங்கள் பொழுதுபோக்குகள் மற்றும் விருப்பங்களைப் பகிர்வது உரையாடலை உற்சாகமாகவும் நினைவில் நிற்பதாகவும் மாற்றும்.",
+      "tanglish": "Ungal pozhudhupokkugal matrum viruppangalai pagirvadhu uraiyaadalai urchaagamaagavum ninaivil nirpadhaagavum maatrum."
+    },
+    {
+      "point_number": 7,
+      "english": "You can mention simple daily activities, such as cooking healthy meals, reading short articles, or taking evening walks.",
+      "tamil": "ஆரோக்கியமான உணவு சமைப்பது, சிறிய கட்டுரைகள் படிப்பது, அல்லது மாலை நடைபயிற்சி செல்வது போன்ற எளிய தினசரி செயல்களை நீங்கள் குறிப்பிடலாம்.",
+      "tanglish": "Aarokkiyamaana unavu samaippadhu, siriya katturaigal padippadhu, alladhu maalai nadaipayirchi selvadhu pondra eliya dhinachari seyalkalai neengal kurippidalaam."
+    },
+    {
+      "point_number": 8,
+      "english": "Today, technology plays an important role in lifelong learning.",
+      "tamil": "இன்று, வாழ்நாள் முழுவதும் கற்றுக்கொள்வதில் தொழில்நுட்பம் முக்கியப் பங்கு வகிக்கிறது.",
+      "tanglish": "Indru, vaazhnaal muzhuvadhum katrukkolvadhil thozhilnutpam mukkiya pangu vagikkiradhu."
+    },
+    {
+      "point_number": 9,
+      "english": "Many adult learners use mobile applications, online courses, and digital dictionaries to practice speaking and listening every day.",
+      "tamil": "பல பெரியவர்கள் தினமும் பேசுவதையும் கேட்பதையும் பயிற்சி செய்ய மொபைல் ஆப்கள், ஆன்லைன் வகுப்புகள் மற்றும் டிஜிட்டல் அகராதிகளைப் பயன்படுத்துகிறார்கள்.",
+      "tanglish": "Pala periyavargal dhinamum pesuvadhaiyum ketpadhaiyum payirchi seyya mobile app-gal, online vaguppugal matrum digital agaraadhigalai payanpaduthugiraargal."
+    },
+    {
+      "point_number": 10,
+      "english": "Building true confidence takes regular effort and a calm mindset.",
+      "tamil": "உண்மையான தன்னம்பிக்கையை வளர்க்க தொடர் முயற்சியும் அமைதியான மனநிலையும் தேவை.",
+      "tanglish": "Unmaiyaana thannambikkaiyai valarkka thodar muyarchiyum amaidhiyaana mananilaiyum thevai."
+    },
+    {
+      "point_number": 11,
+      "english": "Even small conversations help you grow stronger.",
+      "tamil": "சிறிய உரையாடல்கள் கூட உங்களை இன்னும் வலிமையாக வளர உதவுகின்றன.",
+      "tanglish": "Siriya uraiyaadalgal kooda ungalai innum valimaiyaaga valara udhavugindrana."
+    },
+    {
+      "point_number": 12,
+      "english": "Set clear future goals for your communication, such as speaking smoothly at work, asking thoughtful questions in meetings, or making friends from different cultures.",
+      "tamil": "வேலையில் சரளமாகப் பேசுவது, கூட்டங்களில் சிந்தித்து கேள்விகள் கேட்பது, அல்லது வெவ்வேறு கலாச்சாரங்களில் இருந்து நண்பர்களை உருவாக்குவது போன்ற தெளிவான இலக்குகளை வைத்துக்கொள்ளுங்கள்.",
+      "tanglish": "Velaiyil saralamaaga pesuvadhu, koottangalil sindhithu kelvigal ketpadhu, alladhu vevveru kalaacharangalil irundhu nanbargalai uruvaakkuvadhu pondra thelivaana ilakkugalai vaithukkollungal."
+    },
+    {
+      "point_number": 13,
+      "english": "With patience and practice, your voice will become steady, clear, and strong.",
+      "tamil": "பொறுமையுடனும் பயிற்சியுடனும், உங்கள் குரல் நிலையானதாகவும், தெளிவானதாகவும், வலிமையானதாகவும் மாறும்.",
+      "tanglish": "Porumaiyudanum payirchiyudanum, ungal kural nilaiyaanadhaagavum, thelivaanadhaagavum, valimaiyaanadhaagavum maarum."
+    }
+  ]
 }

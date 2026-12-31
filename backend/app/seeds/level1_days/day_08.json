@@ -903,5 +903,85 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": false
+  "is_assessment_day": false,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "In daily conversations, sharing how you feel takes both courage and steady practice.",
+      "tamil": "தினசரி உரையாடல்களில், நீங்கள் எப்படி உணர்கிறீர்கள் என்பதைப் பகிர்ந்துகொள்ள தைரியமும் தொடர் பயிற்சியும் தேவை.",
+      "tanglish": "Dhinachari uraiyaadalgalil, neengal eppadi unargireergal enbadhai pagirndhukolla dhairiyamum thodar payirchiyum thevai."
+    },
+    {
+      "point_number": 2,
+      "english": "Before an important meeting or group talk, it is normal to feel a mix of excitement and nervousness.",
+      "tamil": "ஒரு முக்கியமான கூட்டம் அல்லது குழு பேச்சுக்கு முன், உற்சாகமும் சற்றுப் பதற்றமும் கலந்து உணர்வது இயல்பானது.",
+      "tanglish": "Oru mukkiyamaana koottam alladhu kuzhu pechukku mun, urchaagamum satru padhatramum kalandhu unarvadhu iyalbaanadhu."
+    },
+    {
+      "point_number": 3,
+      "english": "Instead of hiding your inner feelings, naming your emotions honestly helps others understand you better.",
+      "tamil": "உங்கள் உள்ளார்ந்த உணர்வுகளை மறைப்பதற்குப் பதிலாக, உங்கள் உணர்ச்சிகளை நேர்மையாகச் சொல்வது மற்றவர்கள் உங்களை நன்றாகப் புரிந்துகொள்ள உதவும்.",
+      "tanglish": "Ungal ullaarndha unarvugalai maraippadharku badhilaaga, ungal unarchigalai nermaiyaaga solvadhu matravargal ungalai nandraaga purindhukolla udhavum."
+    },
+    {
+      "point_number": 4,
+      "english": "Saying \"I feel anxious about this deadline\" sounds clear, lowers stress, and slowly builds real confidence.",
+      "tamil": "\"இந்தக் காலக்கெடுவை நினைத்து எனக்கு சற்றுப் பதற்றமாக உள்ளது\" என்று சொல்வது தெளிவாக இருக்கும், மன அழுத்தத்தைக் குறைக்கும், மேலும் உண்மையான நம்பிக்கையை வளர்க்கும்.",
+      "tanglish": "\"Indha kaalakkeduvai ninaithu enakku satru padhatramaaga ulladhu\" endru solvadhu thelivaaga irukkum, mana azhuththathai kuraikkum, melum unmaiyaana nambikkaiyai valarkkum."
+    },
+    {
+      "point_number": 5,
+      "english": "Healthy discussions also require listening closely with an open mind.",
+      "tamil": "ஆரோக்கியமான விவாதங்களுக்குத் திறந்த மனதுடன் கூர்ந்து கேட்பதும் அவசியம்.",
+      "tanglish": "Aarokkiyamaana vivaadhangalukku thirandha manadhudan koorndhu ketpadhum avasiyam."
+    },
+    {
+      "point_number": 6,
+      "english": "When you share someone's view, agreeing gracefully keeps the conversation warm and welcoming.",
+      "tamil": "நீங்கள் ஒருவரின் கருத்தை ஏற்கும்போது, அதை மென்மையாக ஆமோதிப்பது உரையாடலை அன்பானதாகவும் இனிமையானதாகவும் வைத்திருக்கும்.",
+      "tanglish": "Neengal oruvarin karuthai erkumbodhu, adhai menmaiyaaga aamodhippadhu uraiyaadalai anbaanadhaagavum inimaiyaanadhaagavum vaithirukkum."
+    },
+    {
+      "point_number": 7,
+      "english": "Simple phrases like \"That is a fair point\" show genuine respect for the speaker.",
+      "tamil": "\"அது ஒரு நியாயமான கருத்து\" போன்ற எளிய வாக்கியங்கள் பேசுபவர் மீதான உண்மையான மரியாதையைக் காட்டும்.",
+      "tanglish": "\"Adhu oru nyaayamaana karuthu\" pondra eliya vaakkiyangal pesubavar meedhaana unmaiyaana mariyaadhaiyai kaattum."
+    },
+    {
+      "point_number": 8,
+      "english": "However, you will not always have the same opinion.",
+      "tamil": "இருப்பினும், எப்போதும் உங்களுக்கு ஒரே மாதிரியான கருத்து இருக்காது.",
+      "tanglish": "Iruppinum, eppodhum ungalukku ore maadhiriyaana karuthu irukkaadhu."
+    },
+    {
+      "point_number": 9,
+      "english": "Disagreeing respectfully means focusing on the idea rather than attacking the person.",
+      "tamil": "மரியாதையுடன் மாறுபடுவது என்பது நபரைத் தாக்காமல் கருத்தின் மீது மட்டும் கவனம் செலுத்துவதாகும்.",
+      "tanglish": "Mariyaadhaiyudan maarupaduvadhu enbadhu nabarai thaakkaamal karuthin meedhu mattum kavanam seluthuvadhaagum."
+    },
+    {
+      "point_number": 10,
+      "english": "You can politely say, \"I see your side, yet I think differently.\"",
+      "tamil": "நீங்கள் மரியாதையுடன், \"உங்கள் தரப்பைப் புரிந்துகொள்கிறேன், ஆனால் நான் வேறு விதமாக நினைக்கிறேன்\" என்று சொல்லலாம்.",
+      "tanglish": "Neengal mariyaadhaiyudan, \"Ungal tharappai purindhukolgiren, aanaal naan veru vidhamaaga ninaikkiren\" endru sollalaam."
+    },
+    {
+      "point_number": 11,
+      "english": "True emotional maturity appears when we pause and stay calm during tough moments.",
+      "tamil": "கடினமான தருணங்களில் நாம் நிதானமாக நின்று அமைதியாக இருக்கும்போதே உண்மையான மன முதிர்ச்சி வெளிப்படுகிறது.",
+      "tanglish": "Kadinamaana tharunangalil naam nidhaanamaaga nindru amaidhiyaaga irukkumbodhe unmaiyaana mana mudhirchi velippadugiradhu."
+    },
+    {
+      "point_number": 12,
+      "english": "Even when feelings run high, choosing thoughtful words protects trust.",
+      "tamil": "உணர்ச்சிகள் அதிகமாக இருக்கும்போதும், யோசித்து வார்த்தைகளைத் தேர்ந்தெடுப்பது நம்பிக்கையைக் காக்கும்.",
+      "tanglish": "Unarchigal adhigamaaga irukkumbodhum, yosithu vaarthaigalai therndheduppadhu nambikkaiyai kaakkum."
+    },
+    {
+      "point_number": 13,
+      "english": "When you speak kindly, control your tone, and stay curious, every disagreement becomes a valuable chance to learn and grow together.",
+      "tamil": "நீங்கள் அன்பாகப் பேசி, குரலின் தொனியைக் கட்டுப்படுத்தி, ஆர்வத்துடன் இருக்கும்போது, ஒவ்வொரு கருத்து வேறுபாடும் சேர்ந்து கற்கவும் வளரவும் ஒரு சிறந்த வாய்ப்பாக மாறும்.",
+      "tanglish": "Neengal anbaaga pesi, kuralin thoniyai kattuppaduthi, aarvathudan irukkumbodhu, ovvoru karuthu verupaadum serndhu karkavum valaravum oru sirandha vaaippaaga maarum."
+    }
+  ]
 }

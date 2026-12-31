@@ -903,5 +903,85 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": false
+  "is_assessment_day": false,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "Moving from college to your first job is a big and exciting transition.",
+      "tamil": "கல்லூரியில் இருந்து உங்கள் முதல் வேலைக்குச் செல்வது ஒரு பெரிய மற்றும் உற்சாகமான மாற்றமாகும்.",
+      "tanglish": "Kallooriyil irundhu ungal mudhal velaikku selvadhu oru periya matrum urchaagamaana maatramaagum."
+    },
+    {
+      "point_number": 2,
+      "english": "At first, a new workplace can feel unfamiliar because daily routines and expectations are very different from student life.",
+      "tamil": "ஆரம்பத்தில், புதிய பணியிடம் பழக்கமில்லாததாகத் தோன்றலாம், ஏனெனில் தினசரி வழக்கங்களும் எதிர்பார்ப்புகளும் மாணவர் வாழ்க்கையை விட மிகவும் வித்தியாசமானவை.",
+      "tanglish": "Aarambathil, pudhiya paniyidam pazhakkamillaadhadhaaga thondralaam, yenenil dhinachari vazhakkangalum edhirpaarppugalum maanavar vaazhkaiyai vida migavum vithiyaasamaanavai."
+    },
+    {
+      "point_number": 3,
+      "english": "New employees often need to learn useful technology skills, such as using spreadsheets, online calendars, or team software.",
+      "tamil": "புதிய ஊழியர்கள் ஸ்ப்ரெட்ஷீட்கள், ஆன்லைன் காலண்டர்கள் அல்லது டீம் சாஃப்ட்வேர்களைப் பயன்படுத்துவது போன்ற பயனுள்ள தொழில்நுட்பத் திறன்களைக் கற்க வேண்டியிருக்கும்.",
+      "tanglish": "Pudhiya oozhiyargal spreadsheet-gal, online calendar-gal alladhu team software-galai payanpaduthuvadhu pondra payanulla thozhilnutpa thirangalai karka vendiyirukkum."
+    },
+    {
+      "point_number": 4,
+      "english": "Taking helpful notes and practicing a little every day makes these digital tools much easier to master.",
+      "tamil": "பயனுள்ள குறிப்புகள் எடுத்து தினமும் சிறிது பயிற்சி செய்வது இந்த டிஜிட்டல் கருவிகளைக் கற்பதை மிகவும் எளிதாக்கும்.",
+      "tanglish": "Payanulla kurippugal eduthu dhinamum siridhu payirchi seyvadhu indha digital karuvigalai karpadhai migavum elidhaakkum."
+    },
+    {
+      "point_number": 5,
+      "english": "Success at work also depends on strong teamwork and clear communication.",
+      "tamil": "வேலையில் வெற்றி பெறுவது சிறந்த குழு ஒத்துழைப்பு மற்றும் தெளிவான தகவல் தொடர்பையும் சார்ந்துள்ளது.",
+      "tanglish": "Velaiyil vetri peruvadhu sirandha kuzhu othuzhaippu matrum thelivaana thagaval thodarbaiyum saarndhulladhu."
+    },
+    {
+      "point_number": 6,
+      "english": "When you write an email, keep your message brief, polite, and organized with a clear subject line.",
+      "tamil": "நீங்கள் ஒரு இமெயில் எழுதும்போது, உங்கள் செய்தியைச் சுருக்கமாகவும், மரியாதையாகவும், தெளிவான சப்ஜெக்ட் வரியுடனும் ஒழுங்காக எழுதுங்கள்.",
+      "tanglish": "Neengal oru email ezhudhumbodhu, ungal seidhiyai surukkamaagavum, mariyaadhaiyaagavum, thelivaana subject variyudanum ozhungaaga ezhudhungal."
+    },
+    {
+      "point_number": 7,
+      "english": "Always check your spelling before you click send.",
+      "tamil": "சென்ட் (Send) கிளிக் செய்வதற்கு முன் எப்போதும் உங்கள் எழுத்துப் பிழைகளைச் சரிபாருங்கள்.",
+      "tanglish": "Send click seyvadharku mun eppodhum ungal ezhuthu pizhaigalai saripaarungal."
+    },
+    {
+      "point_number": 8,
+      "english": "When speaking with managers, listen carefully, ask thoughtful questions, and show respect for their time.",
+      "tamil": "மேலாளர்களுடன் பேசும்போது, கவனமாகக் கேட்டு, சிந்தித்து கேள்விகள் கேட்டு, அவர்களின் நேரத்திற்கு மதிப்பளியுங்கள்.",
+      "tanglish": "Melaalargaludan pesumbodhu, kavanamaaga kettu, sindhithu kelvigal kettu, avargalin nerathirku madhippaliyungal."
+    },
+    {
+      "point_number": 9,
+      "english": "If you make a mistake, admit it honestly and focus on fixing the problem.",
+      "tamil": "நீங்கள் ஒரு தவறு செய்தால், அதை நேர்மையாக ஒப்புக்கொண்டு பிரச்சனையைச் சரிசெய்வதில் கவனம் செலுத்துங்கள்.",
+      "tanglish": "Neengal oru thavaru seidhaal, adhai nermaiyaaga oppukkondu prachanaiyai sariseyvadhil kavanam seluthungal."
+    },
+    {
+      "point_number": 10,
+      "english": "Remember that your career is a journey of lifelong growth.",
+      "tamil": "உங்கள் தொழில் வாழ்க்கை என்பது வாழ்நாள் முழுவதும் வளரும் ஒரு பயணம் என்பதை நினைவில் கொள்ளுங்கள்.",
+      "tanglish": "Ungal thozhil vaazhkai enbadhu vaazhnaal muzhuvadhum valarum oru payanam enbadhai ninaivil kollungal."
+    },
+    {
+      "point_number": 11,
+      "english": "Nobody knows everything on day one.",
+      "tamil": "முதல் நாளிலேயே யாருக்கும் எல்லாமே தெரியாது.",
+      "tanglish": "Mudhal naalileye yaarukkum ellaame theriyaadhu."
+    },
+    {
+      "point_number": 12,
+      "english": "Stay curious, welcome honest feedback from experienced colleagues, and keep improving your abilities.",
+      "tamil": "ஆர்வத்துடன் இருங்கள், அனுபவம் வாய்ந்த சக ஊழியர்களின் நேர்மையான கருத்துக்களை வரவேற்று, உங்கள் திறன்களைத் தொடர்ந்து மேம்படுத்துங்கள்.",
+      "tanglish": "Aarvathudan irungal, anubavam vaaindha saga oozhiyargalin nermaiyaana karuthukkalai varavetru, ungal thirangalai thodarndhu membaduthungal."
+    },
+    {
+      "point_number": 13,
+      "english": "With patience and steady effort, you will build lasting confidence and achieve real professional success.",
+      "tamil": "பொறுமையுடனும் தொடர் முயற்சியுடனும், நீங்கள் நீடித்த தன்னம்பிக்கையை வளர்த்து உண்மையான தொழில்முறை வெற்றியைப் பெறுவீர்கள்.",
+      "tanglish": "Porumaiyudanum thodar muyarchiyudanum, neengal needitha thannambikkaiyai valarthu unmaiyaana thozhilmurai vetriyai peruveergal."
+    }
+  ]
 }

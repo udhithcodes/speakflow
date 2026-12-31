@@ -77,6 +77,13 @@ def test_60_day_roadmap_daily_lesson_and_progress_tracking(client: TestClient):
         assert 150 <= wc <= 200, f"Day {d} reading word count {wc} outside 150-200"
         assert passage not in seen_passages
         seen_passages.add(passage)
+        points = l1["reading_points"]
+        assert len(points) >= 10
+        assert all(
+            p.get("point_number") == idx + 1 and p.get("english") and p.get("tamil") and p.get("tanglish")
+            for idx, p in enumerate(points)
+        )
+        assert " ".join(p["english"] for p in points) == " ".join(passage.split())
         assert 150 <= len(l1["conversation_lines"]) <= 300
         assert len(l1["reflection_questions"]) == 7
 

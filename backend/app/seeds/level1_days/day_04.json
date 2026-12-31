@@ -903,5 +903,73 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": false
+  "is_assessment_day": false,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "Good friendships make our daily lives happier and more meaningful.",
+      "tamil": "நல்ல நட்புகள் நம் தினசரி வாழ்க்கையை இன்னும் மகிழ்ச்சியாகவும் அர்த்தமுள்ளதாகவும் ஆக்குகின்றன.",
+      "tanglish": "Nalla natpugal nam dhinachari vaazhkaiyai innum magizhchiyaagavum arthamulladhaagavum aakkugindrana."
+    },
+    {
+      "point_number": 2,
+      "english": "Today, many adults use phones and social chats to stay in touch with busy friends.",
+      "tamil": "இன்று, பல பெரியவர்கள் பிஸியான நண்பர்களுடன் தொடர்பில் இருக்க போன் மற்றும் சமூக வலைதள அரட்டைகளைப் பயன்படுத்துகிறார்கள்.",
+      "tanglish": "Indru, pala periyavargal busy-aana nanbargaludan thodarbil irukka phone matrum samuga valaidhala chat-galai payanpaduthugiraargal."
+    },
+    {
+      "point_number": 3,
+      "english": "Quick text messages are helpful for sharing small everyday updates, but real trust grows slowly when we make time for deeper, honest conversations.",
+      "tamil": "சிறிய தினசரி தகவல்களைப் பகிர விரைவான மெசேஜ்கள் உதவும், ஆனால் ஆழமான, நேர்மையான உரையாடல்களுக்கு நேரம் ஒதுக்கும்போதே உண்மையான நம்பிக்கை மெதுவாக வளரும்.",
+      "tanglish": "Siriya dhinachari thagavalgalai pagira viraivaana message-gal udhavum, aanaal aazhamaana, nermaiyaana uraiyaadalgalukku neram odhukkumbodhe unmaiyaana nambikkai medhuvaaga valarum."
+    },
+    {
+      "point_number": 4,
+      "english": "When a friend speaks, active listening shows that we truly care about them.",
+      "tamil": "ஒரு நண்பர் பேசும்போது, கவனமாகக் கேட்பது நாம் அவர்கள் மீது உண்மையிலேயே அக்கறை கொண்டுள்ளோம் என்பதைக் காட்டுகிறது.",
+      "tanglish": "Oru nanbar pesumbodhu, kavanamaaga ketpadhu naam avargal meedhu unmaiyileye akkarai kondullom enbadhai kaattugiradhu."
+    },
+    {
+      "point_number": 5,
+      "english": "Instead of checking our screens or planning our next reply, we can focus on their feelings and ask thoughtful questions.",
+      "tamil": "நம் போனைப் பார்ப்பதற்கோ அடுத்த பதிலை யோசிப்பதற்கோ பதிலாக, அவர்களின் உணர்வுகளில் கவனம் செலுத்தி அர்த்தமுள்ள கேள்விகளைக் கேட்கலாம்.",
+      "tanglish": "Nam phone-ai paarppadharko adutha badhilai yosippadharko badhilaaga, avargalin unarvugalil kavanam seluthi arthamulla kelvigalai ketkalaam."
+    },
+    {
+      "point_number": 6,
+      "english": "True friends also stay reliable and supportive during hard times.",
+      "tamil": "கடினமான நேரங்களிலும் உண்மையான நண்பர்கள் நம்பகமானவர்களாகவும் ஆதரவாகவும் இருப்பார்கள்.",
+      "tanglish": "Kadinamaana nerangalilum unmaiyaana nanbargal nambagamaanavargalaagavum aadharavaagavum iruppaargal."
+    },
+    {
+      "point_number": 7,
+      "english": "Even a simple phone call or a warm visit can bring great comfort when someone feels stressed or lonely.",
+      "tamil": "ஒருவர் மன அழுத்தத்திலோ தனிமையிலோ இருக்கும்போது, ஒரு எளிய போன் அழைப்பு அல்லது அன்பான சந்திப்பு கூட பெரிய ஆறுதலைத் தரும்.",
+      "tanglish": "Oruvar mana azhuththathilo thanimaiyilo irukkumbodhu, oru eliya phone azhaippu alladhu anbaana sandhippu kooda periya aarudhalai tharum."
+    },
+    {
+      "point_number": 8,
+      "english": "We should also remember to express sincere appreciation more often.",
+      "tamil": "மனமார்ந்த பாராட்டை அடிக்கடி வெளிப்படுத்தவும் நாம் நினைவில் கொள்ள வேண்டும்.",
+      "tanglish": "Manamaarndha paaraattai adikkadi velippaduthavum naan ninaivil kolla vendum."
+    },
+    {
+      "point_number": 9,
+      "english": "Thanking a friend for their kindness or telling them why they matter builds lasting confidence in the relationship.",
+      "tamil": "ஒரு நண்பரின் அன்பிற்கு நன்றி சொல்வது அல்லது அவர்கள் ஏன் முக்கியமானவர்கள் என்று கூறுவது அந்த உறவில் நீடித்த நம்பிக்கையை வளர்க்கும்.",
+      "tanglish": "Oru nanbarin anbirku nandri solvadhu alladhu avargal yen mukkiyamaanavargal endru kooruvadhu andha uravil needitha nambikkaiyai valarkkum."
+    },
+    {
+      "point_number": 10,
+      "english": "Technology helps us bridge the distance, yet patience, empathy, and a listening ear remain the heart of every strong friendship.",
+      "tamil": "தொழில்நுட்பம் தூரத்தைக் குறைக்க உதவுகிறது, ஆனாலும் பொறுமை, பரிவு மற்றும் காது கொடுத்துக் கேட்கும் குணம் ஆகியவையே ஒவ்வொரு வலுவான நட்பின் இதயமாக உள்ளன.",
+      "tanglish": "Thozhilnutpam dhoorathai kuraikka udhavugiradhu, aanaalum porumai, parivu matrum kaadhu koduthu ketkum kunam aagiyavaiye ovvoru valuvaana natpin idhayamaaga ullana."
+    },
+    {
+      "point_number": 11,
+      "english": "When we communicate with warmth and respect, our social bonds stay healthy and bright for years.",
+      "tamil": "நாம் அன்புடனும் மரியாதையுடனும் பேசும்போது, நம் சமூக உறவுகள் பல ஆண்டுகளுக்கு ஆரோக்கியமாகவும் மகிழ்ச்சியாகவும் இருக்கும்.",
+      "tanglish": "Naam anbudanum mariyaadhaiyudanum pesumbodhu, nam samuga uravugal pala aandugalukku aarokkiyamaagavum magizhchiyaagavum irukkum."
+    }
+  ]
 }

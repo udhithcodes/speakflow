@@ -903,5 +903,79 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": false
+  "is_assessment_day": false,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "Good time management begins with a calm and disciplined morning.",
+      "tamil": "சிறந்த நேர மேலாண்மை அமைதியான மற்றும் ஒழுக்கமான காலையில் இருந்து தொடங்குகிறது.",
+      "tanglish": "Sirandha nera melaanmai amaidhiyaana matrum ozhukkamaana kaalaiyil irundhu thodangugiradhu."
+    },
+    {
+      "point_number": 2,
+      "english": "Every weekday, I wake up at six o'clock and avoid checking my phone for the first thirty minutes.",
+      "tamil": "ஒவ்வொரு வேலை நாளிலும், நான் காலை 6 மணிக்கு எழுந்து முதல் 30 நிமிடங்களுக்கு போனைப் பார்ப்பதைத் தவிர்க்கிறேன்.",
+      "tanglish": "Ovvoru velai naalilum, naan kaalai 6 manikku ezhundhu mudhal 30 nimidangalukku phone-ai paarppadhai thavirkkiren."
+    },
+    {
+      "point_number": 3,
+      "english": "Instead, I drink a glass of water, stretch lightly, and review my daily priorities.",
+      "tamil": "அதற்குப் பதிலாக, ஒரு கிளாஸ் தண்ணீர் குடித்து, லேசாக உடலை நீட்டி, அன்றைய முக்கிய வேலைகளைப் பார்க்கிறேன்.",
+      "tanglish": "Adharku badhilaaga, oru glass thanneer kudithu, lesaaga udalai neetti, andraiya mukkiya velaigalai paarkkiren."
+    },
+    {
+      "point_number": 4,
+      "english": "Writing a short checklist helps me organize my tasks clearly before the busy day starts.",
+      "tamil": "ஒரு சிறிய வேலைப் பட்டியல் எழுதுவது, பரபரப்பான நாள் தொடங்கும் முன் என் வேலைகளைத் தெளிவாக ஒழுங்குபடுத்த உதவுகிறது.",
+      "tanglish": "Oru siriya velai pattiyal ezhudhuvadhu, paraparappaana naal thodangum mun en velaigalai thelivaaga ozhungupadutha udhavugiradhu."
+    },
+    {
+      "point_number": 5,
+      "english": "Whether I am at college or at my workplace, I always focus on the most important task first.",
+      "tamil": "நான் கல்லூரியில் இருந்தாலும் சரி, அலுவலகத்தில் இருந்தாலும் சரி, எப்போதும் மிக முக்கியமான வேலையில் முதலில் கவனம் செலுத்துவேன்.",
+      "tanglish": "Naan kallooriyil irundhaalum sari, aluvalagathil irundhaalum sari, eppodhum miga mukkiyamaana velaiyil mudhalil kavanam seluthuven."
+    },
+    {
+      "point_number": 6,
+      "english": "To avoid distractions, I turn off unnecessary notifications and keep my desk tidy.",
+      "tamil": "கவனச்சிதறலைத் தவிர்க்க, தேவையற்ற நோட்டிபிகேஷன்களை ஆஃப் செய்து, என் மேசையைச் சுத்தமாக வைத்திருப்பேன்.",
+      "tanglish": "Kavanachidharalai thavirkka, thevaiyatra notification-galai off seidhu, en mesaiyai suthamaga vaithiruppen."
+    },
+    {
+      "point_number": 7,
+      "english": "I work with full concentration for forty minutes, followed by a brief rest.",
+      "tamil": "நான் 40 நிமிடங்கள் முழு கவனத்துடன் வேலை செய்துவிட்டு, பிறகு ஒரு சிறிய ஓய்வு எடுப்பேன்.",
+      "tanglish": "Naan 40 nimidangal muzhu kavanathudan velai seidhuvittu, piragu oru siriya oivu eduppen."
+    },
+    {
+      "point_number": 8,
+      "english": "This steady routine keeps my mind sharp and boosts my productivity throughout the day.",
+      "tamil": "இந்த நிலையான வழக்கம் என் மனதைக் கூர்மையாக வைத்து, நாள் முழுவதும் என் செயல்திறனை அதிகரிக்கிறது.",
+      "tanglish": "Indha nilaiyaana vazhakkam en manadhai koormaiyaaga vaithu, naal muzhuvadhum en seyalthiranai adhigarikiradhu."
+    },
+    {
+      "point_number": 9,
+      "english": "In the evening, I create a healthy boundary between my duties and personal time.",
+      "tamil": "மாலையில், என் கடமைகளுக்கும் தனிப்பட்ட நேரத்திற்கும் இடையே ஒரு ஆரோக்கியமான எல்லையை உருவாக்குகிறேன்.",
+      "tanglish": "Maalaiyil, en kadamaigalukkum thanippatta nerathirkum idaiye oru aarokkiyamaana ellaiyai uruvaakkugiren."
+    },
+    {
+      "point_number": 10,
+      "english": "After dinner, I take a peaceful walk outside, read an interesting book, or chat with my family.",
+      "tamil": "இரவு உணவுக்குப் பிறகு, வெளியில் அமைதியாக நடப்பேன், ஒரு சுவாரஸ்யமான புத்தகம் படிப்பேன், அல்லது குடும்பத்துடன் பேசுவேன்.",
+      "tanglish": "Iravu unavukku piragu, veliyil amaidhiyaaga nadappen, oru swaarasyamaana puthagam padippen, alladhu kudumbathudan pesuven."
+    },
+    {
+      "point_number": 11,
+      "english": "Avoiding screens late at night helps me relax deeply.",
+      "tamil": "இரவில் தாமதமாகத் திரைகளைப் பார்ப்பதைத் தவிர்ப்பது எனக்கு ஆழமாக ஓய்வெடுக்க உதவுகிறது.",
+      "tanglish": "Iravil thaamadhamaaga thiraigalai paarppadhai thavirppadhu enakku aazhamaaga oivedukka udhavugiradhu."
+    },
+    {
+      "point_number": 12,
+      "english": "Going to bed at a consistent hour ensures I wake up energized and ready for tomorrow.",
+      "tamil": "ஒரே நேரத்தில் தூங்கச் செல்வது, மறுநாள் உற்சாகத்துடனும் தயாராகவும் எழுந்திருப்பதை உறுதி செய்கிறது.",
+      "tanglish": "Ore nerathil thoonga selvadhu, marunaal urchaagathudanum thayaaraagavum ezhundhiruppadhai urudhi seygiradhu."
+    }
+  ]
 }

@@ -903,5 +903,103 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": true
+  "is_assessment_day": true,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "Welcome to Day 10!",
+      "tamil": "பத்தாவது நாளுக்கு நல்வரவு!",
+      "tanglish": "Pathaavadhu naalukku nalvaravu!"
+    },
+    {
+      "point_number": 2,
+      "english": "Reaching this important milestone shows your strong commitment to better English speaking.",
+      "tamil": "இந்த முக்கியமான மைல்கல்லை அடைந்திருப்பது, சிறப்பாக ஆங்கிலம் பேசுவதற்கான உங்கள் உறுதியான அர்ப்பணிப்பைக் காட்டுகிறது.",
+      "tanglish": "Indha mukkiyamaana mailkallai adaindhiruppadhu, sirappaaga Aangilam pesuvadharkaana ungal urudhiyaana arppanippai kaattugiradhu."
+    },
+    {
+      "point_number": 3,
+      "english": "Today, we focus on job interviews and clear communication.",
+      "tamil": "இன்று, நாம் வேலை நேர்காணல்கள் மற்றும் தெளிவான தகவல் தொடர்பு பற்றிப் பார்ப்போம்.",
+      "tanglish": "Indru, naam velai nerkaanalgal matrum thelivaana thagaval thodarbu patri paarppom."
+    },
+    {
+      "point_number": 4,
+      "english": "Smart preparation builds real confidence long before you step into the room.",
+      "tamil": "நீங்கள் நேர்காணல் அறைக்குள் நுழைவதற்கு நீண்ட நேரத்திற்கு முன்பே, சரியான தயாரிப்பு உண்மையான தன்னம்பிக்கையை உருவாக்கும்.",
+      "tanglish": "Neengal nerkaanal araikkul nuzhaivadharku neenda nerathirku munbe, sariyaana thayaarippu unmaiyaana thannambikkaiyai uruvaakkum."
+    },
+    {
+      "point_number": 5,
+      "english": "Research the company, review the role carefully, and practice your answers aloud.",
+      "tamil": "நிறுவனத்தைப் பற்றித் தெரிந்துகொண்டு, அந்தப் பதவியின் பொறுப்புகளைக் கவனமாகப் பார்த்து, உங்கள் பதில்களைச் சத்தமாகப் பேசிப் பயிற்சி செய்யுங்கள்.",
+      "tanglish": "Niruvanathai patri therindhukondu, andha padhaviyin poruppugalai kavanamaaga paarthu, ungal badhilgalai sathamaaga pesi payirchi seyyungal."
+    },
+    {
+      "point_number": 6,
+      "english": "During the interview, positive body language creates an immediate impression.",
+      "tamil": "நேர்காணலின் போது, நேர்மறையான உடல் மொழி உடனடியாக ஒரு நல்ல எண்ணத்தை உருவாக்கும்.",
+      "tanglish": "Nerkaanalin podhu, nermaiyaana udal mozhi udanadiyaaga oru nalla ennathai uruvaakkum."
+    },
+    {
+      "point_number": 7,
+      "english": "Sit upright, maintain warm eye contact, and offer a genuine smile.",
+      "tamil": "நேராக உட்கார்ந்து, கனிவான கண் தொடர்பை வைத்து, இயல்பான புன்னகையுடன் இருங்கள்.",
+      "tanglish": "Neraaga utkaarndhu, kanivaana kan thodarbai vaithu, iyalbaana punnagaiyudan irungal."
+    },
+    {
+      "point_number": 8,
+      "english": "When answering questions, use structured storytelling to organize your past experience.",
+      "tamil": "கேள்விகளுக்குப் பதிலளிக்கும்போது, உங்கள் கடந்த கால அனுபவத்தை ஒழுங்காகச் சொல்ல சரியான கதை வடிவத்தைத் தேர்ந்தெடுங்கள்.",
+      "tanglish": "Kelvigalukku badhilalikkumbodhu, ungal kadandha kaala anubavathai ozhungaaga solla sariyaana kadhai vadivathai therndhedungal."
+    },
+    {
+      "point_number": 9,
+      "english": "Briefly describe the situation, your specific actions, and the final result.",
+      "tamil": "சூழ்நிலை, நீங்கள் எடுத்த குறிப்பிட்ட நடவடிக்கைகள், மற்றும் இறுதி முடிவு ஆகியவற்றைச் சுருக்கமாக விவரியுங்கள்.",
+      "tanglish": "Soozhnilai, neengal edutha kurippitta nadavadikkaigal, matrum irudhi mudivu aagiyavatrai surukkamaaga vivariyungal."
+    },
+    {
+      "point_number": 10,
+      "english": "Keep your tone steady and avoid rushing through key details.",
+      "tamil": "உங்கள் குரலின் தொனியை நிலையாக வைத்து, முக்கிய விவரங்களை அவசரமாகச் சொல்வதைத் தவிருங்கள்.",
+      "tanglish": "Ungal kuralin thoniyai nilaiyaaga vaithu, mukkiya vivarangalai avasaramaaga solvadhai thavirungal."
+    },
+    {
+      "point_number": 11,
+      "english": "Sometimes, an interviewer may ask about an unfamiliar topic.",
+      "tamil": "சில சமயங்களில், நேர்காணல் எடுப்பவர் உங்களுக்குப் பழக்கமில்லாத தலைப்பைப் பற்றிக் கேட்கலாம்.",
+      "tanglish": "Sila samayangalil, nerkaanal eduppavar ungalukku pazhakkamillaadha thalaippai patri ketkalaam."
+    },
+    {
+      "point_number": 12,
+      "english": "Stay calm and choose honesty over guessing.",
+      "tamil": "அமைதியாக இருந்து, தவறாக ஊகிப்பதை விட நேர்மையைத் தேர்ந்தெடுங்கள்.",
+      "tanglish": "Amaidhiyaaga irundhu, thavaraaga oogippadhai vida nermaiyai therndhedungal."
+    },
+    {
+      "point_number": 13,
+      "english": "You can politely admit when you are unsure, then explain how you would find the solution.",
+      "tamil": "தெரியாதபோது அதை மரியாதையாக ஒப்புக்கொண்டு, அதற்கான தீர்வை எப்படித் தேடுவீர்கள் என்று விளக்கலாம்.",
+      "tanglish": "Theriyaadhabodhu adhai mariyaadhaiyaaga oppukkondu, adharkkaana theervai eppadi theduveergal endru vilakkalaam."
+    },
+    {
+      "point_number": 14,
+      "english": "Employers respect truthful candidates who remain eager to learn.",
+      "tamil": "கற்றுக்கொள்ள ஆர்வத்துடன் இருக்கும் உண்மையான நபர்களை நிறுவனங்கள் பெரிதும் மதிக்கின்றன.",
+      "tanglish": "Katrukkolla aarvathudan irukkum unmaiyaana nabargalai niruvanangal peridhum madhikkindrana."
+    },
+    {
+      "point_number": 15,
+      "english": "Finally, take a deep breath and celebrate ten full days of steady speaking growth.",
+      "tamil": "இறுதியாக, ஆழமாக மூச்சு எடுத்து, பத்து முழு நாட்களாக நீங்கள் அடைந்த தொடர் பேச்சு வளர்ச்சியைக் கொண்டாடுங்கள்.",
+      "tanglish": "Irudhiyaaga, aazhamaaga moochu eduthu, pathu muzhu naatkalaaga neengal adaindha thodar pechu valarchiyai kondaadungal."
+    },
+    {
+      "point_number": 16,
+      "english": "Every practice session has sharpened your voice, and you are now ready to share your story with pride.",
+      "tamil": "ஒவ்வொரு பயிற்சியும் உங்கள் குரலை மெருகேற்றியுள்ளது, இப்போது உங்கள் கதையைப் பெருமையுடன் பகிர நீங்கள் தயாராக உள்ளீர்கள்.",
+      "tanglish": "Ovvoru payirchiyum ungal kuralai merugetriyulladhu, ippodhu ungal kadhaiyai perumaiyudan pagira neengal thayaaraaga ulleergal."
+    }
+  ]
 }

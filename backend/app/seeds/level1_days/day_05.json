@@ -903,5 +903,97 @@
     "What did I complete successfully?",
     "What do I want to improve tomorrow?"
   ],
-  "is_assessment_day": false
+  "is_assessment_day": false,
+  "reading_points": [
+    {
+      "point_number": 1,
+      "english": "Good communication is not about knowing every single word.",
+      "tamil": "நல்ல தகவல் தொடர்பு என்பது ஒவ்வொரு வார்த்தையையும் தெரிந்து வைத்திருப்பதில்லை.",
+      "tanglish": "Nalla thagaval thodarbu enbadhu ovvoru vaarthaiyaiyum therindhu vaithiruppadhillai."
+    },
+    {
+      "point_number": 2,
+      "english": "It is about staying curious and trying to understand others.",
+      "tamil": "அது ஆர்வத்துடன் இருந்து மற்றவர்களைப் புரிந்துகொள்ள முயற்சி செய்வதாகும்.",
+      "tanglish": "Adhu aarvathudan irundhu matravargalai purindhukolla muyarchi seyvadhaagum."
+    },
+    {
+      "point_number": 3,
+      "english": "Curious people ask thoughtful questions because they truly want to learn and connect.",
+      "tamil": "ஆர்வமுள்ளவர்கள் கற்றுக்கொள்ளவும் இணையவும் உண்மையிலேயே விரும்புவதால் சிந்தித்து கேள்விகள் கேட்கிறார்கள்.",
+      "tanglish": "Aarvamullavargal katrukkollavum inaiyavum unmaiyileye virumbuvadhaal sindhithu kelvigal ketkiraargal."
+    },
+    {
+      "point_number": 4,
+      "english": "When someone speaks quickly, it is easy to guess the meaning or pretend you understood.",
+      "tamil": "யாராவது வேகமாகப் பேசும்போது, அர்த்தத்தை ஊகிப்பது அல்லது புரிந்துகொண்டது போல நடிப்பது எளிதாக இருக்கும்.",
+      "tanglish": "Yaaraavadhu vegamaaga pesumbodhu, arthathai oogippadhu alladhu purindhukondadhu pola nadippadhu elidhaaga irukkum."
+    },
+    {
+      "point_number": 5,
+      "english": "However, guessing often leads to confusion later at work or in daily life.",
+      "tamil": "ஆனால், ஊகிப்பது பெரும்பாலும் பின்னர் வேலையிலோ தினசரி வாழ்க்கையிலோ குழப்பத்தை ஏற்படுத்தும்.",
+      "tanglish": "Aanaal, oogippadhu perumbaalum pinnar velaiyilo dhinachari vaazhkaiyilo kuzhappathai erpaduthum."
+    },
+    {
+      "point_number": 6,
+      "english": "Listening carefully helps you catch the main idea before you respond.",
+      "tamil": "கவனமாகக் கேட்பது, நீங்கள் பதில் சொல்வதற்கு முன் முக்கிய கருத்தைப் பிடிக்க உதவும்.",
+      "tanglish": "Kavanamaaga ketpadhu, neengal badhil solvadharku mun mukkiya karuthai pidikka udhavum."
+    },
+    {
+      "point_number": 7,
+      "english": "If you miss a word, stay calm and take a deep breath.",
+      "tamil": "நீங்கள் ஒரு வார்த்தையைத் தவறவிட்டால், அமைதியாக இருந்து ஆழமாக மூச்சு விடுங்கள்.",
+      "tanglish": "Neengal oru vaarthaiyai thavaravittaal, amaidhiyaaga irundhu aazhamaaga moochu vidungal."
+    },
+    {
+      "point_number": 8,
+      "english": "Even fluent speakers sometimes miss details in noisy places.",
+      "tamil": "சரளமாகப் பேசுபவர்கள் கூட சில சமயங்களில் சத்தமான இடங்களில் சில விவரங்களைத் தவறவிடுவார்கள்.",
+      "tanglish": "Saralamaaga pesubavargal kooda sila samayangalil sathamaana idangalil sila vivarangalai thavaraviduvaargal."
+    },
+    {
+      "point_number": 9,
+      "english": "Instead of feeling embarrassed, use polite phrases to ask for clarification.",
+      "tamil": "தயங்குவதற்குப் பதிலாக, தெளிவுபடுத்திக் கேட்க மரியாதையான வாக்கியங்களைப் பயன்படுத்துங்கள்.",
+      "tanglish": "Thayanguvadharku badhilaaga, thelivupaduthi ketka mariyaadhaiyaana vaakkiyangalai payanpaduthungal."
+    },
+    {
+      "point_number": 10,
+      "english": "You can say, \"Could you repeat that, please?\" or \"Sorry, what does that word mean?\"",
+      "tamil": "நீங்கள் \"தயவுசெய்து அதை மீண்டும் சொல்ல முடியுமா?\" அல்லது \"மன்னிக்கவும், அந்த வார்த்தைக்கு என்ன அர்த்தம்?\" என்று கேட்கலாம்.",
+      "tanglish": "Neengal \"Thayavuseidhu adhai meendum solla mudiyumaa?\" alladhu \"Mannikkavum, andha vaarthaikku enna artham?\" endru ketkalaam."
+    },
+    {
+      "point_number": 11,
+      "english": "Another useful phrase is, \"Do you mean we should meet tomorrow?\"",
+      "tamil": "மற்றொரு பயனுள்ள வாக்கியம்: \"நாம் நாளை சந்திக்க வேண்டும் என்று சொல்கிறீர்களா?\"",
+      "tanglish": "Matroru payanulla vaakkiyam: \"Naam naalai sandhikka vendum endru solgireergalaa?\""
+    },
+    {
+      "point_number": 12,
+      "english": "Most people appreciate your honesty and are happy to explain clearly.",
+      "tamil": "பெரும்பாலான மக்கள் உங்கள் நேர்மையைப் பாராட்டுவார்கள், மேலும் தெளிவாக விளக்க மகிழ்ச்சியடைவார்கள்.",
+      "tanglish": "Perumbaalaana makkal ungal nermaiyai paaraattuvaargal, melum thelivaaga vilakka magizhchi adaivaargal."
+    },
+    {
+      "point_number": 13,
+      "english": "Asking clear questions shows genuine respect and quiet confidence.",
+      "tamil": "தெளிவான கேள்விகளைக் கேட்பது உண்மையான மரியாதையையும் அமைதியான தன்னம்பிக்கையையும் காட்டுகிறது.",
+      "tanglish": "Thelivaana kelvigalai ketpadhu unmaiyaana mariyaadhaiyaiyum amaidhiyaana thannambikkaiyaiyum kaattugiradhu."
+    },
+    {
+      "point_number": 14,
+      "english": "Every question builds a simple bridge toward stronger understanding.",
+      "tamil": "ஒவ்வொரு கேள்வியும் சிறந்த புரிதலுக்கான ஒரு எளிய பாலத்தை உருவாக்குகிறது.",
+      "tanglish": "Ovvoru kelviyum sirandha puridhalukkaana oru eliya paalathai uruvaakkugiradhu."
+    },
+    {
+      "point_number": 15,
+      "english": "When you listen patiently and speak without fear, each conversation becomes a valuable chance to grow.",
+      "tamil": "நீங்கள் பொறுமையுடன் கேட்டு பயமின்றி பேசும்போது, ஒவ்வொரு உரையாடலும் வளர்வதற்கான மதிப்புமிக்க வாய்ப்பாக மாறும்.",
+      "tanglish": "Neengal porumaiyudan kettu bayamindri pesumbodhu, ovvoru uraiyaadalum valarvadharkaana madhippumikka vaaippaaga maarum."
+    }
+  ]
 }
