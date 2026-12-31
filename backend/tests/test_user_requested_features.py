@@ -497,3 +497,57 @@ def test_tamil_tts_endpoint_auth_validation_and_caching(client: TestClient, monk
     assert second.content == b"ID3-FAKE-TAMIL-MP3-AUDIO"
     assert calls["count"] == 1
 
+
+def test_unified_speech_tts_endpoint_english_and_tamil(client: TestClient, monkeypatch):
+    from app.services import tamil_tts
+
+    tamil_tts.clear_tamil_tts_cache()
+    recorded: list[tuple[str, str]] = []
+
+    async def fake_edge_tts(clean_text: str, voice: str, rate: str) -> bytes:
+        recorded.append((clean_text, voice))
+        return f"MP3:{voice}:{clean_text}".encode("utf-8")
+
+    monkeypatch.setattr(tamil_tts, "_synthesize_via_edge_tts", fake_edge_tts)
+
+    # Requires auth
+    unauth = TestClient(client.app).post(
+        "/api/v1/vocabulary/tts/speech",
+        json={"text": "Import", "language": "en", "speed": "normal"},
+    )
+    assert unauth.status_code == 401
+
+    user = create_authenticated_user(email="bilingualtts@speakflow.test")
+    client.cookies.update(user["cookies"])
+
+    # Empty rejected
+    empty_res = client.post(
+        "/api/v1/vocabulary/tts/speech",
+        json={"text": "   ", "language": "en"},
+        headers=user["headers"],
+    )
+    assert empty_res.status_code == 400
+
+    # English word pronunciation picks English neural voice & caches separately
+    en_word = client.post(
+        "/api/v1/vocabulary/tts/speech",
+        json={"text": "Import", "language": "en", "speed": "normal"},
+        headers=user["headers"],
+    )
+    assert en_word.status_code == 200
+    assert en_word.headers["content-type"].startswith("audio/mpeg")
+    assert en_word.content == b"MP3:en-US-AriaNeural:Import"
+
+    # Tamil meaning pronunciation picks Tamil neural voice
+    ta_res = client.post(
+        "/api/v1/vocabulary/tts/speech",
+        json={"text": "இறக்குமதி செய்", "language": "ta", "speed": "normal"},
+        headers=user["headers"],
+    )
+    assert ta_res.status_code == 200
+    assert ta_res.content == "MP3:ta-IN-PallaviNeural:இறக்குமதி செய்".encode("utf-8")
+    assert recorded == [
+        ("Import", "en-US-AriaNeural"),
+        ("இறக்குமதி செய்", "ta-IN-PallaviNeural"),
+    ]
+

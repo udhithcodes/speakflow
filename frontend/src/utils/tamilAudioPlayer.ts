@@ -1,45 +1,64 @@
 import { speakflowApi } from '../services/api';
+import { extractOrderedSentences } from './sentenceSpeech';
 
-export type TamilSpeed = 'slow' | 'normal' | 'fast';
-export type TamilPlaybackStatus = 'idle' | 'loading' | 'playing' | 'paused';
+export type SpeechLanguage = 'en' | 'ta';
+export type SpeechSpeed = 'slow' | 'normal' | 'fast';
+export type SpeechPlaybackStatus = 'idle' | 'loading' | 'playing' | 'paused';
 
-export interface TamilPlaybackSnapshot {
+// Export legacy type aliases so existing imports remain 100% compatible
+export type TamilSpeed = SpeechSpeed;
+export type TamilPlaybackStatus = SpeechPlaybackStatus;
+
+export interface SpeechPlaybackSnapshot {
   activeItemId: string | null;
-  status: TamilPlaybackStatus;
+  status: SpeechPlaybackStatus;
+  currentSentenceIndex: number;
+  totalSentences: number;
 }
 
-type Listener = (snapshot: TamilPlaybackSnapshot) => void;
+export type TamilPlaybackSnapshot = SpeechPlaybackSnapshot;
 
-// Shortest valid silent WAV used to unlock HTMLAudioElement inside Safari click gestures
+export interface PlaySpeechOptions {
+  language?: SpeechLanguage;
+  speed?: SpeechSpeed;
+  orderedSentences?: boolean;
+  onError?: (message: string) => void;
+  forceRestart?: boolean;
+}
+
+type Listener = (snapshot: SpeechPlaybackSnapshot) => void;
+
 const SILENT_UNLOCK_WAV =
   'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
-const MAX_CACHED_CLIPS = 150;
+const MAX_CACHED_CLIPS = 200;
+const INTER_SENTENCE_PAUSE_MS = 230;
 
-class TamilAudioManager {
+class SpeakFlowAudioManager {
   private activeItemId: string | null = null;
-  private status: TamilPlaybackStatus = 'idle';
+  private status: SpeechPlaybackStatus = 'idle';
   private requestSeq = 0;
   private mode: 'html' | 'webaudio' | 'speech' | null = null;
   private listeners = new Set<Listener>();
 
-  // Client-side clip cache (keyed by `${speed}:${normalizedText}`)
+  private queue: string[] = [];
+  private queueIndex = 0;
+  private queueLanguage: SpeechLanguage = 'ta';
+  private queueSpeed: SpeechSpeed = 'normal';
+  private queueOnError?: (message: string) => void;
+  private gapTimer: number | null = null;
+
+  // Bounded client-side clip cache keyed by `${language}:${speed}:${normalizedText}`
   private cache = new Map<string, { blob: Blob; url: string }>();
 
-  // HTMLAudioElement playback state
   private audioEl: HTMLAudioElement | null = null;
   private audioUnlocked = false;
 
-  // Web Audio API fallback state (handles strict Safari async play policies)
   private audioCtx: AudioContext | null = null;
   private webAudioBuffer: AudioBuffer | null = null;
   private webAudioSource: AudioBufferSourceNode | null = null;
   private webAudioStartedAt = 0;
   private webAudioOffset = 0;
-
-  // Browser speechSynthesis fallback state
-  private speechText = '';
-  private speechSpeed: TamilSpeed = 'normal';
 
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
@@ -49,8 +68,13 @@ class TamilAudioManager {
     };
   }
 
-  getSnapshot(): TamilPlaybackSnapshot {
-    return { activeItemId: this.activeItemId, status: this.status };
+  getSnapshot(): SpeechPlaybackSnapshot {
+    return {
+      activeItemId: this.activeItemId,
+      status: this.status,
+      currentSentenceIndex: this.queueIndex,
+      totalSentences: this.queue.length,
+    };
   }
 
   private emit() {
@@ -60,6 +84,10 @@ class TamilAudioManager {
 
   private normalizeText(raw: string): string {
     return raw.trim().replace(/\s+/g, ' ');
+  }
+
+  private cacheKey(text: string, language: SpeechLanguage, speed: SpeechSpeed): string {
+    return `${language}:${speed}:${this.normalizeText(text)}`;
   }
 
   private cacheGet(key: string) {
@@ -102,7 +130,7 @@ class TamilAudioManager {
         this.audioEl.pause();
         this.audioUnlocked = true;
       } catch {
-        // Ignore gesture-unlock fallback failures cleanly
+        // Ignore gesture unlock exceptions cleanly
       }
     }
     const AudioCtxCtor =
@@ -118,7 +146,15 @@ class TamilAudioManager {
     }
   }
 
+  private clearGapTimer() {
+    if (this.gapTimer !== null && typeof window !== 'undefined') {
+      window.clearTimeout(this.gapTimer);
+      this.gapTimer = null;
+    }
+  }
+
   private teardownActiveMedia() {
+    this.clearGapTimer();
     if (this.audioEl) {
       this.audioEl.onended = null;
       this.audioEl.onerror = null;
@@ -126,7 +162,7 @@ class TamilAudioManager {
       try {
         this.audioEl.currentTime = 0;
       } catch {
-        // Ignore when no media loaded yet
+        // Ignore when unloaded
       }
     }
     if (this.webAudioSource) {
@@ -134,7 +170,7 @@ class TamilAudioManager {
       try {
         this.webAudioSource.stop();
       } catch {
-        // Ignore already stopped nodes
+        // Ignore
       }
       this.webAudioSource.disconnect();
       this.webAudioSource = null;
@@ -155,6 +191,8 @@ class TamilAudioManager {
     this.teardownActiveMedia();
     this.activeItemId = null;
     this.status = 'idle';
+    this.queue = [];
+    this.queueIndex = 0;
     this.emit();
   }
 
@@ -202,7 +240,7 @@ class TamilAudioManager {
         })
         .catch(() => {
           this.stop();
-          onError?.('Unable to resume Tamil audio playback.');
+          onError?.('Unable to resume audio playback.');
         });
       return;
     }
@@ -219,24 +257,54 @@ class TamilAudioManager {
     }
   }
 
+  private buildSpeechQueue(rawText: string, orderedSentences: boolean): string[] {
+    if (orderedSentences) {
+      return extractOrderedSentences(rawText)
+        .items.map((item) => this.normalizeText(item.text))
+        .filter((s) => s.length > 0);
+    }
+    const clean = this.normalizeText(rawText);
+    return clean ? [clean] : [];
+  }
+
   async replay(
     itemId: string,
     rawText: string,
-    speed: TamilSpeed = 'normal',
+    speedOrOpts: SpeechSpeed | PlaySpeechOptions = 'normal',
     onError?: (message: string) => void
   ) {
-    await this.play(itemId, rawText, speed, onError, true);
+    if (typeof speedOrOpts === 'string') {
+      await this.play(itemId, rawText, { speed: speedOrOpts, onError, forceRestart: true });
+      return;
+    }
+    await this.play(itemId, rawText, { ...speedOrOpts, forceRestart: true });
   }
 
   async play(
     itemId: string,
     rawText: string,
-    speed: TamilSpeed = 'normal',
-    onError?: (message: string) => void,
-    forceRestart = false
+    speedOrOpts: SpeechSpeed | PlaySpeechOptions = 'normal',
+    legacyOnError?: (message: string) => void,
+    legacyForceRestart = false
   ) {
-    const cleanText = this.normalizeText(rawText);
-    if (!cleanText) return;
+    const opts: PlaySpeechOptions =
+      typeof speedOrOpts === 'string'
+        ? {
+            language: 'ta',
+            speed: speedOrOpts,
+            onError: legacyOnError,
+            forceRestart: legacyForceRestart,
+          }
+        : speedOrOpts;
+
+    const language: SpeechLanguage = opts.language ?? 'ta';
+    const speed: SpeechSpeed = opts.speed ?? 'normal';
+    const orderedSentences = Boolean(opts.orderedSentences);
+    const onError = opts.onError;
+    const forceRestart = Boolean(opts.forceRestart);
+
+    const chunks = this.buildSpeechQueue(rawText, orderedSentences);
+    if (chunks.length === 0) return;
 
     if (!forceRestart && this.activeItemId === itemId && this.status === 'paused') {
       this.resume(itemId, onError);
@@ -248,30 +316,85 @@ class TamilAudioManager {
     this.teardownActiveMedia();
 
     this.activeItemId = itemId;
-    const cacheKey = `${speed}:${cleanText}`;
-    let entry = this.cacheGet(cacheKey);
+    this.queue = chunks;
+    this.queueIndex = 0;
+    this.queueLanguage = language;
+    this.queueSpeed = speed;
+    this.queueOnError = onError;
 
+    await this.playChunkAtIndex(itemId, seq, 0);
+  }
+
+  private prefetchChunk(chunkText: string, language: SpeechLanguage, speed: SpeechSpeed) {
+    const key = this.cacheKey(chunkText, language, speed);
+    if (this.cacheGet(key)) return;
+    void speakflowApi
+      .synthesizeSpeech(chunkText, language, speed)
+      .then((blob) => {
+        if (!this.cacheGet(key)) {
+          this.cacheSet(key, blob);
+        }
+      })
+      .catch(() => undefined);
+  }
+
+  private handleChunkCompleted(itemId: string, seq: number) {
+    if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
+    const nextIdx = this.queueIndex + 1;
+    if (nextIdx >= this.queue.length) {
+      this.stop();
+      return;
+    }
+    this.clearGapTimer();
+    this.gapTimer = window.setTimeout(() => {
+      if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
+      void this.playChunkAtIndex(itemId, seq, nextIdx);
+    }, INTER_SENTENCE_PAUSE_MS);
+  }
+
+  private async playChunkAtIndex(itemId: string, seq: number, index: number) {
+    if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
+    const chunkText = this.queue[index];
+    if (!chunkText) {
+      this.stop();
+      return;
+    }
+
+    this.queueIndex = index;
+    const language = this.queueLanguage;
+    const speed = this.queueSpeed;
+    const onError = this.queueOnError;
+    const key = this.cacheKey(chunkText, language, speed);
+
+    // Warm next sentence silently in background for gapless ordered playback
+    if (index + 1 < this.queue.length) {
+      this.prefetchChunk(this.queue[index + 1], language, speed);
+    }
+
+    let entry = this.cacheGet(key);
     if (!entry) {
       this.status = 'loading';
       this.emit();
       try {
-        const blob = await speakflowApi.synthesizeTamilSpeech(cleanText, speed);
-        if (seq !== this.requestSeq) return;
-        entry = this.cacheSet(cacheKey, blob);
+        const blob = await speakflowApi.synthesizeSpeech(chunkText, language, speed);
+        if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
+        entry = this.cacheSet(key, blob);
       } catch {
-        if (seq !== this.requestSeq) return;
-        const ok = this.tryBrowserTamilSpeech(itemId, seq, cleanText, speed, onError);
+        if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
+        const ok = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError);
         if (!ok) {
           this.stop();
           onError?.(
-            'Tamil voice could not be loaded right now. Please check your connection and try again.'
+            language === 'ta'
+              ? 'Tamil voice could not be loaded right now. Please check your connection and try again.'
+              : 'English voice could not be loaded right now. Please check your connection and try again.'
           );
         }
         return;
       }
     }
 
-    if (seq !== this.requestSeq) return;
+    if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
 
     const playedHtml = await this.tryHtmlAudio(itemId, seq, entry.url);
     if (playedHtml || seq !== this.requestSeq) return;
@@ -279,10 +402,10 @@ class TamilAudioManager {
     const playedWebAudio = await this.tryWebAudio(itemId, seq, entry.blob, onError);
     if (playedWebAudio || seq !== this.requestSeq) return;
 
-    const playedSpeech = this.tryBrowserTamilSpeech(itemId, seq, cleanText, speed, onError);
+    const playedSpeech = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError);
     if (!playedSpeech && seq === this.requestSeq) {
       this.stop();
-      onError?.('Unable to play Tamil audio in this browser.');
+      onError?.('Unable to play audio in this browser.');
     }
   }
 
@@ -293,9 +416,7 @@ class TamilAudioManager {
       audio.src = objectUrl;
       audio.currentTime = 0;
       audio.onended = () => {
-        if (seq === this.requestSeq && this.activeItemId === itemId) {
-          this.stop();
-        }
+        this.handleChunkCompleted(itemId, seq);
       };
       audio.onerror = () => {
         if (seq === this.requestSeq && this.activeItemId === itemId) {
@@ -347,7 +468,7 @@ class TamilAudioManager {
   ) {
     if (!this.audioCtx || !this.webAudioBuffer) {
       this.stop();
-      onError?.('Unable to play Tamil audio.');
+      onError?.('Unable to play audio.');
       return;
     }
     const seq = this.requestSeq;
@@ -361,7 +482,7 @@ class TamilAudioManager {
         this.status === 'playing' &&
         this.webAudioSource === source
       ) {
-        this.stop();
+        this.handleChunkCompleted(itemId, seq);
       }
     };
     this.webAudioSource = source;
@@ -372,46 +493,50 @@ class TamilAudioManager {
     this.emit();
   }
 
-  private tryBrowserTamilSpeech(
+  private tryBrowserSpeech(
     itemId: string,
     seq: number,
+    language: SpeechLanguage,
     text: string,
-    speed: TamilSpeed,
+    speed: SpeechSpeed,
     onError?: (message: string) => void
   ): boolean {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       return false;
     }
     const voices = window.speechSynthesis.getVoices();
-    const tamilVoice =
-      voices.find((v) => v.lang.toLowerCase() === 'ta-in') ||
-      voices.find((v) => v.lang.toLowerCase().startsWith('ta'));
+    const matchedVoice =
+      language === 'ta'
+        ? voices.find((v) => v.lang.toLowerCase() === 'ta-in') ||
+          voices.find((v) => v.lang.toLowerCase().startsWith('ta'))
+        : voices.find((v) => v.lang.toLowerCase() === 'en-us') ||
+          voices.find((v) => v.lang.toLowerCase().startsWith('en'));
 
-    // Require an actual Tamil voice so English voices don't spell out Tamil garbled
-    if (!tamilVoice && voices.length > 0) {
+    // Require an actual Tamil voice for Tamil so English voices never garble Tamil text
+    if (language === 'ta' && !matchedVoice && voices.length > 0) {
       return false;
     }
 
     try {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'ta-IN';
-      if (tamilVoice) utterance.voice = tamilVoice;
-      utterance.rate = speed === 'slow' ? 0.78 : speed === 'fast' ? 1.05 : 0.9;
+      utterance.lang = language === 'ta' ? 'ta-IN' : 'en-US';
+      if (matchedVoice) utterance.voice = matchedVoice;
+      utterance.rate = speed === 'slow' ? 0.78 : speed === 'fast' ? 1.05 : 0.92;
       utterance.onend = () => {
-        if (seq === this.requestSeq && this.activeItemId === itemId) {
-          this.stop();
-        }
+        this.handleChunkCompleted(itemId, seq);
       };
       utterance.onerror = () => {
         if (seq === this.requestSeq && this.activeItemId === itemId) {
           this.stop();
-          onError?.('Tamil browser voice could not play this text.');
+          onError?.(
+            language === 'ta'
+              ? 'Tamil browser voice could not play this text.'
+              : 'English browser voice could not play this text.'
+          );
         }
       };
       this.mode = 'speech';
-      this.speechText = text;
-      this.speechSpeed = speed;
       window.speechSynthesis.speak(utterance);
       this.status = 'playing';
       this.emit();
@@ -420,10 +545,7 @@ class TamilAudioManager {
       return false;
     }
   }
-
-  getActiveTextSummary(): { text: string; speed: TamilSpeed } {
-    return { text: this.speechText, speed: this.speechSpeed };
-  }
 }
 
-export const tamilAudioManager = new TamilAudioManager();
+export const speakflowAudioManager = new SpeakFlowAudioManager();
+export const tamilAudioManager = speakflowAudioManager;

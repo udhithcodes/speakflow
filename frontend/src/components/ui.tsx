@@ -1,5 +1,6 @@
 import React from 'react';
-import { Loader2, MessageSquareText, Volume2 } from 'lucide-react';
+import { Loader2, MessageSquareText } from 'lucide-react';
+import { VoiceListenButton } from './TamilVoiceButton';
 
 export const SpeakFlowLogo: React.FC<{
   compact?: boolean;
@@ -9,27 +10,24 @@ export const SpeakFlowLogo: React.FC<{
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
       <div
-        className={`flex h-10 w-10 items-center justify-center rounded-xl border shadow-card ${
-          isDarkSurface
-            ? 'bg-steel-blue border-sky-blue/50 text-ice-white'
-            : 'bg-espresso border-mocha text-ice-white'
-        }`}
+        className={`flex h-10 w-10 items-center justify-center rounded-xl border shadow-card ${isDarkSurface
+          ? 'bg-steel-blue border-sky-blue/50 text-ice-white'
+          : 'bg-espresso border-mocha text-ice-white'
+          }`}
       >
         <MessageSquareText className="h-5 w-5 text-sky-blue" />
       </div>
       {!compact && (
         <div className="leading-tight">
           <span
-            className={`block text-lg font-bold tracking-tight ${
-              isDarkSurface ? 'text-ice-white' : 'text-espresso'
-            }`}
+            className={`block text-lg font-bold tracking-tight ${isDarkSurface ? 'text-ice-white' : 'text-espresso'
+              }`}
           >
             SpeakFlow
           </span>
           <span
-            className={`block text-xs font-medium ${
-              isDarkSurface ? 'text-sky-blue' : 'text-steel-blue'
-            }`}
+            className={`block text-xs font-medium ${isDarkSurface ? 'text-sky-blue' : 'text-steel-blue'
+              }`}
           >
             60 Days to Confident English
           </span>
@@ -218,9 +216,8 @@ export const LoadingState: React.FC<{
 
   return (
     <div
-      className={`space-y-6 animate-fade-in ${
-        fullscreen ? 'mx-auto w-full max-w-4xl px-4 py-12' : ''
-      }`}
+      className={`space-y-6 animate-fade-in ${fullscreen ? 'mx-auto w-full max-w-4xl px-4 py-12' : ''
+        }`}
     >
       {/* Clean Editorial Voice-Wave Loader Header */}
       <div className="rounded-2xl border border-mocha/50 bg-espresso p-6 text-ice-white shadow-soft space-y-4">
@@ -308,21 +305,19 @@ export const SpeakAloudButton: React.FC<{
   text: string;
   rate?: number;
   label?: string;
-}> = ({ text, rate = 1, label = 'Listen' }) => {
-  const handleSpeak = () => {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.rate = rate;
-    window.speechSynthesis.speak(utterance);
-  };
-
+  itemId?: string;
+  orderedSentences?: boolean;
+}> = ({ text, rate = 1, label = 'Listen', itemId, orderedSentences = false }) => {
+  const speed = rate < 0.9 ? 'slow' : rate > 1.05 ? 'fast' : 'normal';
   return (
-    <Button type="button" variant="secondary" size="sm" onClick={handleSpeak}>
-      <Volume2 className="h-3.5 w-3.5 text-steel-blue" />
-      {label}
-    </Button>
+    <VoiceListenButton
+      itemId={itemId}
+      text={text}
+      language="en"
+      label={label}
+      speed={speed}
+      orderedSentences={orderedSentences}
+    />
   );
 };
 
@@ -359,11 +354,10 @@ export const ConfidenceSelector: React.FC<{
             type="button"
             key={opt.value}
             onClick={() => onChange(opt.value)}
-            className={`rounded-lg border px-2 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
-              selected
-                ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/35 hover:border-steel-blue'
-            }`}
+            className={`rounded-lg border px-2 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${selected
+              ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+              : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/35 hover:border-steel-blue'
+              }`}
           >
             {opt.label}
           </button>

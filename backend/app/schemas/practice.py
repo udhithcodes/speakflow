@@ -67,6 +67,12 @@ class TamilTtsRequest(BaseModel):
     speed: Literal["slow", "normal", "fast"] = "normal"
 
 
+class SpeechTtsRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=1200)
+    language: Literal["en", "ta"] = "en"
+    speed: Literal["slow", "normal", "fast"] = "normal"
+
+
 class MyDictionaryResponse(BaseModel):
     personal_words: List[UserDictionaryWordOut]
     weak_curriculum_words: List[VocabularyItemOut]

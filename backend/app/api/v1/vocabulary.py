@@ -24,6 +24,7 @@ from app.schemas.learning import VocabularyItemOut, VocabularyReviewRequest
 from app.schemas.practice import (
     DailyWordsResponse,
     MyDictionaryResponse,
+    SpeechTtsRequest,
     TamilTtsRequest,
     UserDictionaryWordCreateRequest,
     UserDictionaryWordOut,
@@ -35,7 +36,7 @@ from app.services.progress_service import (
     evaluate_and_unlock_achievements,
     record_study_activity,
 )
-from app.services.tamil_tts import synthesize_tamil_audio
+from app.services.tamil_tts import synthesize_speech_audio, synthesize_tamil_audio
 
 router = APIRouter(prefix="/vocabulary", tags=["Daily Words & My Dictionary"])
 
@@ -386,6 +387,28 @@ async def synthesize_tamil_tts_audio(
     """Synthesize natural Indian Tamil MP3 audio for meanings or examples."""
     _ = current_user
     audio_bytes, voice_used = await synthesize_tamil_audio(payload.text, speed=payload.speed)
+    return Response(
+        content=audio_bytes,
+        media_type="audio/mpeg",
+        headers={
+            "X-SpeakFlow-TTS-Voice": voice_used,
+            "Cache-Control": "private, max-age=3600",
+        },
+    )
+
+
+@router.post("/tts/speech")
+async def synthesize_speech_tts_audio(
+    payload: SpeechTtsRequest,
+    current_user: User = Depends(get_current_user),
+) -> Response:
+    """Synthesize natural English or Tamil MP3 audio for vocabulary cards."""
+    _ = current_user
+    audio_bytes, voice_used = await synthesize_speech_audio(
+        payload.text,
+        language=payload.language,
+        speed=payload.speed,
+    )
     return Response(
         content=audio_bytes,
         media_type="audio/mpeg",

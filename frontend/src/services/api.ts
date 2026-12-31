@@ -254,6 +254,19 @@ export const speakflowApi = {
     return res.data as Blob;
   },
 
+  synthesizeSpeech: async (
+    text: string,
+    language: 'en' | 'ta',
+    speed: 'slow' | 'normal' | 'fast' = 'normal'
+  ): Promise<Blob> => {
+    const res = await apiClient.post(
+      '/vocabulary/tts/speech',
+      { text, language, speed },
+      { responseType: 'blob' }
+    );
+    return res.data as Blob;
+  },
+
   listReadAloudSentences: async (week?: number) =>
     (
       await apiClient.get<ReadAloudOverview>('/read-aloud/sentences', {

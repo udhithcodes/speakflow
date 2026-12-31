@@ -26,7 +26,11 @@ import {
   ProgressBar,
   SpeakAloudButton,
 } from '../../components/ui';
-import { TamilVoiceButton } from '../../components/TamilVoiceButton';
+import {
+  OrderedSentenceList,
+  TamilVoiceButton,
+  VoiceListenButton,
+} from '../../components/TamilVoiceButton';
 import { buildChatGptWordPrompt, copyTextSafely } from '../../utils/promptClipboard';
 import {
   isStructuredVocabularyPaste,
@@ -845,24 +849,41 @@ export const VocabularyPage: React.FC = () => {
                       </div>
                     )}
                     {w.example_sentence && (
-                      <p className="rounded-xl bg-sky-blue/25 border border-sky-blue p-2.5 text-xs text-espresso">
-                        “{w.example_sentence}”
-                      </p>
+                      <div className="rounded-xl bg-sky-blue/25 border border-sky-blue p-2.5 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wide text-steel-blue">
+                            Example Sentence
+                          </span>
+                          <VoiceListenButton
+                            itemId={`vocab-tab-en-example-${w.id}`}
+                            language="en"
+                            orderedSentences
+                            text={w.example_sentence}
+                          />
+                        </div>
+                        <OrderedSentenceList text={w.example_sentence} />
+                      </div>
                     )}
                     {w.example_tamil && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mocha/40 bg-ice-white px-2.5 py-2">
-                        <span className="text-xs font-medium text-espresso">
-                          “{w.example_tamil}”
-                        </span>
-                        <TamilVoiceButton
-                          itemId={`vocab-tab-ta-example-${w.id}`}
-                          text={w.example_tamil}
-                        />
+                      <div className="rounded-xl border border-mocha/40 bg-ice-white px-2.5 py-2 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wide text-steel-blue">
+                            Tamil Example
+                          </span>
+                          <TamilVoiceButton
+                            itemId={`vocab-tab-ta-example-${w.id}`}
+                            orderedSentences
+                            text={w.example_tamil}
+                          />
+                        </div>
+                        <OrderedSentenceList text={w.example_tamil} />
                       </div>
                     )}
                     <div className="flex flex-wrap gap-1.5 pt-1">
-                      <SpeakAloudButton
-                        text={w.example_sentence ? `${w.word}. ${w.example_sentence}` : w.word}
+                      <VoiceListenButton
+                        itemId={`vocab-tab-en-word-${w.id}`}
+                        language="en"
+                        text={w.word}
                       />
                       <Button
                         type="button"

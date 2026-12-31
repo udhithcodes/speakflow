@@ -1,48 +1,57 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { Loader2, Pause, Play, RotateCcw, Square, Volume2 } from 'lucide-react';
 import { useToast } from '../contexts/ToastContext';
+import { extractOrderedSentences } from '../utils/sentenceSpeech';
 import {
-  tamilAudioManager,
-  type TamilPlaybackSnapshot,
-  type TamilSpeed,
+  speakflowAudioManager,
+  type SpeechLanguage,
+  type SpeechPlaybackSnapshot,
+  type SpeechSpeed,
 } from '../utils/tamilAudioPlayer';
 
-interface TamilVoiceButtonProps {
-  itemId: string;
+interface VoiceListenButtonProps {
+  itemId?: string;
   text?: string | null;
+  language: SpeechLanguage;
   label?: string;
-  speed?: TamilSpeed;
+  speed?: SpeechSpeed;
+  orderedSentences?: boolean;
   className?: string;
 }
 
 /**
- * Listen button and active playback controls (Pause / Resume / Replay / Stop)
- * for Tamil vocabulary meanings and Tamil example sentences.
+ * Shared Listen button and playback controls (Pause / Resume / Replay / Stop)
+ * for English words, ordered English example sentences, Tamil meanings, and
+ * ordered Tamil example sentences. Uses a single global manager to prevent overlap.
  */
-export const TamilVoiceButton: React.FC<TamilVoiceButtonProps> = ({
+export const VoiceListenButton: React.FC<VoiceListenButtonProps> = ({
   itemId,
   text,
+  language,
   label = 'Listen',
   speed = 'normal',
+  orderedSentences = false,
   className = '',
 }) => {
+  const autoId = useId();
+  const effectiveId = itemId || `voice-${language}-${autoId}`;
   const { pushToast } = useToast();
-  const [snapshot, setSnapshot] = useState<TamilPlaybackSnapshot>(() =>
-    tamilAudioManager.getSnapshot()
+  const [snapshot, setSnapshot] = useState<SpeechPlaybackSnapshot>(() =>
+    speakflowAudioManager.getSnapshot()
   );
 
   useEffect(() => {
-    const unsubscribe = tamilAudioManager.subscribe(setSnapshot);
+    const unsubscribe = speakflowAudioManager.subscribe(setSnapshot);
     return () => {
       unsubscribe();
-      tamilAudioManager.stop(itemId);
+      speakflowAudioManager.stop(effectiveId);
     };
-  }, [itemId]);
+  }, [effectiveId]);
 
   const cleanText = text?.trim() ?? '';
   if (!cleanText) return null;
 
-  const isThisItem = snapshot.activeItemId === itemId;
+  const isThisItem = snapshot.activeItemId === effectiveId;
   const status = isThisItem ? snapshot.status : 'idle';
 
   const handleError = (msg: string) => {
@@ -62,6 +71,7 @@ export const TamilVoiceButton: React.FC<TamilVoiceButtonProps> = ({
 
   if (status === 'playing' || status === 'paused') {
     const isPlaying = status === 'playing';
+    const langName = language === 'ta' ? 'Tamil' : 'English';
     return (
       <div
         className={`inline-flex flex-wrap items-center gap-1 rounded-xl border border-steel-blue bg-sky-blue/25 px-2 py-1 ${className}`}
@@ -86,11 +96,11 @@ export const TamilVoiceButton: React.FC<TamilVoiceButtonProps> = ({
           type="button"
           onClick={() =>
             isPlaying
-              ? tamilAudioManager.pause(itemId)
-              : tamilAudioManager.resume(itemId, handleError)
+              ? speakflowAudioManager.pause(effectiveId)
+              : speakflowAudioManager.resume(effectiveId, handleError)
           }
           className="inline-flex items-center gap-1 rounded-lg bg-steel-blue px-2 py-1 text-[11px] font-bold text-ice-white hover:bg-espresso transition-colors cursor-pointer"
-          aria-label={isPlaying ? 'Pause Tamil voice' : 'Resume Tamil voice'}
+          aria-label={isPlaying ? `Pause ${langName} audio` : `Resume ${langName} audio`}
         >
           {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
           {isPlaying ? 'Pause' : 'Resume'}
@@ -98,9 +108,16 @@ export const TamilVoiceButton: React.FC<TamilVoiceButtonProps> = ({
 
         <button
           type="button"
-          onClick={() => void tamilAudioManager.replay(itemId, cleanText, speed, handleError)}
+          onClick={() =>
+            void speakflowAudioManager.replay(effectiveId, cleanText, {
+              language,
+              speed,
+              orderedSentences,
+              onError: handleError,
+            })
+          }
           className="inline-flex items-center gap-1 rounded-lg border border-mocha/70 bg-ice-white px-2 py-1 text-[11px] font-bold text-espresso hover:border-steel-blue hover:bg-sky-blue/35 transition-colors cursor-pointer"
-          aria-label="Replay Tamil voice"
+          aria-label={`Replay ${langName} audio`}
           title="Replay"
         >
           <RotateCcw className="h-3 w-3 text-steel-blue" />
@@ -109,9 +126,9 @@ export const TamilVoiceButton: React.FC<TamilVoiceButtonProps> = ({
 
         <button
           type="button"
-          onClick={() => tamilAudioManager.stop(itemId)}
+          onClick={() => speakflowAudioManager.stop(effectiveId)}
           className="inline-flex items-center gap-1 rounded-lg border border-mocha/70 bg-ice-white px-2 py-1 text-[11px] font-bold text-espresso hover:border-steel-blue hover:bg-sky-blue/35 transition-colors cursor-pointer"
-          aria-label="Stop Tamil voice"
+          aria-label={`Stop ${langName} audio`}
           title="Stop"
         >
           <Square className="h-2.5 w-2.5 fill-espresso" />
@@ -124,12 +141,60 @@ export const TamilVoiceButton: React.FC<TamilVoiceButtonProps> = ({
   return (
     <button
       type="button"
-      onClick={() => void tamilAudioManager.play(itemId, cleanText, speed, handleError)}
+      onClick={() =>
+        void speakflowAudioManager.play(effectiveId, cleanText, {
+          language,
+          speed,
+          orderedSentences,
+          onError: handleError,
+        })
+      }
       className={`inline-flex items-center gap-1.5 rounded-xl border border-mocha bg-ice-white px-2.5 py-1 text-xs font-bold text-espresso hover:border-steel-blue hover:bg-sky-blue/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue transition-colors cursor-pointer ${className}`}
-      aria-label={`Listen to Tamil pronunciation: ${cleanText}`}
+      aria-label={`Listen to ${language === 'ta' ? 'Tamil' : 'English'} audio: ${cleanText}`}
     >
       <Volume2 className="h-3.5 w-3.5 text-steel-blue" />
       <span>{label}</span>
     </button>
+  );
+};
+
+interface TamilVoiceButtonProps {
+  itemId?: string;
+  text?: string | null;
+  label?: string;
+  speed?: SpeechSpeed;
+  orderedSentences?: boolean;
+  className?: string;
+}
+
+/** Convenience wrapper pre-configured for Indian Tamil (ta-IN) audio playback. */
+export const TamilVoiceButton: React.FC<TamilVoiceButtonProps> = (props) => (
+  <VoiceListenButton {...props} language="ta" />
+);
+
+/**
+ * Render example sentences in guaranteed numerical order (1, 2, 3...) matching
+ * the exact speech queue order. Single plain sentences render in quotes.
+ */
+export const OrderedSentenceList: React.FC<{
+  text?: string | null;
+  className?: string;
+}> = ({ text, className = 'text-xs font-medium text-espresso leading-relaxed' }) => {
+  const { items, isNumbered } = extractOrderedSentences(text);
+  if (items.length === 0) return null;
+
+  if (!isNumbered && items.length === 1) {
+    return <p className={className}>“{items[0].text}”</p>;
+  }
+
+  return (
+    <ol className={`space-y-1 ${className}`}>
+      {items.map((item, idx) => (
+        <li key={`${item.order}-${idx}`} className="flex items-start gap-1.5">
+          <span className="font-bold text-steel-blue shrink-0">{item.order}.</span>
+          <span>{item.text}</span>
+        </li>
+      ))}
+    </ol>
   );
 };

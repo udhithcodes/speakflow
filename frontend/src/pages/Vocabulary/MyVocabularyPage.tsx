@@ -24,9 +24,12 @@ import {
   Card,
   LoadingState,
   PageHeader,
-  SpeakAloudButton,
 } from '../../components/ui';
-import { TamilVoiceButton } from '../../components/TamilVoiceButton';
+import {
+  OrderedSentenceList,
+  TamilVoiceButton,
+  VoiceListenButton,
+} from '../../components/TamilVoiceButton';
 import type { UserDictionaryWord } from '../../types/api';
 import {
   buildChatGptWordPrompt,
@@ -132,7 +135,7 @@ export const MyVocabularyPage: React.FC = () => {
   };
 
   const handleAddFormSmartPaste = (
-    e: React.ClipboardEvent<HTMLInputElement>,
+    e: React.ClipboardEvent<HTMLInputElement | HTMLTextAreaElement>,
     allowMultiLinePlain = true
   ) => {
     const pasted = e.clipboardData?.getData('text') ?? '';
@@ -147,7 +150,7 @@ export const MyVocabularyPage: React.FC = () => {
   };
 
   const handleEditFormSmartPaste = (
-    e: React.ClipboardEvent<HTMLInputElement>,
+    e: React.ClipboardEvent<HTMLInputElement | HTMLTextAreaElement>,
     allowMultiLinePlain = true
   ) => {
     const pasted = e.clipboardData?.getData('text') ?? '';
@@ -422,9 +425,16 @@ export const MyVocabularyPage: React.FC = () => {
             <form onSubmit={handleAddWord} noValidate className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-espresso">
-                    Word <span className="text-steel-blue">*</span>
-                  </label>
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    <label className="text-xs font-bold text-espresso">
+                      Word <span className="text-steel-blue">*</span>
+                    </label>
+                    <VoiceListenButton
+                      itemId="add-form-en-word"
+                      language="en"
+                      text={newWord}
+                    />
+                  </div>
                   <input
                     type="text"
                     value={newWord}
@@ -467,15 +477,23 @@ export const MyVocabularyPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-espresso">
-                    Example Sentence (Optional)
-                  </label>
-                  <input
-                    type="text"
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    <label className="text-xs font-bold text-espresso">
+                      Example Sentence (Optional)
+                    </label>
+                    <VoiceListenButton
+                      itemId="add-form-en-example"
+                      language="en"
+                      orderedSentences
+                      text={newExample}
+                    />
+                  </div>
+                  <textarea
+                    rows={2}
                     value={newExample}
                     onChange={(e) => setNewExample(e.target.value)}
                     onPaste={(e) => handleAddFormSmartPaste(e, true)}
-                    placeholder="e.g. Please highlight the important points."
+                    placeholder="1. First example sentence.&#10;2. Second example sentence."
                     className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
@@ -486,14 +504,18 @@ export const MyVocabularyPage: React.FC = () => {
                   <label className="text-xs font-bold text-espresso">
                     Tamil Example (Optional)
                   </label>
-                  <TamilVoiceButton itemId="add-form-ta-example" text={newExampleTa} />
+                  <TamilVoiceButton
+                    itemId="add-form-ta-example"
+                    orderedSentences
+                    text={newExampleTa}
+                  />
                 </div>
-                <input
-                  type="text"
+                <textarea
+                  rows={2}
                   value={newExampleTa}
                   onChange={(e) => setNewExampleTa(e.target.value)}
                   onPaste={(e) => handleAddFormSmartPaste(e, true)}
-                  placeholder="Optional Tamil example sentence"
+                  placeholder="1. முதல் தமிழ் எடுத்துக்காட்டு.&#10;2. இரண்டாவது தமிழ் எடுத்துக்காட்டு."
                   className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                 />
               </div>
@@ -659,11 +681,19 @@ export const MyVocabularyPage: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="mb-1 block text-xs font-bold text-espresso">
-                            Example Sentence (Optional)
-                          </label>
-                          <input
-                            type="text"
+                          <div className="mb-1 flex items-center justify-between gap-2">
+                            <label className="text-xs font-bold text-espresso">
+                              Example Sentence (Optional)
+                            </label>
+                            <VoiceListenButton
+                              itemId={`edit-en-example-${item.id}`}
+                              language="en"
+                              orderedSentences
+                              text={editExample}
+                            />
+                          </div>
+                          <textarea
+                            rows={2}
                             value={editExample}
                             onChange={(e) => setEditExample(e.target.value)}
                             onPaste={(e) => handleEditFormSmartPaste(e, true)}
@@ -678,11 +708,12 @@ export const MyVocabularyPage: React.FC = () => {
                             </label>
                             <TamilVoiceButton
                               itemId={`edit-ta-example-${item.id}`}
+                              orderedSentences
                               text={editExampleTa}
                             />
                           </div>
-                          <input
-                            type="text"
+                          <textarea
+                            rows={2}
                             value={editExampleTa}
                             onChange={(e) => setEditExampleTa(e.target.value)}
                             onPaste={(e) => handleEditFormSmartPaste(e, true)}
@@ -735,12 +766,11 @@ export const MyVocabularyPage: React.FC = () => {
                                 Saved on {formatDate(item.created_at)}
                               </p>
                             </div>
-                            <SpeakAloudButton
-                              text={
-                                item.example_sentence
-                                  ? `${item.word}. ${item.example_sentence}`
-                                  : item.word
-                              }
+                            <VoiceListenButton
+                              itemId={`card-en-word-${item.id}`}
+                              language="en"
+                              text={item.word}
+                              label="Listen"
                             />
                           </div>
 
@@ -774,13 +804,20 @@ export const MyVocabularyPage: React.FC = () => {
                           )}
 
                           {item.example_sentence && (
-                            <div className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3 space-y-1">
-                              <span className="block text-[11px] font-bold uppercase tracking-wide text-steel-blue">
-                                Example Sentence
-                              </span>
-                              <p className="text-xs font-medium text-espresso leading-relaxed">
-                                “{item.example_sentence}”
-                              </p>
+                            <div className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3 space-y-1.5">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-[11px] font-bold uppercase tracking-wide text-steel-blue">
+                                  Example Sentence
+                                </span>
+                                <VoiceListenButton
+                                  itemId={`card-en-example-${item.id}`}
+                                  language="en"
+                                  orderedSentences
+                                  text={item.example_sentence}
+                                  label="Listen"
+                                />
+                              </div>
+                              <OrderedSentenceList text={item.example_sentence} />
                             </div>
                           )}
 
@@ -792,13 +829,12 @@ export const MyVocabularyPage: React.FC = () => {
                                 </span>
                                 <TamilVoiceButton
                                   itemId={`card-ta-example-${item.id}`}
+                                  orderedSentences
                                   text={item.example_tamil}
                                   label="Listen"
                                 />
                               </div>
-                              <p className="text-xs font-medium text-espresso leading-relaxed">
-                                “{item.example_tamil}”
-                              </p>
+                              <OrderedSentenceList text={item.example_tamil} />
                             </div>
                           )}
                         </div>
@@ -879,7 +915,11 @@ export const MyVocabularyPage: React.FC = () => {
                         <h3 className="text-lg font-extrabold text-espresso">{w.word}</h3>
                         <Badge tone="sky">Course Weak Point</Badge>
                       </div>
-                      <SpeakAloudButton text={`${w.word}. ${w.example_sentence}`} />
+                      <VoiceListenButton
+                        itemId={`course-en-${w.id}`}
+                        language="en"
+                        text={w.word}
+                      />
                     </div>
                     <p className="text-sm font-semibold text-espresso">{w.meaning_english}</p>
                     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mocha/40 bg-ice-white p-2.5">

@@ -157,7 +157,9 @@ function cleanCollectedLines(lines: string[]): string {
     .filter((line) => line.length > 0 && !PLACEHOLDER_REGEX.test(line));
 
   if (cleanedLines.length === 0) return '';
-  return stripOuterQuotes(cleanedLines.join(' ').trim());
+  const hasMultipleNumbered =
+    cleanedLines.length > 1 && cleanedLines.some((line) => /^\d{1,2}[.)]\s+/.test(line));
+  return stripOuterQuotes(cleanedLines.join(hasMultipleNumbered ? '\n' : ' ').trim());
 }
 
 /**
