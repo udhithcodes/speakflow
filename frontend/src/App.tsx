@@ -6,6 +6,7 @@ import { ToastProvider } from './contexts/ToastContext';
 import { AppLayout } from './layouts/AppLayout';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { LoadingState } from './components/ui';
+import { SpeakFlowBugDropWidget, SpeakFlowErrorBoundary } from './components/BugDropIntegration';
 import { LandingPage } from './pages/Landing/LandingPage';
 import { LoginPage } from './pages/Auth/LoginPage';
 import { DashboardPage } from './pages/Dashboard/DashboardPage';
@@ -85,58 +86,61 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
         <AuthProvider>
-          <BrowserRouter>
-            <Suspense fallback={<LoadingState fullscreen label="Opening SpeakFlow view..." />}>
-              <Routes>
-              {/* Public Routes */}
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/login" element={<LoginPage />} />
+          <SpeakFlowErrorBoundary>
+            <BrowserRouter>
+              <Suspense fallback={<LoadingState fullscreen label="Opening SpeakFlow view..." />}>
+                <Routes>
+                {/* Public Routes */}
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/login" element={<LoginPage />} />
 
-              {/* Onboarding Routes (authenticated, onboarding may be incomplete) */}
-              <Route element={<ProtectedRoute requireOnboardingComplete={false} />}>
-                <Route path="/onboarding" element={<OnboardingPage />} />
-                <Route path="/onboarding/assessment" element={<InitialAssessmentPage />} />
-                <Route path="/welcome" element={<WelcomePage />} />
-              </Route>
-
-              {/* Main Authenticated Application */}
-              <Route element={<ProtectedRoute requireOnboardingComplete />}>
-                <Route element={<AppLayout />}>
-                  <Route path="/dashboard" element={<DashboardPage />} />
-                  <Route path="/roadmap" element={<RoadmapPage />} />
-                  <Route path="/lessons/:dayNumber" element={<LessonClassroomPage />} />
-                  <Route path="/speaking-lab" element={<SpeakingLabPage />} />
-                  <Route path="/reading-practice" element={<ReadAloudPage />} />
-                  <Route path="/listening-lab" element={<ListeningLabPage />} />
-                  <Route path="/writing-lab" element={<WritingLabPage />} />
-                  <Route path="/vocabulary" element={<VocabularyPage />} />
-                  <Route path="/my-vocabulary" element={<MyVocabularyPage />} />
-                  <Route path="/conversation-room" element={<ConversationRoomPage />} />
-                  <Route path="/progress" element={<ProgressPage />} />
-                  <Route path="/achievements" element={<AchievementsPage />} />
-                  <Route path="/profile" element={<ProfilePage />} />
-                  <Route path="/settings" element={<SettingsPage />} />
+                {/* Onboarding Routes (authenticated, onboarding may be incomplete) */}
+                <Route element={<ProtectedRoute requireOnboardingComplete={false} />}>
+                  <Route path="/onboarding" element={<OnboardingPage />} />
+                  <Route path="/onboarding/assessment" element={<InitialAssessmentPage />} />
+                  <Route path="/welcome" element={<WelcomePage />} />
                 </Route>
-              </Route>
 
-              {/* Proctor & Admin Protected Routes */}
-              <Route element={<ProtectedRoute requireOnboardingComplete requireProctor />}>
-                <Route element={<AppLayout />}>
-                  <Route path="/proctor" element={<ProctorPage />} />
+                {/* Main Authenticated Application */}
+                <Route element={<ProtectedRoute requireOnboardingComplete />}>
+                  <Route element={<AppLayout />}>
+                    <Route path="/dashboard" element={<DashboardPage />} />
+                    <Route path="/roadmap" element={<RoadmapPage />} />
+                    <Route path="/lessons/:dayNumber" element={<LessonClassroomPage />} />
+                    <Route path="/speaking-lab" element={<SpeakingLabPage />} />
+                    <Route path="/reading-practice" element={<ReadAloudPage />} />
+                    <Route path="/listening-lab" element={<ListeningLabPage />} />
+                    <Route path="/writing-lab" element={<WritingLabPage />} />
+                    <Route path="/vocabulary" element={<VocabularyPage />} />
+                    <Route path="/my-vocabulary" element={<MyVocabularyPage />} />
+                    <Route path="/conversation-room" element={<ConversationRoomPage />} />
+                    <Route path="/progress" element={<ProgressPage />} />
+                    <Route path="/achievements" element={<AchievementsPage />} />
+                    <Route path="/profile" element={<ProfilePage />} />
+                    <Route path="/settings" element={<SettingsPage />} />
+                  </Route>
                 </Route>
-              </Route>
 
-              {/* Admin Protected Routes */}
-              <Route element={<ProtectedRoute requireOnboardingComplete requireAdmin />}>
-                <Route element={<AppLayout />}>
-                  <Route path="/admin" element={<AdminPage />} />
+                {/* Proctor & Admin Protected Routes */}
+                <Route element={<ProtectedRoute requireOnboardingComplete requireProctor />}>
+                  <Route element={<AppLayout />}>
+                    <Route path="/proctor" element={<ProctorPage />} />
+                  </Route>
                 </Route>
-              </Route>
 
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-            </Suspense>
-          </BrowserRouter>
+                {/* Admin Protected Routes */}
+                <Route element={<ProtectedRoute requireOnboardingComplete requireAdmin />}>
+                  <Route element={<AppLayout />}>
+                    <Route path="/admin" element={<AdminPage />} />
+                  </Route>
+                </Route>
+
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+              </Suspense>
+            </BrowserRouter>
+            <SpeakFlowBugDropWidget />
+          </SpeakFlowErrorBoundary>
         </AuthProvider>
       </ToastProvider>
     </QueryClientProvider>

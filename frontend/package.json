@@ -10,6 +10,7 @@
     "check-colors": "node scripts/check-colors.mjs"
   },
   "dependencies": {
+    "@bugdrop-js/react": "^0.3.0",
     "@tanstack/react-query": "^5.66.0",
     "axios": "^1.7.9",
     "lucide-react": "^0.475.0",

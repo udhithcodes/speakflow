@@ -15,18 +15,17 @@ It supports **English** and **Tamil (தமிழ்)** explanations, a structur
 
 ---
 
-## Strict 6-Colour Design System
+## Strict 5-Colour Design System
 
-SpeakFlow strictly uses **only** these six approved colours across every page, component, border, shadow, and utility class (enforced via Tailwind v4 `@theme` and `npm run check-colors`):
+SpeakFlow strictly uses **only** these five approved colours across every page, component, border, shadow, and utility class (enforced via Tailwind v4 `@theme` and `npm run check-colors`):
 
 | Token | Hex | Role |
 |---|---|---|
-| Deep Night | `#00030E` | Main dark backgrounds, hero, dark footer |
-| Midnight | `#0B0E1A` | Desktop sidebar, navigation, dark cards |
-| Royal Plum | `#2C1B2F` | Primary brand identity, headings on light surfaces |
-| Soft Mauve | `#5E3A5C` | Secondary surfaces, borders, card accents |
-| Blush Pink | `#B47A9A` | Primary CTA buttons, active indicators, XP & badges |
-| Ivory | `#F3E9EC` | Light page backgrounds, warm cards, dark-surface text |
+| Dark Espresso | `#4A3028` | Brand identity, headings, sidebar, header, footer |
+| Dusty Mocha | `#967060` | Subtle borders, secondary navigation accents, secondary buttons |
+| Sky Blue | `#A9D8FF` | Highlights, progress indicators, selected states, badges |
+| Ice White | `#F3FAFF` | Main page backgrounds, cards, forms, text on Dark Espresso |
+| Steel Blue | `#426B8F` | Primary CTA buttons, interactive links, secondary headings, active nav |
 
 ---
 
@@ -89,6 +88,20 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
+
+### BugDrop Feedback & Bug-Reporting Integration (`@bugdrop-js/react`)
+
+SpeakFlow includes an integrated Shadow DOM-isolated **BugDrop** feedback button, screenshot annotation editor, and `BugDropErrorBoundary` ([BugDropIntegration.tsx](frontend/src/components/BugDropIntegration.tsx)). Reports go straight to your GitHub repository as Issues without putting any GitHub tokens on the client.
+
+To activate it:
+1. Open **[bugdrop-dashboard.vercel.app](https://bugdrop-dashboard.vercel.app)** and sign in with GitHub.
+2. Install the **BugDrop1** GitHub App on your repository (`udhithcodes/speakflow`) and click **+ New Project**.
+3. Copy your `projectKey` into `frontend/.env` (and your Vercel Frontend Environment Variables):
+   ```env
+   VITE_BUGDROP_ENDPOINT=https://bugdrop-server.vercel.app
+   VITE_BUGDROP_PROJECT_KEY=your-registered-project-key
+   ```
+4. Add `http://localhost:5173` and your production Vercel URLs to the project's **Allowed Origins** in the BugDrop Dashboard.
 
 ---
 
