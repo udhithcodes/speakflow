@@ -18,7 +18,6 @@ import {
   Sparkles,
   User as UserIcon,
   Users,
-  Volume2,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { speakflowApi } from '../services/api';
@@ -80,7 +79,6 @@ export const AppLayout: React.FC = () => {
     { to: '/roadmap', label: 'My 60-Day Journey', icon: Compass },
     { to: '/my-vocabulary', label: 'My Vocabulary', icon: BookmarkPlus },
     { to: '/speaking-lab', label: 'Speaking Lab', icon: Mic },
-    { to: '/reading-practice', label: '100 Sentences & Test', icon: Volume2 },
     { to: '/listening-lab', label: 'Listening Lab', icon: Headphones },
     { to: '/writing-lab', label: 'Writing Lab', icon: PenTool },
     { to: '/conversation-room', label: 'Conversation Room', icon: Users },
@@ -99,7 +97,7 @@ export const AppLayout: React.FC = () => {
   const mobileNav = [
     { to: '/dashboard', label: 'Home', icon: Home },
     { to: '/roadmap', label: 'Learn', icon: Sparkles },
-    { to: '/reading-practice', label: '100 Lines', icon: Volume2 },
+    { to: '/speaking-lab', label: 'Speak', icon: Mic },
     { to: '/my-vocabulary', label: 'My Vocab', icon: BookmarkPlus },
     { to: '/profile', label: 'Profile', icon: UserIcon },
   ];

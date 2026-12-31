@@ -8,10 +8,8 @@ import {
   Flame,
   Headphones,
   Mic,
-  PenTool,
   Sparkles,
   Users,
-  Volume2,
 } from 'lucide-react';
 import { speakflowApi } from '../../services/api';
 import {
@@ -58,12 +56,6 @@ export const DashboardPage: React.FC = () => {
       desc: 'Save words & copy ChatGPT prompts',
       to: '/my-vocabulary',
       icon: BookmarkPlus,
-    },
-    {
-      title: '100 Sentences & Proctor Test',
-      desc: `${data.sentences_read_count ?? 0}/100 read loudly`,
-      to: '/reading-practice',
-      icon: Volume2,
     },
     {
       title: 'Practice Speaking',
@@ -156,11 +148,6 @@ export const DashboardPage: React.FC = () => {
           <ProgressBar value={data.progress.speaking} label="Speaking" tone="steel" />
           <ProgressBar value={data.progress.listening} label="Listening" tone="sky" />
           <ProgressBar value={data.progress.writing} label="Writing" tone="sky" />
-          <ProgressBar
-            value={Math.min(100, data.sentences_read_count ?? 0)}
-            label={`100 Read-Aloud Sentences (${data.sentences_read_count ?? 0}/100)`}
-            tone="sky"
-          />
           <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-steel-blue">
             <Link
               to="/my-vocabulary"
@@ -176,13 +163,6 @@ export const DashboardPage: React.FC = () => {
               Weak Points ({data.weak_points_count ?? 0})
             </Link>
             <Link
-              to="/reading-practice"
-              className="inline-flex items-center gap-1 font-bold text-steel-blue underline hover:text-espresso"
-            >
-              <PenTool className="h-3.5 w-3.5" />
-              Weekly Proctor Test
-            </Link>
-            <Link
               to="/progress"
               className="font-bold text-steel-blue underline hover:text-espresso"
             >
@@ -195,7 +175,7 @@ export const DashboardPage: React.FC = () => {
       {/* Quick Access */}
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-espresso">Quick Access</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {quickActions.map((act) => {
             const Icon = act.icon;
             return (

@@ -213,11 +213,10 @@ export const ReadAloudPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('sentences')}
-          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer ${
-            tab === 'sentences'
-              ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
-              : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-          }`}
+          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer ${tab === 'sentences'
+            ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
+            : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+            }`}
         >
           <Mic className="h-4 w-4" />
           100 Sentences Practice
@@ -225,11 +224,10 @@ export const ReadAloudPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('weeklytest')}
-          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer ${
-            tab === 'weeklytest'
-              ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
-              : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-          }`}
+          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer ${tab === 'weeklytest'
+            ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
+            : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+            }`}
         >
           <ClipboardCheck className="h-4 w-4" />
           Weekly Test by Proctor
@@ -243,11 +241,10 @@ export const ReadAloudPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowAll100(true)}
-              className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
-                showAll100
-                  ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                  : 'border-mocha/70 bg-ice-white text-espresso hover:border-steel-blue'
-              }`}
+              className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${showAll100
+                ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                : 'border-mocha/70 bg-ice-white text-espresso hover:border-steel-blue'
+                }`}
             >
               All 100
             </button>
@@ -259,11 +256,10 @@ export const ReadAloudPage: React.FC = () => {
                   setShowAll100(false);
                   setWeekFilter(w);
                 }}
-                className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
-                  !showAll100 && weekFilter === w
-                    ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                    : 'border-mocha/70 bg-ice-white text-espresso hover:border-steel-blue'
-                }`}
+                className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${!showAll100 && weekFilter === w
+                  ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                  : 'border-mocha/70 bg-ice-white text-espresso hover:border-steel-blue'
+                  }`}
               >
                 Week {w} (#{(w - 1) * 10 + 1}–{w * 10})
               </button>
@@ -278,9 +274,8 @@ export const ReadAloudPage: React.FC = () => {
                 <Card
                   key={s.id}
                   tone="ice"
-                  className={`space-y-3 border-mocha/55 ${
-                    s.is_completed ? 'border-l-4 border-l-steel-blue' : ''
-                  }`}
+                  className={`space-y-3 border-mocha/55 ${s.is_completed ? 'border-l-4 border-l-steel-blue' : ''
+                    }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -398,11 +393,10 @@ export const ReadAloudPage: React.FC = () => {
                           type="button"
                           key={sess.id}
                           onClick={() => setSelectedSessionId(sess.id)}
-                          className={`rounded-xl border p-3.5 text-left cursor-pointer ${
-                            selectedSessionId === sess.id
-                              ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                              : 'border-mocha/60 bg-ice-white text-espresso hover:border-steel-blue'
-                          }`}
+                          className={`rounded-xl border p-3.5 text-left cursor-pointer ${selectedSessionId === sess.id
+                            ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                            : 'border-mocha/60 bg-ice-white text-espresso hover:border-steel-blue'
+                            }`}
                         >
                           <p className="text-xs font-bold text-steel-blue">
                             Proctor: {sess.proctor_name}
@@ -482,11 +476,10 @@ export const ReadAloudPage: React.FC = () => {
                           type="button"
                           key={opt}
                           onClick={() => setQuizAnswers((prev) => ({ ...prev, [q.id]: opt }))}
-                          className={`w-full rounded-xl border px-3.5 py-2 text-left text-xs font-semibold cursor-pointer ${
-                            quizAnswers[q.id] === opt
-                              ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                              : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-                          }`}
+                          className={`w-full rounded-xl border px-3.5 py-2 text-left text-xs font-semibold cursor-pointer ${quizAnswers[q.id] === opt
+                            ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                            : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+                            }`}
                         >
                           {opt}
                         </button>
@@ -548,8 +541,8 @@ export const ReadAloudPage: React.FC = () => {
                               {t.status === 'passed'
                                 ? 'Proctor Passed'
                                 : t.status === 'needs_retry'
-                                ? 'Retry Requested'
-                                : 'Pending Proctor Review'}
+                                  ? 'Retry Requested'
+                                  : 'Pending Proctor Review'}
                             </Badge>
                             <span className="text-xs text-steel-blue">
                               {new Date(t.submitted_at).toLocaleString()}

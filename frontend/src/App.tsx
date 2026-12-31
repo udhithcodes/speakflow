@@ -31,9 +31,6 @@ const LessonClassroomPage = lazy(() =>
 const SpeakingLabPage = lazy(() =>
   import('./pages/SpeakingLab/SpeakingLabPage').then((m) => ({ default: m.SpeakingLabPage }))
 );
-const ReadAloudPage = lazy(() =>
-  import('./pages/ReadingPractice/ReadAloudPage').then((m) => ({ default: m.ReadAloudPage }))
-);
 const ListeningLabPage = lazy(() =>
   import('./pages/ListeningLab/ListeningLabPage').then((m) => ({ default: m.ListeningLabPage }))
 );
@@ -108,7 +105,6 @@ export function App() {
                     <Route path="/roadmap" element={<RoadmapPage />} />
                     <Route path="/lessons/:dayNumber" element={<LessonClassroomPage />} />
                     <Route path="/speaking-lab" element={<SpeakingLabPage />} />
-                    <Route path="/reading-practice" element={<ReadAloudPage />} />
                     <Route path="/listening-lab" element={<ListeningLabPage />} />
                     <Route path="/writing-lab" element={<WritingLabPage />} />
                     <Route path="/vocabulary" element={<VocabularyPage />} />
