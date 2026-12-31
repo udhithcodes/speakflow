@@ -7,8 +7,10 @@ import type {
   CourseRoadmap,
   DailyWordsResponse,
   DashboardData,
+  HandwrittenNote,
   IntegrationStatus,
   LessonDetail,
+  LessonReflection,
   ListeningExercise,
   MyDictionaryResponse,
   ProctorStudentProgress,
@@ -21,6 +23,7 @@ import type {
   SpeakingRecording,
   TranslationPracticeResult,
   TranslationQuizQuestion,
+  TypingResult,
   UserDictionaryWord,
   UserPreference,
   UserProfile,
@@ -166,6 +169,60 @@ export const speakflowApi = {
       }>;
     }
   ) => (await apiClient.post(`/lessons/${dayNumber}/complete`, payload)).data,
+
+  markLevel1ReadingComplete: async (dayNumber: number) =>
+    (await apiClient.post(`/lessons/${dayNumber}/reading-complete`, {})).data,
+
+  saveLevel1TypingResult: async (
+    dayNumber: number,
+    payload: {
+      wpm: number;
+      accuracy: number;
+      total_mistakes: number;
+      time_spent_seconds: number;
+      characters_typed: number;
+      mistakes_detail: Array<{ position: number; expected: string; typed: string }>;
+    }
+  ) =>
+    (await apiClient.post<TypingResult>(`/lessons/${dayNumber}/typing-results`, payload)).data,
+
+  completeLevel1Conversation: async (
+    dayNumber: number,
+    payload: { lines_practiced: number; role_play_completed: boolean }
+  ) =>
+    (await apiClient.post(`/lessons/${dayNumber}/conversation-complete`, payload)).data,
+
+  saveLevel1Reflection: async (dayNumber: number, answers: Record<string, string>) =>
+    (await apiClient.put<LessonReflection>(`/lessons/${dayNumber}/reflection`, { answers })).data,
+
+  uploadHandwrittenNote: async (dayNumber: number, file: File) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    return (
+      await apiClient.post<HandwrittenNote>(`/lessons/${dayNumber}/notes`, fd, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+    ).data;
+  },
+
+  replaceHandwrittenNote: async (dayNumber: number, noteId: string, file: File) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    return (
+      await apiClient.put<HandwrittenNote>(`/lessons/${dayNumber}/notes/${noteId}`, fd, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+    ).data;
+  },
+
+  deleteHandwrittenNote: async (dayNumber: number, noteId: string) =>
+    (await apiClient.delete<{ message: string }>(`/lessons/${dayNumber}/notes/${noteId}`)).data,
+
+  fetchPrivateMediaUrl: async (relativeApiPath: string): Promise<string> => {
+    const stripped = relativeApiPath.replace(/^\/api\/v1/, '');
+    const res = await apiClient.get(stripped, { responseType: 'blob' });
+    return URL.createObjectURL(res.data as Blob);
+  },
 
   getTranslationQuiz: async (day?: number) =>
     (

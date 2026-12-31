@@ -1,0 +1,907 @@
+{
+  "day_number": 3,
+  "title": "My Daily Routine and Time Management",
+  "objective": "Describe daily habits, morning routines, college or work schedules, and practical time management habits clearly.",
+  "reading_title": "My Daily Routine and Time Management",
+  "reading_passage": "Good time management begins with a calm and disciplined morning. Every weekday, I wake up at six o'clock and avoid checking my phone for the first thirty minutes. Instead, I drink a glass of water, stretch lightly, and review my daily priorities. Writing a short checklist helps me organize my tasks clearly before the busy day starts. Whether I am at college or at my workplace, I always focus on the most important task first. To avoid distractions, I turn off unnecessary notifications and keep my desk tidy. I work with full concentration for forty minutes, followed by a brief rest. This steady routine keeps my mind sharp and boosts my productivity throughout the day. In the evening, I create a healthy boundary between my duties and personal time. After dinner, I take a peaceful walk outside, read an interesting book, or chat with my family. Avoiding screens late at night helps me relax deeply. Going to bed at a consistent hour ensures I wake up energized and ready for tomorrow.",
+  "reading_word_count": 171,
+  "highlights": [
+    {
+      "meaning": "Having self-control and following good habits regularly.",
+      "tamil": "ஒழுக்கமான / கட்டுப்பாடான",
+      "word": "disciplined"
+    },
+    {
+      "meaning": "The most important things that need your attention first.",
+      "tamil": "முன்னுரிமைகள்",
+      "word": "priorities"
+    },
+    {
+      "meaning": "Things that pull your attention away from your work.",
+      "tamil": "கவனச்சிதறல்கள்",
+      "word": "distractions"
+    },
+    {
+      "meaning": "Giving your full attention and effort to one task.",
+      "tamil": "கவனக்குவிப்பு / முழு கவனம்",
+      "word": "concentration"
+    },
+    {
+      "meaning": "How much useful work you complete in a given time.",
+      "tamil": "உற்பத்தித்திறன் / செயல்திறன்",
+      "word": "productivity"
+    },
+    {
+      "meaning": "A clear limit separating one part of life from another.",
+      "tamil": "எல்லை / வரம்பு",
+      "word": "boundary"
+    }
+  ],
+  "speakers": [
+    "Person A",
+    "Person B"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Person A",
+      "text": "Good morning! You look really wide awake today. Did you get a good night's sleep?"
+    },
+    {
+      "line_number": 2,
+      "speaker": "Person B",
+      "text": "Good morning! Yes, I actually did, thank you. I went to bed by ten-thirty, so waking up felt much easier today."
+    },
+    {
+      "line_number": 3,
+      "speaker": "Person A",
+      "text": "Ten-thirty? That sounds wonderful. What time do you usually get up on weekdays?"
+    },
+    {
+      "line_number": 4,
+      "speaker": "Person B",
+      "text": "My alarm goes off at six-fifteen, and I try to get out of bed right away without hitting snooze."
+    },
+    {
+      "line_number": 5,
+      "speaker": "Person A",
+      "text": "I really admire that. I set three alarms starting at six-thirty, and I still end up rushing at seven."
+    },
+    {
+      "line_number": 6,
+      "speaker": "Person B",
+      "text": "I used to do the exact same thing! Putting my phone across the room really helped me break that habit."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Person A",
+      "text": "That's a smart idea. Once you're up, what does the first hour of your morning look like?"
+    },
+    {
+      "line_number": 8,
+      "speaker": "Person B",
+      "text": "First, I drink a glass of water and wash my face, then I do about ten minutes of light stretching."
+    },
+    {
+      "line_number": 9,
+      "speaker": "Person A",
+      "text": "Do you have time to make breakfast before leaving the house?"
+    },
+    {
+      "line_number": 10,
+      "speaker": "Person B",
+      "text": "Nothing complicated, just oatmeal with fruit or two boiled eggs and toast. How about you?"
+    },
+    {
+      "line_number": 11,
+      "speaker": "Person A",
+      "text": "Usually I just grab a banana and make a quick cup of coffee while I look for my keys."
+    },
+    {
+      "line_number": 12,
+      "speaker": "Person B",
+      "text": "Oh no, do you often forget where you put things when you're in a hurry?"
+    },
+    {
+      "line_number": 13,
+      "speaker": "Person A",
+      "text": "Almost every Tuesday and Thursday! Those are my early classes, so my mornings feel completely chaotic."
+    },
+    {
+      "line_number": 14,
+      "speaker": "Person B",
+      "text": "Have you tried packing your backpack and choosing your clothes the night before?"
+    },
+    {
+      "line_number": 15,
+      "speaker": "Person A",
+      "text": "I keep telling myself I'll do that, but by nine at night I'm too tired and just want to relax."
+    },
+    {
+      "line_number": 16,
+      "speaker": "Person B",
+      "text": "I understand, especially after a long day. Even five minutes before bed makes a huge difference, though."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Person A",
+      "text": "You're right. If my laptop and chargers are already packed, I won't panic at the door."
+    },
+    {
+      "line_number": 18,
+      "speaker": "Person B",
+      "text": "Exactly, and it gives you a calm start before you even step outside for your commute."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Person A",
+      "text": "Speaking of commutes, how long does it take you to get to college and your part-time job?"
+    },
+    {
+      "line_number": 20,
+      "speaker": "Person B",
+      "text": "By bus, it takes about thirty-five minutes to reach campus, and another twenty minutes to my office later."
+    },
+    {
+      "line_number": 21,
+      "speaker": "Person A",
+      "text": "That's almost an hour on the road each day. Do you listen to anything while you travel?"
+    },
+    {
+      "line_number": 22,
+      "speaker": "Person B",
+      "text": "Sometimes I listen to an English podcast, or I review short flashcards on my phone if I have a quiz."
+    },
+    {
+      "line_number": 23,
+      "speaker": "Person A",
+      "text": "That's a great use of travel time. I normally take the train for twenty-five minutes and just stare out the window."
+    },
+    {
+      "line_number": 24,
+      "speaker": "Person B",
+      "text": "Honestly, resting your eyes on the train is nice too, especially when your daily schedule is packed."
+    },
+    {
+      "line_number": 25,
+      "speaker": "Person A",
+      "text": "True, though lately I've been feeling stressed because my part-time work hours and college deadlines keep clashing."
+    },
+    {
+      "line_number": 26,
+      "speaker": "Person B",
+      "text": "I can imagine how stressful that gets. How are you keeping track of all your assignments and shifts right now?"
+    },
+    {
+      "line_number": 27,
+      "speaker": "Person A",
+      "text": "Mostly I try to remember everything in my head, and sometimes I write quick notes on sticky paper."
+    },
+    {
+      "line_number": 28,
+      "speaker": "Person B",
+      "text": "No wonder you feel overwhelmed! Sticky notes get lost so easily when you have multiple deadlines in one week."
+    },
+    {
+      "line_number": 29,
+      "speaker": "Person A",
+      "text": "Yes, last Friday I nearly missed submitting a lab report because the note fell behind my desk."
+    },
+    {
+      "line_number": 30,
+      "speaker": "Person B",
+      "text": "Oh, I'm glad you caught it in time! Do you use a digital calendar or a paper planner?"
+    },
+    {
+      "line_number": 31,
+      "speaker": "Person A",
+      "text": "I have a calendar app on my phone, but I rarely open it after I type something in."
+    },
+    {
+      "line_number": 32,
+      "speaker": "Person B",
+      "text": "That happens to a lot of people. I keep a simple weekly planner in my bag and check it every morning with breakfast."
+    },
+    {
+      "line_number": 33,
+      "speaker": "Person A",
+      "text": "So you write down your classes, work shifts, and due dates all in one place?"
+    },
+    {
+      "line_number": 34,
+      "speaker": "Person B",
+      "text": "Yes, and I highlight the top three urgent tasks for the day so I know what needs attention first."
+    },
+    {
+      "line_number": 35,
+      "speaker": "Person A",
+      "text": "Highlighting just three tasks seems much less scary than looking at a huge list of twenty things."
+    },
+    {
+      "line_number": 36,
+      "speaker": "Person B",
+      "text": "It really is! When a big project is due on Friday, I break it into small daily steps starting Monday."
+    },
+    {
+      "line_number": 37,
+      "speaker": "Person A",
+      "text": "How do you decide how much time each step will take? I always underestimate my homework."
+    },
+    {
+      "line_number": 38,
+      "speaker": "Person B",
+      "text": "I had that exact problem before, so now I add an extra thirty minutes to whatever time I guess."
+    },
+    {
+      "line_number": 39,
+      "speaker": "Person A",
+      "text": "Giving yourself buffer time makes so much sense, especially when commute delays or extra shifts come up."
+    },
+    {
+      "line_number": 40,
+      "speaker": "Person B",
+      "text": "Definitely. Last week the bus was late by twenty minutes, and having that buffer kept me from missing my meeting."
+    },
+    {
+      "line_number": 41,
+      "speaker": "Person A",
+      "text": "I should really try that before next week's midterm exams start piling up."
+    },
+    {
+      "line_number": 42,
+      "speaker": "Person B",
+      "text": "You'll feel much more in control once everything is written down. What's your biggest deadline coming up?"
+    },
+    {
+      "line_number": 43,
+      "speaker": "Person A",
+      "text": "I have a group presentation on Wednesday morning and a shift schedule update to send my manager by Tuesday evening."
+    },
+    {
+      "line_number": 44,
+      "speaker": "Person B",
+      "text": "Okay, both of those are very doable if you start preparing your slides over the weekend."
+    },
+    {
+      "line_number": 45,
+      "speaker": "Person A",
+      "text": "That's the plan, though my biggest problem isn't even making a schedule—it's sticking to it without getting distracted."
+    },
+    {
+      "line_number": 46,
+      "speaker": "Person B",
+      "text": "Let me guess: your phone starts buzzing as soon as you sit down at your desk?"
+    },
+    {
+      "line_number": 47,
+      "speaker": "Person A",
+      "text": "Every single time! I tell myself I'll check one message, and suddenly forty minutes have disappeared."
+    },
+    {
+      "line_number": 48,
+      "speaker": "Person B",
+      "text": "I know that feeling way too well. Social media videos are designed to keep us scrolling without noticing the clock."
+    },
+    {
+      "line_number": 49,
+      "speaker": "Person A",
+      "text": "Right? Even in the morning, if I check my messages right after waking up, I lose fifteen minutes right away."
+    },
+    {
+      "line_number": 50,
+      "speaker": "Person B",
+      "text": "That's another reason I leave my phone across the room at night and don't open social apps until after breakfast."
+    },
+    {
+      "line_number": 51,
+      "speaker": "Person A",
+      "text": "Wait, you don't check your notifications while you eat breakfast?"
+    },
+    {
+      "line_number": 52,
+      "speaker": "Person B",
+      "text": "I try not to! I only check urgent messages from family or my supervisor before leaving home."
+    },
+    {
+      "line_number": 53,
+      "speaker": "Person A",
+      "text": "That takes a lot of self-control. When I get home from work, my phone is basically glued to my hand."
+    },
+    {
+      "line_number": 54,
+      "speaker": "Person B",
+      "text": "Have you ever checked your screen time report in your phone settings?"
+    },
+    {
+      "line_number": 55,
+      "speaker": "Person A",
+      "text": "I looked at it once last month and was shocked—it was over four hours a day!"
+    },
+    {
+      "line_number": 56,
+      "speaker": "Person B",
+      "text": "Mine used to be around five hours during exam season, mostly from checking group chats and short videos."
+    },
+    {
+      "line_number": 57,
+      "speaker": "Person A",
+      "text": "Five hours is almost a whole part-time shift! How did you manage to cut it down?"
+    },
+    {
+      "line_number": 58,
+      "speaker": "Person B",
+      "text": "I turned off non-urgent notifications and started putting my phone in another room whenever I need to focus."
+    },
+    {
+      "line_number": 59,
+      "speaker": "Person A",
+      "text": "Muting extra alerts makes a lot of sense, though I'm always worried I might miss something important from class."
+    },
+    {
+      "line_number": 60,
+      "speaker": "Person B",
+      "text": "You can keep calls or important alerts on while muting everything else, especially when you're about to start a study block."
+    },
+    {
+      "line_number": 61,
+      "speaker": "Person A",
+      "text": "I've been meaning to ask—what does a study block actually look like for you? Do you study for two hours straight?"
+    },
+    {
+      "line_number": 62,
+      "speaker": "Person B",
+      "text": "Oh no, my brain gets tired after an hour! I usually do forty-five minutes of focused study and then a ten-minute break."
+    },
+    {
+      "line_number": 63,
+      "speaker": "Person A",
+      "text": "Forty-five minutes sounds manageable. What do you actually do during that ten-minute break?"
+    },
+    {
+      "line_number": 64,
+      "speaker": "Person B",
+      "text": "I stand up, stretch my legs, refill my water bottle, or look out the window instead of picking up my phone."
+    },
+    {
+      "line_number": 65,
+      "speaker": "Person A",
+      "text": "Why avoid the phone even during the break? Isn't ten minutes short enough?"
+    },
+    {
+      "line_number": 66,
+      "speaker": "Person B",
+      "text": "For me, ten minutes on my phone easily turns into twenty-five, and then it feels hard to go back to my textbook."
+    },
+    {
+      "line_number": 67,
+      "speaker": "Person A",
+      "text": "That's completely true. Yesterday I took a five-minute break while reading history notes and ended up watching cooking videos for half an hour."
+    },
+    {
+      "line_number": 68,
+      "speaker": "Person B",
+      "text": "For sure! Physical breaks actually refresh your eyes and mind, whereas scrolling just makes you feel more tired."
+    },
+    {
+      "line_number": 69,
+      "speaker": "Person A",
+      "text": "Do you use a kitchen timer or a phone timer to keep track of your forty-five minutes?"
+    },
+    {
+      "line_number": 70,
+      "speaker": "Person B",
+      "text": "I actually use a small digital desk timer I bought online, so I don't even have to touch my phone."
+    },
+    {
+      "line_number": 71,
+      "speaker": "Person A",
+      "text": "That's really clever. Whenever I check the timer on my phone, I always see a notification on the lock screen and get pulled in."
+    },
+    {
+      "line_number": 72,
+      "speaker": "Person B",
+      "text": "Lock-screen notifications are the biggest trap! Have you tried turning on \"Do Not Disturb\" mode when you sit down to study?"
+    },
+    {
+      "line_number": 73,
+      "speaker": "Person A",
+      "text": "I tried it once, though I forgot to turn it off afterward and missed a call from my shift supervisor."
+    },
+    {
+      "line_number": 74,
+      "speaker": "Person B",
+      "text": "Oh, that's stressful! You can add your supervisor and close family to a favorites list so their calls still ring through."
+    },
+    {
+      "line_number": 75,
+      "speaker": "Person A",
+      "text": "Really? I didn't know phones let certain contacts bypass \"Do Not Disturb.\""
+    },
+    {
+      "line_number": 76,
+      "speaker": "Person B",
+      "text": "Yes, it takes two minutes to set up in your settings, and it gives you peace of mind while studying."
+    },
+    {
+      "line_number": 77,
+      "speaker": "Person A",
+      "text": "I'll definitely set that up tonight. By the way, where do you usually do your study blocks?"
+    },
+    {
+      "line_number": 78,
+      "speaker": "Person B",
+      "text": "On weekdays, I stay in the college library for an hour right after my last class instead of going straight home."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Person A",
+      "text": "Why the library? Don't you feel hungry or tired right after class?"
+    },
+    {
+      "line_number": 80,
+      "speaker": "Person B",
+      "text": "I bring a small snack like nuts or an apple, and studying there works better because everyone around me is quiet and focused."
+    },
+    {
+      "line_number": 81,
+      "speaker": "Person A",
+      "text": "That makes sense. At home, my bedroom is too comfortable, and my bed keeps calling my name."
+    },
+    {
+      "line_number": 82,
+      "speaker": "Person B",
+      "text": "Same here! Once I sit on my sofa at home, getting motivated to open my laptop feels almost impossible."
+    },
+    {
+      "line_number": 83,
+      "speaker": "Person A",
+      "text": "What about the days when you work a late shift? When do you fit your study blocks in then?"
+    },
+    {
+      "line_number": 84,
+      "speaker": "Person B",
+      "text": "On workdays, I wake up a little earlier or use a forty-minute gap between my morning and afternoon classes."
+    },
+    {
+      "line_number": 85,
+      "speaker": "Person A",
+      "text": "You actually study between classes? I usually just sit in the cafeteria chatting with friends."
+    },
+    {
+      "line_number": 86,
+      "speaker": "Person B",
+      "text": "Hanging out is important too, so I keep Monday and Wednesday gaps for friends and use Tuesday and Thursday gaps for studying."
+    },
+    {
+      "line_number": 87,
+      "speaker": "Person A",
+      "text": "Splitting the week like that feels much more balanced than trying to be productive every single minute."
+    },
+    {
+      "line_number": 88,
+      "speaker": "Person B",
+      "text": "Definitely. Last semester I tried studying every free hour, and by week four I burned out completely."
+    },
+    {
+      "line_number": 89,
+      "speaker": "Person A",
+      "text": "How did you know you were burning out? Did you just start falling behind?"
+    },
+    {
+      "line_number": 90,
+      "speaker": "Person B",
+      "text": "Yes, I felt exhausted even after sleeping eight hours, and reading one simple page took me three times longer than usual."
+    },
+    {
+      "line_number": 91,
+      "speaker": "Person A",
+      "text": "That's happening to me right now with my economics readings. I read the same paragraph four times and remember nothing."
+    },
+    {
+      "line_number": 92,
+      "speaker": "Person B",
+      "text": "When that happens, do you usually study late at night after your part-time shift?"
+    },
+    {
+      "line_number": 93,
+      "speaker": "Person A",
+      "text": "Yes, around nine-thirty or ten, when my brain already feels like mush."
+    },
+    {
+      "line_number": 94,
+      "speaker": "Person B",
+      "text": "No wonder! Reading heavy material late at night is super tough. Could you save easier tasks for late evenings instead?"
+    },
+    {
+      "line_number": 95,
+      "speaker": "Person A",
+      "text": "Like what kind of tasks? Most of my homework feels pretty heavy."
+    },
+    {
+      "line_number": 96,
+      "speaker": "Person B",
+      "text": "Things like organizing your notes, formatting slides, or replying to group project emails take much less mental energy."
+    },
+    {
+      "line_number": 97,
+      "speaker": "Person A",
+      "text": "Oh, that's a great point! And then I could save hard reading or math problems for when my energy is higher."
+    },
+    {
+      "line_number": 98,
+      "speaker": "Person B",
+      "text": "Exactly. Knowing when your brain works best is just as useful as having a good calendar."
+    },
+    {
+      "line_number": 99,
+      "speaker": "Person A",
+      "text": "Speaking of energy, what time of day do you feel sharpest for difficult subjects?"
+    },
+    {
+      "line_number": 100,
+      "speaker": "Person B",
+      "text": "Usually between nine in the morning and noon, right after breakfast and a short walk across campus."
+    },
+    {
+      "line_number": 101,
+      "speaker": "Person A",
+      "text": "Lucky you! My brain barely wakes up before ten, and I feel most alert around four in the afternoon."
+    },
+    {
+      "line_number": 102,
+      "speaker": "Person B",
+      "text": "That's totally fine—everyone's rhythm is different. Could you protect four to six in the afternoon on your non-workdays?"
+    },
+    {
+      "line_number": 103,
+      "speaker": "Person A",
+      "text": "Actually, I don't have classes or shifts on Tuesday and Friday afternoons, so that's wide open!"
+    },
+    {
+      "line_number": 104,
+      "speaker": "Person B",
+      "text": "That's four solid hours a week right there. What do you normally do during those afternoons right now?"
+    },
+    {
+      "line_number": 105,
+      "speaker": "Person A",
+      "text": "Honestly, I usually take a long nap, watch a couple of episodes online, and suddenly it's dinnertime."
+    },
+    {
+      "line_number": 106,
+      "speaker": "Person B",
+      "text": "Taking a short rest is fine, though maybe a twenty-minute power nap would still leave you plenty of time for a study block."
+    },
+    {
+      "line_number": 107,
+      "speaker": "Person A",
+      "text": "True, whenever I sleep for two hours in the afternoon, I wake up groggy and can't sleep at night anyway."
+    },
+    {
+      "line_number": 108,
+      "speaker": "Person B",
+      "text": "That messes up your next morning routine too! It really is all connected."
+    },
+    {
+      "line_number": 109,
+      "speaker": "Person A",
+      "text": "I'm starting to see that now. One late afternoon nap ruins bedtime, which ruins my morning alarm, which makes me rush to the train."
+    },
+    {
+      "line_number": 110,
+      "speaker": "Person B",
+      "text": "Yes, it's like dominoes falling one after another. Fixing just one or two habits helps the whole day run smoother."
+    },
+    {
+      "line_number": 111,
+      "speaker": "Person A",
+      "text": "When you plan a study block, how specific is your goal? Do you just write \"study biology\"?"
+    },
+    {
+      "line_number": 112,
+      "speaker": "Person B",
+      "text": "I used to write vague goals like that, and I always ended up staring at my book wondering where to start."
+    },
+    {
+      "line_number": 113,
+      "speaker": "Person A",
+      "text": "Yes! Choosing what to do first wastes at least ten minutes every time."
+    },
+    {
+      "line_number": 114,
+      "speaker": "Person B",
+      "text": "Now I write the exact action, like \"read chapter four and make ten flashcards,\" before the session even starts."
+    },
+    {
+      "line_number": 115,
+      "speaker": "Person A",
+      "text": "Having a clear, small target like that probably makes starting feel much easier, doesn't it?"
+    },
+    {
+      "line_number": 116,
+      "speaker": "Person B",
+      "text": "So much easier! Once I finish that small target, checking it off gives me a nice little boost of motivation."
+    },
+    {
+      "line_number": 117,
+      "speaker": "Person A",
+      "text": "What do you do if a chapter takes longer than forty-five minutes and you don't finish your target?"
+    },
+    {
+      "line_number": 118,
+      "speaker": "Person B",
+      "text": "I write down exactly where I stopped and pick it up in the next study block instead of staying up too late."
+    },
+    {
+      "line_number": 119,
+      "speaker": "Person A",
+      "text": "I like that approach. Usually I feel guilty if I don't finish everything, and then I give up on the whole week's plan."
+    },
+    {
+      "line_number": 120,
+      "speaker": "Person B",
+      "text": "Being too strict never works in real life. Some days a bus is late or a shift runs long, so you just adjust."
+    },
+    {
+      "line_number": 121,
+      "speaker": "Person A",
+      "text": "Do you sit down on Sundays to adjust your schedule for the upcoming week?"
+    },
+    {
+      "line_number": 122,
+      "speaker": "Person B",
+      "text": "Yes, every Sunday evening I spend fifteen minutes looking at my work hours, class deadlines, and open study slots."
+    },
+    {
+      "line_number": 123,
+      "speaker": "Person A",
+      "text": "Fifteen minutes on Sunday sounds way less stressful than waking up on Monday and guessing what's due."
+    },
+    {
+      "line_number": 124,
+      "speaker": "Person B",
+      "text": "It really saves me on busy Mondays. Plus, I always leave Saturday morning completely blank for errands or sleeping in."
+    },
+    {
+      "line_number": 125,
+      "speaker": "Person A",
+      "text": "Leaving an empty block on purpose is smart. I always forget to include chores like laundry and grocery shopping in my schedule."
+    },
+    {
+      "line_number": 126,
+      "speaker": "Person B",
+      "text": "Oh, those chores eat up so much time if you don't plan for them! Putting laundry on Saturday morning keeps weekdays free."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Person A",
+      "text": "Okay, let me see if I can build a realistic plan for myself starting tomorrow without changing too much at once."
+    },
+    {
+      "line_number": 128,
+      "speaker": "Person B",
+      "text": "Great idea! What are the first two or three changes you want to try this week?"
+    },
+    {
+      "line_number": 129,
+      "speaker": "Person A",
+      "text": "First, I'm going to pack my backpack and set my clothes out before bed, and put my phone across the room."
+    },
+    {
+      "line_number": 130,
+      "speaker": "Person B",
+      "text": "Nice! That alone will save you from the seven o'clock rush on your early class days."
+    },
+    {
+      "line_number": 131,
+      "speaker": "Person A",
+      "text": "Second, I'll buy a simple weekly notebook today and write down my shift schedule and next week's midterm dates."
+    },
+    {
+      "line_number": 132,
+      "speaker": "Person B",
+      "text": "Don't forget to highlight your top three tasks each morning so the list stays clear and simple."
+    },
+    {
+      "line_number": 133,
+      "speaker": "Person A",
+      "text": "Right, top three tasks only! And third, I'll protect Tuesday and Friday afternoons from four to six for focused study blocks."
+    },
+    {
+      "line_number": 134,
+      "speaker": "Person B",
+      "text": "That sounds super doable. Will you set up \"Do Not Disturb\" with your manager and family as favorites?"
+    },
+    {
+      "line_number": 135,
+      "speaker": "Person A",
+      "text": "Yes, I'll do that right after we finish our coffee, and I'll leave my phone in my backpack during breaks."
+    },
+    {
+      "line_number": 136,
+      "speaker": "Person B",
+      "text": "Awesome. And on work evenings, remember to stick to lighter tasks like reviewing flashcards or organizing your notes."
+    },
+    {
+      "line_number": 137,
+      "speaker": "Person A",
+      "text": "Good reminder. What about winding down at night? Right now I scroll in bed until midnight, which ruins my sleep."
+    },
+    {
+      "line_number": 138,
+      "speaker": "Person B",
+      "text": "Try setting a bedtime alarm for ten o'clock to remind yourself to plug in your phone and read a few pages of a regular book."
+    },
+    {
+      "line_number": 139,
+      "speaker": "Person A",
+      "text": "A bedtime alarm is such a good idea—I use alarms to wake up, so why not use one to remind me to sleep?"
+    },
+    {
+      "line_number": 140,
+      "speaker": "Person B",
+      "text": "Exactly! Once your eyes are off the screen for twenty minutes, falling asleep feels much more natural."
+    },
+    {
+      "line_number": 141,
+      "speaker": "Person A",
+      "text": "Actually, did it take you long to get used to all these habits, or did you slip up sometimes?"
+    },
+    {
+      "line_number": 142,
+      "speaker": "Person B",
+      "text": "Oh, I still slip up! Last Wednesday I stayed up late watching videos, and Thursday morning felt rough again."
+    },
+    {
+      "line_number": 143,
+      "speaker": "Person A",
+      "text": "It's actually reassuring to hear that even you have off days."
+    },
+    {
+      "line_number": 144,
+      "speaker": "Person B",
+      "text": "Of course! The goal isn't to have a perfect routine—it's just to get back on track the next day without beating yourself up."
+    },
+    {
+      "line_number": 145,
+      "speaker": "Person A",
+      "text": "That's a really healthy way to look at it. Small, steady changes beat trying to fix my entire life in one night."
+    },
+    {
+      "line_number": 146,
+      "speaker": "Person B",
+      "text": "For sure. Honestly, just sleeping a bit earlier, planning three priorities, and protecting one or two study blocks already changes everything."
+    },
+    {
+      "line_number": 147,
+      "speaker": "Person A",
+      "text": "And keeping phone distractions out of sight during work and study time gives you back so many hours."
+    },
+    {
+      "line_number": 148,
+      "speaker": "Person B",
+      "text": "Yes, you'll be surprised how much free evening time you actually get when you stop losing forty minutes to random scrolling."
+    },
+    {
+      "line_number": 149,
+      "speaker": "Person A",
+      "text": "I'm actually looking forward to having guilt-free time to watch a movie or hang out with friends once my tasks are done."
+    },
+    {
+      "line_number": 150,
+      "speaker": "Person B",
+      "text": "That's the best part of time management—your free time finally feels relaxing because you aren't worrying about missed deadlines."
+    },
+    {
+      "line_number": 151,
+      "speaker": "Person A",
+      "text": "You've given me so many practical tips today. Thank you for taking the time to walk me through your routine."
+    },
+    {
+      "line_number": 152,
+      "speaker": "Person B",
+      "text": "You're very welcome! Talking about it reminded me to check my own Sunday planner routine too."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Person A",
+      "text": "Oh, look at the clock—it's almost eleven-fifteen! When does your next lecture start?"
+    },
+    {
+      "line_number": 154,
+      "speaker": "Person B",
+      "text": "At eleven-thirty in the science building, so I should pack up my notebook and start walking over in a minute."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Person A",
+      "text": "And I have a forty-five-minute gap before my shift, which means I can actually try my first mini study block in the library!"
+    },
+    {
+      "line_number": 156,
+      "speaker": "Person B",
+      "text": "Look at you starting already! Even thirty minutes on your presentation outline right now will save you stress later."
+    },
+    {
+      "line_number": 157,
+      "speaker": "Person A",
+      "text": "That's true. Let's catch up next week over lunch and compare how our schedules went."
+    },
+    {
+      "line_number": 158,
+      "speaker": "Person B",
+      "text": "I'd love that! How about next Thursday after our morning classes?"
+    },
+    {
+      "line_number": 159,
+      "speaker": "Person A",
+      "text": "Next Thursday works perfectly for me. I'll write it in my new planner as soon as I buy it!"
+    },
+    {
+      "line_number": 160,
+      "speaker": "Person B",
+      "text": "Haha, make sure you add a little buffer time before lunch just in case your train runs late."
+    },
+    {
+      "line_number": 161,
+      "speaker": "Person A",
+      "text": "Good catch—I won't forget the buffer time!"
+    },
+    {
+      "line_number": 162,
+      "speaker": "Person B",
+      "text": "By the way, good luck with your Wednesday group presentation and your manager's schedule update."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Person A",
+      "text": "Thank you! And good luck with your quiz today—hope those bus flashcards paid off."
+    },
+    {
+      "line_number": 164,
+      "speaker": "Person B",
+      "text": "Thanks, I feel pretty ready for it! Have a smooth shift at work this afternoon."
+    },
+    {
+      "line_number": 165,
+      "speaker": "Person A",
+      "text": "Thanks so much. Walk safely over to the science building, and don't forget your water bottle on the table!"
+    },
+    {
+      "line_number": 166,
+      "speaker": "Person B",
+      "text": "Oh, good eye! I almost left it behind again."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Person A",
+      "text": "Looks like we both still forget things when we're in a rush sometimes."
+    },
+    {
+      "line_number": 168,
+      "speaker": "Person B",
+      "text": "True enough! Enjoy your library session, and I'll text you on Wednesday to confirm lunch."
+    },
+    {
+      "line_number": 169,
+      "speaker": "Person A",
+      "text": "Sounds great. Have a wonderful rest of your day, and see you next Thursday!"
+    },
+    {
+      "line_number": 170,
+      "speaker": "Person B",
+      "text": "You too! See you next week, bye!"
+    }
+  ],
+  "speaking_prompt": "Walk through your typical day from waking up until bedtime in English. Share one habit that helps you save time and one routine you want to improve.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": false
+}

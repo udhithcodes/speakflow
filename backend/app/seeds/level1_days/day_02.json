@@ -1,0 +1,907 @@
+{
+  "day_number": 2,
+  "title": "My Family and Personal Life",
+  "objective": "Speak warmly about family members, shared responsibilities, childhood memories, and everyday family routines.",
+  "reading_title": "My Family and Personal Life",
+  "reading_passage": "My family is the heart of my daily life. Even though everyone has a busy schedule, we always make time to talk and support one another. In the morning, we share small chores so nobody feels tired or stressed. My mother prepares warm tea, while my father packs lunch boxes, and I sweep the living room before work. Growing up in this home taught me important values like honesty, patience, and kindness. My parents believe that every family member has a responsibility to care for the house and respect each other's feelings. When someone faces a difficult problem, we listen carefully without judging. Helping at home is not just a duty; it shows love and builds strong trust among us. At the same time, I protect my personal balance. After finishing my duties, I take thirty quiet minutes to read, stretch, or enjoy a peaceful walk outside. My family respects my private space, just as I respect theirs. Having both loving relationships and healthy personal time keeps me calm, confident, and ready for each new day.",
+  "reading_word_count": 176,
+  "highlights": [
+    {
+      "meaning": "A plan of tasks and activities with specific times to do them.",
+      "tamil": "கால அட்டவணை",
+      "word": "schedule"
+    },
+    {
+      "meaning": "Small, regular jobs or tasks done to keep a home clean and organized.",
+      "tamil": "வீட்டு வேலைகள்",
+      "word": "chores"
+    },
+    {
+      "meaning": "The ability to stay calm and wait without getting angry or upset.",
+      "tamil": "பொறுமை",
+      "word": "patience"
+    },
+    {
+      "meaning": "A duty or task that you are expected to take care of.",
+      "tamil": "பொறுப்பு",
+      "word": "responsibility"
+    },
+    {
+      "meaning": "A healthy and steady mix between different parts of life, such as family, work, and rest.",
+      "tamil": "சமநிலை",
+      "word": "balance"
+    },
+    {
+      "meaning": "Feeling sure about yourself and ready to handle things well.",
+      "tamil": "தன்னம்பிக்கையான",
+      "word": "confident"
+    }
+  ],
+  "speakers": [
+    "Person A",
+    "Person B"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Person A",
+      "text": "Hey, do you have a minute to grab some coffee before our next meeting?"
+    },
+    {
+      "line_number": 2,
+      "speaker": "Person B",
+      "text": "Sure, I'd love to. I just finished sending out those emails."
+    },
+    {
+      "line_number": 3,
+      "speaker": "Person A",
+      "text": "Nice, it feels good to clear your inbox before lunch. How was your weekend, by the way?"
+    },
+    {
+      "line_number": 4,
+      "speaker": "Person B",
+      "text": "It was really relaxing, thanks. I took the train back home to visit my parents on Saturday."
+    },
+    {
+      "line_number": 5,
+      "speaker": "Person A",
+      "text": "Oh, that sounds lovely! Do they live far from here?"
+    },
+    {
+      "line_number": 6,
+      "speaker": "Person B",
+      "text": "Not too far, just about an hour and a half away. It's an easy trip when the trains are on time."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Person A",
+      "text": "That's convenient. You're lucky you can see them without taking days off work."
+    },
+    {
+      "line_number": 8,
+      "speaker": "Person B",
+      "text": "Yeah, I try to go at least once a month so we can catch up properly in person."
+    },
+    {
+      "line_number": 9,
+      "speaker": "Person A",
+      "text": "I bet they really look forward to your visits. How are they both doing these days?"
+    },
+    {
+      "line_number": 10,
+      "speaker": "Person B",
+      "text": "They're doing really well, thank you for asking. My dad retired last year, so he's been spending a lot of time in his garden."
+    },
+    {
+      "line_number": 11,
+      "speaker": "Person A",
+      "text": "Good for him! It's great when parents find a hobby they enjoy after retiring."
+    },
+    {
+      "line_number": 12,
+      "speaker": "Person B",
+      "text": "Definitely. He grows tomatoes and herbs now, and he always sends me back with a huge bag of fresh vegetables."
+    },
+    {
+      "line_number": 13,
+      "speaker": "Person A",
+      "text": "That sounds like classic parent behavior! My mom does the same thing, except with homemade snacks and curry."
+    },
+    {
+      "line_number": 14,
+      "speaker": "Person B",
+      "text": "I wouldn't complain about free homemade food at all. Do your parents live nearby too?"
+    },
+    {
+      "line_number": 15,
+      "speaker": "Person A",
+      "text": "They live in another city, about four hours away by car."
+    },
+    {
+      "line_number": 16,
+      "speaker": "Person B",
+      "text": "So a quick weekend trip must take a little more planning for you."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Person A",
+      "text": "It does, especially with traffic on Friday evenings. Usually I leave early Saturday morning and drive back Sunday night."
+    },
+    {
+      "line_number": 18,
+      "speaker": "Person B",
+      "text": "That sounds like a lot of driving in two days, though I'm sure it's worth it."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Person A",
+      "text": "It really is. Even if I'm a little tired on Monday morning, seeing them always puts me in a good mood."
+    },
+    {
+      "line_number": 20,
+      "speaker": "Person B",
+      "text": "I know what you mean. Do you call or video chat with them during the week?"
+    },
+    {
+      "line_number": 21,
+      "speaker": "Person A",
+      "text": "Yes, I call my mom almost every evening while I'm cooking dinner, and my dad usually joins in for a few minutes."
+    },
+    {
+      "line_number": 22,
+      "speaker": "Person B",
+      "text": "That's such a nice routine. Speaking of family, do you have any brothers or sisters?"
+    },
+    {
+      "line_number": 23,
+      "speaker": "Person A",
+      "text": "I have an older sister and a younger brother. What about you?"
+    },
+    {
+      "line_number": 24,
+      "speaker": "Person B",
+      "text": "I have one younger sister. She just started her first full-time job a few months ago."
+    },
+    {
+      "line_number": 25,
+      "speaker": "Person A",
+      "text": "Congratulations to her! How is she finding working life so far?"
+    },
+    {
+      "line_number": 26,
+      "speaker": "Person B",
+      "text": "She likes her team, though she says waking up early every weekday is still an adjustment."
+    },
+    {
+      "line_number": 27,
+      "speaker": "Person A",
+      "text": "Honestly, I think we're all still adjusting to that! Does she live near your parents or closer to the city?"
+    },
+    {
+      "line_number": 28,
+      "speaker": "Person B",
+      "text": "She's sharing an apartment with a friend about twenty minutes from here."
+    },
+    {
+      "line_number": 29,
+      "speaker": "Person A",
+      "text": "That's awesome! So you two probably get to meet up for dinner or coffee pretty often."
+    },
+    {
+      "line_number": 30,
+      "speaker": "Person B",
+      "text": "We try to meet every couple of weeks. It's nice having family close by when work gets busy."
+    },
+    {
+      "line_number": 31,
+      "speaker": "Person A",
+      "text": "I can imagine. My older sister lives overseas, so I mostly only see her once a year."
+    },
+    {
+      "line_number": 32,
+      "speaker": "Person B",
+      "text": "Really? Where did she move to?"
+    },
+    {
+      "line_number": 33,
+      "speaker": "Person A",
+      "text": "She moved to Canada with her husband about five years ago for his job."
+    },
+    {
+      "line_number": 34,
+      "speaker": "Person B",
+      "text": "Wow, that's quite far. With the time difference, it must be tricky to find a good time to talk."
+    },
+    {
+      "line_number": 35,
+      "speaker": "Person A",
+      "text": "It is a little tricky, yeah. Usually we have a big family video call on Sunday mornings so everyone can join."
+    },
+    {
+      "line_number": 36,
+      "speaker": "Person B",
+      "text": "That's a really smart way to stay connected. What about your younger brother? Is he still in school or working?"
+    },
+    {
+      "line_number": 37,
+      "speaker": "Person A",
+      "text": "He's in his final year of college, studying computer science. He's busy applying for internships right now."
+    },
+    {
+      "line_number": 38,
+      "speaker": "Person B",
+      "text": "Good luck to him! That's an exciting stage, even if it's a bit stressful."
+    },
+    {
+      "line_number": 39,
+      "speaker": "Person A",
+      "text": "Thanks, I'll pass that along. He sometimes calls me for advice on interviews and resumes."
+    },
+    {
+      "line_number": 40,
+      "speaker": "Person B",
+      "text": "It must feel nice to be able to help him out with what you've learned at work."
+    },
+    {
+      "line_number": 41,
+      "speaker": "Person A",
+      "text": "Yeah, it feels good. Even though we used to argue a lot as kids, we're really close now."
+    },
+    {
+      "line_number": 42,
+      "speaker": "Person B",
+      "text": "Funny how that happens when you grow up, isn't it? My sister and I used to fight over the TV remote every day."
+    },
+    {
+      "line_number": 43,
+      "speaker": "Person A",
+      "text": "I know, right? Now whenever we're all together, we just laugh about those silly arguments."
+    },
+    {
+      "line_number": 44,
+      "speaker": "Person B",
+      "text": "Do you all get a chance to gather in one place for holidays or special occasions?"
+    },
+    {
+      "line_number": 45,
+      "speaker": "Person A",
+      "text": "We try our best to! Usually everyone comes to my parents' house for our big annual family dinner."
+    },
+    {
+      "line_number": 46,
+      "speaker": "Person B",
+      "text": "That must be so lively with your sister visiting from Canada too."
+    },
+    {
+      "line_number": 47,
+      "speaker": "Person A",
+      "text": "The house gets completely packed, and the kitchen is non-stop busy from morning until night."
+    },
+    {
+      "line_number": 48,
+      "speaker": "Person B",
+      "text": "That sounds like the best kind of chaos, though. Who usually does most of the cooking?"
+    },
+    {
+      "line_number": 49,
+      "speaker": "Person A",
+      "text": "My mom leads the whole kitchen, of course, and the rest of us help chop vegetables and set the table."
+    },
+    {
+      "line_number": 50,
+      "speaker": "Person B",
+      "text": "Sounds like a solid team effort. At our place, my dad insists on handling the grill whenever we have a celebration."
+    },
+    {
+      "line_number": 51,
+      "speaker": "Person A",
+      "text": "Does he have a signature dish he's famous for?"
+    },
+    {
+      "line_number": 52,
+      "speaker": "Person B",
+      "text": "He makes grilled chicken skewers with a lemon-garlic marinade that everyone always asks for."
+    },
+    {
+      "line_number": 53,
+      "speaker": "Person A",
+      "text": "Okay, now you're making me hungry before lunch! Do you have any family celebrations coming up soon?"
+    },
+    {
+      "line_number": 54,
+      "speaker": "Person B",
+      "text": "Actually, yes! My parents' thirtieth wedding anniversary is next weekend, so my sister and I are planning a surprise dinner."
+    },
+    {
+      "line_number": 55,
+      "speaker": "Person A",
+      "text": "Thirty years! That's amazing. Are you hosting it at a restaurant or at home?"
+    },
+    {
+      "line_number": 56,
+      "speaker": "Person B",
+      "text": "We booked a small private room at their favorite Italian restaurant so our aunts, uncles, and cousins can come too."
+    },
+    {
+      "line_number": 57,
+      "speaker": "Person A",
+      "text": "They are going to love that. Have you managed to keep it a secret from them so far?"
+    },
+    {
+      "line_number": 58,
+      "speaker": "Person B",
+      "text": "Barely! My mom kept asking why I wasn't coming home this weekend, and I had to make up an excuse about extra work."
+    },
+    {
+      "line_number": 59,
+      "speaker": "Person A",
+      "text": "Well, it'll definitely be worth the little white lie once she sees everyone there. Are you taking Friday off to help set things up?"
+    },
+    {
+      "line_number": 60,
+      "speaker": "Person B",
+      "text": "I'm thinking about leaving a bit early on Friday afternoon, just so I don't have to rush through traffic."
+    },
+    {
+      "line_number": 61,
+      "speaker": "Person A",
+      "text": "That's a smart idea. Have you already asked our manager if it's okay to head out early?"
+    },
+    {
+      "line_number": 62,
+      "speaker": "Person B",
+      "text": "Yes, I mentioned it yesterday, and she was really understanding since I finished my weekly report early."
+    },
+    {
+      "line_number": 63,
+      "speaker": "Person A",
+      "text": "I love that our team is pretty flexible about things like that as long as our work gets done."
+    },
+    {
+      "line_number": 64,
+      "speaker": "Person B",
+      "text": "Me too. At my old job, taking even two hours off on a Friday felt like a huge deal."
+    },
+    {
+      "line_number": 65,
+      "speaker": "Person A",
+      "text": "Really? Did you have to work a lot of late evenings and weekends there?"
+    },
+    {
+      "line_number": 66,
+      "speaker": "Person B",
+      "text": "All the time, especially near the end of the month. I actually missed my cousin's wedding rehearsal because of a last-minute deadline."
+    },
+    {
+      "line_number": 67,
+      "speaker": "Person A",
+      "text": "That must have been so frustrating. It's hard when work starts getting in the way of big family moments."
+    },
+    {
+      "line_number": 68,
+      "speaker": "Person B",
+      "text": "It was a real wake-up call for me. That's honestly a big reason why I started looking for a new role."
+    },
+    {
+      "line_number": 69,
+      "speaker": "Person A",
+      "text": "I don't blame you at all. Having a healthy balance between work and personal life makes such a difference."
+    },
+    {
+      "line_number": 70,
+      "speaker": "Person B",
+      "text": "How do you usually manage it? Do you find it easy to switch off after work hours?"
+    },
+    {
+      "line_number": 71,
+      "speaker": "Person A",
+      "text": "To be honest, I still struggle with it sometimes, especially when a big project is coming up."
+    },
+    {
+      "line_number": 72,
+      "speaker": "Person B",
+      "text": "What happens? Do you end up checking your work email at night?"
+    },
+    {
+      "line_number": 73,
+      "speaker": "Person A",
+      "text": "Yeah, I used to check my phone right before bed, and then I'd start thinking about tomorrow's to-do list."
+    },
+    {
+      "line_number": 74,
+      "speaker": "Person B",
+      "text": "I've done that too. One quick email turns into an hour of stress when you're supposed to be resting."
+    },
+    {
+      "line_number": 75,
+      "speaker": "Person A",
+      "text": "Exactly! So a few months ago, I turned off work notifications on my phone after six o'clock."
+    },
+    {
+      "line_number": 76,
+      "speaker": "Person B",
+      "text": "Has that helped? Were you worried you might miss something urgent?"
+    },
+    {
+      "line_number": 77,
+      "speaker": "Person A",
+      "text": "At first I was a little nervous, yeah. But I told my team to call me if there's a true emergency, and nobody has needed to yet."
+    },
+    {
+      "line_number": 78,
+      "speaker": "Person B",
+      "text": "That's a great rule to have. It probably makes your evenings with family or friends much more peaceful."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Person A",
+      "text": "It made a huge difference. Last month, my parents visited me here for the weekend, and I didn't look at my laptop once."
+    },
+    {
+      "line_number": 80,
+      "speaker": "Person B",
+      "text": "That's awesome! What did you all do while they were in town?"
+    },
+    {
+      "line_number": 81,
+      "speaker": "Person A",
+      "text": "We walked around the park, tried a new bakery near my apartment, and cooked dinner together on Saturday night."
+    },
+    {
+      "line_number": 82,
+      "speaker": "Person B",
+      "text": "Simple weekends like that are often the best ones. Did your brother come along too, or was he busy with school?"
+    },
+    {
+      "line_number": 83,
+      "speaker": "Person A",
+      "text": "He drove down on Sunday morning so we could all have brunch before my parents headed back."
+    },
+    {
+      "line_number": 84,
+      "speaker": "Person B",
+      "text": "It sounds like you made the most of every hour. Do your parents ever ask you to help them with errands or things around their house when you visit?"
+    },
+    {
+      "line_number": 85,
+      "speaker": "Person A",
+      "text": "Oh, all the time! Usually there's a list waiting for me, mostly fixing things on their phones or setting up online bills."
+    },
+    {
+      "line_number": 86,
+      "speaker": "Person B",
+      "text": "So you're the official family tech support too?"
+    },
+    {
+      "line_number": 87,
+      "speaker": "Person A",
+      "text": "Guilty as charged! Last visit, I spent two hours helping my dad organize his photos and clear space on his tablet."
+    },
+    {
+      "line_number": 88,
+      "speaker": "Person B",
+      "text": "I know how that goes. My mom still calls me at work whenever the TV switches to the wrong input."
+    },
+    {
+      "line_number": 89,
+      "speaker": "Person A",
+      "text": "Wait, during work hours? How do you handle that if you're in a meeting?"
+    },
+    {
+      "line_number": 90,
+      "speaker": "Person B",
+      "text": "If I'm in a meeting, I send her a quick text saying I'll call her back at lunch, and she understands."
+    },
+    {
+      "line_number": 91,
+      "speaker": "Person A",
+      "text": "That's sweet that she's patient about it. Sometimes it feels tough when family needs help during a busy workday."
+    },
+    {
+      "line_number": 92,
+      "speaker": "Person B",
+      "text": "It can be, especially as our parents get older. Have you ever had to take unexpected time off for a family appointment?"
+    },
+    {
+      "line_number": 93,
+      "speaker": "Person A",
+      "text": "Yes, a few months ago my mom had a minor knee surgery, and my dad doesn't like driving in heavy city traffic."
+    },
+    {
+      "line_number": 94,
+      "speaker": "Person B",
+      "text": "So did you go back home to take her to the hospital?"
+    },
+    {
+      "line_number": 95,
+      "speaker": "Person A",
+      "text": "I did. I took two personal days off so I could drive her to the clinic and stay while she rested afterward."
+    },
+    {
+      "line_number": 96,
+      "speaker": "Person B",
+      "text": "That was really thoughtful of you. How did your sister from Canada handle being so far away during that?"
+    },
+    {
+      "line_number": 97,
+      "speaker": "Person A",
+      "text": "She felt a little guilty that she couldn't be there in person, so she ordered groceries and soup to be delivered to their house."
+    },
+    {
+      "line_number": 98,
+      "speaker": "Person B",
+      "text": "That's such a clever way to help from another country! Even small gestures mean a lot when someone is recovering."
+    },
+    {
+      "line_number": 99,
+      "speaker": "Person A",
+      "text": "They really do. My mom was so touched that she took a photo of the delivery box and sent it to our family group chat."
+    },
+    {
+      "line_number": 100,
+      "speaker": "Person B",
+      "text": "Speaking of group chats, is yours super active every day?"
+    },
+    {
+      "line_number": 101,
+      "speaker": "Person A",
+      "text": "Let's just say if I don't check it for one afternoon, I usually have forty unread messages waiting for me."
+    },
+    {
+      "line_number": 102,
+      "speaker": "Person B",
+      "text": "Forty messages! Who talks the most in your family chat?"
+    },
+    {
+      "line_number": 103,
+      "speaker": "Person A",
+      "text": "Definitely my mom and my sister. They share everything from recipes to funny videos of neighborhood cats."
+    },
+    {
+      "line_number": 104,
+      "speaker": "Person B",
+      "text": "My sister and dad are the exact same way in ours, except my dad mostly sends weather updates for every city we live in."
+    },
+    {
+      "line_number": 105,
+      "speaker": "Person A",
+      "text": "That's actually kind of adorable! It's his way of looking out for you both."
+    },
+    {
+      "line_number": 106,
+      "speaker": "Person B",
+      "text": "It is, even when he texts us to bring an umbrella on a completely sunny morning."
+    },
+    {
+      "line_number": 107,
+      "speaker": "Person A",
+      "text": "Better safe than sorry, right? Do you also get together with your extended family much, like aunts and cousins?"
+    },
+    {
+      "line_number": 108,
+      "speaker": "Person B",
+      "text": "Mostly during big holidays or milestone birthdays, though a couple of my cousins live fairly close by."
+    },
+    {
+      "line_number": 109,
+      "speaker": "Person A",
+      "text": "Do you ever hang out with them outside of family events?"
+    },
+    {
+      "line_number": 110,
+      "speaker": "Person B",
+      "text": "Yeah, one of my cousins works downtown, so we meet up for lunch once a month to catch up."
+    },
+    {
+      "line_number": 111,
+      "speaker": "Person A",
+      "text": "That's nice! Having a cousin nearby almost feels like having another sibling around."
+    },
+    {
+      "line_number": 112,
+      "speaker": "Person B",
+      "text": "Totally. Plus, we always split the planning when it comes to big family gifts or holiday parties."
+    },
+    {
+      "line_number": 113,
+      "speaker": "Person A",
+      "text": "Sharing the work definitely keeps celebrations fun instead of stressful. Last year I tried organizing my dad's birthday all by myself, and it was exhausting."
+    },
+    {
+      "line_number": 114,
+      "speaker": "Person B",
+      "text": "I can imagine! What made it so tiring—the cooking, or trying to coordinate everyone's schedules?"
+    },
+    {
+      "line_number": 115,
+      "speaker": "Person A",
+      "text": "Mostly it was coordinating everyone's schedules while also working full-time that week."
+    },
+    {
+      "line_number": 116,
+      "speaker": "Person B",
+      "text": "I get that completely. Going back and forth with ten people over text during lunch breaks takes forever."
+    },
+    {
+      "line_number": 117,
+      "speaker": "Person A",
+      "text": "Yes! Everyone had a different free day, and I felt like a project manager at home too."
+    },
+    {
+      "line_number": 118,
+      "speaker": "Person B",
+      "text": "Did you end up finding a system that made it easier next time?"
+    },
+    {
+      "line_number": 119,
+      "speaker": "Person A",
+      "text": "We did, actually. Now we just pick two possible dates, use a quick poll in the group chat, and lock it in early."
+    },
+    {
+      "line_number": 120,
+      "speaker": "Person B",
+      "text": "That's way simpler. For my parents' anniversary next week, my sister and I started planning a month ahead."
+    },
+    {
+      "line_number": 121,
+      "speaker": "Person A",
+      "text": "Smart move. Planning early really saves you from last-minute panic when work suddenly gets busy."
+    },
+    {
+      "line_number": 122,
+      "speaker": "Person B",
+      "text": "For sure. We also divided the list so she handled the restaurant booking and cake, while I ordered the flowers and invitations."
+    },
+    {
+      "line_number": 123,
+      "speaker": "Person A",
+      "text": "Dividing tasks like that makes everything feel much lighter. Did you also make a family calendar for birthdays and visits?"
+    },
+    {
+      "line_number": 124,
+      "speaker": "Person B",
+      "text": "We started a shared calendar earlier this year! It's been super helpful for keeping track of everyone's trips and holidays."
+    },
+    {
+      "line_number": 125,
+      "speaker": "Person A",
+      "text": "I should suggest that to my siblings. That way my mom doesn't have to remind us about every aunt's birthday."
+    },
+    {
+      "line_number": 126,
+      "speaker": "Person B",
+      "text": "Honestly, it's a lifesaver, especially when you're trying to balance deadlines with family plans."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Person A",
+      "text": "Speaking of balance, do you ever feel guilty when you have to say no to a family event because of work?"
+    },
+    {
+      "line_number": 128,
+      "speaker": "Person B",
+      "text": "Sometimes, yeah. Last spring I had to skip a weekend barbecue because I was preparing for a big client presentation."
+    },
+    {
+      "line_number": 129,
+      "speaker": "Person A",
+      "text": "How did your family react when you couldn't make it?"
+    },
+    {
+      "line_number": 130,
+      "speaker": "Person B",
+      "text": "They were totally understanding, even though I still felt bad missing out. My dad even saved me a plate for the next day."
+    },
+    {
+      "line_number": 131,
+      "speaker": "Person A",
+      "text": "That's so sweet of him. Having family who respect your work commitments takes a lot of pressure off."
+    },
+    {
+      "line_number": 132,
+      "speaker": "Person B",
+      "text": "It makes a big difference. And on the flip side, I try not to let work spill over into the days I promise to spend with them."
+    },
+    {
+      "line_number": 133,
+      "speaker": "Person A",
+      "text": "That sounds like the key takeaway right there—being fully present wherever you are."
+    },
+    {
+      "line_number": 134,
+      "speaker": "Person B",
+      "text": "Exactly. When I'm at work, I focus on getting things done efficiently, and when I'm with family, I put my phone away."
+    },
+    {
+      "line_number": 135,
+      "speaker": "Person A",
+      "text": "I like that mindset. It's also nice to remember that spending time together doesn't always have to be a big event."
+    },
+    {
+      "line_number": 136,
+      "speaker": "Person B",
+      "text": "True! Sometimes a twenty-minute phone call on a Wednesday evening means just as much as a big party."
+    },
+    {
+      "line_number": 137,
+      "speaker": "Person A",
+      "text": "Definitely. Even just sending my brother a quick message before an exam or sharing a funny photo with my mom keeps us close."
+    },
+    {
+      "line_number": 138,
+      "speaker": "Person B",
+      "text": "Little habits like that add up over time. Plus, they don't take much energy after a long workday."
+    },
+    {
+      "line_number": 139,
+      "speaker": "Person A",
+      "text": "You're so right. Do you also save some time on the weekends just to rest and recharge on your own?"
+    },
+    {
+      "line_number": 140,
+      "speaker": "Person B",
+      "text": "Yes, I try to keep Sunday afternoons completely free for laundry, reading, and getting ready for the week."
+    },
+    {
+      "line_number": 141,
+      "speaker": "Person A",
+      "text": "Same here! If I fill every single hour of the weekend, Monday morning hits way too hard."
+    },
+    {
+      "line_number": 142,
+      "speaker": "Person B",
+      "text": "Tell me about it. Having a quiet Sunday evening makes the whole workweek feel smoother."
+    },
+    {
+      "line_number": 143,
+      "speaker": "Person A",
+      "text": "Talking with you about all this reminded me that I still need to plan my next visit home."
+    },
+    {
+      "line_number": 144,
+      "speaker": "Person B",
+      "text": "Really? When are you thinking of driving back to see your parents?"
+    },
+    {
+      "line_number": 145,
+      "speaker": "Person A",
+      "text": "Probably the last weekend of the month, since my brother has a short break from classes then."
+    },
+    {
+      "line_number": 146,
+      "speaker": "Person B",
+      "text": "Nice! That way the whole family can get together without anyone rushing back for school."
+    },
+    {
+      "line_number": 147,
+      "speaker": "Person A",
+      "text": "Exactly. I'm also thinking about bringing my mom a new tea kettle she's been wanting."
+    },
+    {
+      "line_number": 148,
+      "speaker": "Person B",
+      "text": "That's a practical gift she'll use every single day. Is her birthday coming up soon?"
+    },
+    {
+      "line_number": 149,
+      "speaker": "Person A",
+      "text": "Next month, actually, so I want to get it sorted out early before work gets busy again."
+    },
+    {
+      "line_number": 150,
+      "speaker": "Person B",
+      "text": "Smart thinking. Getting gifts ready ahead of time takes so much stress out of the week."
+    },
+    {
+      "line_number": 151,
+      "speaker": "Person A",
+      "text": "For sure. Anyway, you'll have to tell me all about your parents' anniversary dinner on Monday!"
+    },
+    {
+      "line_number": 152,
+      "speaker": "Person B",
+      "text": "I definitely will. I'm so excited to see my mom's face when she walks into the restaurant and sees everyone."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Person A",
+      "text": "Make sure you take plenty of family photos! Those are the memories everyone treasures later."
+    },
+    {
+      "line_number": 154,
+      "speaker": "Person B",
+      "text": "I'll ask my sister to bring her camera so we get some nice pictures of all of us together."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Person A",
+      "text": "Good idea. By the way, I just realized I haven't checked the clock—what time is it?"
+    },
+    {
+      "line_number": 156,
+      "speaker": "Person B",
+      "text": "Let me check my watch. It's already ten to twelve! Doesn't your next meeting start at noon?"
+    },
+    {
+      "line_number": 157,
+      "speaker": "Person A",
+      "text": "Yes, good catch! I still need to grab my notebook and look over two slides before joining."
+    },
+    {
+      "line_number": 158,
+      "speaker": "Person B",
+      "text": "And I should head back to my desk to finish a couple of client emails before lunch."
+    },
+    {
+      "line_number": 159,
+      "speaker": "Person A",
+      "text": "Let's walk back together. Taking a short break like this always helps me reset during a busy day."
+    },
+    {
+      "line_number": 160,
+      "speaker": "Person B",
+      "text": "Me too. It's easy to stay glued to your screen all morning if you don't step away for a few minutes."
+    },
+    {
+      "line_number": 161,
+      "speaker": "Person A",
+      "text": "Totally agree. Well, thank you so much for grabbing coffee and chatting with me today."
+    },
+    {
+      "line_number": 162,
+      "speaker": "Person B",
+      "text": "Anytime! It was really warm and refreshing to talk about family instead of just work tasks."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Person A",
+      "text": "It really was. Plus, you gave me some great ideas for staying organized with family plans."
+    },
+    {
+      "line_number": 164,
+      "speaker": "Person B",
+      "text": "Glad I could help! And I'm definitely going to borrow your rule about turning off notifications after six."
+    },
+    {
+      "line_number": 165,
+      "speaker": "Person A",
+      "text": "Let me know how it works for you next week! Enjoy leaving early on Friday afternoon."
+    },
+    {
+      "line_number": 166,
+      "speaker": "Person B",
+      "text": "Thanks, I will! Have a wonderful time when you visit your family at the end of the month too."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Person A",
+      "text": "Thank you! Hope your afternoon goes smoothly and the surprise party turns out amazing."
+    },
+    {
+      "line_number": 168,
+      "speaker": "Person B",
+      "text": "Fingers crossed everything stays a secret until Saturday night!"
+    },
+    {
+      "line_number": 169,
+      "speaker": "Person A",
+      "text": "You've got this. Let's catch up over lunch sometime next week after your celebration."
+    },
+    {
+      "line_number": 170,
+      "speaker": "Person B",
+      "text": "Sounds like a plan! Have a great meeting, and I'll see you around later."
+    }
+  ],
+  "speaking_prompt": "Talk about your family members, what your parents or siblings do, who supports you most, and a happy memory with your family. Explain new words and expressions you noticed today.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": false
+}

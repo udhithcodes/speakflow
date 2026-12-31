@@ -36,8 +36,8 @@ def test_issue1_english_to_tamil_and_issue3_per_question_confidence(client: Test
     assert init_data["skill_breakdown"]["average_answer_confidence"] >= 4.0
     assert init_data["question_feedback"][0]["confidence"] in (4, 5)
 
-    # 2. Lesson 1 has English -> Tamil translation quiz & per-question confidence on complete
-    lesson = client.get("/api/v1/lessons/1").json()
+    # 2. Lesson 11 (Levels 2-6) has English -> Tamil translation quiz & per-question confidence on complete
+    lesson = client.get("/api/v1/lessons/11").json()
     assert len(lesson["translation_quiz"]) >= 3
     first_tq = lesson["translation_quiz"][0]
     assert len(first_tq["options"]) == 4
@@ -45,7 +45,7 @@ def test_issue1_english_to_tamil_and_issue3_per_question_confidence(client: Test
     tr_submit = client.post(
         "/api/v1/lessons/translation-practice/submit",
         json={
-            "day_number": 1,
+            "day_number": 11,
             "answers": [
                 {
                     "question_id": tq["id"],
@@ -64,7 +64,7 @@ def test_issue1_english_to_tamil_and_issue3_per_question_confidence(client: Test
 
     # 3. Lesson completion tracks per-question confidence
     comp = client.post(
-        "/api/v1/lessons/1/complete",
+        "/api/v1/lessons/11/complete",
         json={
             "time_spent_seconds": 600,
             "quiz_answers": [

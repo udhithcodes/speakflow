@@ -1,0 +1,907 @@
+{
+  "day_number": 1,
+  "title": "Introducing Yourself and Building Confidence",
+  "objective": "Read confidently, introduce yourself naturally in everyday and professional situations, and reflect on your spoken strengths.",
+  "reading_title": "Introducing Yourself and Building Confidence",
+  "reading_passage": "Meeting new people is a wonderful opportunity to share your story. When you introduce yourself clearly, you make a warm and positive first impression. Start with your name, where you live, and a brief detail about your education or work background. Describing your personality honestly also helps others connect with you. For example, you might say that you are curious, patient, and always eager to learn new skills. Sharing your hobbies and interests makes conversations lively and memorable. You can mention simple daily activities, such as cooking healthy meals, reading short articles, or taking evening walks. Today, technology plays an important role in lifelong learning. Many adult learners use mobile applications, online courses, and digital dictionaries to practice speaking and listening every day. Building true confidence takes regular effort and a calm mindset. Even small conversations help you grow stronger. Set clear future goals for your communication, such as speaking smoothly at work, asking thoughtful questions in meetings, or making friends from different cultures. With patience and practice, your voice will become steady, clear, and strong.",
+  "reading_word_count": 176,
+  "highlights": [
+    {
+      "meaning": "A feeling or opinion you form about someone when you meet them",
+      "tamil": "மனப்பதிவு / தாக்கம்",
+      "word": "impression"
+    },
+    {
+      "meaning": "The qualities and character traits that make a person unique",
+      "tamil": "ஆளுமை / குணநலன்",
+      "word": "personality"
+    },
+    {
+      "meaning": "Interested in learning and knowing more about things",
+      "tamil": "ஆர்வமுள்ள / தெரிந்துகொள்ள விரும்பும்",
+      "word": "curious"
+    },
+    {
+      "meaning": "Easy to remember because it is special or enjoyable",
+      "tamil": "நினைவில் நிற்கக்கூடிய",
+      "word": "memorable"
+    },
+    {
+      "meaning": "Continuing throughout a person's entire life",
+      "tamil": "வாழ்நாள் முழுவதும் தொடரும்",
+      "word": "lifelong"
+    },
+    {
+      "meaning": "A person's usual way of thinking and attitude toward things",
+      "tamil": "மனநிலை / சிந்தனைப் போக்கு",
+      "word": "mindset"
+    }
+  ],
+  "speakers": [
+    "Person A",
+    "Person B"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Person A",
+      "text": "Excuse me, is this seat taken?"
+    },
+    {
+      "line_number": 2,
+      "speaker": "Person B",
+      "text": "No, not at all. Please go ahead and sit down."
+    },
+    {
+      "line_number": 3,
+      "speaker": "Person A",
+      "text": "Thanks so much. Are you here for the communication skills workshop too?"
+    },
+    {
+      "line_number": 4,
+      "speaker": "Person B",
+      "text": "Yes, I am. I arrived a few minutes early because I didn't want to walk in late."
+    },
+    {
+      "line_number": 5,
+      "speaker": "Person A",
+      "text": "Me too, I'd much rather settle in before things start. By the way, I'm Maya."
+    },
+    {
+      "line_number": 6,
+      "speaker": "Person B",
+      "text": "Nice to meet you, Maya. I'm Daniel."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Person A",
+      "text": "Nice to meet you too, Daniel. Is this your first time attending a workshop at this center?"
+    },
+    {
+      "line_number": 8,
+      "speaker": "Person B",
+      "text": "It is, yeah. I saw the flyer online last week and thought it sounded really useful."
+    },
+    {
+      "line_number": 9,
+      "speaker": "Person A",
+      "text": "I completely agree. To be honest, I still get a little nervous speaking up in big groups."
+    },
+    {
+      "line_number": 10,
+      "speaker": "Person B",
+      "text": "You're definitely not alone there. That's actually the main reason I signed up today."
+    },
+    {
+      "line_number": 11,
+      "speaker": "Person A",
+      "text": "That makes me feel a lot better already. Do you live nearby, or did you have a long commute?"
+    },
+    {
+      "line_number": 12,
+      "speaker": "Person B",
+      "text": "Just about twenty minutes away by bus, so it wasn't bad at all. How about you?"
+    },
+    {
+      "line_number": 13,
+      "speaker": "Person A",
+      "text": "I just moved into the neighborhood last month, so I'm only a ten-minute walk from here."
+    },
+    {
+      "line_number": 14,
+      "speaker": "Person B",
+      "text": "Oh, welcome to the area! How are you liking it so far?"
+    },
+    {
+      "line_number": 15,
+      "speaker": "Person A",
+      "text": "I really like it, though I still don't know many people around here yet."
+    },
+    {
+      "line_number": 16,
+      "speaker": "Person B",
+      "text": "Moving to a new place takes a little time, especially when you're starting from scratch."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Person A",
+      "text": "True, and that's why I'm trying to say yes to more local events like this one."
+    },
+    {
+      "line_number": 18,
+      "speaker": "Person B",
+      "text": "Good for you. Showing up is usually the hardest part, and you already did that."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Person A",
+      "text": "Thanks, Daniel, that's really encouraging to hear. What kind of work do you do?"
+    },
+    {
+      "line_number": 20,
+      "speaker": "Person B",
+      "text": "I work in customer support for a small software company, mostly answering emails and helping clients over the phone."
+    },
+    {
+      "line_number": 21,
+      "speaker": "Person A",
+      "text": "Oh, nice! You must be pretty good at talking with all kinds of people then."
+    },
+    {
+      "line_number": 22,
+      "speaker": "Person B",
+      "text": "One-on-one is usually fine, but I freeze up a bit during team meetings when everyone is looking at me."
+    },
+    {
+      "line_number": 23,
+      "speaker": "Person A",
+      "text": "I know that feeling all too well. As soon as someone asks for my opinion in a meeting, my mind goes completely blank."
+    },
+    {
+      "line_number": 24,
+      "speaker": "Person B",
+      "text": "Exactly! Even when I have a good idea, I end up staying quiet and wishing I had spoken up afterward."
+    },
+    {
+      "line_number": 25,
+      "speaker": "Person A",
+      "text": "Hopefully today's exercises will give us a few practical ways to handle that."
+    },
+    {
+      "line_number": 26,
+      "speaker": "Person B",
+      "text": "I hope so too. By the way, what do you do for a living, Maya?"
+    },
+    {
+      "line_number": 27,
+      "speaker": "Person A",
+      "text": "I just started a new role as a junior project coordinator at an architecture firm downtown."
+    },
+    {
+      "line_number": 28,
+      "speaker": "Person B",
+      "text": "Congratulations on the new job! How has the first week or two been going?"
+    },
+    {
+      "line_number": 29,
+      "speaker": "Person A",
+      "text": "Everyone has been very welcoming, though there are so many new names and routines to remember."
+    },
+    {
+      "line_number": 30,
+      "speaker": "Person B",
+      "text": "Oh, I remember how overwhelming the first few weeks can be. Give yourself plenty of patience."
+    },
+    {
+      "line_number": 31,
+      "speaker": "Person A",
+      "text": "I'm trying to! In fact, my team is hosting a casual welcome coffee for new hires right after lunch today."
+    },
+    {
+      "line_number": 32,
+      "speaker": "Person B",
+      "text": "Wait, is your office in the Harborview building on Fourth Street?"
+    },
+    {
+      "line_number": 33,
+      "speaker": "Person A",
+      "text": "Yes, it is! How did you guess that?"
+    },
+    {
+      "line_number": 34,
+      "speaker": "Person B",
+      "text": "Because my company rents a floor in the exact same building, and I saw a sign about a shared welcome coffee in the lobby yesterday."
+    },
+    {
+      "line_number": 35,
+      "speaker": "Person A",
+      "text": "No way! What a small world. Are you planning to stop by?"
+    },
+    {
+      "line_number": 36,
+      "speaker": "Person B",
+      "text": "I wasn't sure if I'd go alone, since I barely know anyone on the other floors, but now I definitely will."
+    },
+    {
+      "line_number": 37,
+      "speaker": "Person A",
+      "text": "You should! It looks like the instructor is stepping up to the microphone now, so we'd better get our notebooks ready."
+    },
+    {
+      "line_number": 38,
+      "speaker": "Person B",
+      "text": "Good idea. Let's catch up again once the session wraps up!"
+    },
+    {
+      "line_number": 39,
+      "speaker": "Person A",
+      "text": "Hey Daniel! I'm so glad you decided to come down for the coffee hour."
+    },
+    {
+      "line_number": 40,
+      "speaker": "Person B",
+      "text": "Hey Maya! Knowing at least one friendly face here definitely made it easier to walk through the door."
+    },
+    {
+      "line_number": 41,
+      "speaker": "Person A",
+      "text": "I know what you mean—I was hovering by the hallway for a minute before coming in. Have you grabbed a cup of coffee yet?"
+    },
+    {
+      "line_number": 42,
+      "speaker": "Person B",
+      "text": "Not yet, I just got off the elevator. Where's the table set up?"
+    },
+    {
+      "line_number": 43,
+      "speaker": "Person A",
+      "text": "Right over by the big windows. They have fresh drip coffee, tea, and some really good blueberry muffins."
+    },
+    {
+      "line_number": 44,
+      "speaker": "Person B",
+      "text": "That sounds great. Let me pour myself a quick cup, and I'll meet you right back here."
+    },
+    {
+      "line_number": 45,
+      "speaker": "Person A",
+      "text": "Take your time, I'll save us a spot near the high-top tables."
+    },
+    {
+      "line_number": 46,
+      "speaker": "Person B",
+      "text": "Thanks! Okay, I'm back. So, how did you feel about the workshop this morning?"
+    },
+    {
+      "line_number": 47,
+      "speaker": "Person A",
+      "text": "I really enjoyed it. That tip about pausing to take one slow breath before answering a question already helped me."
+    },
+    {
+      "line_number": 48,
+      "speaker": "Person B",
+      "text": "Me too. Just taking two seconds to slow down makes you sound so much calmer and more confident."
+    },
+    {
+      "line_number": 49,
+      "speaker": "Person A",
+      "text": "Right? And I liked how the instructor reminded us that people usually want you to succeed when you're speaking."
+    },
+    {
+      "line_number": 50,
+      "speaker": "Person B",
+      "text": "That really stuck with me too. Most of the time, we're way harder on ourselves than anyone else is."
+    },
+    {
+      "line_number": 51,
+      "speaker": "Person A",
+      "text": "Definitely. Speaking of practicing, have you introduced yourself to anyone else in the room yet?"
+    },
+    {
+      "line_number": 52,
+      "speaker": "Person B",
+      "text": "Not yet, though I recognize a couple of people from the elevator. I'm trying to build up the nerve to say hello."
+    },
+    {
+      "line_number": 53,
+      "speaker": "Person A",
+      "text": "Want to walk over together and introduce ourselves to that group near the window?"
+    },
+    {
+      "line_number": 54,
+      "speaker": "Person B",
+      "text": "Yes, please! Going over with someone else feels much less awkward."
+    },
+    {
+      "line_number": 55,
+      "speaker": "Person A",
+      "text": "Let's do it. What's a simple question we can ask to break the ice?"
+    },
+    {
+      "line_number": 56,
+      "speaker": "Person B",
+      "text": "Maybe just ask how long they've worked in the building or which team they're on."
+    },
+    {
+      "line_number": 57,
+      "speaker": "Person A",
+      "text": "Simple, polite, and easy for anyone to answer. That's a great opener."
+    },
+    {
+      "line_number": 58,
+      "speaker": "Person B",
+      "text": "Plus, once the first sentence is out of the way, the rest of the conversation usually flows naturally."
+    },
+    {
+      "line_number": 59,
+      "speaker": "Person A",
+      "text": "Exactly. Remember what we practiced this morning—smile, make eye contact, and keep it friendly."
+    },
+    {
+      "line_number": 60,
+      "speaker": "Person B",
+      "text": "Ready when you are, Maya. Let's go say hello!"
+    },
+    {
+      "line_number": 61,
+      "speaker": "Person A",
+      "text": "Hold on, let's wait two seconds until that guy finishes his sentence so we don't interrupt."
+    },
+    {
+      "line_number": 62,
+      "speaker": "Person B",
+      "text": "Good call. While we wait, what do you usually say if someone asks what you do and you want to sound natural?"
+    },
+    {
+      "line_number": 63,
+      "speaker": "Person A",
+      "text": "I try to keep it to one short sentence, like \"I help organize design timelines for our architecture projects,\" instead of rattling off my whole job description."
+    },
+    {
+      "line_number": 64,
+      "speaker": "Person B",
+      "text": "That's smart, because it's easy for the other person to follow without getting lost in jargon."
+    },
+    {
+      "line_number": 65,
+      "speaker": "Person A",
+      "text": "Exactly, and it usually invites a natural follow-up question, like asking what kind of buildings we design."
+    },
+    {
+      "line_number": 66,
+      "speaker": "Person B",
+      "text": "What if the conversation stalls right after you introduce yourself? That's always the moment I panic a little."
+    },
+    {
+      "line_number": 67,
+      "speaker": "Person A",
+      "text": "Oh, I used to dread those three seconds of silence too. Now I keep two easy follow-up questions in my back pocket."
+    },
+    {
+      "line_number": 68,
+      "speaker": "Person B",
+      "text": "Like what? Give me a real example I can use right now."
+    },
+    {
+      "line_number": 69,
+      "speaker": "Person A",
+      "text": "Sure—if we're at an office event like this, I'll ask, \"How long have you been with the company?\" or \"What project has been keeping you busy lately?\""
+    },
+    {
+      "line_number": 70,
+      "speaker": "Person B",
+      "text": "Those are great because people almost always have an easy answer ready, and it shifts the spotlight onto them."
+    },
+    {
+      "line_number": 71,
+      "speaker": "Person A",
+      "text": "Right! And once they answer, you can pick up one small detail from what they said and ask about that."
+    },
+    {
+      "line_number": 72,
+      "speaker": "Person B",
+      "text": "Let me try one with you—say you just told me you're working on a library renovation."
+    },
+    {
+      "line_number": 73,
+      "speaker": "Person A",
+      "text": "Okay, go for it. Pretend we just met by the coffee table."
+    },
+    {
+      "line_number": 74,
+      "speaker": "Person B",
+      "text": "\"Oh, a library renovation sounds interesting! Are you working mostly on the interior layout or the outside?\""
+    },
+    {
+      "line_number": 75,
+      "speaker": "Person A",
+      "text": "Look how natural that sounded! You didn't overthink it at all, and now I genuinely want to tell you more."
+    },
+    {
+      "line_number": 76,
+      "speaker": "Person B",
+      "text": "Hey, practicing it out loud first really does take the pressure off. Look, their circle is opening up now—shall we head over?"
+    },
+    {
+      "line_number": 77,
+      "speaker": "Person A",
+      "text": "Definitely. You take the lead with your opener this time!"
+    },
+    {
+      "line_number": 78,
+      "speaker": "Person B",
+      "text": "Okay, I have to admit—asking about their favorite neighborhood lunch spot after we introduced ourselves worked like magic."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Person A",
+      "text": "You did great! Did you notice how relaxed you looked once Sam started recommending that taco place?"
+    },
+    {
+      "line_number": 80,
+      "speaker": "Person B",
+      "text": "Yeah, for the first time all week I wasn't staring at my shoes or wondering what to do with my hands."
+    },
+    {
+      "line_number": 81,
+      "speaker": "Person A",
+      "text": "By the way, I have to head back up to my desk in a few minutes, but thank you for coming down today."
+    },
+    {
+      "line_number": 82,
+      "speaker": "Person B",
+      "text": "Thank you for inviting me, Maya. Wait—didn't you mention earlier that you just moved near Elm Street?"
+    },
+    {
+      "line_number": 83,
+      "speaker": "Person A",
+      "text": "Yes, right across from the community park! Why do you ask?"
+    },
+    {
+      "line_number": 84,
+      "speaker": "Person B",
+      "text": "There's actually a casual neighborhood welcome meet-up at the park pavilion at five-thirty tonight."
+    },
+    {
+      "line_number": 85,
+      "speaker": "Person A",
+      "text": "Oh, really? I think I saw a poster for that on the bulletin board at the corner café!"
+    },
+    {
+      "line_number": 86,
+      "speaker": "Person B",
+      "text": "That's the one. A few neighbors organize it once a month so new residents can meet people on their block."
+    },
+    {
+      "line_number": 87,
+      "speaker": "Person A",
+      "text": "That sounds like the exact kind of thing I was hoping to find. Are you going?"
+    },
+    {
+      "line_number": 88,
+      "speaker": "Person B",
+      "text": "I usually stop by for an hour on my way home. Do you want to walk over together after work?"
+    },
+    {
+      "line_number": 89,
+      "speaker": "Person A",
+      "text": "I'd love that! Having someone to walk in with makes it twice as easy."
+    },
+    {
+      "line_number": 90,
+      "speaker": "Person B",
+      "text": "Wow, there's a bigger turnout at the pavilion tonight than I expected!"
+    },
+    {
+      "line_number": 91,
+      "speaker": "Person A",
+      "text": "Seriously, look at all the people around the snack table. Do you know many of them?"
+    },
+    {
+      "line_number": 92,
+      "speaker": "Person B",
+      "text": "Only two or three from my bus stop. Most of these faces look brand new to me too."
+    },
+    {
+      "line_number": 93,
+      "speaker": "Person A",
+      "text": "That's reassuring, so we're in the same boat again. What's a good way to introduce yourself at a neighborhood event without sounding like you're at work?"
+    },
+    {
+      "line_number": 94,
+      "speaker": "Person B",
+      "text": "Here, people care much less about job titles and more about everyday life—like which street you live on or if you have a dog."
+    },
+    {
+      "line_number": 95,
+      "speaker": "Person A",
+      "text": "That makes sense. So instead of leading with my job, I can just say, \"Hi, I'm Maya, I just moved into the brick building on Elm.\""
+    },
+    {
+      "line_number": 96,
+      "speaker": "Person B",
+      "text": "Perfect! And a super friendly follow-up question around here is, \"Have you lived in the neighborhood long?\""
+    },
+    {
+      "line_number": 97,
+      "speaker": "Person A",
+      "text": "What if someone tells me their name and I forget it five seconds later? That happens to me constantly."
+    },
+    {
+      "line_number": 98,
+      "speaker": "Person B",
+      "text": "Oh, me too! One trick that helps me is repeating their name right back when they say it—like, \"Great to meet you, Carlos.\""
+    },
+    {
+      "line_number": 99,
+      "speaker": "Person A",
+      "text": "Does that ever feel forced when you say it out loud?"
+    },
+    {
+      "line_number": 100,
+      "speaker": "Person B",
+      "text": "Not if you keep your tone warm and casual. Plus, if you still blank on it later, it's totally fine to be honest and ask again."
+    },
+    {
+      "line_number": 101,
+      "speaker": "Person A",
+      "text": "How do you ask for someone's name a second time without making things awkward?"
+    },
+    {
+      "line_number": 102,
+      "speaker": "Person B",
+      "text": "I usually smile and say, \"I'm so sorry, I'm terrible with names—could you remind me yours one more time?\""
+    },
+    {
+      "line_number": 103,
+      "speaker": "Person A",
+      "text": "That sounds so polite and genuine. Nobody could feel offended by that."
+    },
+    {
+      "line_number": 104,
+      "speaker": "Person B",
+      "text": "Usually they laugh and admit they forgot mine too, which breaks the tension right away."
+    },
+    {
+      "line_number": 105,
+      "speaker": "Person A",
+      "text": "What about when you want to join a small group that's already chatting by the benches?"
+    },
+    {
+      "line_number": 106,
+      "speaker": "Person B",
+      "text": "I wait for a brief pause, make friendly eye contact, and ask, \"Mind if we join you guys?\""
+    },
+    {
+      "line_number": 107,
+      "speaker": "Person A",
+      "text": "And what if you realize after ten minutes that you need to wrap up a conversation politely and meet someone else?"
+    },
+    {
+      "line_number": 108,
+      "speaker": "Person B",
+      "text": "Easy—just say, \"It was really nice meeting you! I'm going to grab some lemonade and say hello to a few other neighbors.\""
+    },
+    {
+      "line_number": 109,
+      "speaker": "Person A",
+      "text": "I like how clear and kind that exit is. You're not making up a fake excuse or rushing off abruptly."
+    },
+    {
+      "line_number": 110,
+      "speaker": "Person B",
+      "text": "For sure, and ending on a warm note leaves people happy to talk to you again next time you pass on the street."
+    },
+    {
+      "line_number": 111,
+      "speaker": "Person A",
+      "text": "Speaking of neighbors, there's a woman over by the lemonade table waving at you—do you know her?"
+    },
+    {
+      "line_number": 112,
+      "speaker": "Person B",
+      "text": "Oh, that's Mrs. Alvarez from Maple Avenue! She's lived here for twenty years and knows every great bakery within two miles."
+    },
+    {
+      "line_number": 113,
+      "speaker": "Person A",
+      "text": "Now that sounds like someone I definitely want to meet. Should we walk over and introduce ourselves?"
+    },
+    {
+      "line_number": 114,
+      "speaker": "Person B",
+      "text": "Let's do it. Remember—name, street, and one curious follow-up question!"
+    },
+    {
+      "line_number": 115,
+      "speaker": "Person A",
+      "text": "Got it! Let's go over and say hi to Mrs. Alvarez."
+    },
+    {
+      "line_number": 116,
+      "speaker": "Person B",
+      "text": "Well, Mrs. Alvarez was thrilled to meet someone new on Elm Street, and now we both have free bakery recommendations!"
+    },
+    {
+      "line_number": 117,
+      "speaker": "Person A",
+      "text": "She even invited me to the Saturday morning garden swap. I can't believe how comfortable that conversation felt."
+    },
+    {
+      "line_number": 118,
+      "speaker": "Person B",
+      "text": "You didn't hesitate for a second! Your follow-up question about how the neighborhood has changed really got her talking."
+    },
+    {
+      "line_number": 119,
+      "speaker": "Person A",
+      "text": "Thanks, Daniel. I'm surprised at how much easier this gets once you stop worrying about saying something brilliant."
+    },
+    {
+      "line_number": 120,
+      "speaker": "Person B",
+      "text": "That's so true. People mostly just want a warm greeting and someone who genuinely listens."
+    },
+    {
+      "line_number": 121,
+      "speaker": "Person A",
+      "text": "Look at the time, though—I need to head home soon so I can log into my online study group at seven-thirty."
+    },
+    {
+      "line_number": 122,
+      "speaker": "Person B",
+      "text": "Oh, you're in an online study group? What are you studying?"
+    },
+    {
+      "line_number": 123,
+      "speaker": "Person A",
+      "text": "It's a weekly speaking and career-skills group with a few people from different cities. Tonight is my first session with a new study partner."
+    },
+    {
+      "line_number": 124,
+      "speaker": "Person B",
+      "text": "Wait, do they have room for one more person? I've been wanting to practice speaking on video calls without getting tongue-tied."
+    },
+    {
+      "line_number": 125,
+      "speaker": "Person A",
+      "text": "Yes! Anyone can join the open practice session. I can text you the link right now if you want to hop on from home."
+    },
+    {
+      "line_number": 126,
+      "speaker": "Person B",
+      "text": "Count me in! Let me walk you to your corner, and I'll sign on as soon as I heat up some dinner."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Person A",
+      "text": "Sounds like a plan. See you online in about forty minutes!"
+    },
+    {
+      "line_number": 128,
+      "speaker": "Person B",
+      "text": "Hey Maya, can you hear me okay? My microphone icon was blinking for a second."
+    },
+    {
+      "line_number": 129,
+      "speaker": "Person A",
+      "text": "Loud and clear, Daniel! Glad you made it into the study room before the host opens the breakout rooms."
+    },
+    {
+      "line_number": 130,
+      "speaker": "Person B",
+      "text": "Thanks for sending the link. You know, introducing myself on a video call feels completely different from talking in person."
+    },
+    {
+      "line_number": 131,
+      "speaker": "Person A",
+      "text": "How so? Does the screen make it feel more formal?"
+    },
+    {
+      "line_number": 132,
+      "speaker": "Person B",
+      "text": "A little bit, yeah. Half the time I don't know when it's my turn to speak, and I worry about talking over someone."
+    },
+    {
+      "line_number": 133,
+      "speaker": "Person A",
+      "text": "Video calls definitely have that slight audio delay, so it helps to pause half a beat before answering."
+    },
+    {
+      "line_number": 134,
+      "speaker": "Person B",
+      "text": "That makes sense. What else works well when you're meeting new classmates or study partners online?"
+    },
+    {
+      "line_number": 135,
+      "speaker": "Person A",
+      "text": "Two simple things really help me—looking near the camera lens when I say hello, and keeping my intro short and upbeat."
+    },
+    {
+      "line_number": 136,
+      "speaker": "Person B",
+      "text": "Right, because if you stare down at the bottom corner of the screen, it looks like you're reading notes instead of greeting people."
+    },
+    {
+      "line_number": 137,
+      "speaker": "Person A",
+      "text": "Exactly. Also, if someone is still speaking and you want to add a quick thought, typing a short note in the chat box is super polite."
+    },
+    {
+      "line_number": 138,
+      "speaker": "Person B",
+      "text": "Oh, I like that idea! Something like, \"Great point—I'd love to add one example after you finish\"?"
+    },
+    {
+      "line_number": 139,
+      "speaker": "Person A",
+      "text": "Yes, that's thoughtful and keeps the group organized without interrupting anyone's flow."
+    },
+    {
+      "line_number": 140,
+      "speaker": "Person B",
+      "text": "What if we get put into a breakout room with strangers and nobody unmutes first?"
+    },
+    {
+      "line_number": 141,
+      "speaker": "Person A",
+      "text": "Be the person who breaks the silence gently! A friendly \"Hi everyone, nice to meet you—I'm Maya, where is everybody calling in from?\" always gets people talking."
+    },
+    {
+      "line_number": 142,
+      "speaker": "Person B",
+      "text": "That's such an easy opener, because everyone can answer in three seconds and it warms up the whole room."
+    },
+    {
+      "line_number": 143,
+      "speaker": "Person A",
+      "text": "Looks like the host just posted the warm-up prompt in the chat—they want everyone to share one confidence win from today."
+    },
+    {
+      "line_number": 144,
+      "speaker": "Person B",
+      "text": "Oh, we have real wins to share! Should we test our thirty-second summaries on each other before the rooms open?"
+    },
+    {
+      "line_number": 145,
+      "speaker": "Person A",
+      "text": "Let's do it. You go first, Daniel."
+    },
+    {
+      "line_number": 146,
+      "speaker": "Person B",
+      "text": "\"Hi everyone, I'm Daniel. Earlier today I used to freeze up in groups, but this afternoon I introduced myself to new coworkers and neighbors by asking simple follow-up questions.\""
+    },
+    {
+      "line_number": 147,
+      "speaker": "Person A",
+      "text": "That was clear, confident, and right to the point. You didn't rush a single word!"
+    },
+    {
+      "line_number": 148,
+      "speaker": "Person B",
+      "text": "Thanks! Listening to myself say it out loud makes me realize how much ground we covered in just one day."
+    },
+    {
+      "line_number": 149,
+      "speaker": "Person A",
+      "text": "You really can hear the difference! If we put everything together from this morning until tonight, we've got a pretty solid playbook."
+    },
+    {
+      "line_number": 150,
+      "speaker": "Person B",
+      "text": "Let's recap it quickly so we remember it for tomorrow too. First, take a slow breath and smile before you say your name."
+    },
+    {
+      "line_number": 151,
+      "speaker": "Person A",
+      "text": "Second, give one simple, natural sentence about what you do or why you're there, instead of memorizing a stiff speech."
+    },
+    {
+      "line_number": 152,
+      "speaker": "Person B",
+      "text": "Third, repeat the other person's name to remember it, and keep one or two easy follow-up questions ready."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Person A",
+      "text": "Fourth, remember that whether you're at a workshop, an office coffee, a park meet-up, or a video call, most people are hoping for a friendly connection too."
+    },
+    {
+      "line_number": 154,
+      "speaker": "Person B",
+      "text": "And finally, if you forget a name or hit an awkward pause, stay calm, be honest with a smile, and keep going."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Person A",
+      "text": "That really is the best summary we could ask for. Confidence isn't about being fearless—it's just practicing small, polite steps until they feel natural."
+    },
+    {
+      "line_number": 156,
+      "speaker": "Person B",
+      "text": "Well said, Maya. Starting the morning nervous at that workshop feels like ages ago now."
+    },
+    {
+      "line_number": 157,
+      "speaker": "Person A",
+      "text": "I know, right? I'm really glad I happened to ask if that empty seat next to you was taken."
+    },
+    {
+      "line_number": 158,
+      "speaker": "Person B",
+      "text": "Me too. Having a supportive practice partner turned what could have been an intimidating day into a genuinely fun one."
+    },
+    {
+      "line_number": 159,
+      "speaker": "Person A",
+      "text": "Wait—the breakout room countdown timer just popped up on our screen! We have ten seconds before it moves us into the group."
+    },
+    {
+      "line_number": 160,
+      "speaker": "Person B",
+      "text": "Good timing! Are you ready to introduce yourself to the new study partners?"
+    },
+    {
+      "line_number": 161,
+      "speaker": "Person A",
+      "text": "More than ready. And if either of us gets stuck, we know we've got each other's back."
+    },
+    {
+      "line_number": 162,
+      "speaker": "Person B",
+      "text": "Let's also stay in touch after tonight's call so we can keep practicing together next week."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Person A",
+      "text": "Definitely! Let's grab coffee at the building lobby on Friday morning and compare notes on how the rest of the week goes."
+    },
+    {
+      "line_number": 164,
+      "speaker": "Person B",
+      "text": "I'd really enjoy that. I'll send you a quick message tomorrow to confirm the time."
+    },
+    {
+      "line_number": 165,
+      "speaker": "Person A",
+      "text": "Sounds great, Daniel. Thanks again for such a helpful and encouraging day!"
+    },
+    {
+      "line_number": 166,
+      "speaker": "Person B",
+      "text": "Thank you too, Maya—you made introducing yourself look effortless by the end of it."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Person A",
+      "text": "We both made huge progress today. Ready to unmute and greet everyone?"
+    },
+    {
+      "line_number": 168,
+      "speaker": "Person B",
+      "text": "Ready! Let's keep our camera angles steady and our smiles warm."
+    },
+    {
+      "line_number": 169,
+      "speaker": "Person A",
+      "text": "Have a wonderful rest of your evening after the session, Daniel, and I'll see you on Friday!"
+    },
+    {
+      "line_number": 170,
+      "speaker": "Person B",
+      "text": "You too, Maya! Have a great night, and talk to you soon!"
+    }
+  ],
+  "speaking_prompt": "Explain who you are, your educational or work background, what you enjoy doing in your free time, and one goal you have for the next 60 days. Also summarize what you learned from today's reading passage and conversation.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": false
+}

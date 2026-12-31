@@ -1,4 +1,4 @@
-"""Idempotent database seeder for SpeakFlow's 60-day curriculum, assessments, 100 daily words, and 100 sentences."""
+"""Idempotent database seeder for SpeakFlow's 60-day curriculum, Level 1 3-part lessons, and exercises."""
 
 from datetime import datetime, timedelta, timezone
 
@@ -23,6 +23,7 @@ from app.seeds.curriculum_data_1_3 import LESSONS_1_TO_30, LEVELS_1_TO_3
 from app.seeds.curriculum_data_4_6 import LESSONS_31_TO_60, LEVELS_4_TO_6
 from app.seeds.daily_words_data import DAILY_EXTRA_WORDS, RESERVE_DAILY_WORDS
 from app.seeds.extras_data import ACHIEVEMENTS, INITIAL_ASSESSMENT_QUESTIONS, LISTENING_EXERCISES
+from app.seeds.level1_loader import get_level1_day_content
 from app.seeds.sentences_100_data import SENTENCES_100
 
 
@@ -101,6 +102,7 @@ def seed_database(db: Session) -> dict:
 
     for item in all_lessons:
         day_num = item["day_number"]
+        l1_content = get_level1_day_content(day_num)
         existing_lesson = existing_lessons_by_day.get(day_num)
         difficulty = (
             "beginner"
@@ -110,6 +112,12 @@ def seed_database(db: Session) -> dict:
         combined_vocab = _build_day_candidates(day_num, item)
 
         if existing_lesson is not None:
+            if l1_content is not None:
+                existing_lesson.title = l1_content["title"]
+                existing_lesson.objective = l1_content["objective"]
+                existing_lesson.speaking_prompt = l1_content["speaking_prompt"]
+                existing_lesson.is_assessment_day = bool(l1_content.get("is_assessment_day", False))
+                existing_lesson.structured_content = l1_content
             existing_words = existing_vocab_by_lesson.setdefault(existing_lesson.id, set())
             for v in combined_vocab:
                 w_key = v["word"].strip().lower()
@@ -151,18 +159,23 @@ def seed_database(db: Session) -> dict:
             course_id=course.id,
             level_id=level.id,
             day_number=day_num,
-            title=item["title"],
-            objective=item["objective"],
+            title=l1_content["title"] if l1_content else item["title"],
+            objective=l1_content["objective"] if l1_content else item["objective"],
             concept_explanation=item["concept_explanation"],
             grammar_tip=item["grammar_tip"],
             grammar_examples=item["grammar_examples"],
             useful_sentences=item["useful_sentences"],
-            speaking_prompt=item["speaking_prompt"],
+            speaking_prompt=l1_content["speaking_prompt"] if l1_content else item["speaking_prompt"],
             daily_challenge_prompt=item["daily_challenge_prompt"],
             listening_script=item["listening_script"],
             writing_prompt=item["writing_prompt"],
             estimated_minutes=item["estimated_minutes"],
-            is_assessment_day=item["is_assessment_day"],
+            is_assessment_day=(
+                bool(l1_content.get("is_assessment_day", False))
+                if l1_content
+                else item["is_assessment_day"]
+            ),
+            structured_content=l1_content,
         )
         db.add(lesson)
         db.flush()

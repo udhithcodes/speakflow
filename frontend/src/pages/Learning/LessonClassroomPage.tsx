@@ -31,6 +31,7 @@ import {
   TamilVoiceButton,
   VoiceListenButton,
 } from '../../components/TamilVoiceButton';
+import { Level1LessonView } from '../../components/level1/Level1LessonView';
 
 export const LessonClassroomPage: React.FC = () => {
   const { dayNumber } = useParams();
@@ -121,6 +122,10 @@ export const LessonClassroomPage: React.FC = () => {
 
   if (lessonQuery.isLoading || !lesson) {
     return <LoadingState label={`Loading Day ${day} classroom...`} />;
+  }
+
+  if (lesson.day_number <= 10 && lesson.level1_data) {
+    return <Level1LessonView lesson={lesson} level1={lesson.level1_data} day={day} />;
   }
 
   const tamil = lesson.translation_tamil;

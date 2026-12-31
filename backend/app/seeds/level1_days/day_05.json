@@ -1,0 +1,907 @@
+{
+  "day_number": 5,
+  "title": "Asking Questions and Understanding Others",
+  "objective": "Ask clear open and follow-up questions, seek clarification politely, and listen carefully so conversations never stall.",
+  "reading_title": "Asking Questions and Understanding Others",
+  "reading_passage": "Good communication is not about knowing every single word. It is about staying curious and trying to understand others. Curious people ask thoughtful questions because they truly want to learn and connect. When someone speaks quickly, it is easy to guess the meaning or pretend you understood. However, guessing often leads to confusion later at work or in daily life. Listening carefully helps you catch the main idea before you respond. If you miss a word, stay calm and take a deep breath. Even fluent speakers sometimes miss details in noisy places. Instead of feeling embarrassed, use polite phrases to ask for clarification. You can say, \"Could you repeat that, please?\" or \"Sorry, what does that word mean?\" Another useful phrase is, \"Do you mean we should meet tomorrow?\" Most people appreciate your honesty and are happy to explain clearly. Asking clear questions shows genuine respect and quiet confidence. Every question builds a simple bridge toward stronger understanding. When you listen patiently and speak without fear, each conversation becomes a valuable chance to grow.",
+  "reading_word_count": 174,
+  "highlights": [
+    {
+      "meaning": "Eager to learn or know more about something.",
+      "tamil": "ஆர்வமுள்ள",
+      "word": "curious"
+    },
+    {
+      "meaning": "A feeling of not understanding something clearly.",
+      "tamil": "குழப்பம்",
+      "word": "confusion"
+    },
+    {
+      "meaning": "An explanation that makes something clearer to understand.",
+      "tamil": "தெளிவுபடுத்தல்",
+      "word": "clarification"
+    },
+    {
+      "meaning": "To value or feel grateful for something.",
+      "tamil": "பாராட்டுதல்",
+      "word": "appreciate"
+    },
+    {
+      "meaning": "A calm belief in yourself and your abilities.",
+      "tamil": "தன்னம்பிக்கை",
+      "word": "confidence"
+    },
+    {
+      "meaning": "Very useful, helpful, or important.",
+      "tamil": "மதிப்புமிக்க",
+      "word": "valuable"
+    }
+  ],
+  "speakers": [
+    "Person A",
+    "Person B"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Person A",
+      "text": "Excuse me, do you have a minute? I just arrived in town and I'm a little lost."
+    },
+    {
+      "line_number": 2,
+      "speaker": "Person B",
+      "text": "Of course! Where are you trying to go?"
+    },
+    {
+      "line_number": 3,
+      "speaker": "Person A",
+      "text": "I'm looking for the Meridian Business Center on Oak Street. Is it far from this station?"
+    },
+    {
+      "line_number": 4,
+      "speaker": "Person B",
+      "text": "Not too far, actually. It's about a fifteen-minute walk, or you can take the green bus right outside."
+    },
+    {
+      "line_number": 5,
+      "speaker": "Person A",
+      "text": "Walking sounds nice since the weather is good. Could you tell me which way to go?"
+    },
+    {
+      "line_number": 6,
+      "speaker": "Person B",
+      "text": "Sure. When you leave the main entrance here, turn right and walk straight down Harbor Road."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Person A",
+      "text": "Okay, turn right out of the main entrance and go straight down Harbor Road. How far should I walk?"
+    },
+    {
+      "line_number": 8,
+      "speaker": "Person B",
+      "text": "Keep going for three blocks until you see a large brick library on your left."
+    },
+    {
+      "line_number": 9,
+      "speaker": "Person A",
+      "text": "Got it. And what do I do when I reach the library?"
+    },
+    {
+      "line_number": 10,
+      "speaker": "Person B",
+      "text": "Cross the street at the traffic light there, and then turn left onto Pine Avenue."
+    },
+    {
+      "line_number": 11,
+      "speaker": "Person A",
+      "text": "Sorry, did you say Pine Avenue or Vine Avenue? It's a bit noisy with the traffic."
+    },
+    {
+      "line_number": 12,
+      "speaker": "Person B",
+      "text": "Pine Avenue, like the tree. You'll see a small coffee shop right on the corner."
+    },
+    {
+      "line_number": 13,
+      "speaker": "Person A",
+      "text": "Oh, Pine Avenue with the coffee shop on the corner. That's much clearer, thank you."
+    },
+    {
+      "line_number": 14,
+      "speaker": "Person B",
+      "text": "No problem at all. After you turn onto Pine, walk past two smaller streets, and Oak Street is the third one."
+    },
+    {
+      "line_number": 15,
+      "speaker": "Person A",
+      "text": "Wait, let me double-check that. Is Oak Street on my right or my left from Pine Avenue?"
+    },
+    {
+      "line_number": 16,
+      "speaker": "Person B",
+      "text": "It'll be on your right. As soon as you turn onto Oak Street, you'll see a tall glass building with a blue sign."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Person A",
+      "text": "And that glass building is the Meridian Business Center?"
+    },
+    {
+      "line_number": 18,
+      "speaker": "Person B",
+      "text": "Yes, that's the one. There's a security desk right inside the lobby if you need help finding a specific room."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Person A",
+      "text": "That's really helpful. By the way, is there a crosswalk near the building, or is the traffic heavy there?"
+    },
+    {
+      "line_number": 20,
+      "speaker": "Person B",
+      "text": "There's a pedestrian crossing right in front of the main gate, so it's very easy to cross safely."
+    },
+    {
+      "line_number": 21,
+      "speaker": "Person A",
+      "text": "Great. I'm trying to get there before my morning session starts, and I wasn't sure how much time to allow."
+    },
+    {
+      "line_number": 22,
+      "speaker": "Person B",
+      "text": "Oh, are you attending one of the workshops at Meridian today?"
+    },
+    {
+      "line_number": 23,
+      "speaker": "Person A",
+      "text": "Yes, I'm here for the three-day client onboarding and project training. Wait, do you work in that building too?"
+    },
+    {
+      "line_number": 24,
+      "speaker": "Person B",
+      "text": "I do! In fact, I'm walking that way right now if you'd like some company."
+    },
+    {
+      "line_number": 25,
+      "speaker": "Person A",
+      "text": "Really? That would be wonderful, thank you so much! I'm Maya, by the way."
+    },
+    {
+      "line_number": 26,
+      "speaker": "Person B",
+      "text": "Nice to meet you, Maya. I'm Daniel. Welcome to Bristol!"
+    },
+    {
+      "line_number": 27,
+      "speaker": "Person A",
+      "text": "Thank you, Daniel. Is this your regular office, or are you visiting from another branch too?"
+    },
+    {
+      "line_number": 28,
+      "speaker": "Person B",
+      "text": "This is my home office, though my team also collaborates with folks from the Manchester branch."
+    },
+    {
+      "line_number": 29,
+      "speaker": "Person A",
+      "text": "Oh, that's actually where I traveled from this morning! I took the early train at six-thirty."
+    },
+    {
+      "line_number": 30,
+      "speaker": "Person B",
+      "text": "That is an early start! Did the train arrive on schedule, or were there any delays?"
+    },
+    {
+      "line_number": 31,
+      "speaker": "Person A",
+      "text": "Thankfully it arrived right on time at eight-fifteen, though I almost missed my platform change at the junction."
+    },
+    {
+      "line_number": 32,
+      "speaker": "Person B",
+      "text": "I know that junction well, and the signs there can be pretty confusing for first-time visitors."
+    },
+    {
+      "line_number": 33,
+      "speaker": "Person A",
+      "text": "Definitely! Since you work in the building, could I quickly check the schedule with you?"
+    },
+    {
+      "line_number": 34,
+      "speaker": "Person B",
+      "text": "Sure, go ahead. What time does your first meeting start?"
+    },
+    {
+      "line_number": 35,
+      "speaker": "Person A",
+      "text": "My invitation says nine-thirty, but someone mentioned a quick check-in at nine o'clock. Do you know which one is right?"
+    },
+    {
+      "line_number": 36,
+      "speaker": "Person B",
+      "text": "Let me think. Usually, registration and coffee open at nine, and the trainer starts speaking at nine-thirty sharp."
+    },
+    {
+      "line_number": 37,
+      "speaker": "Person A",
+      "text": "Oh, that makes total sense! So if we get there around nine-ten, I'll still have time to sign in and grab a cup of tea?"
+    },
+    {
+      "line_number": 38,
+      "speaker": "Person B",
+      "text": "Yes, plenty of time. Right now it's only eight-thirty, so we'll easily arrive by ten to nine."
+    },
+    {
+      "line_number": 39,
+      "speaker": "Person A",
+      "text": "What a relief. I hate being late on my first day at a new office."
+    },
+    {
+      "line_number": 40,
+      "speaker": "Person B",
+      "text": "Don't worry, you're right on schedule. Have you received the agenda for the rest of the day yet?"
+    },
+    {
+      "line_number": 41,
+      "speaker": "Person A",
+      "text": "I got an email last night, though I'm a little unsure about the afternoon session timings."
+    },
+    {
+      "line_number": 42,
+      "speaker": "Person B",
+      "text": "Which part looks unclear? Maybe I can help clear it up before we get inside."
+    },
+    {
+      "line_number": 43,
+      "speaker": "Person A",
+      "text": "Well, the calendar invite says the team briefing ends at three-thirty, while the PDF schedule says four o'clock."
+    },
+    {
+      "line_number": 44,
+      "speaker": "Person B",
+      "text": "Ah, they pushed the afternoon break back by fifteen minutes last week, so four o'clock is the updated end time."
+    },
+    {
+      "line_number": 45,
+      "speaker": "Person A",
+      "text": "Good thing I asked! My return train on Friday leaves at five-fifteen, so I want to make sure I don't cut it too close."
+    },
+    {
+      "line_number": 46,
+      "speaker": "Person B",
+      "text": "If your Friday session also ends at four, you'll have over an hour to walk back to the station."
+    },
+    {
+      "line_number": 47,
+      "speaker": "Person A",
+      "text": "Should I book a cab for Friday afternoon just in case, or is walking faster at that hour?"
+    },
+    {
+      "line_number": 48,
+      "speaker": "Person B",
+      "text": "Walking is usually faster because Oak Street gets quite busy with evening traffic around four-thirty."
+    },
+    {
+      "line_number": 49,
+      "speaker": "Person A",
+      "text": "Thanks for the tip. I'll plan to walk back and keep my luggage at the reception desk during the day."
+    },
+    {
+      "line_number": 50,
+      "speaker": "Person B",
+      "text": "That's a smart idea. They have a locked storage room behind the front desk for visitors' bags."
+    },
+    {
+      "line_number": 51,
+      "speaker": "Person A",
+      "text": "Awesome. By the way, since you're on the local team, are you also working on the Northgate redesign project?"
+    },
+    {
+      "line_number": 52,
+      "speaker": "Person B",
+      "text": "Yes, I'm actually one of the coordinators for that project! Are you joining our group for the next phase?"
+    },
+    {
+      "line_number": 53,
+      "speaker": "Person A",
+      "text": "Yes, my manager assigned me to help with the weekly client reports starting next Monday."
+    },
+    {
+      "line_number": 54,
+      "speaker": "Person B",
+      "text": "Oh, that's great news—we really need another pair of hands on the reporting side."
+    },
+    {
+      "line_number": 55,
+      "speaker": "Person A",
+      "text": "Could I ask you a quick question about the project instructions my manager sent over yesterday?"
+    },
+    {
+      "line_number": 56,
+      "speaker": "Person B",
+      "text": "Of course. What part would you like me to clarify?"
+    },
+    {
+      "line_number": 57,
+      "speaker": "Person A",
+      "text": "The brief says we need to submit a draft summary every Wednesday, and then a final deck on Friday. Is that right?"
+    },
+    {
+      "line_number": 58,
+      "speaker": "Person B",
+      "text": "Almost. We send the internal draft to the team lead on Wednesday afternoon, and the client only sees the final version on Friday morning."
+    },
+    {
+      "line_number": 59,
+      "speaker": "Person A",
+      "text": "Got it, so Wednesday is just for internal review. Should I use the standard company template or the new client format?"
+    },
+    {
+      "line_number": 60,
+      "speaker": "Person B",
+      "text": "Use the new client format for both, because it saves us from reformatting everything at the end of the week."
+    },
+    {
+      "line_number": 61,
+      "speaker": "Person A",
+      "text": "That makes a lot of sense. Where can I find the new client format? Is it saved in the shared folder?"
+    },
+    {
+      "line_number": 62,
+      "speaker": "Person B",
+      "text": "Yes, look under the \"Northgate Templates\" folder, and pick the file marked version three."
+    },
+    {
+      "line_number": 63,
+      "speaker": "Person A",
+      "text": "Got it—version three. And when I fill out the weekly report, how much detail does the client actually expect?"
+    },
+    {
+      "line_number": 64,
+      "speaker": "Person B",
+      "text": "Keep it short and clear. For example, last week we just listed three completed tasks, two risks, and next week's top priority."
+    },
+    {
+      "line_number": 65,
+      "speaker": "Person A",
+      "text": "Only three completed tasks? What if our team finishes more than that during the week?"
+    },
+    {
+      "line_number": 66,
+      "speaker": "Person B",
+      "text": "Good question! In that case, group smaller tasks together under one main headline so the page stays easy to read."
+    },
+    {
+      "line_number": 67,
+      "speaker": "Person A",
+      "text": "Oh, I see. Could you give me an example of how you'd group them?"
+    },
+    {
+      "line_number": 68,
+      "speaker": "Person B",
+      "text": "Sure. Instead of listing five separate page edits, you could write \"Updated five product pages with new pricing.\""
+    },
+    {
+      "line_number": 69,
+      "speaker": "Person A",
+      "text": "That's a great example—it's much easier to scan. What about the \"risks\" section? Should I mention minor delays there?"
+    },
+    {
+      "line_number": 70,
+      "speaker": "Person B",
+      "text": "Only mention a delay if it affects the final deadline. If you can fix it within a day, there's no need to worry the client."
+    },
+    {
+      "line_number": 71,
+      "speaker": "Person A",
+      "text": "That helps a lot. What if I'm waiting on numbers from the design team and they haven't replied by Wednesday noon?"
+    },
+    {
+      "line_number": 72,
+      "speaker": "Person B",
+      "text": "Send them a polite reminder on Wednesday morning, and if they still don't reply, leave a placeholder note in the draft."
+    },
+    {
+      "line_number": 73,
+      "speaker": "Person A",
+      "text": "Should I write \"pending\" in red, or just leave a comment on the side of the document?"
+    },
+    {
+      "line_number": 74,
+      "speaker": "Person B",
+      "text": "Leave a comment on the side and tag the team lead, so nothing gets missed before the final Friday check."
+    },
+    {
+      "line_number": 75,
+      "speaker": "Person A",
+      "text": "Okay, I'll make sure to do that. Also, do we include raw spreadsheet tables in the report, or just charts?"
+    },
+    {
+      "line_number": 76,
+      "speaker": "Person B",
+      "text": "Just simple charts, like a bar graph for weekly progress. The client prefers visuals over big tables of numbers."
+    },
+    {
+      "line_number": 77,
+      "speaker": "Person A",
+      "text": "What if they ask to see the detailed numbers behind a chart during a call?"
+    },
+    {
+      "line_number": 78,
+      "speaker": "Person B",
+      "text": "We keep the full spreadsheet in a separate backup link at the bottom of the email, just in case they want to check it."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Person A",
+      "text": "Oh, smart! That keeps the main deck clean without hiding any information."
+    },
+    {
+      "line_number": 80,
+      "speaker": "Person B",
+      "text": "Exactly. Oh, look across the street—that glass building with the blue sign is Meridian Business Center."
+    },
+    {
+      "line_number": 81,
+      "speaker": "Person A",
+      "text": "We got here so quickly! Thank you again for walking with me and answering all my questions."
+    },
+    {
+      "line_number": 82,
+      "speaker": "Person B",
+      "text": "Anytime! Let's use the crosswalk right here, and then we can head straight up to the front desk."
+    },
+    {
+      "line_number": 83,
+      "speaker": "Person A",
+      "text": "Sounds good. Do I need to show my ID at the security desk to get a visitor pass?"
+    },
+    {
+      "line_number": 84,
+      "speaker": "Person B",
+      "text": "Yes, just show your driver's license or passport, and tell them you're here for the onboarding workshop in Room 4B."
+    },
+    {
+      "line_number": 85,
+      "speaker": "Person A",
+      "text": "Room 4B—let me repeat that so I don't forget. Should I leave my suitcase at reception first or bring it upstairs?"
+    },
+    {
+      "line_number": 86,
+      "speaker": "Person B",
+      "text": "Leave it right behind the front desk; they'll give you a small numbered tag to pick it up later."
+    },
+    {
+      "line_number": 87,
+      "speaker": "Person A",
+      "text": "Perfect. Look, the line at reception is really short too."
+    },
+    {
+      "line_number": 88,
+      "speaker": "Person B",
+      "text": "Yeah, we timed it well—it's only ten to nine. After you check in, I'll show you where the coffee station is."
+    },
+    {
+      "line_number": 89,
+      "speaker": "Person A",
+      "text": "I'd love that. By the way, do you know who the main trainer is for this morning's session?"
+    },
+    {
+      "line_number": 90,
+      "speaker": "Person B",
+      "text": "Yes, her name is Priya Nair. She's really friendly and encourages people to ask plenty of questions."
+    },
+    {
+      "line_number": 91,
+      "speaker": "Person A",
+      "text": "That's reassuring! Are you attending her morning session too, or heading straight to your desk?"
+    },
+    {
+      "line_number": 92,
+      "speaker": "Person B",
+      "text": "I'm actually joining the second half of the workshop as the practical trainer for the reporting exercise!"
+    },
+    {
+      "line_number": 93,
+      "speaker": "Person A",
+      "text": "Oh, really? You're one of the trainers today? I had no idea!"
+    },
+    {
+      "line_number": 94,
+      "speaker": "Person B",
+      "text": "Haha, yes—I teach the hands-on Northgate case study right after lunch, while Priya covers the morning basics."
+    },
+    {
+      "line_number": 95,
+      "speaker": "Person A",
+      "text": "Now I feel even luckier that I bumped into you at the station! Since you're teaching the case study, what should I focus on first?"
+    },
+    {
+      "line_number": 96,
+      "speaker": "Person B",
+      "text": "When Priya hands out the printed workbook, pay close attention to the client communication rules on page four."
+    },
+    {
+      "line_number": 97,
+      "speaker": "Person A",
+      "text": "Page four—got it. Is there anything in the workbook that usually confuses new team members?"
+    },
+    {
+      "line_number": 98,
+      "speaker": "Person B",
+      "text": "Yes, people often mix up \"client approval\" and \"internal sign-off.\" We'll walk through a few real scenarios in class."
+    },
+    {
+      "line_number": 99,
+      "speaker": "Person A",
+      "text": "Could you explain the difference briefly now, or should I save that question for the session?"
+    },
+    {
+      "line_number": 100,
+      "speaker": "Person B",
+      "text": "I can give you the short version now! Internal sign-off is when our manager checks our work before anyone outside sees it."
+    },
+    {
+      "line_number": 101,
+      "speaker": "Person A",
+      "text": "Right, and then client approval is when the customer says they're happy with the final version?"
+    },
+    {
+      "line_number": 102,
+      "speaker": "Person B",
+      "text": "Exactly. The tricky part is that we can't start the next stage of work until we get written client approval by email."
+    },
+    {
+      "line_number": 103,
+      "speaker": "Person A",
+      "text": "Wait—even if the client says \"sounds good\" in a video call, we still need it in writing?"
+    },
+    {
+      "line_number": 104,
+      "speaker": "Person B",
+      "text": "Yes! For example, last month a client verbally agreed to a new layout, then changed their mind a week later."
+    },
+    {
+      "line_number": 105,
+      "speaker": "Person A",
+      "text": "Oh no! What happened after they changed their mind?"
+    },
+    {
+      "line_number": 106,
+      "speaker": "Person B",
+      "text": "Because we hadn't sent a confirmation email, we had to redo three days of design work for free."
+    },
+    {
+      "line_number": 107,
+      "speaker": "Person A",
+      "text": "Wow, that's a really helpful real-world example. So after a call, should we send a quick recap email right away?"
+    },
+    {
+      "line_number": 108,
+      "speaker": "Person B",
+      "text": "Yes, always send a short summary within two hours and ask them to reply \"approved\" if everything looks right."
+    },
+    {
+      "line_number": 109,
+      "speaker": "Person A",
+      "text": "That's such a clear rule. What if a client takes two or three days to reply to that recap email?"
+    },
+    {
+      "line_number": 110,
+      "speaker": "Person B",
+      "text": "If you don't hear back within twenty-four hours, send a gentle follow-up and let your project coordinator know."
+    },
+    {
+      "line_number": 111,
+      "speaker": "Person A",
+      "text": "Should I call the client directly if it's urgent, or ask my team lead before calling?"
+    },
+    {
+      "line_number": 112,
+      "speaker": "Person B",
+      "text": "Always check with your team lead first, because the client might already be talking to someone else on our account."
+    },
+    {
+      "line_number": 113,
+      "speaker": "Person A",
+      "text": "That makes sense—we don't want two people calling the same client with different questions."
+    },
+    {
+      "line_number": 114,
+      "speaker": "Person B",
+      "text": "Exactly. Here we are outside Room 4B! Let's grab a coffee and find seats near the front."
+    },
+    {
+      "line_number": 115,
+      "speaker": "Person A",
+      "text": "Sounds great! Look, there's a schedule board by the door—let me quickly check if there are any room changes for later."
+    },
+    {
+      "line_number": 116,
+      "speaker": "Person B",
+      "text": "Good idea! It looks like there's a small printed notice pinned at the bottom of the board."
+    },
+    {
+      "line_number": 117,
+      "speaker": "Person A",
+      "text": "Oh, glad I checked—it says your afternoon case study moved from Room 4B to Room 5A."
+    },
+    {
+      "line_number": 118,
+      "speaker": "Person B",
+      "text": "Thanks for catching that! Room 5A is right above us on the fifth floor, near the elevator."
+    },
+    {
+      "line_number": 119,
+      "speaker": "Person A",
+      "text": "Does the afternoon session still start at one-thirty, or did the time change along with the room?"
+    },
+    {
+      "line_number": 120,
+      "speaker": "Person B",
+      "text": "The time is still one-thirty, and lunch is served right outside in the main hall from twelve-thirty to one-thirty."
+    },
+    {
+      "line_number": 121,
+      "speaker": "Person A",
+      "text": "That's great to know. Also, before Priya arrives, can I ask you a couple of trainer questions about the afternoon workshop?"
+    },
+    {
+      "line_number": 122,
+      "speaker": "Person B",
+      "text": "Of course, ask away! What's on your mind?"
+    },
+    {
+      "line_number": 123,
+      "speaker": "Person A",
+      "text": "During the hands-on exercise, will we work in pairs or complete the report on our own?"
+    },
+    {
+      "line_number": 124,
+      "speaker": "Person B",
+      "text": "You'll work in pairs, so each new team member is matched with someone who knows the system well."
+    },
+    {
+      "line_number": 125,
+      "speaker": "Person A",
+      "text": "Oh, that's a huge relief. What if my partner and I get stuck or read an instruction differently?"
+    },
+    {
+      "line_number": 126,
+      "speaker": "Person B",
+      "text": "Just raise your hand and call me over—I walk around the room during the whole exercise to answer questions."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Person A",
+      "text": "Thanks, Daniel. Another question I had for the trainers is about meetings with senior clients."
+    },
+    {
+      "line_number": 128,
+      "speaker": "Person B",
+      "text": "Sure. What would you like to know about client meetings?"
+    },
+    {
+      "line_number": 129,
+      "speaker": "Person A",
+      "text": "Sometimes people use fast technical terms I don't recognize yet. What's the most polite way to ask them to slow down or explain?"
+    },
+    {
+      "line_number": 130,
+      "speaker": "Person B",
+      "text": "You can say, \"Excuse me, just so I capture this accurately in my notes, could you clarify what that term means?\""
+    },
+    {
+      "line_number": 131,
+      "speaker": "Person A",
+      "text": "Oh, I really like that phrasing—it sounds professional and shows I'm paying close attention."
+    },
+    {
+      "line_number": 132,
+      "speaker": "Person B",
+      "text": "Exactly. Another helpful trick is to repeat the main point back in your own words to make sure you understood correctly."
+    },
+    {
+      "line_number": 133,
+      "speaker": "Person A",
+      "text": "Like saying, \"So if I understand right, you'd like the updated timeline by Thursday afternoon?\""
+    },
+    {
+      "line_number": 134,
+      "speaker": "Person B",
+      "text": "Yes, that's perfect! Clients actually appreciate it because it prevents misunderstandings before any work begins."
+    },
+    {
+      "line_number": 135,
+      "speaker": "Person A",
+      "text": "What if a trainer or manager gives two instructions that seem to conflict with each other?"
+    },
+    {
+      "line_number": 136,
+      "speaker": "Person B",
+      "text": "In that case, ask politely right away: \"Earlier we discussed option A, and now we're looking at option B—which one should take priority?\""
+    },
+    {
+      "line_number": 137,
+      "speaker": "Person A",
+      "text": "That's so direct without sounding rude. Do you cover common questions like that in today's workbook too?"
+    },
+    {
+      "line_number": 138,
+      "speaker": "Person B",
+      "text": "Yes, there's a whole checklist of helpful phrases on the last page that you can keep at your desk."
+    },
+    {
+      "line_number": 139,
+      "speaker": "Person A",
+      "text": "I'll definitely keep that checklist handy for next Monday! Oh, do we need our laptops for the morning session or just a notebook?"
+    },
+    {
+      "line_number": 140,
+      "speaker": "Person B",
+      "text": "Just a notebook and pen for the morning talk; you'll only need your laptop for my practical session after lunch."
+    },
+    {
+      "line_number": 141,
+      "speaker": "Person A",
+      "text": "Good thing I asked, because I was about to unpack my laptop and charger right now."
+    },
+    {
+      "line_number": 142,
+      "speaker": "Person B",
+      "text": "You can keep your bag zipped up under your chair until one-thirty. Do you have all the login details for the training portal?"
+    },
+    {
+      "line_number": 143,
+      "speaker": "Person A",
+      "text": "Wait, let me check my email quickly—I remember getting a username, though I'm not sure about the password."
+    },
+    {
+      "line_number": 144,
+      "speaker": "Person B",
+      "text": "No worries. If the temporary password doesn't work at lunch, Priya or I can reset it for you in two minutes."
+    },
+    {
+      "line_number": 145,
+      "speaker": "Person A",
+      "text": "What about the guest Wi-Fi in Room 4B and Room 5A? Do I need a separate code for each floor?"
+    },
+    {
+      "line_number": 146,
+      "speaker": "Person B",
+      "text": "No, one guest Wi-Fi login works across the whole building, and the password is written on the whiteboard inside."
+    },
+    {
+      "line_number": 147,
+      "speaker": "Person A",
+      "text": "Awesome, I see it on the whiteboard already! Also, one last timing check—are we supposed to stay for a group wrap-up on Friday afternoon?"
+    },
+    {
+      "line_number": 148,
+      "speaker": "Person B",
+      "text": "Yes, there's a quick thirty-minute feedback circle from three-thirty to four o'clock, and then everyone is free to leave."
+    },
+    {
+      "line_number": 149,
+      "speaker": "Person A",
+      "text": "Perfect. That still gives me plenty of time to grab my suitcase downstairs and walk to the station for my five-fifteen train."
+    },
+    {
+      "line_number": 150,
+      "speaker": "Person B",
+      "text": "Exactly—you won't have to rush at all. Do you feel ready to jump into the morning session now?"
+    },
+    {
+      "line_number": 151,
+      "speaker": "Person A",
+      "text": "Yes, definitely! Honestly, I feel ten times more confident about today than I did an hour ago at the station."
+    },
+    {
+      "line_number": 152,
+      "speaker": "Person B",
+      "text": "I'm really glad to hear that, Maya! Starting in a new city and a new project at the same time is a lot to take in."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Person A",
+      "text": "It really is. Talking through everything—from finding Oak Street to checking the afternoon room change—made such a big difference."
+    },
+    {
+      "line_number": 154,
+      "speaker": "Person B",
+      "text": "You asked all the right questions, too. That's the best way to stay on track when everything is new."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Person A",
+      "text": "Well, I've already picked up three big takeaways today: double-check schedule updates, get client approvals in writing, and confirm deadlines in my own words."
+    },
+    {
+      "line_number": 156,
+      "speaker": "Person B",
+      "text": "Those three habits alone will save you plenty of headaches! And don't forget the route back to the station on Friday."
+    },
+    {
+      "line_number": 157,
+      "speaker": "Person A",
+      "text": "Haha, I won't—turn left onto Pine Avenue, turn right by the coffee shop onto Harbor Road, and walk straight back to the station!"
+    },
+    {
+      "line_number": 158,
+      "speaker": "Person B",
+      "text": "Look at you, you already know the route like a local!"
+    },
+    {
+      "line_number": 159,
+      "speaker": "Person A",
+      "text": "All thanks to a very patient guide. Look, I think that's Priya setting up her slides at the front table now."
+    },
+    {
+      "line_number": 160,
+      "speaker": "Person B",
+      "text": "Yes, that's her! Let me introduce you quickly before I head up to my desk for the morning."
+    },
+    {
+      "line_number": 161,
+      "speaker": "Person A",
+      "text": "That would be lovely, thank you. Will I see you again at the lunch hall at twelve-thirty?"
+    },
+    {
+      "line_number": 162,
+      "speaker": "Person B",
+      "text": "Definitely. I'll come down around twelve-thirty, and we can walk up to Room 5A together after lunch."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Person A",
+      "text": "Sounds like a plan. Should I save my questions about the client backup spreadsheet for the Room 5A session?"
+    },
+    {
+      "line_number": 164,
+      "speaker": "Person B",
+      "text": "Yes, bring those along this afternoon—we'll pull up a live Northgate sample on the projector and walk through it step by step."
+    },
+    {
+      "line_number": 165,
+      "speaker": "Person A",
+      "text": "That will be super helpful. And if anyone else in my group asks about the afternoon room change, I'll let them know it's in 5A."
+    },
+    {
+      "line_number": 166,
+      "speaker": "Person B",
+      "text": "Oh, thank you—that would be a big help! I'll also leave a reminder note on this door before lunch."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Person A",
+      "text": "Great idea. Well, I'll go grab a seat near the front and review page four of the workbook before Priya starts."
+    },
+    {
+      "line_number": 168,
+      "speaker": "Person B",
+      "text": "Sounds good! Have a great morning session, and feel free to message me on the team chat if anything comes up before lunch."
+    },
+    {
+      "line_number": 169,
+      "speaker": "Person A",
+      "text": "I will! Thanks again for everything this morning, Daniel—see you at twelve-thirty!"
+    },
+    {
+      "line_number": 170,
+      "speaker": "Person B",
+      "text": "You're very welcome, Maya. See you at twelve-thirty!"
+    }
+  ],
+  "speaking_prompt": "Practice asking five useful English questions out loud and answering each one yourself. Explain how polite clarification phrases help you stay calm.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": false
+}

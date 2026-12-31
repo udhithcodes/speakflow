@@ -26,6 +26,11 @@ from app.models.labs import (
     SpeakingRecording,
     WritingSubmission,
 )
+from app.models.level1 import (
+    LessonHandwrittenNote,
+    LessonReflection,
+    LessonTypingResult,
+)
 from app.models.practice import (
     ProctorWeeklySession,
     ProctorWeeklyTest,
@@ -83,6 +88,9 @@ __all__ = [
     "ListeningExercise",
     "ListeningAttempt",
     "WritingSubmission",
+    "LessonTypingResult",
+    "LessonReflection",
+    "LessonHandwrittenNote",
     "ConversationRoom",
     "RoomMember",
     "RoomMessage",

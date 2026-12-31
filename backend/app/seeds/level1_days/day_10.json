@@ -1,0 +1,907 @@
+{
+  "day_number": 10,
+  "title": "Job Interview and Communication Assessment",
+  "objective": "Handle real interview questions calmly, maintain professional posture and tone, and reflect on your 10-day transformation.",
+  "reading_title": "Job Interview and Communication Assessment",
+  "reading_passage": "Welcome to Day 10! Reaching this important milestone shows your strong commitment to better English speaking. Today, we focus on job interviews and clear communication. Smart preparation builds real confidence long before you step into the room. Research the company, review the role carefully, and practice your answers aloud. During the interview, positive body language creates an immediate impression. Sit upright, maintain warm eye contact, and offer a genuine smile. When answering questions, use structured storytelling to organize your past experience. Briefly describe the situation, your specific actions, and the final result. Keep your tone steady and avoid rushing through key details. Sometimes, an interviewer may ask about an unfamiliar topic. Stay calm and choose honesty over guessing. You can politely admit when you are unsure, then explain how you would find the solution. Employers respect truthful candidates who remain eager to learn. Finally, take a deep breath and celebrate ten full days of steady speaking growth. Every practice session has sharpened your voice, and you are now ready to share your story with pride.",
+  "reading_word_count": 175,
+  "highlights": [
+    {
+      "meaning": "An important achievement or turning point in a process.",
+      "tamil": "மைல்கல் / முக்கிய சாதனை",
+      "word": "milestone"
+    },
+    {
+      "meaning": "A strong promise or dedication to keep doing something.",
+      "tamil": "அர்ப்பணிப்பு / உறுதிப்பாடு",
+      "word": "commitment"
+    },
+    {
+      "meaning": "Real, honest, and sincere.",
+      "tamil": "உண்மையான / நேர்மையான",
+      "word": "genuine"
+    },
+    {
+      "meaning": "Organized in a clear and logical order.",
+      "tamil": "ஒழுங்கமைக்கப்பட்ட / தெளிவான அமைப்புடைய",
+      "word": "structured"
+    },
+    {
+      "meaning": "To honestly accept or say that something is true.",
+      "tamil": "ஒப்புக்கொள்ளுதல்",
+      "word": "admit"
+    },
+    {
+      "meaning": "People who apply for a job or position.",
+      "tamil": "விண்ணப்பதாரர்கள்",
+      "word": "candidates"
+    }
+  ],
+  "speakers": [
+    "Interviewer",
+    "Candidate"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Interviewer",
+      "text": "Good morning, Priya. Thank you for coming in today."
+    },
+    {
+      "line_number": 2,
+      "speaker": "Candidate",
+      "text": "Good morning. Thank you for having me."
+    },
+    {
+      "line_number": 3,
+      "speaker": "Interviewer",
+      "text": "Did you have any trouble finding our office?"
+    },
+    {
+      "line_number": 4,
+      "speaker": "Candidate",
+      "text": "Not at all. The directions your team sent by email were very clear."
+    },
+    {
+      "line_number": 5,
+      "speaker": "Interviewer",
+      "text": "That is great to hear. Would you like a glass of water before we begin?"
+    },
+    {
+      "line_number": 6,
+      "speaker": "Candidate",
+      "text": "Yes, please. That would be very nice."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Interviewer",
+      "text": "Here you go. Please take your time and get comfortable."
+    },
+    {
+      "line_number": 8,
+      "speaker": "Candidate",
+      "text": "Thank you. I appreciate it."
+    },
+    {
+      "line_number": 9,
+      "speaker": "Interviewer",
+      "text": "So, today's interview is for the Junior Operations Associate role, and it will also help us understand your communication style."
+    },
+    {
+      "line_number": 10,
+      "speaker": "Candidate",
+      "text": "Understood. I am really looking forward to our conversation."
+    },
+    {
+      "line_number": 11,
+      "speaker": "Interviewer",
+      "text": "We will start with a short introduction, talk about your experience and strengths, discuss a project, and leave time for your questions at the end."
+    },
+    {
+      "line_number": 12,
+      "speaker": "Candidate",
+      "text": "That sounds very clear. I am ready whenever you are."
+    },
+    {
+      "line_number": 13,
+      "speaker": "Interviewer",
+      "text": "Wonderful. Let us start with you telling me a little about yourself."
+    },
+    {
+      "line_number": 14,
+      "speaker": "Candidate",
+      "text": "Sure. I graduated in Business Administration last year and completed a six-month internship at a logistics firm."
+    },
+    {
+      "line_number": 15,
+      "speaker": "Interviewer",
+      "text": "Nice. What did your day-to-day work look like during that internship?"
+    },
+    {
+      "line_number": 16,
+      "speaker": "Candidate",
+      "text": "I mostly helped track daily orders, update spreadsheets, and coordinate delivery schedules with our transport partners."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Interviewer",
+      "text": "Did you enjoy working with different teams and partners?"
+    },
+    {
+      "line_number": 18,
+      "speaker": "Candidate",
+      "text": "Yes, I really did. Talking to drivers and warehouse staff every day taught me how important clear communication is."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Interviewer",
+      "text": "Why did you decide to apply for this specific role at our company?"
+    },
+    {
+      "line_number": 20,
+      "speaker": "Candidate",
+      "text": "I read about how your company focuses on fast customer support, and I want to grow in a role where organization and teamwork matter."
+    },
+    {
+      "line_number": 21,
+      "speaker": "Interviewer",
+      "text": "Have you worked directly with customers before, or mostly internal teams?"
+    },
+    {
+      "line_number": 22,
+      "speaker": "Candidate",
+      "text": "Mostly internal teams, though I did answer client phone calls twice a week when the front desk was busy."
+    },
+    {
+      "line_number": 23,
+      "speaker": "Interviewer",
+      "text": "How did you find handling those phone calls?"
+    },
+    {
+      "line_number": 24,
+      "speaker": "Candidate",
+      "text": "At first I was a little nervous, but listening carefully and taking quick notes made it much easier."
+    },
+    {
+      "line_number": 25,
+      "speaker": "Interviewer",
+      "text": "That is a smart habit. After your internship ended, what have you been focusing on?"
+    },
+    {
+      "line_number": 26,
+      "speaker": "Candidate",
+      "text": "I took an online course in Excel and practiced writing clear, polite emails for workplace situations."
+    },
+    {
+      "line_number": 27,
+      "speaker": "Interviewer",
+      "text": "Continuous learning is always helpful here. How comfortable are you with fast-paced schedules?"
+    },
+    {
+      "line_number": 28,
+      "speaker": "Candidate",
+      "text": "I actually prefer staying busy because it helps me stay focused and manage my time better."
+    },
+    {
+      "line_number": 29,
+      "speaker": "Interviewer",
+      "text": "That leads nicely to my next question. What would you say is your biggest strength at work?"
+    },
+    {
+      "line_number": 30,
+      "speaker": "Candidate",
+      "text": "I think my biggest strength is staying organized and calm even when several tasks come in at once."
+    },
+    {
+      "line_number": 31,
+      "speaker": "Interviewer",
+      "text": "Can you give me a quick example of when that helped you?"
+    },
+    {
+      "line_number": 32,
+      "speaker": "Candidate",
+      "text": "Yes. During a holiday rush at my internship, three urgent shipments were delayed, and everyone was getting stressed."
+    },
+    {
+      "line_number": 33,
+      "speaker": "Interviewer",
+      "text": "What did you do in that situation?"
+    },
+    {
+      "line_number": 34,
+      "speaker": "Candidate",
+      "text": "I listed the three shipments by priority, called each driver for an exact update, and informed our team lead right away."
+    },
+    {
+      "line_number": 35,
+      "speaker": "Interviewer",
+      "text": "How did the team lead respond to that?"
+    },
+    {
+      "line_number": 36,
+      "speaker": "Candidate",
+      "text": "She thanked me because having accurate times helped her update the clients before they called to complain."
+    },
+    {
+      "line_number": 37,
+      "speaker": "Interviewer",
+      "text": "That shows good initiative. Now, what is one weakness or area you are still working to improve?"
+    },
+    {
+      "line_number": 38,
+      "speaker": "Candidate",
+      "text": "Sometimes I double-check small details too many times, which can slow me down slightly on simple tasks."
+    },
+    {
+      "line_number": 39,
+      "speaker": "Interviewer",
+      "text": "Why do you think you do that, and how are you managing it?"
+    },
+    {
+      "line_number": 40,
+      "speaker": "Candidate",
+      "text": "I worry about making mistakes, so now I set a quick time limit for checking my work and trust my checklist."
+    },
+    {
+      "line_number": 41,
+      "speaker": "Interviewer",
+      "text": "Using a checklist is a very practical approach. Has that helped you speed up?"
+    },
+    {
+      "line_number": 42,
+      "speaker": "Candidate",
+      "text": "Yes, quite a lot. I still catch errors, but I finish my reports much faster than I used to."
+    },
+    {
+      "line_number": 43,
+      "speaker": "Interviewer",
+      "text": "How do you usually react if a manager points out a mistake you missed?"
+    },
+    {
+      "line_number": 44,
+      "speaker": "Candidate",
+      "text": "I listen calmly, thank them for catching it, and make sure I note down how to avoid it next time."
+    },
+    {
+      "line_number": 45,
+      "speaker": "Interviewer",
+      "text": "That is a healthy attitude toward feedback. Let us move on to your project experience now."
+    },
+    {
+      "line_number": 46,
+      "speaker": "Candidate",
+      "text": "Sure, I would be happy to share more about that."
+    },
+    {
+      "line_number": 47,
+      "speaker": "Interviewer",
+      "text": "On your resume, you mentioned a delivery tracking improvement project. Could you explain what that was about?"
+    },
+    {
+      "line_number": 48,
+      "speaker": "Candidate",
+      "text": "Of course. In my third month as an intern, I noticed our team spent almost an hour each morning checking missed deliveries manually."
+    },
+    {
+      "line_number": 49,
+      "speaker": "Interviewer",
+      "text": "Why was it taking so long every morning?"
+    },
+    {
+      "line_number": 50,
+      "speaker": "Candidate",
+      "text": "The data was split across two different sheets, and nobody had set up a simple status filter."
+    },
+    {
+      "line_number": 51,
+      "speaker": "Interviewer",
+      "text": "So what did you propose to fix it?"
+    },
+    {
+      "line_number": 52,
+      "speaker": "Candidate",
+      "text": "I suggested combining the key columns into one shared sheet with color-coded status labels."
+    },
+    {
+      "line_number": 53,
+      "speaker": "Interviewer",
+      "text": "How did your supervisor react when you brought up this idea?"
+    },
+    {
+      "line_number": 54,
+      "speaker": "Candidate",
+      "text": "He liked the idea, though he asked me to test it for one week first so it would not disrupt daily work."
+    },
+    {
+      "line_number": 55,
+      "speaker": "Interviewer",
+      "text": "Makes sense. How did you go about setting up that one-week test?"
+    },
+    {
+      "line_number": 56,
+      "speaker": "Candidate",
+      "text": "I created a clean template over the weekend and showed two teammates how to update it in under five minutes."
+    },
+    {
+      "line_number": 57,
+      "speaker": "Interviewer",
+      "text": "Did your teammates find it easy to use right away?"
+    },
+    {
+      "line_number": 58,
+      "speaker": "Candidate",
+      "text": "Almost right away, except one teammate was unsure which status label to pick for partial deliveries."
+    },
+    {
+      "line_number": 59,
+      "speaker": "Interviewer",
+      "text": "Good catch. How did you handle that confusion?"
+    },
+    {
+      "line_number": 60,
+      "speaker": "Candidate",
+      "text": "I added a short drop-down list with clear definitions next to each label so everyone used the exact same terms."
+    },
+    {
+      "line_number": 61,
+      "speaker": "Interviewer",
+      "text": "That is a smart fix. After that one-week test, what were the actual results?"
+    },
+    {
+      "line_number": 62,
+      "speaker": "Candidate",
+      "text": "The morning check dropped from almost an hour to about fifteen minutes, and there were far fewer missed updates."
+    },
+    {
+      "line_number": 63,
+      "speaker": "Interviewer",
+      "text": "Fifteen minutes is a big improvement. Did the rest of the team adopt the new sheet?"
+    },
+    {
+      "line_number": 64,
+      "speaker": "Candidate",
+      "text": "Yes, my supervisor approved it for the whole operations team the following Monday."
+    },
+    {
+      "line_number": 65,
+      "speaker": "Interviewer",
+      "text": "Was there anyone on the team who found it hard to switch from the old habit?"
+    },
+    {
+      "line_number": 66,
+      "speaker": "Candidate",
+      "text": "One senior coordinator preferred the old layout at first because he already knew where everything was."
+    },
+    {
+      "line_number": 67,
+      "speaker": "Interviewer",
+      "text": "How did you handle that without making him feel pressured?"
+    },
+    {
+      "line_number": 68,
+      "speaker": "Candidate",
+      "text": "I sat with him for ten minutes, showed him how the filter saved him typing, and kept his favorite columns in the same order."
+    },
+    {
+      "line_number": 69,
+      "speaker": "Interviewer",
+      "text": "That was thoughtful. Did he come around after seeing how it worked?"
+    },
+    {
+      "line_number": 70,
+      "speaker": "Candidate",
+      "text": "He did, and a week later he even suggested adding a column for driver contact notes."
+    },
+    {
+      "line_number": 71,
+      "speaker": "Interviewer",
+      "text": "Looking back at that project, would you do anything differently if you ran it again?"
+    },
+    {
+      "line_number": 72,
+      "speaker": "Candidate",
+      "text": "I would ask the whole team for their input before building the first draft, so I would not miss small needs like partial delivery labels."
+    },
+    {
+      "line_number": 73,
+      "speaker": "Interviewer",
+      "text": "Good reflection. Now, tell me about a time when communication went wrong between two teams you worked with."
+    },
+    {
+      "line_number": 74,
+      "speaker": "Candidate",
+      "text": "Sure. Once, the warehouse team packed an order late, but nobody informed the dispatch team before the truck left."
+    },
+    {
+      "line_number": 75,
+      "speaker": "Interviewer",
+      "text": "Oh, that sounds frustrating. What happened next?"
+    },
+    {
+      "line_number": 76,
+      "speaker": "Candidate",
+      "text": "The client called asking why the box was missing, and both teams thought the other one was checking on it."
+    },
+    {
+      "line_number": 77,
+      "speaker": "Interviewer",
+      "text": "How did you step in to help solve it?"
+    },
+    {
+      "line_number": 78,
+      "speaker": "Candidate",
+      "text": "I checked the packing log, found the box was still on the dock, and arranged for an afternoon courier to deliver it the same day."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Interviewer",
+      "text": "Did you also take any steps to stop that from happening again?"
+    },
+    {
+      "line_number": 80,
+      "speaker": "Candidate",
+      "text": "Yes. I suggested a quick two-minute check-in message on our group chat whenever an order missed the morning cutoff."
+    },
+    {
+      "line_number": 81,
+      "speaker": "Interviewer",
+      "text": "Did people actually stick to sending that message?"
+    },
+    {
+      "line_number": 82,
+      "speaker": "Candidate",
+      "text": "Most days they did, and when someone forgot, our team lead reminded them gently at the end of the shift."
+    },
+    {
+      "line_number": 83,
+      "speaker": "Interviewer",
+      "text": "You mentioned answering client phone calls earlier. Can you share an example of a difficult call you handled?"
+    },
+    {
+      "line_number": 84,
+      "speaker": "Candidate",
+      "text": "Yes. A regular client called very upset because their Friday delivery arrived with two damaged cartons."
+    },
+    {
+      "line_number": 85,
+      "speaker": "Interviewer",
+      "text": "How did you start the conversation when they were already angry?"
+    },
+    {
+      "line_number": 86,
+      "speaker": "Candidate",
+      "text": "I stayed calm, let them explain everything without interrupting, and apologized sincerely for the trouble."
+    },
+    {
+      "line_number": 87,
+      "speaker": "Interviewer",
+      "text": "That is the right way to begin. What did you offer them to fix the problem?"
+    },
+    {
+      "line_number": 88,
+      "speaker": "Candidate",
+      "text": "I asked them to send a quick photo of the damaged cartons, checked our stock, and booked a replacement for the next morning."
+    },
+    {
+      "line_number": 89,
+      "speaker": "Interviewer",
+      "text": "How did the client respond once you explained the next steps?"
+    },
+    {
+      "line_number": 90,
+      "speaker": "Candidate",
+      "text": "Their tone softened right away, and they thanked me for giving them a clear delivery time instead of a vague promise."
+    },
+    {
+      "line_number": 91,
+      "speaker": "Interviewer",
+      "text": "Did you have to check with a manager before booking that replacement?"
+    },
+    {
+      "line_number": 92,
+      "speaker": "Candidate",
+      "text": "Yes, I put the client on a brief hold for one minute to confirm free rush shipping with my supervisor."
+    },
+    {
+      "line_number": 93,
+      "speaker": "Interviewer",
+      "text": "Knowing when to check with a manager is very important. Have you ever disagreed with a teammate on how to handle a task?"
+    },
+    {
+      "line_number": 94,
+      "speaker": "Candidate",
+      "text": "Yes, once a teammate wanted to wait until the end of the day to report a system error, while I felt we should report it right away."
+    },
+    {
+      "line_number": 95,
+      "speaker": "Interviewer",
+      "text": "How did you talk through that disagreement?"
+    },
+    {
+      "line_number": 96,
+      "speaker": "Candidate",
+      "text": "I calmly explained that reporting it early might prevent wrong invoices from going out, and she agreed after seeing the risk."
+    },
+    {
+      "line_number": 97,
+      "speaker": "Interviewer",
+      "text": "That makes sense. Now I would like to give you a quick problem-solving scenario to see how you think on your feet."
+    },
+    {
+      "line_number": 98,
+      "speaker": "Candidate",
+      "text": "Sure, I would be glad to try it."
+    },
+    {
+      "line_number": 99,
+      "speaker": "Interviewer",
+      "text": "Imagine it is Monday morning at nine, and two major clients need urgent updates, while a key spreadsheet crashes right before a team meeting."
+    },
+    {
+      "line_number": 100,
+      "speaker": "Candidate",
+      "text": "Okay, that sounds like a busy morning. Can I ask if the meeting starts right away, or do I have a few minutes?"
+    },
+    {
+      "line_number": 101,
+      "speaker": "Interviewer",
+      "text": "Good question. Suppose the team meeting starts in twenty minutes. What would you do first?"
+    },
+    {
+      "line_number": 102,
+      "speaker": "Candidate",
+      "text": "First, I would take one minute to check if an automatic backup of the spreadsheet exists or if IT can restore it quickly."
+    },
+    {
+      "line_number": 103,
+      "speaker": "Interviewer",
+      "text": "Let us say IT says it will take thirty minutes to restore the file. How do you handle the two clients and the meeting?"
+    },
+    {
+      "line_number": 104,
+      "speaker": "Candidate",
+      "text": "Next, I would call or email the two major clients right away using yesterday's order summary or email confirmations to give them an honest update."
+    },
+    {
+      "line_number": 105,
+      "speaker": "Interviewer",
+      "text": "What if you do not have the latest morning status for one of those two clients because the file crashed?"
+    },
+    {
+      "line_number": 106,
+      "speaker": "Candidate",
+      "text": "I would quickly call the warehouse or driver directly for the live status before messaging that client, so I give accurate facts."
+    },
+    {
+      "line_number": 107,
+      "speaker": "Interviewer",
+      "text": "And how would you prepare for the team meeting starting in twenty minutes without the main spreadsheet?"
+    },
+    {
+      "line_number": 108,
+      "speaker": "Candidate",
+      "text": "I would message my manager right away to explain the IT delay and bring a short list of the top three urgent orders written from my email records."
+    },
+    {
+      "line_number": 109,
+      "speaker": "Interviewer",
+      "text": "What if the manager asks why the full numbers are not ready yet?"
+    },
+    {
+      "line_number": 110,
+      "speaker": "Candidate",
+      "text": "I would explain clearly that IT is restoring the file, share what I verified directly with the warehouse, and state the exact time the full report will be ready."
+    },
+    {
+      "line_number": 111,
+      "speaker": "Interviewer",
+      "text": "That is a very structured response. Once the spreadsheet is back up, what would be your next step?"
+    },
+    {
+      "line_number": 112,
+      "speaker": "Candidate",
+      "text": "I would update all missing rows immediately, double-check the two client orders, and save a local backup copy before lunch."
+    },
+    {
+      "line_number": 113,
+      "speaker": "Interviewer",
+      "text": "Would you also share any follow-up with the rest of the team?"
+    },
+    {
+      "line_number": 114,
+      "speaker": "Candidate",
+      "text": "Yes, I would send a quick summary email to the meeting group with the updated numbers and suggest turning on auto-save across shared folders."
+    },
+    {
+      "line_number": 115,
+      "speaker": "Interviewer",
+      "text": "Good thinking. You also mentioned earlier that clear communication matters a lot to you—how do you adjust your tone when writing to clients versus teammates?"
+    },
+    {
+      "line_number": 116,
+      "speaker": "Candidate",
+      "text": "When writing to clients, I keep my tone warm, polite, and simple, and I avoid internal terms they might not know."
+    },
+    {
+      "line_number": 117,
+      "speaker": "Interviewer",
+      "text": "And how does your tone change when messaging teammates?"
+    },
+    {
+      "line_number": 118,
+      "speaker": "Candidate",
+      "text": "With teammates, I am still polite, but I keep messages shorter and more direct so everyone can see the action item right away."
+    },
+    {
+      "line_number": 119,
+      "speaker": "Interviewer",
+      "text": "Can you share a quick tip you use to make sure important emails are not misunderstood?"
+    },
+    {
+      "line_number": 120,
+      "speaker": "Candidate",
+      "text": "I put the main request or deadline in the first two lines, and use short bullet points if there are multiple steps."
+    },
+    {
+      "line_number": 121,
+      "speaker": "Interviewer",
+      "text": "That is a great habit, especially when people read emails quickly on their phones."
+    },
+    {
+      "line_number": 122,
+      "speaker": "Candidate",
+      "text": "Yes, and if an email thread gets confusing after three replies, I prefer calling for two minutes to clear things up."
+    },
+    {
+      "line_number": 123,
+      "speaker": "Interviewer",
+      "text": "Knowing when to switch from email to a quick call saves a lot of time. Do you also send a short note after the call?"
+    },
+    {
+      "line_number": 124,
+      "speaker": "Candidate",
+      "text": "Always. I send a two-line summary message right after, so both sides remember what we agreed on."
+    },
+    {
+      "line_number": 125,
+      "speaker": "Interviewer",
+      "text": "That closes the loop nicely. Well, Priya, I have asked all my main questions and really enjoyed hearing your examples."
+    },
+    {
+      "line_number": 126,
+      "speaker": "Candidate",
+      "text": "Thank you. I enjoyed sharing my experience with you as well."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Interviewer",
+      "text": "Now I would like to turn things over to you. What questions do you have for me about the role or our team?"
+    },
+    {
+      "line_number": 128,
+      "speaker": "Candidate",
+      "text": "Thank you, I do have a few questions. First, what does a typical week look like for someone in this Junior Operations Associate role?"
+    },
+    {
+      "line_number": 129,
+      "speaker": "Interviewer",
+      "text": "Great question. Most mornings start with checking pending orders and coordinating with our warehouse, while afternoons focus on client updates and reporting."
+    },
+    {
+      "line_number": 130,
+      "speaker": "Candidate",
+      "text": "That sounds very balanced. How big is the operations team I would be working with?"
+    },
+    {
+      "line_number": 131,
+      "speaker": "Interviewer",
+      "text": "There are six people on the core operations team, and we also work closely with four customer support specialists."
+    },
+    {
+      "line_number": 132,
+      "speaker": "Candidate",
+      "text": "Nice, that sounds like a close-knit group. How does the team usually train new hires during their first month?"
+    },
+    {
+      "line_number": 133,
+      "speaker": "Interviewer",
+      "text": "In the first two weeks, you shadow a senior associate to learn our tools, and by week three you start handling routine orders with support."
+    },
+    {
+      "line_number": 134,
+      "speaker": "Candidate",
+      "text": "That sounds very structured and helpful. What would success look like in the first three months in this position?"
+    },
+    {
+      "line_number": 135,
+      "speaker": "Interviewer",
+      "text": "We look for someone who learns our order system accurately, communicates delays early, and builds good trust with teammates and clients."
+    },
+    {
+      "line_number": 136,
+      "speaker": "Candidate",
+      "text": "Thank you, that gives me a very clear goal. May I also ask what communication tools the team uses most every day?"
+    },
+    {
+      "line_number": 137,
+      "speaker": "Interviewer",
+      "text": "We use shared spreadsheets for order tracking, Slack for quick internal updates, and email or phone calls for client communication."
+    },
+    {
+      "line_number": 138,
+      "speaker": "Candidate",
+      "text": "Great, I am already comfortable with spreadsheets and team chat tools, so picking those up should feel natural."
+    },
+    {
+      "line_number": 139,
+      "speaker": "Interviewer",
+      "text": "Yes, based on your project example, you should settle into our workflow quite quickly."
+    },
+    {
+      "line_number": 140,
+      "speaker": "Candidate",
+      "text": "I am glad to hear that. Is there anything from my background you would like me to clarify before we wrap up?"
+    },
+    {
+      "line_number": 141,
+      "speaker": "Interviewer",
+      "text": "Actually, one small thing—are you comfortable working occasional Saturday mornings once a month when we have high order volume?"
+    },
+    {
+      "line_number": 142,
+      "speaker": "Candidate",
+      "text": "Yes, I am completely fine with that, especially if the schedule is shared ahead of time."
+    },
+    {
+      "line_number": 143,
+      "speaker": "Interviewer",
+      "text": "Yes, we always publish the monthly rotation two weeks in advance so everyone can plan around it."
+    },
+    {
+      "line_number": 144,
+      "speaker": "Candidate",
+      "text": "That works very well for me."
+    },
+    {
+      "line_number": 145,
+      "speaker": "Interviewer",
+      "text": "Wonderful. Do you have any other questions for me today?"
+    },
+    {
+      "line_number": 146,
+      "speaker": "Candidate",
+      "text": "Just one last question—what are the next steps in your hiring process, and when might I expect an update?"
+    },
+    {
+      "line_number": 147,
+      "speaker": "Interviewer",
+      "text": "We are finishing first-round interviews by Friday, and our HR team will reach out by next Tuesday with an update."
+    },
+    {
+      "line_number": 148,
+      "speaker": "Candidate",
+      "text": "Next Tuesday sounds great. Will there be another interview round after this one?"
+    },
+    {
+      "line_number": 149,
+      "speaker": "Interviewer",
+      "text": "Yes, shortlisted candidates will have a short thirty-minute chat with our Operations Manager next week."
+    },
+    {
+      "line_number": 150,
+      "speaker": "Candidate",
+      "text": "Understood. Thank you for explaining the timeline so clearly."
+    },
+    {
+      "line_number": 151,
+      "speaker": "Interviewer",
+      "text": "Of course. Before we finish, I want to say I appreciated how practical and honest your answers were today."
+    },
+    {
+      "line_number": 152,
+      "speaker": "Candidate",
+      "text": "Thank you so much. Your questions helped me think through real situations, and I learned a lot about how your team works."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Interviewer",
+      "text": "I am glad it felt like a helpful conversation. My main takeaway is that you stay calm under pressure and care about clear communication."
+    },
+    {
+      "line_number": 154,
+      "speaker": "Candidate",
+      "text": "That means a lot to me. Talking with you today also confirmed that this team's supportive culture is exactly what I am looking for."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Interviewer",
+      "text": "It is great to hear that. If you think of any questions after you leave today, feel free to reply to the HR email."
+    },
+    {
+      "line_number": 156,
+      "speaker": "Candidate",
+      "text": "I will definitely do that."
+    },
+    {
+      "line_number": 157,
+      "speaker": "Interviewer",
+      "text": "Also, please let our front desk know on your way out if you need a parking validation stamp."
+    },
+    {
+      "line_number": 158,
+      "speaker": "Candidate",
+      "text": "Oh, thank you for asking, though I actually came by metro today so I am all set."
+    },
+    {
+      "line_number": 159,
+      "speaker": "Interviewer",
+      "text": "The metro station is right across the street, which is very convenient."
+    },
+    {
+      "line_number": 160,
+      "speaker": "Candidate",
+      "text": "Yes, it only took me twenty minutes from home, which makes commuting here very easy."
+    },
+    {
+      "line_number": 161,
+      "speaker": "Interviewer",
+      "text": "That is always a nice bonus for a daily commute."
+    },
+    {
+      "line_number": 162,
+      "speaker": "Candidate",
+      "text": "Definitely. Having a short commute really helps start the workday on a good note."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Interviewer",
+      "text": "Very true. Let me walk you back toward the main reception area now."
+    },
+    {
+      "line_number": 164,
+      "speaker": "Candidate",
+      "text": "Thank you, that is very kind of you."
+    },
+    {
+      "line_number": 165,
+      "speaker": "Interviewer",
+      "text": "Watch your step by the glass door—it opens outward."
+    },
+    {
+      "line_number": 166,
+      "speaker": "Candidate",
+      "text": "Got it, thanks for the heads-up."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Interviewer",
+      "text": "Thank you again for coming in today, Priya. Our HR team will be in touch by Tuesday."
+    },
+    {
+      "line_number": 168,
+      "speaker": "Candidate",
+      "text": "Thank you so much for your time today. I really look forward to hearing from you."
+    },
+    {
+      "line_number": 169,
+      "speaker": "Interviewer",
+      "text": "Have a safe trip back and a great rest of your day."
+    },
+    {
+      "line_number": 170,
+      "speaker": "Candidate",
+      "text": "You too! Thank you again, and goodbye."
+    }
+  ],
+  "speaking_prompt": "Answer these three interview questions aloud in English: (1) Tell me about yourself. (2) What is your biggest strength and one skill you are improving? (3) Why should we hire you or select you? Then summarize your 10-day progress.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": true
+}

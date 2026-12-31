@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import os
 from typing import Optional
 from uuid import UUID
 
@@ -89,6 +90,9 @@ async def upload_recording(
 
     cleaned_transcript = transcript.strip() if transcript and transcript.strip() else None
 
+    settings_env = os.environ.get("VERCEL")
+    keep_blob = bool(settings_env and storage.settings.STORAGE_BACKEND.lower() != "s3" and len(raw_bytes) <= 8 * 1024 * 1024)
+
     rec = SpeakingRecording(
         user_id=current_user.id,
         lesson_id=lesson_id,
@@ -100,6 +104,7 @@ async def upload_recording(
         duration_seconds=max(0.0, duration_seconds),
         transcript=cleaned_transcript,
         consent_confirmed=True,
+        blob_data=raw_bytes if keep_blob else None,
     )
     db.add(rec)
     record_study_activity(
@@ -127,7 +132,13 @@ def stream_recording_audio(
     if rec.user_id != current_user.id:
         raise AuthorizationError("You may only access your own private recordings.")
 
-    audio_bytes = PrivateAudioStorage().read_audio(rec.storage_key)
+    try:
+        audio_bytes = PrivateAudioStorage().read_audio(rec.storage_key)
+    except NotFoundError:
+        if rec.blob_data:
+            audio_bytes = rec.blob_data
+        else:
+            raise
     return Response(content=audio_bytes, media_type=rec.mime_type)
 
 

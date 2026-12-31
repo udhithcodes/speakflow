@@ -1,0 +1,907 @@
+{
+  "day_number": 6,
+  "title": "Shopping and Everyday Situations",
+  "objective": "Handle everyday errands, compare options, negotiate or budget wisely, and speak politely with staff and shopkeepers.",
+  "reading_title": "Smart Habits for Everyday Shopping",
+  "reading_passage": "Smart shopping begins long before you enter a busy store. Planning a weekly budget helps you spend money wisely and avoid sudden regrets later. Before buying groceries or clothes, write a clear list of items you truly need. When you compare prices calmly, you protect your personal savings. Inside the shop, always inspect the quality of each product carefully. Check expiration dates on food, examine fabric seams on clothing, and ask about return policies before paying. Knowing whether you can exchange a damaged item saves both time and stress. At the billing counter, polite everyday communication makes every interaction pleasant. A warm greeting, a clear question, and a sincere thank you build mutual respect between customers and staff. Today, digital payments make shopping faster and easier than ever before. Whether you tap a card or scan a mobile code, always verify the total amount on the screen and keep your receipt. By combining thoughtful choices with courteous manners, your everyday errands become calm, confident, and truly rewarding experiences every single week.",
+  "reading_word_count": 171,
+  "highlights": [
+    {
+      "meaning": "A plan for how to spend and save money wisely over a period of time.",
+      "tamil": "வரவு செலவுத் திட்டம்",
+      "word": "budget"
+    },
+    {
+      "meaning": "To look at something closely to check its condition or quality.",
+      "tamil": "ஆய்வு செய் / கவனமாகப் பார்",
+      "word": "inspect"
+    },
+    {
+      "meaning": "To return an item and get a different or working one in its place.",
+      "tamil": "மாற்றிக் கொள்",
+      "word": "exchange"
+    },
+    {
+      "meaning": "To check carefully that information or a number is true and correct.",
+      "tamil": "சரிபார் / உறுதி செய்",
+      "word": "verify"
+    },
+    {
+      "meaning": "A paper or digital record showing what you bought and how much you paid.",
+      "tamil": "ரசீது",
+      "word": "receipt"
+    },
+    {
+      "meaning": "Polite, respectful, and kind when speaking or behaving with others.",
+      "tamil": "மரியாதையான / பண்பான",
+      "word": "courteous"
+    }
+  ],
+  "speakers": [
+    "Customer",
+    "Shopkeeper"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Customer",
+      "text": "Good morning! Could you tell me where the fresh vegetables and fruits are kept?"
+    },
+    {
+      "line_number": 2,
+      "speaker": "Shopkeeper",
+      "text": "Good morning! They are right over there in aisle two, near the back corner."
+    },
+    {
+      "line_number": 3,
+      "speaker": "Customer",
+      "text": "Thank you. Also, do you have fresh brown bread in stock today?"
+    },
+    {
+      "line_number": 4,
+      "speaker": "Shopkeeper",
+      "text": "Yes, a fresh batch just arrived an hour ago on the bakery shelf."
+    },
+    {
+      "line_number": 5,
+      "speaker": "Customer",
+      "text": "That's great. Let me grab a loaf before they sell out."
+    },
+    {
+      "line_number": 6,
+      "speaker": "Shopkeeper",
+      "text": "Sure, take your time, and let me know if you need a basket."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Customer",
+      "text": "Actually, a small basket would be very helpful, thank you."
+    },
+    {
+      "line_number": 8,
+      "speaker": "Shopkeeper",
+      "text": "Here you go. Are you looking for anything else in particular today?"
+    },
+    {
+      "line_number": 9,
+      "speaker": "Customer",
+      "text": "Yes, I need some basmati rice, cooking oil, and a dozen eggs."
+    },
+    {
+      "line_number": 10,
+      "speaker": "Shopkeeper",
+      "text": "Rice and oil are in aisle four, and the eggs are in the chilled section beside the dairy fridge."
+    },
+    {
+      "line_number": 11,
+      "speaker": "Customer",
+      "text": "Got it. Could you check if those mangoes near the entrance are sweet and ripe?"
+    },
+    {
+      "line_number": 12,
+      "speaker": "Shopkeeper",
+      "text": "Of course. These yellow ones are very sweet and ready to eat today."
+    },
+    {
+      "line_number": 13,
+      "speaker": "Customer",
+      "text": "Wonderful, I'll take four of them. Should I weigh them here or at the counter?"
+    },
+    {
+      "line_number": 14,
+      "speaker": "Shopkeeper",
+      "text": "You can just bring them to the counter, and we'll weigh everything together."
+    },
+    {
+      "line_number": 15,
+      "speaker": "Customer",
+      "text": "Sounds easy. By the way, is there any discount on the two-liter olive oil bottle?"
+    },
+    {
+      "line_number": 16,
+      "speaker": "Shopkeeper",
+      "text": "Yes, there's a ten percent discount on that brand until Sunday."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Customer",
+      "text": "Oh, that's a nice deal! I'll pick one up from aisle four then."
+    },
+    {
+      "line_number": 18,
+      "speaker": "Shopkeeper",
+      "text": "Good choice. While you're in that aisle, check out the pasta sauces—they're on offer too."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Customer",
+      "text": "Thanks for the tip, I might actually need a jar of tomato basil sauce."
+    },
+    {
+      "line_number": 20,
+      "speaker": "Shopkeeper",
+      "text": "You'll find it right on the middle shelf, next to the whole-wheat pasta."
+    },
+    {
+      "line_number": 21,
+      "speaker": "Customer",
+      "text": "Found everything I needed for groceries! Wait, do you happen to sell unsalted butter?"
+    },
+    {
+      "line_number": 22,
+      "speaker": "Shopkeeper",
+      "text": "Yes, we keep both salted and unsalted butter on the top shelf of the dairy fridge."
+    },
+    {
+      "line_number": 23,
+      "speaker": "Customer",
+      "text": "Let me grab a small pack of the unsalted one for baking."
+    },
+    {
+      "line_number": 24,
+      "speaker": "Shopkeeper",
+      "text": "No problem at all. Would you like a paper bag or a reusable cloth bag for your groceries?"
+    },
+    {
+      "line_number": 25,
+      "speaker": "Customer",
+      "text": "A reusable cloth bag, please, since I forgot to bring mine from home."
+    },
+    {
+      "line_number": 26,
+      "speaker": "Shopkeeper",
+      "text": "Sure, I'll keep one ready for you at the billing desk."
+    },
+    {
+      "line_number": 27,
+      "speaker": "Customer",
+      "text": "Wait—before I check out, could I check the expiry date on this carton of milk?"
+    },
+    {
+      "line_number": 28,
+      "speaker": "Shopkeeper",
+      "text": "Certainly, let's take a look. This one is valid until Friday next week."
+    },
+    {
+      "line_number": 29,
+      "speaker": "Customer",
+      "text": "That works well for me. Do you also carry green tea bags without added flavor?"
+    },
+    {
+      "line_number": 30,
+      "speaker": "Shopkeeper",
+      "text": "Yes, the plain green tea boxes are right behind you on the beverages rack."
+    },
+    {
+      "line_number": 31,
+      "speaker": "Customer",
+      "text": "Perfect, I'll add a box of twenty-five tea bags to my basket."
+    },
+    {
+      "line_number": 32,
+      "speaker": "Shopkeeper",
+      "text": "Is there anything else from the grocery section, like spices or snacks?"
+    },
+    {
+      "line_number": 33,
+      "speaker": "Customer",
+      "text": "Just a small packet of black pepper powder if you have it."
+    },
+    {
+      "line_number": 34,
+      "speaker": "Shopkeeper",
+      "text": "Here is a fresh hundred-gram pack right here on the spice stand."
+    },
+    {
+      "line_number": 35,
+      "speaker": "Customer",
+      "text": "Thank you so much for helping me find everything so quickly."
+    },
+    {
+      "line_number": 36,
+      "speaker": "Shopkeeper",
+      "text": "You're very welcome! Shall I take your basket over to the counter while you browse?"
+    },
+    {
+      "line_number": 37,
+      "speaker": "Customer",
+      "text": "Yes, please! Actually, I also wanted to ask about exchanging a shirt I bought here yesterday."
+    },
+    {
+      "line_number": 38,
+      "speaker": "Shopkeeper",
+      "text": "Of course, we handle clothing exchanges right at the apparel desk over to your left."
+    },
+    {
+      "line_number": 39,
+      "speaker": "Customer",
+      "text": "Oh, do you help with that section too, or is someone else there?"
+    },
+    {
+      "line_number": 40,
+      "speaker": "Shopkeeper",
+      "text": "I'm covering both counters this morning, so I can gladly help you right now."
+    },
+    {
+      "line_number": 41,
+      "speaker": "Customer",
+      "text": "That's convenient! Here is the cotton shirt I bought yesterday, along with the paper receipt."
+    },
+    {
+      "line_number": 42,
+      "speaker": "Shopkeeper",
+      "text": "Thank you. May I ask what the issue is with the shirt?"
+    },
+    {
+      "line_number": 43,
+      "speaker": "Customer",
+      "text": "It's a size medium, and when I tried it on at home, the shoulders felt a bit too tight."
+    },
+    {
+      "line_number": 44,
+      "speaker": "Shopkeeper",
+      "text": "I understand. Would you like to exchange it for a size large in the same color?"
+    },
+    {
+      "line_number": 45,
+      "speaker": "Customer",
+      "text": "Yes, please, if you have a large available in this light blue shade."
+    },
+    {
+      "line_number": 46,
+      "speaker": "Shopkeeper",
+      "text": "Let me check the shirt hasn't been washed and still has the price tag attached."
+    },
+    {
+      "line_number": 47,
+      "speaker": "Customer",
+      "text": "Sure, I didn't wear it outside at all, and the original tag is still on the collar."
+    },
+    {
+      "line_number": 48,
+      "speaker": "Shopkeeper",
+      "text": "Everything looks completely new and intact. Give me just a moment to check our rack for a large."
+    },
+    {
+      "line_number": 49,
+      "speaker": "Customer",
+      "text": "Take your time. If light blue isn't available, white would also be fine."
+    },
+    {
+      "line_number": 50,
+      "speaker": "Shopkeeper",
+      "text": "Good news—we actually have one light blue shirt left in size large!"
+    },
+    {
+      "line_number": 51,
+      "speaker": "Customer",
+      "text": "Oh, that's lucky! Could I quickly try it on in the fitting room just to be sure?"
+    },
+    {
+      "line_number": 52,
+      "speaker": "Shopkeeper",
+      "text": "Of course, the fitting rooms are right at the back, and the second door is open."
+    },
+    {
+      "line_number": 53,
+      "speaker": "Customer",
+      "text": "Thanks, I'll be right back in two minutes."
+    },
+    {
+      "line_number": 54,
+      "speaker": "Shopkeeper",
+      "text": "Sure, I'll hold your basket safely behind the counter until you return."
+    },
+    {
+      "line_number": 55,
+      "speaker": "Customer",
+      "text": "Hi again—this large size fits much better around the shoulders and chest."
+    },
+    {
+      "line_number": 56,
+      "speaker": "Shopkeeper",
+      "text": "I'm glad to hear that! Does the sleeve length feel comfortable for you as well?"
+    },
+    {
+      "line_number": 57,
+      "speaker": "Customer",
+      "text": "Yes, the sleeves are just right, and it doesn't feel loose at the waist either."
+    },
+    {
+      "line_number": 58,
+      "speaker": "Shopkeeper",
+      "text": "That's great. Since both shirts cost the exact same price, there's no extra charge for the exchange."
+    },
+    {
+      "line_number": 59,
+      "speaker": "Customer",
+      "text": "Wonderful! Do I need to sign an exchange slip, or will you update the receipt?"
+    },
+    {
+      "line_number": 60,
+      "speaker": "Shopkeeper",
+      "text": "Just a quick signature on this exchange copy, and I'll staple the updated slip to your receipt."
+    },
+    {
+      "line_number": 61,
+      "speaker": "Customer",
+      "text": "Here you go, I've signed the bottom line and added today's date as well."
+    },
+    {
+      "line_number": 62,
+      "speaker": "Shopkeeper",
+      "text": "Perfect, thank you! Here is your updated receipt along with the new shirt in a bag."
+    },
+    {
+      "line_number": 63,
+      "speaker": "Customer",
+      "text": "Out of curiosity, if someone buys a gift here and the size doesn't fit, can they still exchange it?"
+    },
+    {
+      "line_number": 64,
+      "speaker": "Shopkeeper",
+      "text": "Yes, we offer a gift receipt option at checkout that lets the recipient exchange items within fourteen days."
+    },
+    {
+      "line_number": 65,
+      "speaker": "Customer",
+      "text": "That's really helpful to know, especially when buying clothes for family members."
+    },
+    {
+      "line_number": 66,
+      "speaker": "Shopkeeper",
+      "text": "Definitely, just remember that clearance sale items are usually final sale and cannot be exchanged."
+    },
+    {
+      "line_number": 67,
+      "speaker": "Customer",
+      "text": "Good to keep in mind. Does that same fourteen-day rule apply to electronics as well?"
+    },
+    {
+      "line_number": 68,
+      "speaker": "Shopkeeper",
+      "text": "Electronics have a slightly different policy—unused items can be returned within seven days, and warranty covers faults after that."
+    },
+    {
+      "line_number": 69,
+      "speaker": "Customer",
+      "text": "Oh, I'm glad I brought that up! I actually bought a cordless electric kettle from this store last month."
+    },
+    {
+      "line_number": 70,
+      "speaker": "Shopkeeper",
+      "text": "Oh yes, we carry several kettle models in the home appliances aisle. How is yours working?"
+    },
+    {
+      "line_number": 71,
+      "speaker": "Customer",
+      "text": "Well, it worked fine for three weeks, but yesterday it stopped heating water even though the power light turns on."
+    },
+    {
+      "line_number": 72,
+      "speaker": "Shopkeeper",
+      "text": "I'm sorry to hear that. Do you happen to remember which brand it is and whether you kept the warranty card?"
+    },
+    {
+      "line_number": 73,
+      "speaker": "Customer",
+      "text": "It's a BrightHome stainless steel kettle, and I still have both the box and the stamped warranty card at home."
+    },
+    {
+      "line_number": 74,
+      "speaker": "Shopkeeper",
+      "text": "That's great news, because BrightHome provides a full one-year warranty on heating element issues."
+    },
+    {
+      "line_number": 75,
+      "speaker": "Customer",
+      "text": "Does the warranty cover a replacement kettle, or do they usually repair the old one?"
+    },
+    {
+      "line_number": 76,
+      "speaker": "Shopkeeper",
+      "text": "For small appliances like kettles, the service center usually inspects it first and replaces it if the part can't be fixed quickly."
+    },
+    {
+      "line_number": 77,
+      "speaker": "Customer",
+      "text": "That makes sense. Should I bring the kettle back here to your store, or go directly to the service center?"
+    },
+    {
+      "line_number": 78,
+      "speaker": "Shopkeeper",
+      "text": "You can drop it off right here at our customer desk, and we'll forward it to their authorized center for you."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Customer",
+      "text": "Oh, that saves me a trip! How long does the inspection and repair process normally take?"
+    },
+    {
+      "line_number": 80,
+      "speaker": "Shopkeeper",
+      "text": "It generally takes about five to seven working days, and we'll send you a text message as soon as it's ready."
+    },
+    {
+      "line_number": 81,
+      "speaker": "Customer",
+      "text": "Do I have to pay any service fee or shipping charge when I drop it off here?"
+    },
+    {
+      "line_number": 82,
+      "speaker": "Shopkeeper",
+      "text": "No, as long as it's within the one-year period and has no physical damage, everything is completely free."
+    },
+    {
+      "line_number": 83,
+      "speaker": "Customer",
+      "text": "When you say physical damage, what kinds of things are not covered under the warranty?"
+    },
+    {
+      "line_number": 84,
+      "speaker": "Shopkeeper",
+      "text": "For example, if the kettle was dropped and the handle cracked, or if water got into the electrical base, that wouldn't be covered."
+    },
+    {
+      "line_number": 85,
+      "speaker": "Customer",
+      "text": "What about mineral buildup inside the kettle from hard water?"
+    },
+    {
+      "line_number": 86,
+      "speaker": "Shopkeeper",
+      "text": "Normal limescale buildup isn't treated as a defect, so descaling it with vinegar or lemon juice is part of regular care."
+    },
+    {
+      "line_number": 87,
+      "speaker": "Customer",
+      "text": "Got it. And what if I accidentally misplaced the paper receipt—would the stamped warranty card alone be enough?"
+    },
+    {
+      "line_number": 88,
+      "speaker": "Shopkeeper",
+      "text": "If you paid by card or shared your phone number at checkout, we can easily pull up a digital copy of your invoice."
+    },
+    {
+      "line_number": 89,
+      "speaker": "Customer",
+      "text": "Oh, I did give my phone number for loyalty points! That's a huge relief."
+    },
+    {
+      "line_number": 90,
+      "speaker": "Shopkeeper",
+      "text": "Yes, linking purchases to your phone number really helps in situations like this."
+    },
+    {
+      "line_number": 91,
+      "speaker": "Customer",
+      "text": "By the way, if they end up giving me a brand-new replacement kettle, does the warranty restart from that day?"
+    },
+    {
+      "line_number": 92,
+      "speaker": "Shopkeeper",
+      "text": "Usually the original one-year warranty continues from your first purchase date, though some brands add thirty extra days for peace of mind."
+    },
+    {
+      "line_number": 93,
+      "speaker": "Customer",
+      "text": "That's fair enough. I'll bring the kettle and the warranty card along the next time I come shopping."
+    },
+    {
+      "line_number": 94,
+      "speaker": "Shopkeeper",
+      "text": "Sure, just make sure the kettle is dry and wrapped safely inside the original box if you still have it."
+    },
+    {
+      "line_number": 95,
+      "speaker": "Customer",
+      "text": "Will do. Also, I'm thinking about buying a small Bluetooth speaker for my brother's birthday next week."
+    },
+    {
+      "line_number": 96,
+      "speaker": "Shopkeeper",
+      "text": "We have a few popular models on display right over there on the electronics shelf."
+    },
+    {
+      "line_number": 97,
+      "speaker": "Customer",
+      "text": "Does a Bluetooth speaker also come with a one-year warranty from the store or the manufacturer?"
+    },
+    {
+      "line_number": 98,
+      "speaker": "Shopkeeper",
+      "text": "It comes with a one-year manufacturer warranty, plus we give you seven days to test it at home for any immediate defects."
+    },
+    {
+      "line_number": 99,
+      "speaker": "Customer",
+      "text": "What counts as an immediate defect? For instance, if the battery drains too fast or the sound crackles?"
+    },
+    {
+      "line_number": 100,
+      "speaker": "Shopkeeper",
+      "text": "Exactly—if the speaker won't hold a charge, disconnects randomly, or has distorted sound, we swap it out right away at the store."
+    },
+    {
+      "line_number": 101,
+      "speaker": "Customer",
+      "text": "That's reassuring. Should I remind my brother to keep the charging cable and box just in case?"
+    },
+    {
+      "line_number": 102,
+      "speaker": "Shopkeeper",
+      "text": "Yes, definitely! For a seven-day store replacement, all original accessories and packaging need to be included."
+    },
+    {
+      "line_number": 103,
+      "speaker": "Customer",
+      "text": "And if something happens after a few months, say the charging port stops working, does he need the box for the manufacturer warranty?"
+    },
+    {
+      "line_number": 104,
+      "speaker": "Shopkeeper",
+      "text": "No, after seven days only the speaker, the invoice or gift receipt, and the warranty details are needed for service."
+    },
+    {
+      "line_number": 105,
+      "speaker": "Customer",
+      "text": "Perfect. Is there an option to buy an extended warranty on electronics here?"
+    },
+    {
+      "line_number": 106,
+      "speaker": "Shopkeeper",
+      "text": "We offer a one-year extended protection plan for larger items like laptops and microwaves, though not for small speakers."
+    },
+    {
+      "line_number": 107,
+      "speaker": "Customer",
+      "text": "That's totally fine, a one-year manufacturer warranty is plenty for a portable speaker."
+    },
+    {
+      "line_number": 108,
+      "speaker": "Shopkeeper",
+      "text": "Would you like to pick one out today, or wait until closer to his birthday?"
+    },
+    {
+      "line_number": 109,
+      "speaker": "Customer",
+      "text": "I'll probably pick it up this weekend so the seven-day test window stays closer to his birthday."
+    },
+    {
+      "line_number": 110,
+      "speaker": "Shopkeeper",
+      "text": "That's a smart idea! That way he gets to open it and test everything himself within that first week."
+    },
+    {
+      "line_number": 111,
+      "speaker": "Customer",
+      "text": "Exactly what I was thinking! Now, I should probably pay for my groceries before the butter starts getting soft."
+    },
+    {
+      "line_number": 112,
+      "speaker": "Shopkeeper",
+      "text": "Good point! Let me walk over to the billing desk right now and ring everything up for you."
+    },
+    {
+      "line_number": 113,
+      "speaker": "Customer",
+      "text": "Thank you, I'll follow right behind you. Wait—is this counter only for cash, or do you accept cards and mobile wallets too?"
+    },
+    {
+      "line_number": 114,
+      "speaker": "Shopkeeper",
+      "text": "We accept cash, debit and credit cards, and all major mobile payment apps right here at this register."
+    },
+    {
+      "line_number": 115,
+      "speaker": "Customer",
+      "text": "Great, I'll pay by card today. Could you please scan the discounted olive oil first so I can see the final price?"
+    },
+    {
+      "line_number": 116,
+      "speaker": "Shopkeeper",
+      "text": "Sure, let me scan the olive oil first. The regular price is twelve dollars, and with ten percent off it comes to ten dollars and eighty cents."
+    },
+    {
+      "line_number": 117,
+      "speaker": "Customer",
+      "text": "Great, that matches the shelf tag! Now let's weigh the four mangoes."
+    },
+    {
+      "line_number": 118,
+      "speaker": "Shopkeeper",
+      "text": "Placing them on the scale now—they weigh one point two kilograms, which comes to four dollars and fifty cents."
+    },
+    {
+      "line_number": 119,
+      "speaker": "Customer",
+      "text": "That seems very reasonable. Go ahead and scan the rest of the groceries whenever you're ready."
+    },
+    {
+      "line_number": 120,
+      "speaker": "Shopkeeper",
+      "text": "Scanning the brown bread, basmati rice, dozen eggs, unsalted butter, milk, tea bags, black pepper, and the tomato basil sauce."
+    },
+    {
+      "line_number": 121,
+      "speaker": "Customer",
+      "text": "Wait a second—I noticed on the customer screen that the pasta sauce rang up at the full price of four dollars."
+    },
+    {
+      "line_number": 122,
+      "speaker": "Shopkeeper",
+      "text": "Good catch! Let me check why the discount didn't apply automatically on the register."
+    },
+    {
+      "line_number": 123,
+      "speaker": "Customer",
+      "text": "I think the sign in aisle four said twenty percent off for loyalty members."
+    },
+    {
+      "line_number": 124,
+      "speaker": "Shopkeeper",
+      "text": "Ah, you're right! Once I enter your phone number for your loyalty account, the system applies member discounts right away."
+    },
+    {
+      "line_number": 125,
+      "speaker": "Customer",
+      "text": "Oh, let me give you my number then—it's 555-0148."
+    },
+    {
+      "line_number": 126,
+      "speaker": "Shopkeeper",
+      "text": "Got it, thank you. There we go—the screen just updated, and the pasta sauce dropped to three dollars and twenty cents."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Customer",
+      "text": "Wonderful, thank you for fixing that so quickly. Also, is there a separate charge for the reusable cloth bag?"
+    },
+    {
+      "line_number": 128,
+      "speaker": "Shopkeeper",
+      "text": "Yes, the sturdy cloth bag costs one dollar, and you can bring it back on future visits to save that charge."
+    },
+    {
+      "line_number": 129,
+      "speaker": "Customer",
+      "text": "That makes complete sense, I'll definitely keep it in my car for next time."
+    },
+    {
+      "line_number": 130,
+      "speaker": "Shopkeeper",
+      "text": "Smart habit! By the way, I see you have enough loyalty points to take two dollars off today's bill if you'd like."
+    },
+    {
+      "line_number": 131,
+      "speaker": "Customer",
+      "text": "Oh, really? Can I use those points on groceries, or only on clothing and electronics?"
+    },
+    {
+      "line_number": 132,
+      "speaker": "Shopkeeper",
+      "text": "You can redeem your points on almost anything in the store, including groceries, except gift cards."
+    },
+    {
+      "line_number": 133,
+      "speaker": "Customer",
+      "text": "Yes, please apply the two-dollar discount then—every little bit helps!"
+    },
+    {
+      "line_number": 134,
+      "speaker": "Shopkeeper",
+      "text": "Done! Could you glance at the screen one more time to confirm the item count and total before I process your card?"
+    },
+    {
+      "line_number": 135,
+      "speaker": "Customer",
+      "text": "Let me check quickly. Wait—why does it show two cartons of milk instead of one?"
+    },
+    {
+      "line_number": 136,
+      "speaker": "Shopkeeper",
+      "text": "Oh, pardon me! The barcode scanner must have beeped twice when I moved the carton across."
+    },
+    {
+      "line_number": 137,
+      "speaker": "Customer",
+      "text": "No worries at all, I'm glad I checked the screen before paying."
+    },
+    {
+      "line_number": 138,
+      "speaker": "Shopkeeper",
+      "text": "Thank you for pointing that out—I've removed the extra scan right away. Let me also check the tax column for you."
+    },
+    {
+      "line_number": 139,
+      "speaker": "Customer",
+      "text": "Yes, could you explain the small tax amount at the bottom? I thought basic groceries were tax-free."
+    },
+    {
+      "line_number": 140,
+      "speaker": "Shopkeeper",
+      "text": "You're right that fresh produce, milk, bread, and eggs have zero tax, while packaged items like olive oil, tea, and the cloth bag have a small sales tax."
+    },
+    {
+      "line_number": 141,
+      "speaker": "Customer",
+      "text": "Oh, I never knew the difference between fresh food and packaged goods at checkout. That explains it clearly!"
+    },
+    {
+      "line_number": 142,
+      "speaker": "Shopkeeper",
+      "text": "Always happy to clarify. Your final total after the loyalty discount and tax is thirty-eight dollars and forty cents."
+    },
+    {
+      "line_number": 143,
+      "speaker": "Customer",
+      "text": "Everything looks accurate now. Should I tap my card on the terminal, or insert the chip?"
+    },
+    {
+      "line_number": 144,
+      "speaker": "Shopkeeper",
+      "text": "You can just tap your card on top of the screen—since it's under fifty dollars, it won't even ask for a PIN."
+    },
+    {
+      "line_number": 145,
+      "speaker": "Customer",
+      "text": "All right, tapping my card now. Did the payment go through smoothly?"
+    },
+    {
+      "line_number": 146,
+      "speaker": "Shopkeeper",
+      "text": "Yes, it shows approved! Would you like a printed paper receipt, an email receipt, or both?"
+    },
+    {
+      "line_number": 147,
+      "speaker": "Customer",
+      "text": "Both would be great, actually—paper to check on my way out, and email in case I ever need a warranty copy."
+    },
+    {
+      "line_number": 148,
+      "speaker": "Shopkeeper",
+      "text": "That's a great takeaway from today! Keeping digital copies makes exchanges and warranty claims completely stress-free."
+    },
+    {
+      "line_number": 149,
+      "speaker": "Customer",
+      "text": "True, and checking the customer screen before tapping the card really helps catch small errors early too."
+    },
+    {
+      "line_number": 150,
+      "speaker": "Shopkeeper",
+      "text": "Definitely, especially when member discounts or double scans are involved."
+    },
+    {
+      "line_number": 151,
+      "speaker": "Customer",
+      "text": "Let me carefully place the eggs and bread on top of the cloth bag so they don't get squished."
+    },
+    {
+      "line_number": 152,
+      "speaker": "Shopkeeper",
+      "text": "Here, let me put the butter and milk in a small paper sleeve inside the bag so everything stays neat and cool."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Customer",
+      "text": "Thank you, that's very thoughtful of you. Let me make sure I also grab my exchanged light blue shirt bag."
+    },
+    {
+      "line_number": 154,
+      "speaker": "Shopkeeper",
+      "text": "Yes, it's right here on the counter with the updated exchange slip stapled to yesterday's receipt."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Customer",
+      "text": "Great, I've got both bags safely in hand now. Just to recap before I leave, when I bring my kettle next week, I only need the dry kettle, the warranty card, and my phone number?"
+    },
+    {
+      "line_number": 156,
+      "speaker": "Shopkeeper",
+      "text": "Exactly right—bring those to the customer desk anytime between nine in the morning and eight at night."
+    },
+    {
+      "line_number": 157,
+      "speaker": "Customer",
+      "text": "What if someone else in my family drops it off for me? Is that allowed?"
+    },
+    {
+      "line_number": 158,
+      "speaker": "Shopkeeper",
+      "text": "Sure, anyone can drop it off as long as they share your phone number so we can send the pickup text to you."
+    },
+    {
+      "line_number": 159,
+      "speaker": "Customer",
+      "text": "That's super convenient. And when I come back this weekend for the Bluetooth speaker, I should ask for a gift receipt at checkout, correct?"
+    },
+    {
+      "line_number": 160,
+      "speaker": "Shopkeeper",
+      "text": "Yes, just ask the cashier for a gift receipt, and remind your brother to keep the box and cable for the first seven days."
+    },
+    {
+      "line_number": 161,
+      "speaker": "Customer",
+      "text": "Will do! Honestly, today's visit cleared up so many small shopping doubts I used to have."
+    },
+    {
+      "line_number": 162,
+      "speaker": "Shopkeeper",
+      "text": "I'm glad to hear that! Asking about prices, return windows, and warranties upfront always makes shopping much smoother."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Customer",
+      "text": "It really does—especially checking the screen before paying and linking loyalty points to my phone number."
+    },
+    {
+      "line_number": 164,
+      "speaker": "Shopkeeper",
+      "text": "Those two habits alone save most shoppers both time and money on every trip."
+    },
+    {
+      "line_number": 165,
+      "speaker": "Customer",
+      "text": "By the way, is there a parking validation stamp I need from the billing desk before leaving?"
+    },
+    {
+      "line_number": 166,
+      "speaker": "Shopkeeper",
+      "text": "Oh, good thing you asked! Let me stamp your parking ticket right now so the first two hours are completely free."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Customer",
+      "text": "Oh, thank goodness I remembered to ask! Here is my parking ticket."
+    },
+    {
+      "line_number": 168,
+      "speaker": "Shopkeeper",
+      "text": "All stamped and ready! Just hand that to the gate attendant on your way out."
+    },
+    {
+      "line_number": 169,
+      "speaker": "Customer",
+      "text": "Thank you so much for all your help across the store today—I really appreciate your patience!"
+    },
+    {
+      "line_number": 170,
+      "speaker": "Shopkeeper",
+      "text": "You're very welcome! Have a wonderful rest of your day, enjoy those sweet mangoes, and we'll see you this weekend!"
+    }
+  ],
+  "speaking_prompt": "Describe a recent shopping experience—what you needed to buy, how you compared prices or quality, and how you spoke with the shop staff in English.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": false
+}

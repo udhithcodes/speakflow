@@ -79,6 +79,7 @@ class Lesson(UUIDTimestampMixin, Base):
     writing_prompt: Mapped[str] = mapped_column(Text, nullable=False)
     estimated_minutes: Mapped[int] = mapped_column(Integer, default=25, nullable=False)
     is_assessment_day: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    structured_content: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSONBType(), nullable=True)
 
     course: Mapped["Course"] = relationship(back_populates="lessons")
     level: Mapped["CourseLevel"] = relationship(back_populates="lessons")

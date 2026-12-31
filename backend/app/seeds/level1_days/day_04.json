@@ -1,0 +1,907 @@
+{
+  "day_number": 4,
+  "title": "Friends and Social Communication",
+  "objective": "Talk smoothly with friends, share experiences, listen empathetically, and keep social conversations flowing naturally.",
+  "reading_title": "Real Connection with Friends",
+  "reading_passage": "Good friendships make our daily lives happier and more meaningful. Today, many adults use phones and social chats to stay in touch with busy friends. Quick text messages are helpful for sharing small everyday updates, but real trust grows slowly when we make time for deeper, honest conversations. When a friend speaks, active listening shows that we truly care about them. Instead of checking our screens or planning our next reply, we can focus on their feelings and ask thoughtful questions. True friends also stay reliable and supportive during hard times. Even a simple phone call or a warm visit can bring great comfort when someone feels stressed or lonely. We should also remember to express sincere appreciation more often. Thanking a friend for their kindness or telling them why they matter builds lasting confidence in the relationship. Technology helps us bridge the distance, yet patience, empathy, and a listening ear remain the heart of every strong friendship. When we communicate with warmth and respect, our social bonds stay healthy and bright for years.",
+  "reading_word_count": 174,
+  "highlights": [
+    {
+      "meaning": "Important and full of real value",
+      "tamil": "அர்த்தமுள்ள",
+      "word": "meaningful"
+    },
+    {
+      "meaning": "Showing care and consideration for another person's feelings",
+      "tamil": "கரிசனையான",
+      "word": "thoughtful"
+    },
+    {
+      "meaning": "Able to be trusted to support someone when needed",
+      "tamil": "நம்பகமான",
+      "word": "reliable"
+    },
+    {
+      "meaning": "A warm feeling of relief during a sad or stressful time",
+      "tamil": "ஆறுதல்",
+      "word": "comfort"
+    },
+    {
+      "meaning": "Honest, genuine, and coming directly from the heart",
+      "tamil": "மனமார்ந்த",
+      "word": "sincere"
+    },
+    {
+      "meaning": "The feeling or expression of being thankful for someone",
+      "tamil": "பாராட்டு",
+      "word": "appreciation"
+    }
+  ],
+  "speakers": [
+    "Person A",
+    "Person B"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Person A",
+      "text": "Hey! I am so glad we finally made it out today."
+    },
+    {
+      "line_number": 2,
+      "speaker": "Person B",
+      "text": "Me too! It feels like it has been forever since we last sat down and talked."
+    },
+    {
+      "line_number": 3,
+      "speaker": "Person A",
+      "text": "Right? A whole month just flew by before we knew it."
+    },
+    {
+      "line_number": 4,
+      "speaker": "Person B",
+      "text": "Tell me about it. Shall we grab that corner table near the window?"
+    },
+    {
+      "line_number": 5,
+      "speaker": "Person A",
+      "text": "That sounds great. Let me just pick up my iced coffee from the counter first."
+    },
+    {
+      "line_number": 6,
+      "speaker": "Person B",
+      "text": "Sure, take your time. I will save the seats and look over the menu."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Person A",
+      "text": "Okay, I am back. Did you decide what you are going to order?"
+    },
+    {
+      "line_number": 8,
+      "speaker": "Person B",
+      "text": "Yes, I went with a hot latte and a blueberry muffin. I skipped breakfast today."
+    },
+    {
+      "line_number": 9,
+      "speaker": "Person A",
+      "text": "Oh no, you must be starving! Why did you skip breakfast?"
+    },
+    {
+      "line_number": 10,
+      "speaker": "Person B",
+      "text": "I woke up a little late because I stayed up finishing some work last night."
+    },
+    {
+      "line_number": 11,
+      "speaker": "Person A",
+      "text": "That sounds like the story of your whole month. How have you been holding up?"
+    },
+    {
+      "line_number": 12,
+      "speaker": "Person B",
+      "text": "Tired, to be honest, but things are finally starting to calm down a bit now."
+    },
+    {
+      "line_number": 13,
+      "speaker": "Person A",
+      "text": "That is such a relief. Was it still that big client project you mentioned last time?"
+    },
+    {
+      "line_number": 14,
+      "speaker": "Person B",
+      "text": "Yes, that exact one! We had two major deadlines in the same week, so everyone was stressed."
+    },
+    {
+      "line_number": 15,
+      "speaker": "Person A",
+      "text": "Two deadlines in one week? No wonder you barely had time to text back!"
+    },
+    {
+      "line_number": 16,
+      "speaker": "Person B",
+      "text": "I know, I felt terrible about missing your calls. Thanks for being so patient with me."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Person A",
+      "text": "Please, do not worry about it at all. I totally understand how crazy work gets. So, did everything go well with the client in the end?"
+    },
+    {
+      "line_number": 18,
+      "speaker": "Person B",
+      "text": "Yes, they did! They loved our presentation and even asked us to handle their next campaign."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Person A",
+      "text": "Wow, congratulations! All those late nights really paid off then."
+    },
+    {
+      "line_number": 20,
+      "speaker": "Person B",
+      "text": "Thank you! And the best part is that my manager noticed the extra effort too."
+    },
+    {
+      "line_number": 21,
+      "speaker": "Person A",
+      "text": "Oh, really? Does that mean good news for your role on the team?"
+    },
+    {
+      "line_number": 22,
+      "speaker": "Person B",
+      "text": "Hopefully! She hinted that there might be a senior coordinator opening next quarter."
+    },
+    {
+      "line_number": 23,
+      "speaker": "Person A",
+      "text": "That would be amazing for you! You have been working toward a promotion for months."
+    },
+    {
+      "line_number": 24,
+      "speaker": "Person B",
+      "text": "Fingers crossed, right? Enough about me, though. How have things been at your office?"
+    },
+    {
+      "line_number": 25,
+      "speaker": "Person A",
+      "text": "Pretty busy as well, though in a very different way. We just welcomed three new team members."
+    },
+    {
+      "line_number": 26,
+      "speaker": "Person B",
+      "text": "Oh, nice! Are you the one training them?"
+    },
+    {
+      "line_number": 27,
+      "speaker": "Person A",
+      "text": "Yes, my boss asked me to guide them through our daily workflow for the first two weeks."
+    },
+    {
+      "line_number": 28,
+      "speaker": "Person B",
+      "text": "That sounds like a lot of responsibility, especially on top of your regular tasks."
+    },
+    {
+      "line_number": 29,
+      "speaker": "Person A",
+      "text": "It is, and I had to learn how to explain things much more clearly."
+    },
+    {
+      "line_number": 30,
+      "speaker": "Person B",
+      "text": "I bet you are a great mentor, though. You are always so organized and calm."
+    },
+    {
+      "line_number": 31,
+      "speaker": "Person A",
+      "text": "Thanks, that is very kind of you to say. It felt good to see them get comfortable."
+    },
+    {
+      "line_number": 32,
+      "speaker": "Person B",
+      "text": "Do you enjoy training people, or does it mostly just tire you out?"
+    },
+    {
+      "line_number": 33,
+      "speaker": "Person A",
+      "text": "A little bit of both, I guess. I enjoy helping them, yet I barely had time to finish my own reports."
+    },
+    {
+      "line_number": 34,
+      "speaker": "Person B",
+      "text": "Maybe you can ask your manager to shift a few smaller tasks while you are training them."
+    },
+    {
+      "line_number": 35,
+      "speaker": "Person A",
+      "text": "That is a smart idea. I was nervous to bring it up because I did not want to sound like I was complaining."
+    },
+    {
+      "line_number": 36,
+      "speaker": "Person B",
+      "text": "Asking for support is not complaining at all. Good managers want to know when your plate is too full."
+    },
+    {
+      "line_number": 37,
+      "speaker": "Person A",
+      "text": "You are right. I will send her a polite message on Monday morning to talk about my workload."
+    },
+    {
+      "line_number": 38,
+      "speaker": "Person B",
+      "text": "Definitely do that. Speaking of busy schedules, have you heard from Sam or Priya lately?"
+    },
+    {
+      "line_number": 39,
+      "speaker": "Person A",
+      "text": "Yes! I bumped into Priya at the grocery store last Saturday."
+    },
+    {
+      "line_number": 40,
+      "speaker": "Person B",
+      "text": "No way, what a small world! How is she doing?"
+    },
+    {
+      "line_number": 41,
+      "speaker": "Person A",
+      "text": "She looked super happy. She told me she finally got accepted into that design course she wanted."
+    },
+    {
+      "line_number": 42,
+      "speaker": "Person B",
+      "text": "Oh, that is wonderful news! She has been talking about switching to design for over a year."
+    },
+    {
+      "line_number": 43,
+      "speaker": "Person A",
+      "text": "I know, I was so excited for her. She starts evening classes right after this weekend."
+    },
+    {
+      "line_number": 44,
+      "speaker": "Person B",
+      "text": "We should definitely text her to say congratulations. What about Sam? Is he still traveling for work?"
+    },
+    {
+      "line_number": 45,
+      "speaker": "Person A",
+      "text": "He just got back from Singapore two days ago. He even sent a funny photo in our group chat."
+    },
+    {
+      "line_number": 46,
+      "speaker": "Person B",
+      "text": "Oh, I must have missed that! Was it the one where he was holding a giant bowl of noodles?"
+    },
+    {
+      "line_number": 47,
+      "speaker": "Person A",
+      "text": "Yes, that one! He said he tried almost every street food stall near his hotel."
+    },
+    {
+      "line_number": 48,
+      "speaker": "Person B",
+      "text": "Classic Sam. Wherever he goes, he always finds the best food first."
+    },
+    {
+      "line_number": 49,
+      "speaker": "Person A",
+      "text": "True! By the way, he mentioned he wants to get everyone together soon before work gets busy again."
+    },
+    {
+      "line_number": 50,
+      "speaker": "Person B",
+      "text": "I would love that! Maybe we can all meet for dinner next week or even do something this weekend."
+    },
+    {
+      "line_number": 51,
+      "speaker": "Person A",
+      "text": "So, what are your plans for this weekend? Do you finally get to relax?"
+    },
+    {
+      "line_number": 52,
+      "speaker": "Person B",
+      "text": "I certainly hope so. On Saturday morning, I mostly just want to sleep in and clean my apartment."
+    },
+    {
+      "line_number": 53,
+      "speaker": "Person A",
+      "text": "A slow Saturday morning sounds heavenly right now. Any fun plans for the afternoon?"
+    },
+    {
+      "line_number": 54,
+      "speaker": "Person B",
+      "text": "My cousin invited me to check out that new outdoor food market downtown, so I might go for an hour."
+    },
+    {
+      "line_number": 55,
+      "speaker": "Person A",
+      "text": "Oh, I heard about that market! Everyone says the fresh tacos and fruit drinks there are delicious."
+    },
+    {
+      "line_number": 56,
+      "speaker": "Person B",
+      "text": "You should come along if you are free! My cousin is really friendly, and we would love the company."
+    },
+    {
+      "line_number": 57,
+      "speaker": "Person A",
+      "text": "Thank you for inviting me! Let me check my schedule, since my sister asked me to help her move a few boxes."
+    },
+    {
+      "line_number": 58,
+      "speaker": "Person B",
+      "text": "Oh, is your sister moving into a new place, or just rearranging things?"
+    },
+    {
+      "line_number": 59,
+      "speaker": "Person A",
+      "text": "She is moving into a studio apartment closer to her university, so I promised to lend a hand on Saturday morning."
+    },
+    {
+      "line_number": 60,
+      "speaker": "Person B",
+      "text": "That is very sweet of you. If you finish early, just text me and we can meet right at the market entrance."
+    },
+    {
+      "line_number": 61,
+      "speaker": "Person A",
+      "text": "That sounds like a solid plan! Which entrance is easiest to find?"
+    },
+    {
+      "line_number": 62,
+      "speaker": "Person B",
+      "text": "Let us use the main gate right across from the Central Library. You cannot miss the big green sign."
+    },
+    {
+      "line_number": 63,
+      "speaker": "Person A",
+      "text": "Got it, I know exactly where that is. Are you taking the bus downtown, or are you driving?"
+    },
+    {
+      "line_number": 64,
+      "speaker": "Person B",
+      "text": "Definitely taking the subway. Parking near the market on a Saturday afternoon is almost impossible."
+    },
+    {
+      "line_number": 65,
+      "speaker": "Person A",
+      "text": "Good point! Last time I drove there, I spent twenty minutes just circling the block for a spot."
+    },
+    {
+      "line_number": 66,
+      "speaker": "Person B",
+      "text": "Right? And the parking meters cost so much now. Taking the train saves both time and money."
+    },
+    {
+      "line_number": 67,
+      "speaker": "Person A",
+      "text": "True! By the way, what are you doing on Sunday? Are you keeping the whole day free?"
+    },
+    {
+      "line_number": 68,
+      "speaker": "Person B",
+      "text": "Mostly free, yes. I promised myself I would go for a morning walk in the park and then meal prep for the week."
+    },
+    {
+      "line_number": 69,
+      "speaker": "Person A",
+      "text": "Meal prepping is so smart! What do you usually cook when you know work will be busy?"
+    },
+    {
+      "line_number": 70,
+      "speaker": "Person B",
+      "text": "Usually something simple, like roasted chicken with rice and steamed vegetables, or a big pot of lentil soup."
+    },
+    {
+      "line_number": 71,
+      "speaker": "Person A",
+      "text": "That looks like a great mix—easy, healthy, and filling. I need to get back into cooking at home instead of ordering takeout every night."
+    },
+    {
+      "line_number": 72,
+      "speaker": "Person B",
+      "text": "Do you order out a lot when you are tired after training your team?"
+    },
+    {
+      "line_number": 73,
+      "speaker": "Person A",
+      "text": "Way too much! On Wednesday I was so drained that I just ordered pizza at nine o'clock."
+    },
+    {
+      "line_number": 74,
+      "speaker": "Person B",
+      "text": "Do not feel bad, we all have days like that. Maybe making a quick checklist for your new coworkers would save you some energy."
+    },
+    {
+      "line_number": 75,
+      "speaker": "Person A",
+      "text": "Oh, what kind of checklist do you mean?"
+    },
+    {
+      "line_number": 76,
+      "speaker": "Person B",
+      "text": "Like a short one-page guide for common tasks, such as how to submit expense reports or where to find shared files."
+    },
+    {
+      "line_number": 77,
+      "speaker": "Person A",
+      "text": "Wait, that is brilliant! Half of their questions are about those exact two things every single day."
+    },
+    {
+      "line_number": 78,
+      "speaker": "Person B",
+      "text": "We did that on my team last summer, and it cut down repeat questions by almost half."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Person A",
+      "text": "Did you put it in a shared folder, or did you email it to everyone?"
+    },
+    {
+      "line_number": 80,
+      "speaker": "Person B",
+      "text": "We pinned it at the top of our team chat so new hires could click it anytime without digging through old emails."
+    },
+    {
+      "line_number": 81,
+      "speaker": "Person A",
+      "text": "I am going to try that next week! What about you, though? How do you plan to prepare for that senior coordinator role?"
+    },
+    {
+      "line_number": 82,
+      "speaker": "Person B",
+      "text": "That is a great question. I want to show that I am ready, without burning myself out again like last month."
+    },
+    {
+      "line_number": 83,
+      "speaker": "Person A",
+      "text": "Have you started keeping track of the big wins from your recent client project?"
+    },
+    {
+      "line_number": 84,
+      "speaker": "Person B",
+      "text": "Not yet. Do you mean writing down the results and positive feedback?"
+    },
+    {
+      "line_number": 85,
+      "speaker": "Person A",
+      "text": "Yes, exactly! For example, when the client praised your presentation, did you save that email in a separate folder?"
+    },
+    {
+      "line_number": 86,
+      "speaker": "Person B",
+      "text": "No, I just read it once and smiled! Should I be saving those messages?"
+    },
+    {
+      "line_number": 87,
+      "speaker": "Person A",
+      "text": "For sure! Before my annual review last year, I collected all the thank-you notes and project numbers in one document."
+    },
+    {
+      "line_number": 88,
+      "speaker": "Person B",
+      "text": "Did that really make a difference during your review?"
+    },
+    {
+      "line_number": 89,
+      "speaker": "Person A",
+      "text": "It helped so much! Instead of trying to remember everything from six months ago, I had clear examples right in front of me."
+    },
+    {
+      "line_number": 90,
+      "speaker": "Person B",
+      "text": "That makes total sense. My manager is very busy, so she probably forgets half of what we did two months ago."
+    },
+    {
+      "line_number": 91,
+      "speaker": "Person A",
+      "text": "Most managers do! Plus, sharing specific examples makes you sound confident without bragging."
+    },
+    {
+      "line_number": 92,
+      "speaker": "Person B",
+      "text": "I will start a simple notes file tonight while the details are still fresh. What else helped you when you stepped up at work?"
+    },
+    {
+      "line_number": 93,
+      "speaker": "Person A",
+      "text": "Learning to give realistic timelines instead of saying yes to everything right away."
+    },
+    {
+      "line_number": 94,
+      "speaker": "Person B",
+      "text": "Oh, I struggle with that! For instance, if my boss asks for a draft by Friday, I always say yes even when Thursday is packed."
+    },
+    {
+      "line_number": 95,
+      "speaker": "Person A",
+      "text": "Next time, try saying something like, \"I can finish the first part by Friday, or the full draft by Monday afternoon.\""
+    },
+    {
+      "line_number": 96,
+      "speaker": "Person B",
+      "text": "That is so polite and professional. It gives her a clear choice instead of just stressing me out."
+    },
+    {
+      "line_number": 97,
+      "speaker": "Person A",
+      "text": "Exactly, and people respect you more when you protect your time. Speaking of time, should we start planning that group dinner with Sam and Priya?"
+    },
+    {
+      "line_number": 98,
+      "speaker": "Person B",
+      "text": "Yes! Before we forget, what days usually work best for everyone?"
+    },
+    {
+      "line_number": 99,
+      "speaker": "Person A",
+      "text": "Well, Priya starts her evening classes on Monday and Wednesday, so Tuesday or Thursday might be better."
+    },
+    {
+      "line_number": 100,
+      "speaker": "Person B",
+      "text": "Good catch! And does Sam still play basketball with his coworkers every Thursday night?"
+    },
+    {
+      "line_number": 101,
+      "speaker": "Person A",
+      "text": "Oh, I forgot about that! Let me think—he usually finishes around eight, so Tuesday would probably work for everybody."
+    },
+    {
+      "line_number": 102,
+      "speaker": "Person B",
+      "text": "Tuesday next week works great for me. Do you think we should invite Maya and Leo too?"
+    },
+    {
+      "line_number": 103,
+      "speaker": "Person A",
+      "text": "Definitely! Have you talked to Leo lately? Last I heard, he was thinking about changing apartments."
+    },
+    {
+      "line_number": 104,
+      "speaker": "Person B",
+      "text": "Yes, I saw him at the gym two weeks ago! He just found a sunny two-bedroom near the river."
+    },
+    {
+      "line_number": 105,
+      "speaker": "Person A",
+      "text": "Good for him! Did he already move in, or is he still packing?"
+    },
+    {
+      "line_number": 106,
+      "speaker": "Person B",
+      "text": "He moved in last Sunday with a roommate from college. He said his commute to work is only fifteen minutes now."
+    },
+    {
+      "line_number": 107,
+      "speaker": "Person A",
+      "text": "Fifteen minutes is a dream! What about Maya? Is her bakery pop-up still doing well?"
+    },
+    {
+      "line_number": 108,
+      "speaker": "Person B",
+      "text": "Even better than expected! She sold out of cinnamon rolls before noon every single Saturday last month."
+    },
+    {
+      "line_number": 109,
+      "speaker": "Person A",
+      "text": "Wait, really? I have been craving her pastries for weeks! Why did she not tell us she was expanding?"
+    },
+    {
+      "line_number": 110,
+      "speaker": "Person B",
+      "text": "She wanted to keep things quiet until she signed a small kitchen lease, and she finally signed it on Tuesday."
+    },
+    {
+      "line_number": 111,
+      "speaker": "Person A",
+      "text": "That is incredible! We have so many things to celebrate at dinner next week."
+    },
+    {
+      "line_number": 112,
+      "speaker": "Person B",
+      "text": "Right? Between Priya's class, Leo's new place, and Maya's bakery news, this dinner is going to be so lively."
+    },
+    {
+      "line_number": 113,
+      "speaker": "Person A",
+      "text": "Where should we eat so everyone has plenty of options?"
+    },
+    {
+      "line_number": 114,
+      "speaker": "Person B",
+      "text": "Remember that Priya does not eat meat, and Sam loves anything spicy. What about that new Mediterranean place on Oak Street?"
+    },
+    {
+      "line_number": 115,
+      "speaker": "Person A",
+      "text": "Oh, I walked past it yesterday! Do they take reservations for a group of six, or is it walk-in only?"
+    },
+    {
+      "line_number": 116,
+      "speaker": "Person B",
+      "text": "They take reservations online for groups of five or more, which is super convenient."
+    },
+    {
+      "line_number": 117,
+      "speaker": "Person A",
+      "text": "Perfect! Let us aim for Tuesday at seven o'clock so everyone has time to get there after work."
+    },
+    {
+      "line_number": 118,
+      "speaker": "Person B",
+      "text": "Seven o'clock works well. Do you want to message the group chat first, or should I?"
+    },
+    {
+      "line_number": 119,
+      "speaker": "Person A",
+      "text": "I can send the message right after we leave here, and ask everyone to confirm by Sunday night."
+    },
+    {
+      "line_number": 120,
+      "speaker": "Person B",
+      "text": "Sounds good! Once four or five people reply, I will go ahead and book the table."
+    },
+    {
+      "line_number": 121,
+      "speaker": "Person A",
+      "text": "Wait, should we mention Maya's bakery news in the chat, or let her share it herself?"
+    },
+    {
+      "line_number": 122,
+      "speaker": "Person B",
+      "text": "Oh, good thinking! Let us let her tell everyone in person at dinner so it is a fun surprise."
+    },
+    {
+      "line_number": 123,
+      "speaker": "Person A",
+      "text": "Agreed! That will make the evening even more special for her."
+    },
+    {
+      "line_number": 124,
+      "speaker": "Person B",
+      "text": "By the way, do we have any backup restaurant in mind just in case Oak Street is fully booked?"
+    },
+    {
+      "line_number": 125,
+      "speaker": "Person A",
+      "text": "How about the Thai noodle spot near the park? It has plenty of vegetarian dishes and mild or spicy options."
+    },
+    {
+      "line_number": 126,
+      "speaker": "Person B",
+      "text": "Yes, I love that place! Knowing we have a solid backup makes planning so much easier."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Person A",
+      "text": "Exactly. And what about this Saturday? Around what time do you think you will get to the food market?"
+    },
+    {
+      "line_number": 128,
+      "speaker": "Person B",
+      "text": "Probably around one thirty in the afternoon, after I finish cleaning my apartment and have a quick rest."
+    },
+    {
+      "line_number": 129,
+      "speaker": "Person A",
+      "text": "That timing should work nicely for me. My sister wants to start moving at nine, so we might wrap up by one."
+    },
+    {
+      "line_number": 130,
+      "speaker": "Person B",
+      "text": "Just text me once you leave her new place, and I will wait by the Central Library gate for you."
+    },
+    {
+      "line_number": 131,
+      "speaker": "Person A",
+      "text": "Will do! Even if I run a little late, I will keep you updated so you are not waiting around."
+    },
+    {
+      "line_number": 132,
+      "speaker": "Person B",
+      "text": "No rush at all. If I get there first, I can always browse the fruit stalls while you are on your way."
+    },
+    {
+      "line_number": 133,
+      "speaker": "Person A",
+      "text": "That sounds very relaxed. You know, today's talk already made me feel so much lighter about next week."
+    },
+    {
+      "line_number": 134,
+      "speaker": "Person B",
+      "text": "Me too! I walked in feeling stressed about my next steps, and now I have a clear plan."
+    },
+    {
+      "line_number": 135,
+      "speaker": "Person A",
+      "text": "Let us quickly recap so we do not forget our own advice! You are starting your wins document tonight, right?"
+    },
+    {
+      "line_number": 136,
+      "speaker": "Person B",
+      "text": "Yes—saving positive client emails and writing down project results before the details fade."
+    },
+    {
+      "line_number": 137,
+      "speaker": "Person A",
+      "text": "And remember to give realistic timelines whenever someone asks for a last-minute draft."
+    },
+    {
+      "line_number": 138,
+      "speaker": "Person B",
+      "text": "For sure. I will practice offering clear options instead of saying yes to every single deadline."
+    },
+    {
+      "line_number": 139,
+      "speaker": "Person A",
+      "text": "As for me, I am making that one-page checklist for the new team members on Monday morning."
+    },
+    {
+      "line_number": 140,
+      "speaker": "Person B",
+      "text": "Do not forget to talk to your manager about shifting a couple of smaller tasks too!"
+    },
+    {
+      "line_number": 141,
+      "speaker": "Person A",
+      "text": "Right, thank you for reminding me. Sending a polite message early in the week will really help my workload."
+    },
+    {
+      "line_number": 142,
+      "speaker": "Person B",
+      "text": "It is funny how easy it is to give good advice to a friend, yet harder to follow it ourselves."
+    },
+    {
+      "line_number": 143,
+      "speaker": "Person A",
+      "text": "So true! That is why catching up like this is so important."
+    },
+    {
+      "line_number": 144,
+      "speaker": "Person B",
+      "text": "Speaking of that, let us not wait another full month before we meet up again."
+    },
+    {
+      "line_number": 145,
+      "speaker": "Person A",
+      "text": "I completely agree. Even if work gets crazy, we can still grab a thirty-minute lunch or a quick coffee."
+    },
+    {
+      "line_number": 146,
+      "speaker": "Person B",
+      "text": "How about checking our calendars at the start of every month and picking one Saturday morning?"
+    },
+    {
+      "line_number": 147,
+      "speaker": "Person A",
+      "text": "I love that idea. Having a date on the calendar makes it much harder to cancel when things get busy."
+    },
+    {
+      "line_number": 148,
+      "speaker": "Person B",
+      "text": "Plus, it gives us something fun to look forward to during a long workweek."
+    },
+    {
+      "line_number": 149,
+      "speaker": "Person A",
+      "text": "Very true! Oh, wait—look at the clock on the wall. It is already quarter past twelve."
+    },
+    {
+      "line_number": 150,
+      "speaker": "Person B",
+      "text": "No way! Did we really talk for almost two hours straight?"
+    },
+    {
+      "line_number": 151,
+      "speaker": "Person A",
+      "text": "Time always flies when we catch up. Do you have errands to run this afternoon?"
+    },
+    {
+      "line_number": 152,
+      "speaker": "Person B",
+      "text": "Yes, I need to pick up some groceries and drop off a package at the post office before it closes at two."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Person A",
+      "text": "Oh, then you should head out soon so you do not have to rush in line."
+    },
+    {
+      "line_number": 154,
+      "speaker": "Person B",
+      "text": "Good idea. Let me clear my cup and napkin from the table first."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Person A",
+      "text": "Wait, let me help you with that tray. The trash bin is right next to the exit door anyway."
+    },
+    {
+      "line_number": 156,
+      "speaker": "Person B",
+      "text": "Thank you! Are you heading straight home from here, or walking toward the bookstore?"
+    },
+    {
+      "line_number": 157,
+      "speaker": "Person A",
+      "text": "I am going to stop by the bookstore to pick up a housewarming card for my sister."
+    },
+    {
+      "line_number": 158,
+      "speaker": "Person B",
+      "text": "Oh, that is thoughtful of you! Maybe grab some snacks for moving day on Saturday too."
+    },
+    {
+      "line_number": 159,
+      "speaker": "Person A",
+      "text": "Haha, smart suggestion—snacks always keep everyone happy when carrying heavy boxes."
+    },
+    {
+      "line_number": 160,
+      "speaker": "Person B",
+      "text": "You can never go wrong with snacks! Well, my train station is just across the street to the left."
+    },
+    {
+      "line_number": 161,
+      "speaker": "Person A",
+      "text": "And the bookstore is two blocks down to the right, so this is where we split up."
+    },
+    {
+      "line_number": 162,
+      "speaker": "Person B",
+      "text": "Thanks again for making time today, and for all the great career advice."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Person A",
+      "text": "Anytime! Thank you for listening to me vent and for inviting me to the market tomorrow."
+    },
+    {
+      "line_number": 164,
+      "speaker": "Person B",
+      "text": "Wait—tomorrow is Friday! Our market plan is for Saturday, remember?"
+    },
+    {
+      "line_number": 165,
+      "speaker": "Person A",
+      "text": "Oh, right! My brain is already in weekend mode. Good thing you caught that!"
+    },
+    {
+      "line_number": 166,
+      "speaker": "Person B",
+      "text": "Haha, I know the feeling. Take care of yourself on Friday, and get some good rest tonight."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Person A",
+      "text": "You too! Have a smooth afternoon with your errands, and I will text you later about Tuesday's dinner."
+    },
+    {
+      "line_number": 168,
+      "speaker": "Person B",
+      "text": "Sounds perfect. See you on Saturday afternoon by the library gate!"
+    },
+    {
+      "line_number": 169,
+      "speaker": "Person A",
+      "text": "See you Saturday! Bye for now, and travel safe on the train."
+    },
+    {
+      "line_number": 170,
+      "speaker": "Person B",
+      "text": "Bye! Have a wonderful rest of your day!"
+    }
+  ],
+  "speaking_prompt": "Talk about your best friend, how you met, why you trust them, and what you usually talk about together. Share expressions you practiced in today's dialogue.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": false
+}

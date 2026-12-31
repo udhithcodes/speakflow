@@ -1,7 +1,9 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Dict, List, Literal, Optional
 from uuid import UUID
 from pydantic import BaseModel, Field
+
+from app.schemas.labs import SpeakingRecordingOut
 
 
 class LessonSummaryOut(BaseModel):
@@ -136,6 +138,96 @@ class LessonDetailOut(BaseModel):
     completed_sections: List[str]
     score: Optional[float] = None
     xp_earned: int = 0
+    level1_data: Optional["Level1DayStateOut"] = None
+
+
+class TypingResultCreateRequest(BaseModel):
+    wpm: float = Field(ge=0, le=300)
+    accuracy: float = Field(ge=0, le=100)
+    total_mistakes: int = Field(ge=0, le=10000)
+    time_spent_seconds: int = Field(ge=1, le=14400)
+    characters_typed: int = Field(ge=1, le=20000)
+    mistakes_detail: List[Dict[str, Any]] = Field(default_factory=list)
+
+
+class TypingResultOut(BaseModel):
+    id: UUID
+    day_number: int
+    wpm: float
+    accuracy: float
+    total_mistakes: int
+    time_spent_seconds: int
+    characters_typed: int
+    mistakes_detail: List[Dict[str, Any]] = Field(default_factory=list)
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class ConversationCompleteRequest(BaseModel):
+    lines_practiced: int = Field(default=0, ge=0, le=1000)
+    role_play_completed: bool = False
+
+
+class ReflectionUpsertRequest(BaseModel):
+    answers: Dict[str, str] = Field(default_factory=dict)
+
+
+class LessonReflectionOut(BaseModel):
+    id: UUID
+    day_number: int
+    answers: Dict[str, str] = Field(default_factory=dict)
+    word_count: int
+    reflection_date: date
+    updated_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class HandwrittenNoteOut(BaseModel):
+    id: UUID
+    day_number: int
+    page_number: int
+    file_name: str
+    mime_type: str
+    file_size_bytes: int
+    image_url: str
+    created_at: datetime
+
+
+class Level1SummaryOut(BaseModel):
+    days_completed: int
+    total_level1_days: int = 10
+    average_wpm: float
+    best_wpm: float
+    average_accuracy: float
+    recordings_count: int
+    reflections_count: int
+    handwritten_pages_count: int
+    total_reflection_words: int
+
+
+class Level1DayStateOut(BaseModel):
+    reading_title: str
+    reading_passage: str
+    reading_word_count: int
+    highlights: List[Dict[str, Any]] = Field(default_factory=list)
+    speakers: List[str] = Field(default_factory=list)
+    conversation_lines: List[Dict[str, Any]] = Field(default_factory=list)
+    speaking_prompt: str
+    reflection_questions: List[str] = Field(default_factory=list)
+    reading_completed: bool = False
+    typing_results: List[TypingResultOut] = Field(default_factory=list)
+    part1_completed: bool = False
+    conversation_completed: bool = False
+    conversation_lines_practiced: int = 0
+    part2_completed: bool = False
+    recordings: List[SpeakingRecordingOut] = Field(default_factory=list)
+    reflection: Optional[LessonReflectionOut] = None
+    handwritten_notes: List[HandwrittenNoteOut] = Field(default_factory=list)
+    part3_completed: bool = False
+    day_completed: bool = False
+    level1_summary: Optional[Level1SummaryOut] = None
 
 
 class ActivitySubmissionRequest(BaseModel):

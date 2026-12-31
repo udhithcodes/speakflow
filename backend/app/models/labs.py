@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import Boolean, Float, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import Boolean, Float, ForeignKey, Index, Integer, LargeBinary, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, UUIDTimestampMixin, utc_now
@@ -79,6 +79,7 @@ class SpeakingRecording(UUIDTimestampMixin, Base):
     duration_seconds: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     transcript: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     consent_confirmed: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    blob_data: Mapped[Optional[bytes]] = mapped_column(LargeBinary, nullable=True)
 
     assessment: Mapped[Optional["SpeakingAssessment"]] = relationship(
         back_populates="recording", uselist=False, cascade="all, delete-orphan"

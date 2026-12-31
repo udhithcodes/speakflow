@@ -264,6 +264,85 @@ export interface AssessmentQuestion {
   order_index: number;
 }
 
+export interface TypingResult {
+  id: string;
+  day_number: number;
+  wpm: number;
+  accuracy: number;
+  total_mistakes: number;
+  time_spent_seconds: number;
+  characters_typed: number;
+  mistakes_detail: Array<{ position: number; expected: string; typed: string }>;
+  created_at: string;
+}
+
+export interface LessonReflection {
+  id: string;
+  day_number: number;
+  answers: Record<string, string>;
+  word_count: number;
+  reflection_date: string;
+  updated_at: string;
+}
+
+export interface HandwrittenNote {
+  id: string;
+  day_number: number;
+  page_number: number;
+  file_name: string;
+  mime_type: string;
+  file_size_bytes: number;
+  image_url: string;
+  created_at: string;
+}
+
+export interface Level1Summary {
+  days_completed: number;
+  total_level1_days: number;
+  average_wpm: number;
+  best_wpm: number;
+  average_accuracy: number;
+  recordings_count: number;
+  reflections_count: number;
+  handwritten_pages_count: number;
+  total_reflection_words: number;
+}
+
+export interface Level1ConversationLine {
+  line_number: number;
+  speaker: string;
+  text: string;
+}
+
+export interface Level1HighlightWord {
+  word: string;
+  meaning: string;
+  tamil: string;
+}
+
+export interface Level1DayState {
+  reading_title: string;
+  reading_passage: string;
+  reading_word_count: number;
+  highlights: Level1HighlightWord[];
+  speakers: string[];
+  conversation_lines: Level1ConversationLine[];
+  speaking_prompt: string;
+  reflection_questions: string[];
+  reading_completed: boolean;
+  typing_results: TypingResult[];
+  part1_completed: boolean;
+  conversation_completed: boolean;
+  conversation_lines_practiced: number;
+  part2_completed: boolean;
+  recordings: SpeakingRecording[];
+  reflection?: LessonReflection | null;
+  handwritten_notes: HandwrittenNote[];
+  part3_completed: boolean;
+  day_completed: boolean;
+  level1_summary?: Level1Summary | null;
+}
+
 export interface LessonDetail {
   id: string;
   day_number: number;
@@ -313,6 +392,7 @@ export interface LessonDetail {
   completed_sections: string[];
   score?: number | null;
   xp_earned: number;
+  level1_data?: Level1DayState | null;
 }
 
 export interface DashboardData {

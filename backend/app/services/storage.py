@@ -25,6 +25,15 @@ ALLOWED_AUDIO_MIME_TYPES = {
 
 MAX_AUDIO_BYTES = 15 * 1024 * 1024  # 15 MB
 
+ALLOWED_IMAGE_MIME_TYPES = {
+    "image/jpeg": ".jpg",
+    "image/jpg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+}
+
+MAX_IMAGE_BYTES = 10 * 1024 * 1024  # 10 MB
+
 
 def _ext_from_mime(mime_type: str) -> str:
     base = mime_type.split(";")[0].strip().lower()
@@ -67,6 +76,55 @@ class PrivateAudioStorage:
     ) -> Tuple[str, str, int]:
         normalized_mime = self.validate_audio(content, mime_type)
         ext = _ext_from_mime(normalized_mime)
+        object_key = f"{category}/{user_id}/{uuid.uuid4()}{ext}"
+
+        if self.settings.STORAGE_BACKEND.lower() == "s3":
+            self._s3_client().put_object(
+                Bucket=self.settings.S3_BUCKET,
+                Key=object_key,
+                Body=content,
+                ContentType=normalized_mime,
+                ACL="private",
+            )
+        else:
+            target = self._resolve_local_path(object_key)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+
+        return object_key, normalized_mime, len(content)
+
+    def validate_image(self, content: bytes, mime_type: str, filename: str = "") -> Tuple[str, str]:
+        base = (mime_type or "").split(";")[0].strip().lower()
+        if base not in ALLOWED_IMAGE_MIME_TYPES:
+            ext_lower = Path(filename).suffix.lower()
+            fallback_map = {
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".png": "image/png",
+                ".webp": "image/webp",
+            }
+            base = fallback_map.get(ext_lower, "")
+        if base not in ALLOWED_IMAGE_MIME_TYPES:
+            raise SpeakFlowError(
+                "Unsupported image format. Please upload JPG, JPEG, PNG, or WEBP photos.",
+                status_code=415,
+                code="UNSUPPORTED_IMAGE_FORMAT",
+            )
+        if len(content) == 0:
+            raise SpeakFlowError("Uploaded image file is empty.", status_code=400, code="EMPTY_IMAGE")
+        if len(content) > MAX_IMAGE_BYTES:
+            raise SpeakFlowError(
+                "Image exceeds the 10 MB size limit.",
+                status_code=413,
+                code="IMAGE_TOO_LARGE",
+            )
+        canonical_mime = "image/jpeg" if base == "image/jpg" else base
+        return canonical_mime, ALLOWED_IMAGE_MIME_TYPES[base]
+
+    def save_image(
+        self, user_id: uuid.UUID, category: str, content: bytes, mime_type: str, filename: str = ""
+    ) -> Tuple[str, str, int]:
+        normalized_mime, ext = self.validate_image(content, mime_type, filename)
         object_key = f"{category}/{user_id}/{uuid.uuid4()}{ext}"
 
         if self.settings.STORAGE_BACKEND.lower() == "s3":

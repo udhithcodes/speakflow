@@ -1,0 +1,907 @@
+{
+  "day_number": 9,
+  "title": "College, Career and Professional Communication",
+  "objective": "Explain skills, college projects, internships, and career plans clearly with coworkers, mentors, and recruiters.",
+  "reading_title": "From College to Career: Growing with Confidence",
+  "reading_passage": "Moving from college to your first job is a big and exciting transition. At first, a new workplace can feel unfamiliar because daily routines and expectations are very different from student life. New employees often need to learn useful technology skills, such as using spreadsheets, online calendars, or team software. Taking helpful notes and practicing a little every day makes these digital tools much easier to master. Success at work also depends on strong teamwork and clear communication. When you write an email, keep your message brief, polite, and organized with a clear subject line. Always check your spelling before you click send. When speaking with managers, listen carefully, ask thoughtful questions, and show respect for their time. If you make a mistake, admit it honestly and focus on fixing the problem. Remember that your career is a journey of lifelong growth. Nobody knows everything on day one. Stay curious, welcome honest feedback from experienced colleagues, and keep improving your abilities. With patience and steady effort, you will build lasting confidence and achieve real professional success.",
+  "reading_word_count": 176,
+  "highlights": [
+    {
+      "meaning": "a change from one stage or situation to another",
+      "tamil": "நிலை மாற்றம்",
+      "word": "transition"
+    },
+    {
+      "meaning": "new and not known to you yet",
+      "tamil": "பழக்கமில்லாத",
+      "word": "unfamiliar"
+    },
+    {
+      "meaning": "working together well with other people to reach a goal",
+      "tamil": "குழுப்பணி",
+      "word": "teamwork"
+    },
+    {
+      "meaning": "short and using only a few clear words",
+      "tamil": "சுருக்கமான",
+      "word": "brief"
+    },
+    {
+      "meaning": "helpful comments or advice about how to improve your work",
+      "tamil": "பின்னூட்டம்",
+      "word": "feedback"
+    },
+    {
+      "meaning": "people you work with in the same job or organization",
+      "tamil": "சக ஊழியர்கள்",
+      "word": "colleagues"
+    }
+  ],
+  "speakers": [
+    "Mentor",
+    "Learner"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Mentor",
+      "text": "Good morning, Aarav. Thanks for making time for our weekly catch-up today."
+    },
+    {
+      "line_number": 2,
+      "speaker": "Learner",
+      "text": "Good morning, Priya. I'm really glad we could meet, especially before the busy week starts."
+    },
+    {
+      "line_number": 3,
+      "speaker": "Mentor",
+      "text": "How have you been holding up with balancing your final-year classes and your work here?"
+    },
+    {
+      "line_number": 4,
+      "speaker": "Learner",
+      "text": "Honestly, it has been a little hectic, but I'm slowly getting into a better routine."
+    },
+    {
+      "line_number": 5,
+      "speaker": "Mentor",
+      "text": "That's completely normal during your last semester. What's taking up most of your energy right now?"
+    },
+    {
+      "line_number": 6,
+      "speaker": "Learner",
+      "text": "Mostly our college capstone project, because our first prototype review is coming up next Friday."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Mentor",
+      "text": "Oh, right, the smart attendance system you mentioned last month. How is that coming along?"
+    },
+    {
+      "line_number": 8,
+      "speaker": "Learner",
+      "text": "The basic backend is working now, though we're still struggling with a few bugs on the mobile screen."
+    },
+    {
+      "line_number": 9,
+      "speaker": "Mentor",
+      "text": "Bugs right before a demo can be stressful. Are you building that project with a group?"
+    },
+    {
+      "line_number": 10,
+      "speaker": "Learner",
+      "text": "Yes, there are four of us, and I'm handling the API integration and database setup."
+    },
+    {
+      "line_number": 11,
+      "speaker": "Mentor",
+      "text": "That sounds like solid hands-on experience. How is the teamwork going among the four of you?"
+    },
+    {
+      "line_number": 12,
+      "speaker": "Learner",
+      "text": "For the most part it's good, although two teammates sometimes push code without telling anyone first."
+    },
+    {
+      "line_number": 13,
+      "speaker": "Mentor",
+      "text": "Ah, that can easily break things for everyone else. Have you talked to them about using a shared checklist?"
+    },
+    {
+      "line_number": 14,
+      "speaker": "Learner",
+      "text": "Not yet, because I wasn't sure how to bring it up without sounding too strict."
+    },
+    {
+      "line_number": 15,
+      "speaker": "Mentor",
+      "text": "I understand that feeling. You can frame it around saving everyone time before the Friday review."
+    },
+    {
+      "line_number": 16,
+      "speaker": "Learner",
+      "text": "That's a much softer way to put it. I'll suggest a quick ten-minute sync before we merge anything big."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Mentor",
+      "text": "Great idea. Keeping changes small and visible is something we practice every day on our engineering team too."
+    },
+    {
+      "line_number": 18,
+      "speaker": "Learner",
+      "text": "Actually, seeing how your team reviews code here made me realize how messy our college repo was."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Mentor",
+      "text": "That's a really good connection to make. What specific habit from work has helped you the most so far?"
+    },
+    {
+      "line_number": 20,
+      "speaker": "Learner",
+      "text": "Writing short descriptions on pull requests, so nobody has to guess why a change was made."
+    },
+    {
+      "line_number": 21,
+      "speaker": "Mentor",
+      "text": "Every senior engineer appreciates that habit more than you know. Have you tried documenting your API endpoints as well?"
+    },
+    {
+      "line_number": 22,
+      "speaker": "Learner",
+      "text": "I started a simple README file yesterday, with example requests and responses for the frontend team."
+    },
+    {
+      "line_number": 23,
+      "speaker": "Mentor",
+      "text": "Nice! Even a short README saves dozens of back-and-forth messages later on."
+    },
+    {
+      "line_number": 24,
+      "speaker": "Learner",
+      "text": "Definitely, and it already stopped my teammates from asking me the same setup questions twice."
+    },
+    {
+      "line_number": 25,
+      "speaker": "Mentor",
+      "text": "Now let's talk about your junior role here on the platform team. How did your first full sprint feel?"
+    },
+    {
+      "line_number": 26,
+      "speaker": "Learner",
+      "text": "To be honest, I felt a bit nervous during the first two days, since the codebase is huge."
+    },
+    {
+      "line_number": 27,
+      "speaker": "Mentor",
+      "text": "Of course, nobody expects you to understand the whole system in week one. Did you feel comfortable asking questions?"
+    },
+    {
+      "line_number": 28,
+      "speaker": "Learner",
+      "text": "Yes, once Riya walked me through the testing environment, things started making much more sense."
+    },
+    {
+      "line_number": 29,
+      "speaker": "Mentor",
+      "text": "Riya is always happy to help new folks settle in. Were you able to finish the two starter tickets assigned to you?"
+    },
+    {
+      "line_number": 30,
+      "speaker": "Learner",
+      "text": "I finished the validation fix on Wednesday, and the logging ticket is currently in code review."
+    },
+    {
+      "line_number": 31,
+      "speaker": "Mentor",
+      "text": "Good pace! Did you run into any unexpected issues while working on the logging ticket?"
+    },
+    {
+      "line_number": 32,
+      "speaker": "Learner",
+      "text": "A small one, because the staging server showed different date formats than my local machine."
+    },
+    {
+      "line_number": 33,
+      "speaker": "Mentor",
+      "text": "Classic environment difference. How did you figure out what was causing it?"
+    },
+    {
+      "line_number": 34,
+      "speaker": "Learner",
+      "text": "I checked the server timezone settings with DevOps and switched our timestamps to standard UTC."
+    },
+    {
+      "line_number": 35,
+      "speaker": "Mentor",
+      "text": "Smart move, and I'm glad you reached out to DevOps instead of spending hours guessing alone."
+    },
+    {
+      "line_number": 36,
+      "speaker": "Learner",
+      "text": "Thank you. At first I hesitated to message them, because everyone looked so busy in their own channels."
+    },
+    {
+      "line_number": 37,
+      "speaker": "Mentor",
+      "text": "That hesitation is very common for junior engineers, so let's talk about that for a moment."
+    },
+    {
+      "line_number": 38,
+      "speaker": "Learner",
+      "text": "Sure, I really want to know what the right balance is between figuring things out myself and asking for help."
+    },
+    {
+      "line_number": 39,
+      "speaker": "Mentor",
+      "text": "A helpful rule of thumb is to spend about thirty minutes investigating on your own first."
+    },
+    {
+      "line_number": 40,
+      "speaker": "Learner",
+      "text": "Okay, and if I'm still stuck after thirty minutes, should I message someone right away?"
+    },
+    {
+      "line_number": 41,
+      "speaker": "Mentor",
+      "text": "Yes, and when you do, share what you already tried and any error messages you saw."
+    },
+    {
+      "line_number": 42,
+      "speaker": "Learner",
+      "text": "That makes sense, because it shows I put in effort and saves their time too."
+    },
+    {
+      "line_number": 43,
+      "speaker": "Mentor",
+      "text": "Exactly. People are much faster to reply when they don't have to ask five follow-up questions first."
+    },
+    {
+      "line_number": 44,
+      "speaker": "Learner",
+      "text": "I'll keep that format in mind next time I post in the team channel."
+    },
+    {
+      "line_number": 45,
+      "speaker": "Mentor",
+      "text": "Speaking of team channels, how are you finding our morning standup meetings?"
+    },
+    {
+      "line_number": 46,
+      "speaker": "Learner",
+      "text": "They're really quick, which I like, though I sometimes worry I'm giving either too much or too little detail."
+    },
+    {
+      "line_number": 47,
+      "speaker": "Mentor",
+      "text": "Let's tune that together. What do you usually say when it's your turn to give a status update?"
+    },
+    {
+      "line_number": 48,
+      "speaker": "Learner",
+      "text": "I usually list every file I opened yesterday and every small thing I plan to read today."
+    },
+    {
+      "line_number": 49,
+      "speaker": "Mentor",
+      "text": "Got it. In standup, teammates mostly care about outcomes, next steps, and anything blocking you."
+    },
+    {
+      "line_number": 50,
+      "speaker": "Learner",
+      "text": "So instead of listing every file, should I just focus on the ticket goal and any risks?"
+    },
+    {
+      "line_number": 51,
+      "speaker": "Mentor",
+      "text": "Yes, keep it to two or three clear sentences about progress, today's focus, and blockers."
+    },
+    {
+      "line_number": 52,
+      "speaker": "Learner",
+      "text": "Could you give me a quick example of how that might sound for my logging ticket?"
+    },
+    {
+      "line_number": 53,
+      "speaker": "Mentor",
+      "text": "Sure: \"Yesterday I fixed the UTC timestamp issue on the logging ticket, and it's now in review. Today I'll address any review comments and start the unit tests. No blockers right now.\""
+    },
+    {
+      "line_number": 54,
+      "speaker": "Learner",
+      "text": "Oh, that sounds so clean and confident. It takes less than fifteen seconds to say too."
+    },
+    {
+      "line_number": 55,
+      "speaker": "Mentor",
+      "text": "And if you do have a blocker, naming it early helps the whole team adjust before it hurts the sprint."
+    },
+    {
+      "line_number": 56,
+      "speaker": "Learner",
+      "text": "I'll write down three short bullet points before tomorrow's call so I don't ramble."
+    },
+    {
+      "line_number": 57,
+      "speaker": "Mentor",
+      "text": "That's a great habit, especially while you're still getting used to speaking in larger group calls."
+    },
+    {
+      "line_number": 58,
+      "speaker": "Learner",
+      "text": "Thanks, Priya. Once the logging ticket gets merged, what should I pick up next?"
+    },
+    {
+      "line_number": 59,
+      "speaker": "Mentor",
+      "text": "Before we assign your next task, let's check how your workload looks with next week's deadlines."
+    },
+    {
+      "line_number": 60,
+      "speaker": "Learner",
+      "text": "Good idea, because next week I have both the college project demo and our sprint release on Thursday."
+    },
+    {
+      "line_number": 61,
+      "speaker": "Mentor",
+      "text": "Having two major deadlines on the exact same day definitely calls for a realistic plan."
+    },
+    {
+      "line_number": 62,
+      "speaker": "Learner",
+      "text": "I know, and I really don't want to pull an all-nighter on Wednesday and show up exhausted on Thursday."
+    },
+    {
+      "line_number": 63,
+      "speaker": "Mentor",
+      "text": "Good call. Sleep deprivation usually causes careless mistakes right when you need a clear head most."
+    },
+    {
+      "line_number": 64,
+      "speaker": "Learner",
+      "text": "How do experienced engineers usually handle overlapping deadlines without burning out?"
+    },
+    {
+      "line_number": 65,
+      "speaker": "Mentor",
+      "text": "First, we separate what is truly required for the release from what is just nice to have."
+    },
+    {
+      "line_number": 66,
+      "speaker": "Learner",
+      "text": "Wait, so if something isn't urgent, you push it to the next sprint instead of rushing it?"
+    },
+    {
+      "line_number": 67,
+      "speaker": "Mentor",
+      "text": "Exactly. For example, last quarter our payments team had to launch a new checkout flow before a holiday sale."
+    },
+    {
+      "line_number": 68,
+      "speaker": "Learner",
+      "text": "Oh, I remember hearing about that launch. Did everything go smoothly on release day?"
+    },
+    {
+      "line_number": 69,
+      "speaker": "Mentor",
+      "text": "Only because we cut two extra dashboard charts a week early and focused completely on checkout reliability."
+    },
+    {
+      "line_number": 70,
+      "speaker": "Learner",
+      "text": "That makes total sense. Did the product manager push back when you asked to delay those charts?"
+    },
+    {
+      "line_number": 71,
+      "speaker": "Mentor",
+      "text": "At first she asked if we could squeeze them in, so we walked her through the testing timeline together."
+    },
+    {
+      "line_number": 72,
+      "speaker": "Learner",
+      "text": "Showing the actual hours needed for testing probably made it much easier for her to agree."
+    },
+    {
+      "line_number": 73,
+      "speaker": "Mentor",
+      "text": "Yes, bringing clear data instead of just saying \"we're too busy\" turns it into a shared problem."
+    },
+    {
+      "line_number": 74,
+      "speaker": "Learner",
+      "text": "Could I apply that same idea to my Thursday sprint release and my college demo?"
+    },
+    {
+      "line_number": 75,
+      "speaker": "Mentor",
+      "text": "Definitely. Let's look at your remaining work here first—what tasks do you still have before Thursday?"
+    },
+    {
+      "line_number": 76,
+      "speaker": "Learner",
+      "text": "Just finishing the unit tests for the logging ticket and helping test the password reset flow."
+    },
+    {
+      "line_number": 77,
+      "speaker": "Mentor",
+      "text": "Both of those are manageable, as long as you don't pick up a brand-new feature ticket tomorrow."
+    },
+    {
+      "line_number": 78,
+      "speaker": "Learner",
+      "text": "That's a relief! I was worried I'd look slow if I didn't grab another ticket right away."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Mentor",
+      "text": "Not at all. Finishing your current work cleanly and helping the team test is actually more valuable before a release."
+    },
+    {
+      "line_number": 80,
+      "speaker": "Learner",
+      "text": "What if I spot a bug in the password reset flow on Wednesday afternoon?"
+    },
+    {
+      "line_number": 81,
+      "speaker": "Mentor",
+      "text": "Flag it in the release channel right away and tag the QA lead so we can decide if it blocks the launch."
+    },
+    {
+      "line_number": 82,
+      "speaker": "Learner",
+      "text": "Should I try to fix it myself first, or report it before touching the code?"
+    },
+    {
+      "line_number": 83,
+      "speaker": "Mentor",
+      "text": "Report it first if it affects the release path, because another teammate might already know the exact cause."
+    },
+    {
+      "line_number": 84,
+      "speaker": "Learner",
+      "text": "Right, especially if someone worked on that authentication module more recently than I did."
+    },
+    {
+      "line_number": 85,
+      "speaker": "Mentor",
+      "text": "Speaking of teammates, how has your experience been receiving feedback during code reviews?"
+    },
+    {
+      "line_number": 86,
+      "speaker": "Learner",
+      "text": "Honestly, my first review had twelve comments, and for a minute I felt like I had done everything wrong."
+    },
+    {
+      "line_number": 87,
+      "speaker": "Mentor",
+      "text": "Twelve comments on a first PR sounds intimidating, even though it's pretty normal around here."
+    },
+    {
+      "line_number": 88,
+      "speaker": "Learner",
+      "text": "Once I read through them carefully, though, I realized most were small suggestions about naming and edge cases."
+    },
+    {
+      "line_number": 89,
+      "speaker": "Mentor",
+      "text": "That's a healthy perspective. Code reviews are about improving the shared codebase, not judging your ability."
+    },
+    {
+      "line_number": 90,
+      "speaker": "Learner",
+      "text": "Still, what should I do if I disagree with a reviewer's suggestion or don't understand why they asked for it?"
+    },
+    {
+      "line_number": 91,
+      "speaker": "Mentor",
+      "text": "Ask a polite question right on that line of code, like, \"Could you help me understand the trade-off here?\""
+    },
+    {
+      "line_number": 92,
+      "speaker": "Learner",
+      "text": "I like how respectful that sounds. Do people ever jump on a quick call if a comment thread gets too long?"
+    },
+    {
+      "line_number": 93,
+      "speaker": "Mentor",
+      "text": "All the time. After three back-and-forth replies, a five-minute screen share usually solves it much faster."
+    },
+    {
+      "line_number": 94,
+      "speaker": "Learner",
+      "text": "Have you ever seen a situation where a junior engineer caught something important in a senior engineer's code?"
+    },
+    {
+      "line_number": 95,
+      "speaker": "Mentor",
+      "text": "Actually, yes—an intern last summer noticed our search filter broke whenever a user typed an apostrophe."
+    },
+    {
+      "line_number": 96,
+      "speaker": "Learner",
+      "text": "Wait, nobody else caught that before the intern checked it?"
+    },
+    {
+      "line_number": 97,
+      "speaker": "Mentor",
+      "text": "None of us did, because we had only tested with simple single-word queries."
+    },
+    {
+      "line_number": 98,
+      "speaker": "Learner",
+      "text": "That's reassuring to hear. It makes me feel less nervous about leaving review comments on other people's pull requests."
+    },
+    {
+      "line_number": 99,
+      "speaker": "Mentor",
+      "text": "Please do leave comments, even if it's just asking how a function works—fresh eyes often catch hidden assumptions."
+    },
+    {
+      "line_number": 100,
+      "speaker": "Learner",
+      "text": "I'll try reviewing at least one small pull request from the team every morning after standup."
+    },
+    {
+      "line_number": 101,
+      "speaker": "Mentor",
+      "text": "That will also help you learn our coding style much faster than reading documentation alone."
+    },
+    {
+      "line_number": 102,
+      "speaker": "Learner",
+      "text": "Now that I'm getting more comfortable with daily work, I've started thinking about what comes after graduation in May."
+    },
+    {
+      "line_number": 103,
+      "speaker": "Mentor",
+      "text": "I'm glad you brought that up, because we should start planning your transition from intern to full-time engineer."
+    },
+    {
+      "line_number": 104,
+      "speaker": "Learner",
+      "text": "Do you think I'm on track so far, or are there specific gaps I need to close before May?"
+    },
+    {
+      "line_number": 105,
+      "speaker": "Mentor",
+      "text": "Your technical curiosity and reliability are already strong, and the main growth area is communicating proactively under pressure."
+    },
+    {
+      "line_number": 106,
+      "speaker": "Learner",
+      "text": "By communicating proactively, do you mean speaking up earlier when a task takes longer than expected?"
+    },
+    {
+      "line_number": 107,
+      "speaker": "Mentor",
+      "text": "Yes, and also sharing quick written summaries after meetings so stakeholders stay aligned without chasing you."
+    },
+    {
+      "line_number": 108,
+      "speaker": "Learner",
+      "text": "That's super actionable. Is that something managers look for when evaluating junior engineers for promotion later on?"
+    },
+    {
+      "line_number": 109,
+      "speaker": "Mentor",
+      "text": "Very much so. As you move up from junior to mid-level, your communication matters almost as much as your code."
+    },
+    {
+      "line_number": 110,
+      "speaker": "Learner",
+      "text": "How does the day-to-day job actually change between a junior engineer and a mid-level engineer?"
+    },
+    {
+      "line_number": 111,
+      "speaker": "Mentor",
+      "text": "Junior engineers mainly focus on completing well-defined tickets, while mid-level engineers start breaking down messy problems themselves."
+    },
+    {
+      "line_number": 112,
+      "speaker": "Learner",
+      "text": "So a mid-level engineer might take a vague product idea and turn it into smaller technical tasks for the team?"
+    },
+    {
+      "line_number": 113,
+      "speaker": "Mentor",
+      "text": "Exactly, and they also guide newer teammates, spot risks early, and think about how their work affects other teams."
+    },
+    {
+      "line_number": 114,
+      "speaker": "Learner",
+      "text": "That sounds exciting, though I also wonder whether I should aim to specialize deeply or stay more of a generalist first."
+    },
+    {
+      "line_number": 115,
+      "speaker": "Mentor",
+      "text": "That's one of the biggest career questions young engineers face, and there's no single right answer for everyone."
+    },
+    {
+      "line_number": 116,
+      "speaker": "Learner",
+      "text": "How did you decide which path to take when you were starting out in your career?"
+    },
+    {
+      "line_number": 117,
+      "speaker": "Mentor",
+      "text": "For my first two years, I worked as a generalist across frontend, backend, and deployment scripts."
+    },
+    {
+      "line_number": 118,
+      "speaker": "Learner",
+      "text": "Did working across different areas make it harder to feel like an expert at anything?"
+    },
+    {
+      "line_number": 119,
+      "speaker": "Mentor",
+      "text": "At first it did, though it helped me understand how all the pieces of a product fit together."
+    },
+    {
+      "line_number": 120,
+      "speaker": "Learner",
+      "text": "And when did you decide to focus more deeply on backend systems and architecture?"
+    },
+    {
+      "line_number": 121,
+      "speaker": "Mentor",
+      "text": "Once I noticed I enjoyed debugging performance bottlenecks and database design more than UI styling."
+    },
+    {
+      "line_number": 122,
+      "speaker": "Learner",
+      "text": "So paying attention to what kind of problems energize me is better than picking a specialty too early?"
+    },
+    {
+      "line_number": 123,
+      "speaker": "Mentor",
+      "text": "Yes, aim for a broad base first, and then build deep strength in one area you genuinely enjoy."
+    },
+    {
+      "line_number": 124,
+      "speaker": "Learner",
+      "text": "That takes a lot of pressure off, because I worried I was already falling behind by not picking a niche."
+    },
+    {
+      "line_number": 125,
+      "speaker": "Mentor",
+      "text": "You're actually in an ideal spot right now—your college project and this internship both give you full-stack exposure."
+    },
+    {
+      "line_number": 126,
+      "speaker": "Learner",
+      "text": "True, and working on both APIs and mobile bugs has taught me where I still have blind spots."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Mentor",
+      "text": "Speaking of growth, do you keep any kind of personal record of the things you build and solve?"
+    },
+    {
+      "line_number": 128,
+      "speaker": "Learner",
+      "text": "Not really, aside from my resume and a few notes on my phone."
+    },
+    {
+      "line_number": 129,
+      "speaker": "Mentor",
+      "text": "I'd strongly recommend starting a simple weekly work log where you write down two or three wins."
+    },
+    {
+      "line_number": 130,
+      "speaker": "Learner",
+      "text": "Like keeping track of bugs I fixed, features I shipped, and feedback I got from teammates?"
+    },
+    {
+      "line_number": 131,
+      "speaker": "Mentor",
+      "text": "Exactly. In six months or a year, you'll forget half the hard problems you solved unless you write them down."
+    },
+    {
+      "line_number": 132,
+      "speaker": "Learner",
+      "text": "That would also make performance reviews and future interviews much easier to prepare for."
+    },
+    {
+      "line_number": 133,
+      "speaker": "Mentor",
+      "text": "Definitely, because you'll have real stories and numbers ready instead of trying to remember everything from scratch."
+    },
+    {
+      "line_number": 134,
+      "speaker": "Learner",
+      "text": "Let me make sure I've captured the main action items from our conversation today."
+    },
+    {
+      "line_number": 135,
+      "speaker": "Mentor",
+      "text": "Please go ahead—hearing your summary helps me make sure we're completely on the same page."
+    },
+    {
+      "line_number": 136,
+      "speaker": "Learner",
+      "text": "First, for my college project, I'll propose a quick sync and shared checklist with my team before Friday's prototype review."
+    },
+    {
+      "line_number": 137,
+      "speaker": "Mentor",
+      "text": "That will protect your demo from last-minute surprises. What's next for our team here?"
+    },
+    {
+      "line_number": 138,
+      "speaker": "Learner",
+      "text": "I'll finish my logging unit tests, help test the password reset flow, and hold off on new tickets until Thursday's release."
+    },
+    {
+      "line_number": 139,
+      "speaker": "Mentor",
+      "text": "And remember to flag any release bugs in the channel right away instead of trying to quietly fix them alone."
+    },
+    {
+      "line_number": 140,
+      "speaker": "Learner",
+      "text": "Got it. I'll also write three short bullet points before morning standups so my updates stay crisp and focused."
+    },
+    {
+      "line_number": 141,
+      "speaker": "Mentor",
+      "text": "Perfect. What about your daily habit for getting more comfortable with code reviews?"
+    },
+    {
+      "line_number": 142,
+      "speaker": "Learner",
+      "text": "I'll review one small pull request each morning and ask polite questions whenever I want to understand a trade-off."
+    },
+    {
+      "line_number": 143,
+      "speaker": "Mentor",
+      "text": "I love that plan. Finally, how do you want to track your longer-term goals leading up to graduation?"
+    },
+    {
+      "line_number": 144,
+      "speaker": "Learner",
+      "text": "I'll start that weekly work log this Friday and think about which engineering problems I enjoy solving most."
+    },
+    {
+      "line_number": 145,
+      "speaker": "Mentor",
+      "text": "How about we schedule a dedicated career check-in right after your final exams in May?"
+    },
+    {
+      "line_number": 146,
+      "speaker": "Learner",
+      "text": "That sounds wonderful! By then I'll know how the capstone presentation went and feel ready for full-time onboarding."
+    },
+    {
+      "line_number": 147,
+      "speaker": "Mentor",
+      "text": "Before May, we'll also review your growth on proactive communication during our regular biweekly one-on-ones."
+    },
+    {
+      "line_number": 148,
+      "speaker": "Learner",
+      "text": "Having clear milestones like that makes everything feel much less overwhelming."
+    },
+    {
+      "line_number": 149,
+      "speaker": "Mentor",
+      "text": "That's the whole goal—breaking big transitions into steady, manageable steps."
+    },
+    {
+      "line_number": 150,
+      "speaker": "Learner",
+      "text": "Honestly, I walked into this meeting feeling stressed about next week, and now I actually feel excited."
+    },
+    {
+      "line_number": 151,
+      "speaker": "Mentor",
+      "text": "I'm really glad to hear that, Aarav. You've already made impressive progress in a short time."
+    },
+    {
+      "line_number": 152,
+      "speaker": "Learner",
+      "text": "Thank you so much for your patience and all the practical advice today, Priya."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Mentor",
+      "text": "You're very welcome. Remember, asking thoughtful questions is one of your biggest strengths—keep using it."
+    },
+    {
+      "line_number": 154,
+      "speaker": "Learner",
+      "text": "I will, and I'll send you a quick summary of my action items in Slack right after we hang up."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Mentor",
+      "text": "Sounds good. Wait—do you have your next class right after this, or do you have a short break?"
+    },
+    {
+      "line_number": 156,
+      "speaker": "Learner",
+      "text": "I have a twenty-minute break before my distributed systems lecture, so I'll grab some coffee first."
+    },
+    {
+      "line_number": 157,
+      "speaker": "Mentor",
+      "text": "Enjoy your coffee and have a great lecture!"
+    },
+    {
+      "line_number": 158,
+      "speaker": "Learner",
+      "text": "Thanks! Should I ping you on Wednesday afternoon to confirm everything looks steady for Thursday's release?"
+    },
+    {
+      "line_number": 159,
+      "speaker": "Mentor",
+      "text": "Yes, a quick two-line update on Wednesday afternoon will be super helpful."
+    },
+    {
+      "line_number": 160,
+      "speaker": "Learner",
+      "text": "Will do. Oh, and thanks again for sharing that story about the checkout launch—it really helped."
+    },
+    {
+      "line_number": 161,
+      "speaker": "Mentor",
+      "text": "Anytime, Aarav. It's always easier when you know even senior teams have to adjust scope sometimes."
+    },
+    {
+      "line_number": 162,
+      "speaker": "Learner",
+      "text": "That's very true. Well, I'd better grab my coffee before class starts."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Mentor",
+      "text": "Go right ahead, and best of luck with the prototype bug fixes tonight."
+    },
+    {
+      "line_number": 164,
+      "speaker": "Learner",
+      "text": "Thank you! I'll let you know how the team sync goes tomorrow."
+    },
+    {
+      "line_number": 165,
+      "speaker": "Mentor",
+      "text": "Looking forward to hearing about it. Catch you at standup tomorrow morning!"
+    },
+    {
+      "line_number": 166,
+      "speaker": "Learner",
+      "text": "See you at standup tomorrow at nine-thirty."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Mentor",
+      "text": "Take care, and message me anytime if you hit a blocker before then."
+    },
+    {
+      "line_number": 168,
+      "speaker": "Learner",
+      "text": "I appreciate that—have a productive morning, Priya!"
+    },
+    {
+      "line_number": 169,
+      "speaker": "Mentor",
+      "text": "You too, Aarav. Have a great week ahead!"
+    },
+    {
+      "line_number": 170,
+      "speaker": "Learner",
+      "text": "Thanks, bye!"
+    }
+  ],
+  "speaking_prompt": "Explain your education, technical or practical skills, one project or achievement you worked on, and your professional career goal for the next two years.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": false
+}

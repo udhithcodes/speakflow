@@ -1,0 +1,907 @@
+{
+  "day_number": 8,
+  "title": "Expressing Opinions and Emotions",
+  "objective": "Share thoughts respectfully, agree or disagree politely, and describe feelings clearly without translating word-for-word.",
+  "reading_title": "Speaking with Confidence and Care",
+  "reading_passage": "In daily conversations, sharing how you feel takes both courage and steady practice. Before an important meeting or group talk, it is normal to feel a mix of excitement and nervousness. Instead of hiding your inner feelings, naming your emotions honestly helps others understand you better. Saying \"I feel anxious about this deadline\" sounds clear, lowers stress, and slowly builds real confidence. Healthy discussions also require listening closely with an open mind. When you share someone's view, agreeing gracefully keeps the conversation warm and welcoming. Simple phrases like \"That is a fair point\" show genuine respect for the speaker. However, you will not always have the same opinion. Disagreeing respectfully means focusing on the idea rather than attacking the person. You can politely say, \"I see your side, yet I think differently.\" True emotional maturity appears when we pause and stay calm during tough moments. Even when feelings run high, choosing thoughtful words protects trust. When you speak kindly, control your tone, and stay curious, every disagreement becomes a valuable chance to learn and grow together.",
+  "reading_word_count": 176,
+  "highlights": [
+    {
+      "meaning": "A worried or uneasy feeling before something important happens.",
+      "tamil": "பதற்றம் / மனக் கலக்கம்",
+      "word": "nervousness"
+    },
+    {
+      "meaning": "Feeling worried or nervous about what might happen.",
+      "tamil": "கவலையுடன் / பதற்றமாக",
+      "word": "anxious"
+    },
+    {
+      "meaning": "A strong belief in your own abilities and voice.",
+      "tamil": "தன்னம்பிக்கை",
+      "word": "confidence"
+    },
+    {
+      "meaning": "In a polite, kind, and pleasant way.",
+      "tamil": "நயமாக / கண்ணியமாக",
+      "word": "gracefully"
+    },
+    {
+      "meaning": "Real, honest, and coming from the heart.",
+      "tamil": "உண்மையான / நேர்மையான",
+      "word": "genuine"
+    },
+    {
+      "meaning": "The ability to respond calmly and wisely like a thoughtful adult.",
+      "tamil": "பக்குவம் / முதிர்ச்சி",
+      "word": "maturity"
+    }
+  ],
+  "speakers": [
+    "Person A",
+    "Person B"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Person A",
+      "text": "Hey, do you have a few minutes before our next call?"
+    },
+    {
+      "line_number": 2,
+      "speaker": "Person B",
+      "text": "Sure, I just grabbed some coffee. How are you feeling after that team meeting?"
+    },
+    {
+      "line_number": 3,
+      "speaker": "Person A",
+      "text": "Honestly, I'm a little surprised by the new schedule update."
+    },
+    {
+      "line_number": 4,
+      "speaker": "Person B",
+      "text": "Really? Were you hoping we would stay fully remote for a few more months?"
+    },
+    {
+      "line_number": 5,
+      "speaker": "Person A",
+      "text": "Yes, I really was, because I feel so much calmer when I work from home."
+    },
+    {
+      "line_number": 6,
+      "speaker": "Person B",
+      "text": "I completely understand that, especially since you live pretty far from the office."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Person A",
+      "text": "Exactly, the long commute always drains my energy before the workday even begins."
+    },
+    {
+      "line_number": 8,
+      "speaker": "Person B",
+      "text": "That makes total sense, though I actually feel pretty excited about going back in twice a week."
+    },
+    {
+      "line_number": 9,
+      "speaker": "Person A",
+      "text": "Oh, really? What makes you look forward to being in the office?"
+    },
+    {
+      "line_number": 10,
+      "speaker": "Person B",
+      "text": "In my opinion, it's just easier to stay motivated when other people are working around me."
+    },
+    {
+      "line_number": 11,
+      "speaker": "Person A",
+      "text": "I see what you mean, and the energy in the office can definitely be nice."
+    },
+    {
+      "line_number": 12,
+      "speaker": "Person B",
+      "text": "Plus, I miss having quick, casual chats with teammates by the coffee machine."
+    },
+    {
+      "line_number": 13,
+      "speaker": "Person A",
+      "text": "That's a fair point, though I think online chats work pretty well for quick questions too."
+    },
+    {
+      "line_number": 14,
+      "speaker": "Person B",
+      "text": "They do, I agree, but sometimes a five-minute talk in person solves a problem much faster."
+    },
+    {
+      "line_number": 15,
+      "speaker": "Person A",
+      "text": "Hmm, I see it a little differently, because random office chats often break my concentration."
+    },
+    {
+      "line_number": 16,
+      "speaker": "Person B",
+      "text": "Oh, I hadn't thought about it that way—you probably prefer quiet time for deep work."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Person A",
+      "text": "Yes, when I'm writing reports or planning projects, I feel much more focused in a quiet room."
+    },
+    {
+      "line_number": 18,
+      "speaker": "Person B",
+      "text": "That's completely fair, and I respect how well you know your own work style."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Person A",
+      "text": "Thanks! At the same time, I don't mean to say the office has no benefits at all."
+    },
+    {
+      "line_number": 20,
+      "speaker": "Person B",
+      "text": "Of course not, we just have different preferences, and both sides have good reasons."
+    },
+    {
+      "line_number": 21,
+      "speaker": "Person A",
+      "text": "How do you handle the noise in the office when you need to concentrate?"
+    },
+    {
+      "line_number": 22,
+      "speaker": "Person B",
+      "text": "Usually I put on my headphones and listen to soft instrumental music."
+    },
+    {
+      "line_number": 23,
+      "speaker": "Person A",
+      "text": "That's smart, though even with headphones I still feel distracted by people walking past my desk."
+    },
+    {
+      "line_number": 24,
+      "speaker": "Person B",
+      "text": "I get that—it can be annoying when someone taps your shoulder right in the middle of a task."
+    },
+    {
+      "line_number": 25,
+      "speaker": "Person A",
+      "text": "Yes, and then I feel frustrated because it takes me twenty minutes to get back on track."
+    },
+    {
+      "line_number": 26,
+      "speaker": "Person B",
+      "text": "On the other hand, when I stay home all week, I actually start feeling a bit lonely."
+    },
+    {
+      "line_number": 27,
+      "speaker": "Person A",
+      "text": "Really? Does working alone at home affect your mood that much?"
+    },
+    {
+      "line_number": 28,
+      "speaker": "Person B",
+      "text": "It does, honestly, because my apartment feels too quiet by Thursday afternoon."
+    },
+    {
+      "line_number": 29,
+      "speaker": "Person A",
+      "text": "I'm sorry to hear that, and I can see why getting out of the house helps you feel happier."
+    },
+    {
+      "line_number": 30,
+      "speaker": "Person B",
+      "text": "Thank you for understanding—being around friendly faces really lifts my spirits."
+    },
+    {
+      "line_number": 31,
+      "speaker": "Person A",
+      "text": "Do you also find it hard to stop working at the end of the day when you're at home?"
+    },
+    {
+      "line_number": 32,
+      "speaker": "Person B",
+      "text": "Definitely, because my laptop is sitting right on my dining table all evening."
+    },
+    {
+      "line_number": 33,
+      "speaker": "Person A",
+      "text": "Oh, I struggle with that too, and it sometimes makes me feel anxious about unfinished tasks."
+    },
+    {
+      "line_number": 34,
+      "speaker": "Person B",
+      "text": "Same here, so going to the office actually helps me leave work stress behind when I walk out the door."
+    },
+    {
+      "line_number": 35,
+      "speaker": "Person A",
+      "text": "I hadn't looked at it like that, and that's actually a really strong argument for office days."
+    },
+    {
+      "line_number": 36,
+      "speaker": "Person B",
+      "text": "Well, I'm glad we can both see the good and bad sides of each option."
+    },
+    {
+      "line_number": 37,
+      "speaker": "Person A",
+      "text": "Speaking of stress, how have you been managing your workload lately?"
+    },
+    {
+      "line_number": 38,
+      "speaker": "Person B",
+      "text": "To be honest, I've felt a little overwhelmed this week with all the new project deadlines."
+    },
+    {
+      "line_number": 39,
+      "speaker": "Person A",
+      "text": "I hear you—the extra tasks caught me off guard too, and I felt pretty tense yesterday."
+    },
+    {
+      "line_number": 40,
+      "speaker": "Person B",
+      "text": "What did you do to calm down when things started feeling too heavy?"
+    },
+    {
+      "line_number": 41,
+      "speaker": "Person A",
+      "text": "I stepped away from my screen for fifteen minutes and went for a slow walk outside."
+    },
+    {
+      "line_number": 42,
+      "speaker": "Person B",
+      "text": "That sounds so peaceful, and I really should try taking short breaks like that more often."
+    },
+    {
+      "line_number": 43,
+      "speaker": "Person A",
+      "text": "You really should, because pushing through without a break usually just makes me more stressed."
+    },
+    {
+      "line_number": 44,
+      "speaker": "Person B",
+      "text": "I agree with you there, even though I sometimes feel guilty when I step away from my desk."
+    },
+    {
+      "line_number": 45,
+      "speaker": "Person A",
+      "text": "Why do you feel guilty about taking a short rest during a busy day?"
+    },
+    {
+      "line_number": 46,
+      "speaker": "Person B",
+      "text": "I guess I worry that people might think I'm not working hard enough."
+    },
+    {
+      "line_number": 47,
+      "speaker": "Person A",
+      "text": "I understand that worry, but I politely disagree—resting your mind actually helps you do better work."
+    },
+    {
+      "line_number": 48,
+      "speaker": "Person B",
+      "text": "You're right, and I know deep down that nobody expects us to work nonstop for eight hours."
+    },
+    {
+      "line_number": 49,
+      "speaker": "Person A",
+      "text": "Exactly, and taking care of your mental health is just as important as meeting a deadline."
+    },
+    {
+      "line_number": 50,
+      "speaker": "Person B",
+      "text": "That's very true, so I'm going to try setting a reminder to stretch every couple of hours."
+    },
+    {
+      "line_number": 51,
+      "speaker": "Person A",
+      "text": "That's a great idea! Another thing that helps my stress is planning a small learning goal each week."
+    },
+    {
+      "line_number": 52,
+      "speaker": "Person B",
+      "text": "Oh, interesting—how does learning something new help you feel less stressed?"
+    },
+    {
+      "line_number": 53,
+      "speaker": "Person A",
+      "text": "Well, instead of panicking about new tools at work, I feel more confident when I practice them slowly."
+    },
+    {
+      "line_number": 54,
+      "speaker": "Person B",
+      "text": "That makes sense, though I feel like it's hard to find extra time for learning during a busy week."
+    },
+    {
+      "line_number": 55,
+      "speaker": "Person A",
+      "text": "I understand why you feel that way, yet even ten or fifteen minutes a day can make a difference."
+    },
+    {
+      "line_number": 56,
+      "speaker": "Person B",
+      "text": "Hmm, I'm not completely sure ten minutes is enough for me to really understand a new skill."
+    },
+    {
+      "line_number": 57,
+      "speaker": "Person A",
+      "text": "Maybe not for a huge topic, I admit, but short daily practice keeps the habit alive without adding pressure."
+    },
+    {
+      "line_number": 58,
+      "speaker": "Person B",
+      "text": "Actually, now that you explain it like that, a short daily habit sounds much less scary than a two-hour course."
+    },
+    {
+      "line_number": 59,
+      "speaker": "Person A",
+      "text": "Right? When the goal is small, I feel excited to learn instead of feeling exhausted before I even start."
+    },
+    {
+      "line_number": 60,
+      "speaker": "Person B",
+      "text": "That's a really encouraging way to look at it—what kind of learning habits have worked best for you?"
+    },
+    {
+      "line_number": 61,
+      "speaker": "Person A",
+      "text": "Well, one simple habit that really works for me is keeping a small notebook on my desk."
+    },
+    {
+      "line_number": 62,
+      "speaker": "Person B",
+      "text": "A physical notebook? Do you write down things you learn during the workday?"
+    },
+    {
+      "line_number": 63,
+      "speaker": "Person A",
+      "text": "Yes, whenever I solve a tricky spreadsheet problem or learn a keyboard shortcut, I jot it down right away."
+    },
+    {
+      "line_number": 64,
+      "speaker": "Person B",
+      "text": "That's smart—I usually rely on my memory, and then I feel annoyed when I forget the steps a week later."
+    },
+    {
+      "line_number": 65,
+      "speaker": "Person A",
+      "text": "Exactly! Writing things down by hand also helps me feel calmer because my head isn't cluttered."
+    },
+    {
+      "line_number": 66,
+      "speaker": "Person B",
+      "text": "Wait, don't you find digital notes easier to search later on, though?"
+    },
+    {
+      "line_number": 67,
+      "speaker": "Person A",
+      "text": "I see why you'd prefer digital notes, and they're definitely great for searching, yet paper keeps me away from screen distractions."
+    },
+    {
+      "line_number": 68,
+      "speaker": "Person B",
+      "text": "Fair enough—I know that every time I open a note app on my laptop, I end up checking emails instead."
+    },
+    {
+      "line_number": 69,
+      "speaker": "Person A",
+      "text": "Haha, that happens to me too, which is why a pen and paper feel so refreshing."
+    },
+    {
+      "line_number": 70,
+      "speaker": "Person B",
+      "text": "What else do you write in that notebook besides work shortcuts?"
+    },
+    {
+      "line_number": 71,
+      "speaker": "Person A",
+      "text": "Sometimes I write one quick reflection at the end of the day about what went well and what felt frustrating."
+    },
+    {
+      "line_number": 72,
+      "speaker": "Person B",
+      "text": "Oh, like a mini work journal? Does that really help you manage your emotions after a tough shift?"
+    },
+    {
+      "line_number": 73,
+      "speaker": "Person A",
+      "text": "It honestly does, because naming a frustration on paper makes it feel much smaller and easier to handle."
+    },
+    {
+      "line_number": 74,
+      "speaker": "Person B",
+      "text": "I love that idea, though I'm not sure I'd remember to write every single evening."
+    },
+    {
+      "line_number": 75,
+      "speaker": "Person A",
+      "text": "You don't have to do it every day—even twice a week is plenty when you're just starting out."
+    },
+    {
+      "line_number": 76,
+      "speaker": "Person B",
+      "text": "That takes the pressure off! For me, a real-world habit that helped recently was listening to short podcasts while making breakfast."
+    },
+    {
+      "line_number": 77,
+      "speaker": "Person A",
+      "text": "Oh, nice! Do you listen to work-related topics, or something completely different?"
+    },
+    {
+      "line_number": 78,
+      "speaker": "Person B",
+      "text": "Usually something light about communication skills or time management, nothing too heavy at seven in the morning."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Person A",
+      "text": "That makes sense—heavy technical lessons before coffee would probably make me feel sleepy instead of inspired."
+    },
+    {
+      "line_number": 80,
+      "speaker": "Person B",
+      "text": "Exactly, and last week I actually used a tip from a podcast during our client presentation!"
+    },
+    {
+      "line_number": 81,
+      "speaker": "Person A",
+      "text": "Really? Which tip did you try out, and how did it go?"
+    },
+    {
+      "line_number": 82,
+      "speaker": "Person B",
+      "text": "The host suggested pausing for two full seconds before answering a tough question, instead of rushing out of nervousness."
+    },
+    {
+      "line_number": 83,
+      "speaker": "Person A",
+      "text": "Oh, I remember noticing how calm and confident you sounded during the Q&A part!"
+    },
+    {
+      "line_number": 84,
+      "speaker": "Person B",
+      "text": "Thank you! Inside I was still a little nervous, honestly, but that short pause gave me time to think clearly."
+    },
+    {
+      "line_number": 85,
+      "speaker": "Person A",
+      "text": "That's such a practical example—it proves that small habits really show up in stressful moments."
+    },
+    {
+      "line_number": 86,
+      "speaker": "Person B",
+      "text": "Definitely, and what about you—have you tried practicing a new skill with other people on the team?"
+    },
+    {
+      "line_number": 87,
+      "speaker": "Person A",
+      "text": "Actually, last month Mia and I started doing a fifteen-minute peer review on Fridays to share design tricks."
+    },
+    {
+      "line_number": 88,
+      "speaker": "Person B",
+      "text": "Oh, I didn't know you two were doing that! How do you feel about getting feedback every week?"
+    },
+    {
+      "line_number": 89,
+      "speaker": "Person A",
+      "text": "At first I felt a bit shy showing rough drafts, I won't lie, because I didn't want to look inexperienced."
+    },
+    {
+      "line_number": 90,
+      "speaker": "Person B",
+      "text": "I totally get that—sharing unfinished work can make anyone feel vulnerable."
+    },
+    {
+      "line_number": 91,
+      "speaker": "Person A",
+      "text": "True, but Mia is always super encouraging, so now I actually look forward to her honest suggestions."
+    },
+    {
+      "line_number": 92,
+      "speaker": "Person B",
+      "text": "That sounds awesome, though I wonder if doing that on a video call feels as natural as sitting together at a desk."
+    },
+    {
+      "line_number": 93,
+      "speaker": "Person A",
+      "text": "Hmm, I slightly disagree on that one—screen sharing on a video call actually makes it easier for both of us to see every detail clearly."
+    },
+    {
+      "line_number": 94,
+      "speaker": "Person B",
+      "text": "Oh, good point! I hadn't thought about how awkward it can be when two people crowd around one small laptop screen."
+    },
+    {
+      "line_number": 95,
+      "speaker": "Person A",
+      "text": "Right? Plus, we can record short clips of the steps so we don't have to ask each other the same question twice."
+    },
+    {
+      "line_number": 96,
+      "speaker": "Person B",
+      "text": "Okay, you've convinced me there—that's definitely one situation where remote tools beat sitting side by side."
+    },
+    {
+      "line_number": 97,
+      "speaker": "Person A",
+      "text": "Speaking of remote tools, how do you handle it when your team has a disagreement over chat messages?"
+    },
+    {
+      "line_number": 98,
+      "speaker": "Person B",
+      "text": "Honestly, text messages stress me out sometimes because it's so hard to hear someone's tone."
+    },
+    {
+      "line_number": 99,
+      "speaker": "Person A",
+      "text": "I feel the exact same way—a short message like \"okay\" or \"let's change this\" can sound angry even when it isn't."
+    },
+    {
+      "line_number": 100,
+      "speaker": "Person B",
+      "text": "Yes! Last Tuesday a colleague wrote \"this needs work\" in the chat, and I felt upset for half an hour before I realized they were just in a hurry."
+    },
+    {
+      "line_number": 101,
+      "speaker": "Person A",
+      "text": "Oh no, I'm sorry you felt that way—did you end up hopping on a quick call with them?"
+    },
+    {
+      "line_number": 102,
+      "speaker": "Person B",
+      "text": "I did, and the moment we heard each other's voices, the tension disappeared completely."
+    },
+    {
+      "line_number": 103,
+      "speaker": "Person A",
+      "text": "That's such a good reminder not to assume the worst when reading fast messages."
+    },
+    {
+      "line_number": 104,
+      "speaker": "Person B",
+      "text": "Totally, and now I try to add a friendly note or switch to a quick voice chat whenever a topic feels sensitive."
+    },
+    {
+      "line_number": 105,
+      "speaker": "Person A",
+      "text": "What about when you disagree with a manager's decision—do you feel comfortable speaking up?"
+    },
+    {
+      "line_number": 106,
+      "speaker": "Person B",
+      "text": "To be honest, I still get butterflies in my stomach when I have to disagree with someone more senior."
+    },
+    {
+      "line_number": 107,
+      "speaker": "Person A",
+      "text": "Same here, especially when everyone else in the room seems to agree right away."
+    },
+    {
+      "line_number": 108,
+      "speaker": "Person B",
+      "text": "How do you express a different opinion without sounding negative or difficult?"
+    },
+    {
+      "line_number": 109,
+      "speaker": "Person A",
+      "text": "Usually I start by showing that I understand their goal, and then I ask a curious question about another option."
+    },
+    {
+      "line_number": 110,
+      "speaker": "Person B",
+      "text": "Could you give me an example of what you'd say in a real meeting?"
+    },
+    {
+      "line_number": 111,
+      "speaker": "Person A",
+      "text": "Sure—I might say, \"I really like where this is going, though I'm worried the timeline might feel tight for the design team. Could we look at a backup plan?\""
+    },
+    {
+      "line_number": 112,
+      "speaker": "Person B",
+      "text": "Oh, that sounds so polite and constructive! It focuses on the project instead of attacking anyone's idea."
+    },
+    {
+      "line_number": 113,
+      "speaker": "Person A",
+      "text": "Exactly, and people usually react warmly when they feel you're on the same side."
+    },
+    {
+      "line_number": 114,
+      "speaker": "Person B",
+      "text": "Do you ever still feel frustrated if your suggestion doesn't get chosen in the end?"
+    },
+    {
+      "line_number": 115,
+      "speaker": "Person A",
+      "text": "Sometimes I do feel disappointed for a little while, of course, because I care about the work."
+    },
+    {
+      "line_number": 116,
+      "speaker": "Person B",
+      "text": "That makes total sense—caring about a project is actually a good thing, even when it stings a little."
+    },
+    {
+      "line_number": 117,
+      "speaker": "Person A",
+      "text": "True, and once I accept the final plan, I try to put my energy into helping the team succeed."
+    },
+    {
+      "line_number": 118,
+      "speaker": "Person B",
+      "text": "How do you usually let go of that disappointment so it doesn't ruin the rest of your week?"
+    },
+    {
+      "line_number": 119,
+      "speaker": "Person A",
+      "text": "Honestly, talking it through with a trusted friend or taking an evening walk helps clear my head."
+    },
+    {
+      "line_number": 120,
+      "speaker": "Person B",
+      "text": "It sounds like movement and open conversation are your two biggest tools for handling stress."
+    },
+    {
+      "line_number": 121,
+      "speaker": "Person A",
+      "text": "They really are—whenever I bottle up my feelings, even small problems start feeling huge."
+    },
+    {
+      "line_number": 122,
+      "speaker": "Person B",
+      "text": "I used to do the exact same thing until I realized how exhausted it made me feel."
+    },
+    {
+      "line_number": 123,
+      "speaker": "Person A",
+      "text": "Looking back at everything we talked about today, I actually feel much better about the new hybrid schedule now."
+    },
+    {
+      "line_number": 124,
+      "speaker": "Person B",
+      "text": "Really? What changed your mind a little bit since the meeting ended?"
+    },
+    {
+      "line_number": 125,
+      "speaker": "Person A",
+      "text": "Well, hearing your side reminded me that office days can help me stay connected and leave work stress at work."
+    },
+    {
+      "line_number": 126,
+      "speaker": "Person B",
+      "text": "And hearing your side made me realize we shouldn't lose our calm, focused habits from working at home."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Person A",
+      "text": "So maybe the trick isn't choosing one over the other, but using each space for what it does best."
+    },
+    {
+      "line_number": 128,
+      "speaker": "Person B",
+      "text": "I love that idea—we could save collaborative brainstorming and feedback chats for our days in the office."
+    },
+    {
+      "line_number": 129,
+      "speaker": "Person A",
+      "text": "Yes! And then on remote days, we can protect quiet blocks of time for deep, focused tasks."
+    },
+    {
+      "line_number": 130,
+      "speaker": "Person B",
+      "text": "That sounds like such a healthy balance, though I still worry I'll get distracted during office afternoons."
+    },
+    {
+      "line_number": 131,
+      "speaker": "Person A",
+      "text": "What if we agree on a quiet hour after lunch where neither of us sends casual messages?"
+    },
+    {
+      "line_number": 132,
+      "speaker": "Person B",
+      "text": "Oh, I'd really appreciate that—having an hour without notifications would help both of us breathe and focus."
+    },
+    {
+      "line_number": 133,
+      "speaker": "Person A",
+      "text": "Great, and in return, I promise to join you for an actual coffee break on our office mornings instead of eating at my desk!"
+    },
+    {
+      "line_number": 134,
+      "speaker": "Person B",
+      "text": "Haha, deal! Getting away from our screens for fifteen minutes together will feel so much nicer."
+    },
+    {
+      "line_number": 135,
+      "speaker": "Person A",
+      "text": "Should we also try out one new learning or stress habit this month and check in on how it goes?"
+    },
+    {
+      "line_number": 136,
+      "speaker": "Person B",
+      "text": "Definitely—I'm going to buy a small notebook today and try writing one quick reflection twice a week."
+    },
+    {
+      "line_number": 137,
+      "speaker": "Person A",
+      "text": "Nice! Let me know how it feels after a week or two, especially on busy days."
+    },
+    {
+      "line_number": 138,
+      "speaker": "Person B",
+      "text": "I will, and what habit do you want to experiment with on your end?"
+    },
+    {
+      "line_number": 139,
+      "speaker": "Person A",
+      "text": "I think I'll try shutting my laptop inside a drawer at six o'clock so I stop checking emails at night."
+    },
+    {
+      "line_number": 140,
+      "speaker": "Person B",
+      "text": "Oh, that's such a practical fix—out of sight really helps your brain switch off."
+    },
+    {
+      "line_number": 141,
+      "speaker": "Person A",
+      "text": "And maybe I'll listen to one short communication podcast while making breakfast tomorrow, just like you do."
+    },
+    {
+      "line_number": 142,
+      "speaker": "Person B",
+      "text": "Awesome, I can send you the name of my favorite episode after our next call!"
+    },
+    {
+      "line_number": 143,
+      "speaker": "Person A",
+      "text": "Thank you, I'd really enjoy that. You know, talking honestly like this has been super helpful today."
+    },
+    {
+      "line_number": 144,
+      "speaker": "Person B",
+      "text": "I feel the exact same way—it's rare to have a conversation where we disagree gently and both learn something."
+    },
+    {
+      "line_number": 145,
+      "speaker": "Person A",
+      "text": "That's one of my biggest takeaways too: you don't have to agree on everything to be great teammates."
+    },
+    {
+      "line_number": 146,
+      "speaker": "Person B",
+      "text": "So true, and expressing how we actually feel makes it much easier to solve problems without guessing."
+    },
+    {
+      "line_number": 147,
+      "speaker": "Person A",
+      "text": "Plus, keeping our learning goals small and taking short breaks makes tough weeks feel way more manageable."
+    },
+    {
+      "line_number": 148,
+      "speaker": "Person B",
+      "text": "Definitely—calm habits, honest words, and a little patience go a long way at work."
+    },
+    {
+      "line_number": 149,
+      "speaker": "Person A",
+      "text": "Wait, let me check the time—I don't want us to be late for that client call!"
+    },
+    {
+      "line_number": 150,
+      "speaker": "Person B",
+      "text": "Oh, good catch! It looks like we have about four minutes left before it starts."
+    },
+    {
+      "line_number": 151,
+      "speaker": "Person A",
+      "text": "Just enough time for me to refill my water glass and look over my meeting notes."
+    },
+    {
+      "line_number": 152,
+      "speaker": "Person B",
+      "text": "Same here—I want to take two deep breaths and get settled before everyone joins the room."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Person A",
+      "text": "Remember to use your two-second pause trick if any tough questions come up today!"
+    },
+    {
+      "line_number": 154,
+      "speaker": "Person B",
+      "text": "Haha, thanks for reminding me—I'll definitely keep it in mind if I start feeling nervous."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Person A",
+      "text": "You're going to do great, and I'm really glad we got to catch up like this."
+    },
+    {
+      "line_number": 156,
+      "speaker": "Person B",
+      "text": "Me too, thank you for listening so patiently and sharing your honest thoughts."
+    },
+    {
+      "line_number": 157,
+      "speaker": "Person A",
+      "text": "Anytime! That's what good teammates are for, right?"
+    },
+    {
+      "line_number": 158,
+      "speaker": "Person B",
+      "text": "Absolutely. Let's catch up again on Friday after we've tested out our new routines."
+    },
+    {
+      "line_number": 159,
+      "speaker": "Person A",
+      "text": "Sounds like a plan—I'm already looking forward to hearing how your work journal goes."
+    },
+    {
+      "line_number": 160,
+      "speaker": "Person B",
+      "text": "And I can't wait to hear if hiding your laptop in a drawer gives you more peaceful evenings!"
+    },
+    {
+      "line_number": 161,
+      "speaker": "Person A",
+      "text": "Fingers crossed it works as well as it sounds!"
+    },
+    {
+      "line_number": 162,
+      "speaker": "Person B",
+      "text": "I'm sure it will. Alright, I'd better head back to my desk and open the call link."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Person A",
+      "text": "Sounds good, I'll log in right after I grab my water."
+    },
+    {
+      "line_number": 164,
+      "speaker": "Person B",
+      "text": "Oh, let me know if you want me to share the slides during the meeting so you can focus on taking notes."
+    },
+    {
+      "line_number": 165,
+      "speaker": "Person A",
+      "text": "That would be super helpful, actually—thank you so much for offering!"
+    },
+    {
+      "line_number": 166,
+      "speaker": "Person B",
+      "text": "No problem at all, happy to help out."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Person A",
+      "text": "Okay, see you on the call in just a couple of minutes!"
+    },
+    {
+      "line_number": 168,
+      "speaker": "Person B",
+      "text": "See you in a minute, and good luck with the presentation!"
+    },
+    {
+      "line_number": 169,
+      "speaker": "Person A",
+      "text": "Thanks, talk to you very soon!"
+    },
+    {
+      "line_number": 170,
+      "speaker": "Person B",
+      "text": "Talk soon, bye for now!"
+    }
+  ],
+  "speaking_prompt": "Share your honest opinion on a daily topic (such as learning online vs classroom, or morning vs night study) and talk about how you handle nervousness when speaking.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": false
+}

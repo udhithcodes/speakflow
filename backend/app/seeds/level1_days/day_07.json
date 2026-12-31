@@ -1,0 +1,907 @@
+{
+  "day_number": 7,
+  "title": "Travel and Exploring New Places",
+  "objective": "Ask travel questions, check in at hotels or stations, and describe memorable places and travel plans vividly.",
+  "reading_title": "Exploring New Cities with Confidence",
+  "reading_passage": "Visiting a new city can feel exciting and slightly unfamiliar at first. Before your journey begins, take a few quiet minutes to check train and bus schedules and study a simple map of the area. Knowing your main routes helps you move around smoothly without feeling rushed or confused. Every destination offers a wonderful chance to learn from different cultures and daily customs. Notice how people greet one another, taste fresh traditional food, and listen politely to local stories. When you meet new people, stay calm, smile warmly, and ask clear questions if you need directions. Most locals are happy to guide respectful travelers who show genuine interest in their neighborhood. Traveling alone or with friends also teaches valuable lessons in personal independence. You may miss a bus or take a wrong turn, yet each small challenge builds steady confidence. Step by step, you learn to solve everyday problems on your own and trust your own judgment. Exploring new places opens your mind, creates lasting memories, and reminds you how capable you truly are.",
+  "reading_word_count": 174,
+  "highlights": [
+    {
+      "meaning": "New and not yet known to you",
+      "tamil": "பழக்கமில்லாத",
+      "word": "unfamiliar"
+    },
+    {
+      "meaning": "Timetables showing when buses or trains arrive and depart",
+      "tamil": "கால அட்டவணைகள்",
+      "word": "schedules"
+    },
+    {
+      "meaning": "The place where a person is traveling to",
+      "tamil": "சேருமிடம்",
+      "word": "destination"
+    },
+    {
+      "meaning": "Traditional ways of behaving in a society or culture",
+      "tamil": "பழக்கவழக்கங்கள்",
+      "word": "customs"
+    },
+    {
+      "meaning": "The ability to handle things and make choices on your own",
+      "tamil": "சுயசார்பு",
+      "word": "independence"
+    },
+    {
+      "meaning": "Having the skill or ability to do something well",
+      "tamil": "திறமையுள்ள",
+      "word": "capable"
+    }
+  ],
+  "speakers": [
+    "Traveler",
+    "Coordinator"
+  ],
+  "conversation_lines": [
+    {
+      "line_number": 1,
+      "speaker": "Traveler",
+      "text": "Good morning! Is this the right counter to book a train ticket to Santa Barbara?"
+    },
+    {
+      "line_number": 2,
+      "speaker": "Coordinator",
+      "text": "Good morning! Yes, you are in the right place, and I would be happy to help you with that."
+    },
+    {
+      "line_number": 3,
+      "speaker": "Traveler",
+      "text": "Great, thank you. I need a one-way ticket for later this afternoon, if possible."
+    },
+    {
+      "line_number": 4,
+      "speaker": "Coordinator",
+      "text": "Of course. Let me check the afternoon schedule for you right away."
+    },
+    {
+      "line_number": 5,
+      "speaker": "Traveler",
+      "text": "Do you have anything leaving around two or three o'clock?"
+    },
+    {
+      "line_number": 6,
+      "speaker": "Coordinator",
+      "text": "There is a fast train at two-fifteen, and another regular one at three-ten."
+    },
+    {
+      "line_number": 7,
+      "speaker": "Traveler",
+      "text": "How long does the two-fifteen train take to get there?"
+    },
+    {
+      "line_number": 8,
+      "speaker": "Coordinator",
+      "text": "It takes just under an hour and a half, with only one quick stop along the way."
+    },
+    {
+      "line_number": 9,
+      "speaker": "Traveler",
+      "text": "That sounds much better than the slower train. How much is a standard seat?"
+    },
+    {
+      "line_number": 10,
+      "speaker": "Coordinator",
+      "text": "A standard single ticket on the two-fifteen service costs twenty-four dollars."
+    },
+    {
+      "line_number": 11,
+      "speaker": "Traveler",
+      "text": "That fits my budget nicely. Are there still window seats available?"
+    },
+    {
+      "line_number": 12,
+      "speaker": "Coordinator",
+      "text": "Yes, I see a few window seats left in coach four, right near the middle."
+    },
+    {
+      "line_number": 13,
+      "speaker": "Traveler",
+      "text": "Coach four works well for me. Is it a quiet coach, or a regular one?"
+    },
+    {
+      "line_number": 14,
+      "speaker": "Coordinator",
+      "text": "Coach four is a regular car, though it is usually quite peaceful at this time of day."
+    },
+    {
+      "line_number": 15,
+      "speaker": "Traveler",
+      "text": "Good to know! By the way, I have one large suitcase and a small backpack."
+    },
+    {
+      "line_number": 16,
+      "speaker": "Coordinator",
+      "text": "Both of those are completely fine, and there is plenty of luggage space near the doors."
+    },
+    {
+      "line_number": 17,
+      "speaker": "Traveler",
+      "text": "Do I have to pay extra for the large suitcase?"
+    },
+    {
+      "line_number": 18,
+      "speaker": "Coordinator",
+      "text": "No, not at all—two pieces of luggage are included in your ticket price."
+    },
+    {
+      "line_number": 19,
+      "speaker": "Traveler",
+      "text": "That is a relief. Can I also ask if there is Wi-Fi on board?"
+    },
+    {
+      "line_number": 20,
+      "speaker": "Coordinator",
+      "text": "Yes, free Wi-Fi is available throughout the train, and you will see the password posted on the wall."
+    },
+    {
+      "line_number": 21,
+      "speaker": "Traveler",
+      "text": "Perfect, I need to send a few messages to my family while I travel."
+    },
+    {
+      "line_number": 22,
+      "speaker": "Coordinator",
+      "text": "You should have no trouble doing that. May I have your full name for the booking, please?"
+    },
+    {
+      "line_number": 23,
+      "speaker": "Traveler",
+      "text": "Sure, my name is Daniel Carter."
+    },
+    {
+      "line_number": 24,
+      "speaker": "Coordinator",
+      "text": "Thank you, Daniel. Would you prefer a printed paper ticket or a mobile pass?"
+    },
+    {
+      "line_number": 25,
+      "speaker": "Traveler",
+      "text": "A paper ticket would be easier for me, just in case my phone battery dies."
+    },
+    {
+      "line_number": 26,
+      "speaker": "Coordinator",
+      "text": "That is a very smart idea. Would you like to pay by card or with cash?"
+    },
+    {
+      "line_number": 27,
+      "speaker": "Traveler",
+      "text": "I will pay by credit card, please. Where should I tap it?"
+    },
+    {
+      "line_number": 28,
+      "speaker": "Coordinator",
+      "text": "Right here on the green reader whenever you are ready."
+    },
+    {
+      "line_number": 29,
+      "speaker": "Traveler",
+      "text": "All right, I just tapped my card. Did the payment go through?"
+    },
+    {
+      "line_number": 30,
+      "speaker": "Coordinator",
+      "text": "Yes, it went through smoothly! Here are your ticket and your receipt."
+    },
+    {
+      "line_number": 31,
+      "speaker": "Traveler",
+      "text": "Thanks! Could you tell me which platform the two-fifteen train leaves from?"
+    },
+    {
+      "line_number": 32,
+      "speaker": "Coordinator",
+      "text": "It departs from platform seven, though please check the main board ten minutes before boarding."
+    },
+    {
+      "line_number": 33,
+      "speaker": "Traveler",
+      "text": "Will do. Since I still have over an hour, is there a comfortable place to wait nearby?"
+    },
+    {
+      "line_number": 34,
+      "speaker": "Coordinator",
+      "text": "Yes, there is a waiting lounge upstairs with plenty of seating and power outlets."
+    },
+    {
+      "line_number": 35,
+      "speaker": "Traveler",
+      "text": "Oh, charging my phone before the trip would be really helpful."
+    },
+    {
+      "line_number": 36,
+      "speaker": "Coordinator",
+      "text": "Then you will definitely like the lounge. Also, try to be at the platform five minutes early."
+    },
+    {
+      "line_number": 37,
+      "speaker": "Traveler",
+      "text": "I will make sure I am there on time. Actually, before I head upstairs, could I ask for some directions?"
+    },
+    {
+      "line_number": 38,
+      "speaker": "Coordinator",
+      "text": "Please go ahead! What are you trying to find?"
+    },
+    {
+      "line_number": 39,
+      "speaker": "Traveler",
+      "text": "First, how do I get to platform seven from the main hall?"
+    },
+    {
+      "line_number": 40,
+      "speaker": "Coordinator",
+      "text": "Walk straight past the ticket gates, turn left by the newsstand, and you will see the sign for platform seven."
+    },
+    {
+      "line_number": 41,
+      "speaker": "Traveler",
+      "text": "Straight past the gates, then left at the newsstand—got it. And where is the elevator to the lounge?"
+    },
+    {
+      "line_number": 42,
+      "speaker": "Coordinator",
+      "text": "The elevator is right behind that tall clock in the center of the hall."
+    },
+    {
+      "line_number": 43,
+      "speaker": "Traveler",
+      "text": "Oh, I see the clock from here! What about when I arrive in Santa Barbara later today?"
+    },
+    {
+      "line_number": 44,
+      "speaker": "Coordinator",
+      "text": "Do you already know how to reach your hotel from the Santa Barbara station?"
+    },
+    {
+      "line_number": 45,
+      "speaker": "Traveler",
+      "text": "Not really, to be honest. I booked a small place near the waterfront called the Harbor Inn."
+    },
+    {
+      "line_number": 46,
+      "speaker": "Coordinator",
+      "text": "I know that area well! When you exit the station, walk straight down State Street toward the water."
+    },
+    {
+      "line_number": 47,
+      "speaker": "Traveler",
+      "text": "How far is the walk from the station to the waterfront?"
+    },
+    {
+      "line_number": 48,
+      "speaker": "Coordinator",
+      "text": "It takes about fifteen minutes on foot, mostly along a flat sidewalk, which is quite pleasant."
+    },
+    {
+      "line_number": 49,
+      "speaker": "Traveler",
+      "text": "Fifteen minutes sounds easy, even with my suitcase. Is the route clearly marked?"
+    },
+    {
+      "line_number": 50,
+      "speaker": "Coordinator",
+      "text": "Yes, there are blue street signs pointing toward the pier and the beach at almost every corner."
+    },
+    {
+      "line_number": 51,
+      "speaker": "Traveler",
+      "text": "That makes things much simpler. What if it gets too hot or starts raining when I get off the train?"
+    },
+    {
+      "line_number": 52,
+      "speaker": "Coordinator",
+      "text": "If the weather turns uncomfortable, you can catch a taxi right outside the main station entrance."
+    },
+    {
+      "line_number": 53,
+      "speaker": "Traveler",
+      "text": "Good idea. Are local buses also an option near the station?"
+    },
+    {
+      "line_number": 54,
+      "speaker": "Coordinator",
+      "text": "Definitely—bus number seven stops across the street and drops you two blocks from the Harbor Inn."
+    },
+    {
+      "line_number": 55,
+      "speaker": "Traveler",
+      "text": "How often does bus number seven run in the afternoon?"
+    },
+    {
+      "line_number": 56,
+      "speaker": "Coordinator",
+      "text": "It comes every ten minutes, so you will never have to wait very long."
+    },
+    {
+      "line_number": 57,
+      "speaker": "Traveler",
+      "text": "Can I pay the bus fare on board, or do I need a transit card?"
+    },
+    {
+      "line_number": 58,
+      "speaker": "Coordinator",
+      "text": "You can simply tap your bank card on the machine next to the driver as you step onto the bus."
+    },
+    {
+      "line_number": 59,
+      "speaker": "Traveler",
+      "text": "That is super convenient! Thank you so much for explaining everything so clearly."
+    },
+    {
+      "line_number": 60,
+      "speaker": "Coordinator",
+      "text": "You are very welcome, Daniel—enjoy the ride, and have a wonderful time getting settled in Santa Barbara!"
+    },
+    {
+      "line_number": 61,
+      "speaker": "Traveler",
+      "text": "Thanks! Actually, before I head upstairs, do you have one more minute for a couple of questions about my hotel stay?"
+    },
+    {
+      "line_number": 62,
+      "speaker": "Coordinator",
+      "text": "Of course, I am not busy at the moment—what would you like to know about the Harbor Inn?"
+    },
+    {
+      "line_number": 63,
+      "speaker": "Traveler",
+      "text": "This is my first trip on my own, so I am a little unsure about how hotel check-in usually works."
+    },
+    {
+      "line_number": 64,
+      "speaker": "Coordinator",
+      "text": "That is completely normal, and check-in is very straightforward once you know what to expect."
+    },
+    {
+      "line_number": 65,
+      "speaker": "Traveler",
+      "text": "First, what documents do I need to show at the front desk when I arrive?"
+    },
+    {
+      "line_number": 66,
+      "speaker": "Coordinator",
+      "text": "You will just need a photo ID, like your driver's license or passport, along with the bank card you used to book."
+    },
+    {
+      "line_number": 67,
+      "speaker": "Traveler",
+      "text": "Wait—will they charge my card again if I already paid for the room online?"
+    },
+    {
+      "line_number": 68,
+      "speaker": "Coordinator",
+      "text": "Usually they only place a temporary hold for incidentals, such as room service or extra snacks, and release it after checkout."
+    },
+    {
+      "line_number": 69,
+      "speaker": "Traveler",
+      "text": "Oh, that makes sense. What if my train gets in early and I arrive before the standard three o'clock check-in time?"
+    },
+    {
+      "line_number": 70,
+      "speaker": "Coordinator",
+      "text": "You can politely ask, \"Is my room ready yet, or could I leave my luggage here until check-in?\""
+    },
+    {
+      "line_number": 71,
+      "speaker": "Traveler",
+      "text": "That is a very clear way to ask. Most hotels let you store bags for free, right?"
+    },
+    {
+      "line_number": 72,
+      "speaker": "Coordinator",
+      "text": "Yes, almost every hotel has a secure luggage room behind the front desk at no extra charge."
+    },
+    {
+      "line_number": 73,
+      "speaker": "Traveler",
+      "text": "What if I prefer a quiet room away from the street noise? Is it okay to ask at the desk?"
+    },
+    {
+      "line_number": 74,
+      "speaker": "Coordinator",
+      "text": "Definitely! Just say, \"If possible, could I have a quiet room on a higher floor away from the elevator?\""
+    },
+    {
+      "line_number": 75,
+      "speaker": "Traveler",
+      "text": "I will remember that phrasing. Should I also ask about breakfast hours and Wi-Fi right away?"
+    },
+    {
+      "line_number": 76,
+      "speaker": "Coordinator",
+      "text": "Yes, checking in is the best moment to ask, \"Is breakfast included with my stay, and what is the Wi-Fi password?\""
+    },
+    {
+      "line_number": 77,
+      "speaker": "Traveler",
+      "text": "Good point—I always forget to ask when breakfast ends and end up missing it."
+    },
+    {
+      "line_number": 78,
+      "speaker": "Coordinator",
+      "text": "Most places serve breakfast from seven to ten in the morning, though the receptionist will confirm the exact times."
+    },
+    {
+      "line_number": 79,
+      "speaker": "Traveler",
+      "text": "What if I get to my room and notice something is missing, like an extra towel or a pillow?"
+    },
+    {
+      "line_number": 80,
+      "speaker": "Coordinator",
+      "text": "You can call the front desk from your room phone and say, \"Excuse me, could someone bring an extra towel to room two-oh-four?\""
+    },
+    {
+      "line_number": 81,
+      "speaker": "Traveler",
+      "text": "That sounds polite and easy. Do people usually tip the person who delivers towels or carries luggage?"
+    },
+    {
+      "line_number": 82,
+      "speaker": "Coordinator",
+      "text": "If a bellhop carries your heavy suitcase to the room, tipping two or three dollars per bag is standard practice."
+    },
+    {
+      "line_number": 83,
+      "speaker": "Traveler",
+      "text": "Thanks for the tip—literally! I would not have known how much to give."
+    },
+    {
+      "line_number": 84,
+      "speaker": "Coordinator",
+      "text": "You are welcome, and keeping a few small bills in your wallet always helps for situations like that."
+    },
+    {
+      "line_number": 85,
+      "speaker": "Traveler",
+      "text": "By the way, what happens if my train home is late in the afternoon on my checkout day?"
+    },
+    {
+      "line_number": 86,
+      "speaker": "Coordinator",
+      "text": "You can ask for a late checkout the night before, or simply leave your bags at reception again while you explore."
+    },
+    {
+      "line_number": 87,
+      "speaker": "Traveler",
+      "text": "Knowing I can leave my suitcase behind takes a lot of stress out of the last day."
+    },
+    {
+      "line_number": 88,
+      "speaker": "Coordinator",
+      "text": "It really does, because nobody wants to pull a heavy suitcase down the sidewalk for hours."
+    },
+    {
+      "line_number": 89,
+      "speaker": "Traveler",
+      "text": "Speaking of walking around, my stomach just reminded me that I have not eaten lunch yet!"
+    },
+    {
+      "line_number": 90,
+      "speaker": "Coordinator",
+      "text": "Oh, you definitely should grab something before your two-fifteen train—there is a café near the lounge and a dining car on board."
+    },
+    {
+      "line_number": 91,
+      "speaker": "Traveler",
+      "text": "Which one would you recommend if I only have about an hour?"
+    },
+    {
+      "line_number": 92,
+      "speaker": "Coordinator",
+      "text": "The station café next to the bookstore has fresh sandwiches and hot soup, and the service is much faster than on the train."
+    },
+    {
+      "line_number": 93,
+      "speaker": "Traveler",
+      "text": "That sounds great. When I travel to a new city, though, I sometimes get nervous ordering food at busy cafés or restaurants."
+    },
+    {
+      "line_number": 94,
+      "speaker": "Coordinator",
+      "text": "What part makes you nervous—reading the menu or talking with the server?"
+    },
+    {
+      "line_number": 95,
+      "speaker": "Traveler",
+      "text": "Mostly asking questions when I am not sure what is inside a dish, because I am allergic to peanuts."
+    },
+    {
+      "line_number": 96,
+      "speaker": "Coordinator",
+      "text": "That is super important to mention clearly! Always start by saying, \"Excuse me, I have a peanut allergy—does this dish contain any nuts or peanut oil?\""
+    },
+    {
+      "line_number": 97,
+      "speaker": "Traveler",
+      "text": "Should I tell the server before I order, or right when I ask for the menu?"
+    },
+    {
+      "line_number": 98,
+      "speaker": "Coordinator",
+      "text": "Tell them right before you order, and ask which menu items are safest for you."
+    },
+    {
+      "line_number": 99,
+      "speaker": "Traveler",
+      "text": "What if I see something I want, like a pasta or salad, and need them to leave out one ingredient?"
+    },
+    {
+      "line_number": 100,
+      "speaker": "Coordinator",
+      "text": "You can politely say, \"Could I get the garden salad, please, without the walnuts on top?\""
+    },
+    {
+      "line_number": 101,
+      "speaker": "Traveler",
+      "text": "That is short and natural. What about ordering coffee or drinks to take onto the train?"
+    },
+    {
+      "line_number": 102,
+      "speaker": "Coordinator",
+      "text": "At a café counter, you can say, \"Could I have a medium iced tea to go, with just a little ice?\""
+    },
+    {
+      "line_number": 103,
+      "speaker": "Traveler",
+      "text": "\"To go\" instead of \"for here\"—I need to remember to say that at the counter!"
+    },
+    {
+      "line_number": 104,
+      "speaker": "Coordinator",
+      "text": "Yes, and if you want to sit down at a restaurant later in Santa Barbara, the server will usually ask, \"Are you ready to order, or do you need a few more minutes?\""
+    },
+    {
+      "line_number": 105,
+      "speaker": "Traveler",
+      "text": "If I am still deciding, is it polite to ask for a little more time?"
+    },
+    {
+      "line_number": 106,
+      "speaker": "Coordinator",
+      "text": "Of course—just smile and say, \"Could I have five more minutes, please? Everything looks delicious.\""
+    },
+    {
+      "line_number": 107,
+      "speaker": "Traveler",
+      "text": "I like that! And what if I want to try something local, like fresh seafood, and do not know what is best?"
+    },
+    {
+      "line_number": 108,
+      "speaker": "Coordinator",
+      "text": "Servers love helping with that; try asking, \"What is your daily special today, or what would you recommend for a first-time visitor?\""
+    },
+    {
+      "line_number": 109,
+      "speaker": "Traveler",
+      "text": "That is a great way to discover good local food. What about when I finish eating and want to pay?"
+    },
+    {
+      "line_number": 110,
+      "speaker": "Coordinator",
+      "text": "At a sit-down restaurant, catch your server's eye and say, \"Excuse me, could I have the check whenever you have a moment?\""
+    },
+    {
+      "line_number": 111,
+      "speaker": "Traveler",
+      "text": "Wait—in Santa Barbara, do I pay at the table, or do I walk up to the cash register?"
+    },
+    {
+      "line_number": 112,
+      "speaker": "Coordinator",
+      "text": "At most full-service restaurants, the server brings the check to your table, whereas casual cafés usually have you pay at the counter first."
+    },
+    {
+      "line_number": 113,
+      "speaker": "Traveler",
+      "text": "And how much is a normal tip at a sit-down restaurant if the service is good?"
+    },
+    {
+      "line_number": 114,
+      "speaker": "Coordinator",
+      "text": "Between fifteen and twenty percent of the total bill before tax is the usual standard."
+    },
+    {
+      "line_number": 115,
+      "speaker": "Traveler",
+      "text": "Fifteen to twenty percent—got it. What if my portion is huge and I cannot finish everything on my plate?"
+    },
+    {
+      "line_number": 116,
+      "speaker": "Coordinator",
+      "text": "You can simply ask your server for a takeaway box—just say, \"Could I get a box to go for the rest of this?\""
+    },
+    {
+      "line_number": 117,
+      "speaker": "Traveler",
+      "text": "Oh, that is easy! Most hotels have a small fridge in the room, so I could even save leftovers for later."
+    },
+    {
+      "line_number": 118,
+      "speaker": "Coordinator",
+      "text": "Exactly, and it is a nice way to save money on snacks while you are out exploring."
+    },
+    {
+      "line_number": 119,
+      "speaker": "Traveler",
+      "text": "Definitely. Speaking of exploring, once I check in and grab something to eat, what sightseeing spots should I visit first?"
+    },
+    {
+      "line_number": 120,
+      "speaker": "Coordinator",
+      "text": "Santa Barbara has plenty to see within walking distance, starting with the historic pier right at the end of State Street."
+    },
+    {
+      "line_number": 121,
+      "speaker": "Traveler",
+      "text": "Is that the wooden pier where people go for ocean views and ice cream?"
+    },
+    {
+      "line_number": 122,
+      "speaker": "Coordinator",
+      "text": "Yes, Stearns Wharf! You can stroll along the boardwalk, watch the fishing boats, and take great photos of the coastline."
+    },
+    {
+      "line_number": 123,
+      "speaker": "Traveler",
+      "text": "That sounds relaxing for my first afternoon. Are there any scenic parks nearby for watching the sunset?"
+    },
+    {
+      "line_number": 124,
+      "speaker": "Coordinator",
+      "text": "Shoreline Park is about a fifteen-minute walk west of the pier, and the cliffside path has the best sunset view in town."
+    },
+    {
+      "line_number": 125,
+      "speaker": "Traveler",
+      "text": "I will add Shoreline Park to my list for tonight. What about tomorrow morning when I have a full day?"
+    },
+    {
+      "line_number": 126,
+      "speaker": "Coordinator",
+      "text": "You should visit the Old Mission in the morning—the gardens and Spanish-style architecture are beautiful in the early light."
+    },
+    {
+      "line_number": 127,
+      "speaker": "Traveler",
+      "text": "How do I ask at the entrance if I need a ticket for the Mission and the gardens?"
+    },
+    {
+      "line_number": 128,
+      "speaker": "Coordinator",
+      "text": "Just go up to the visitor desk and say, \"Hi, one adult ticket for the self-guided tour, please.\""
+    },
+    {
+      "line_number": 129,
+      "speaker": "Traveler",
+      "text": "Do you know roughly how much admission costs, or what time they open?"
+    },
+    {
+      "line_number": 130,
+      "speaker": "Coordinator",
+      "text": "They usually open at nine in the morning, and a standard adult ticket is around fifteen dollars."
+    },
+    {
+      "line_number": 131,
+      "speaker": "Traveler",
+      "text": "That is very reasonable. Is it far from my hotel, or should I take a bus there?"
+    },
+    {
+      "line_number": 132,
+      "speaker": "Coordinator",
+      "text": "It is a bit uphill from the waterfront, so taking a short bus ride or a quick taxi will save your energy."
+    },
+    {
+      "line_number": 133,
+      "speaker": "Traveler",
+      "text": "Good call—I would rather save my feet for walking around the gardens. Anything else near the Mission worth seeing?"
+    },
+    {
+      "line_number": 134,
+      "speaker": "Coordinator",
+      "text": "Right next door is the Rose Garden, which is completely free and lovely for a quiet morning walk."
+    },
+    {
+      "line_number": 135,
+      "speaker": "Traveler",
+      "text": "A free rose garden sounds wonderful! What if I want to shop for small souvenirs or local crafts?"
+    },
+    {
+      "line_number": 136,
+      "speaker": "Coordinator",
+      "text": "Walk back down toward downtown along State Street, where there are pedestrian blocks full of little boutiques and outdoor cafés."
+    },
+    {
+      "line_number": 137,
+      "speaker": "Traveler",
+      "text": "Is there a specific market or plaza where local artists sell handmade items?"
+    },
+    {
+      "line_number": 138,
+      "speaker": "Coordinator",
+      "text": "On Sunday mornings, local artists set up tables along the beachfront path near the pier, and it is great for browsing."
+    },
+    {
+      "line_number": 139,
+      "speaker": "Traveler",
+      "text": "Oh, what luck—I will actually be there on Sunday! What if the weather turns cloudy or rainy during my stay?"
+    },
+    {
+      "line_number": 140,
+      "speaker": "Coordinator",
+      "text": "In that case, the Maritime Museum right by the harbor is a great indoor spot with interesting exhibits about coastal history."
+    },
+    {
+      "line_number": 141,
+      "speaker": "Traveler",
+      "text": "Having a rainy-day backup plan is really smart. Are photography and backpacks allowed inside most museums there?"
+    },
+    {
+      "line_number": 142,
+      "speaker": "Coordinator",
+      "text": "Small backpacks are usually fine, though it is polite to ask the front desk, \"Is it okay to take photos without flash?\""
+    },
+    {
+      "line_number": 143,
+      "speaker": "Traveler",
+      "text": "I will always check first before snapping any pictures. By the way, are there free walking tours if I want to learn more history?"
+    },
+    {
+      "line_number": 144,
+      "speaker": "Coordinator",
+      "text": "Yes, local volunteers lead free historic walking tours from the courthouse tower every morning at ten-thirty."
+    },
+    {
+      "line_number": 145,
+      "speaker": "Traveler",
+      "text": "The courthouse tower—can visitors go up to the top for a view of the whole city?"
+    },
+    {
+      "line_number": 146,
+      "speaker": "Coordinator",
+      "text": "Yes, the clock tower observation deck is free to enter, and you get a fantastic view of the red-tile roofs and the mountains."
+    },
+    {
+      "line_number": 147,
+      "speaker": "Traveler",
+      "text": "That sounds like an amazing photo spot, and free too!"
+    },
+    {
+      "line_number": 148,
+      "speaker": "Coordinator",
+      "text": "It really is one of the hidden gems in town, especially on a clear morning."
+    },
+    {
+      "line_number": 149,
+      "speaker": "Traveler",
+      "text": "Let me double-check my quick plan so I do not forget anything you told me today."
+    },
+    {
+      "line_number": 150,
+      "speaker": "Coordinator",
+      "text": "Go ahead—it always helps to run through the main steps once before you board."
+    },
+    {
+      "line_number": 151,
+      "speaker": "Traveler",
+      "text": "First, grab lunch at the station café with a clear note about my peanut allergy, then wait upstairs and reach platform seven five minutes early."
+    },
+    {
+      "line_number": 152,
+      "speaker": "Coordinator",
+      "text": "Spot on! And once you arrive in Santa Barbara, walk down State Street or take bus number seven to the Harbor Inn."
+    },
+    {
+      "line_number": 153,
+      "speaker": "Traveler",
+      "text": "Right—show my photo ID and card at check-in, ask for a quiet room, confirm breakfast hours, and store my bag if the room is not ready."
+    },
+    {
+      "line_number": 154,
+      "speaker": "Coordinator",
+      "text": "You have got every single detail down, plus your sightseeing plan from Stearns Wharf to the Old Mission and courthouse tower."
+    },
+    {
+      "line_number": 155,
+      "speaker": "Traveler",
+      "text": "Honestly, talking through all of this made me feel ten times more confident about travelling alone."
+    },
+    {
+      "line_number": 156,
+      "speaker": "Coordinator",
+      "text": "I am so glad to hear that, Daniel—having a few polite phrases ready makes every new place feel welcoming."
+    },
+    {
+      "line_number": 157,
+      "speaker": "Traveler",
+      "text": "Wait, let me check the big clock—it is already twelve-forty!"
+    },
+    {
+      "line_number": 158,
+      "speaker": "Coordinator",
+      "text": "That still gives you plenty of time to enjoy lunch at the café and charge your phone in the lounge before two-fifteen."
+    },
+    {
+      "line_number": 159,
+      "speaker": "Traveler",
+      "text": "True, I do not need to rush at all. Do you happen to have a small city map I could take with me?"
+    },
+    {
+      "line_number": 160,
+      "speaker": "Coordinator",
+      "text": "Here is a pocket map of Santa Barbara, and I circled the station, Harbor Inn, and the pier for you."
+    },
+    {
+      "line_number": 161,
+      "speaker": "Traveler",
+      "text": "You circled everything for me? That is above and beyond—thank you!"
+    },
+    {
+      "line_number": 162,
+      "speaker": "Coordinator",
+      "text": "My pleasure! Keep your train ticket in an easy-to-reach pocket for the conductor when you board."
+    },
+    {
+      "line_number": 163,
+      "speaker": "Traveler",
+      "text": "Good reminder—I will put it right in my jacket pocket so I do not dig through my backpack later."
+    },
+    {
+      "line_number": 164,
+      "speaker": "Coordinator",
+      "text": "Smart move, and do not forget to keep an eye on the departure board upstairs around two o'clock."
+    },
+    {
+      "line_number": 165,
+      "speaker": "Traveler",
+      "text": "Will do! Thank you again for all your patience and helpful advice today."
+    },
+    {
+      "line_number": 166,
+      "speaker": "Coordinator",
+      "text": "Anytime, Daniel—that is what we are here for at the travel desk."
+    },
+    {
+      "line_number": 167,
+      "speaker": "Traveler",
+      "text": "I am off to grab a sandwich now. Have a great rest of your afternoon!"
+    },
+    {
+      "line_number": 168,
+      "speaker": "Coordinator",
+      "text": "Enjoy your lunch, have a safe and pleasant trip, and explore lots of great spots!"
+    },
+    {
+      "line_number": 169,
+      "speaker": "Traveler",
+      "text": "Thanks, goodbye!"
+    },
+    {
+      "line_number": 170,
+      "speaker": "Coordinator",
+      "text": "Goodbye, Daniel, and safe travels!"
+    }
+  ],
+  "speaking_prompt": "Describe a city, hill station, or country you want to visit, how you would travel there, what you want to see, and phrases you practiced today.",
+  "reflection_questions": [
+    "What did I learn today?",
+    "What new English words did I learn?",
+    "What did I understand from today's reading?",
+    "What conversation did I practise?",
+    "What was difficult for me today?",
+    "What did I complete successfully?",
+    "What do I want to improve tomorrow?"
+  ],
+  "is_assessment_day": false
+}
