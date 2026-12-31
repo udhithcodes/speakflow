@@ -41,7 +41,7 @@ export const LoudVoiceRecorder: React.FC<LoudVoiceRecorderProps> = ({
       timerRef.current = null;
     }
     if (audioCtxRef.current) {
-      void audioCtxRef.current.close().catch(() => {});
+      void audioCtxRef.current.close().catch(() => { });
       audioCtxRef.current = null;
     }
   };

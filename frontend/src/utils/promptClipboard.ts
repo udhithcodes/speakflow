@@ -1,31 +1,25 @@
-/** Build the beginner-friendly ChatGPT prompt for an unfamiliar English word. */
+/** Build the structured beginner-friendly ChatGPT prompt for an unfamiliar English word. */
 export function buildChatGptWordPrompt(word: string): string {
   const cleanWord = word.trim();
   return [
     'I am learning English. Please explain the following English word in simple, beginner-friendly language.',
     '',
-    `**Word:** ${cleanWord}`,
+    `WORD=${cleanWord}`,
     '',
-    'Please provide the result using exactly the following structure:',
+    'Please provide your response in the exact KEY=VALUE format below so I can paste it directly into SpeakFlow:',
     '',
-    '**Word:** [English word]',
+    `WORD=${cleanWord}`,
+    'ENGLISH_MEANING=[Simple and clear English meaning]',
+    'TAMIL_MEANING=[Simple Tamil meaning]',
+    'EXAMPLE_SENTENCE=[1 or 2 simple English example sentences]',
+    'TAMIL_EXAMPLE=[1 or 2 simple Tamil example sentences]',
     '',
-    '**English Meaning:** [Simple and clear English meaning]',
-    '',
-    '**Tamil Meaning:** [Simple Tamil meaning]',
-    '',
-    '**Example Sentence:** [1 or 2 simple English example sentences]',
-    '',
-    '**Tamil Example:** [1 or 2 simple Tamil example sentences]',
-    '',
-    'Additional instructions:',
+    'Rules:',
+    '- Keep each key name exact: WORD, ENGLISH_MEANING, TAMIL_MEANING, EXAMPLE_SENTENCE, TAMIL_EXAMPLE.',
     '- Use simple, beginner-friendly English.',
-    '- Provide accurate Tamil translations.',
-    '- Use natural English and Tamil.',
-    '- Give 1 or 2 practical example sentences.',
-    '- Keep all explanations short and easy to understand.',
-    '- Do not add unnecessary introductions or conclusions.',
-    '- Do not change the five field names.',
+    '- Provide accurate, natural Tamil translations.',
+    '- Keep all values short and easy to understand.',
+    '- Do not add extra introductions or conclusions outside those five lines.',
   ].join('\n');
 }
 

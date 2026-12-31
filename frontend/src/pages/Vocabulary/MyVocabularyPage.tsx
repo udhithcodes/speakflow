@@ -33,7 +33,10 @@ import {
   copyTextSafely,
   readClipboardTextSafely,
 } from '../../utils/promptClipboard';
-import { parseChatGptVocabularyResponse } from '../../utils/vocabularyParser';
+import {
+  isStructuredVocabularyPaste,
+  parseChatGptVocabularyResponse,
+} from '../../utils/vocabularyParser';
 
 export const MyVocabularyPage: React.FC = () => {
   const { pushToast } = useToast();
@@ -126,6 +129,46 @@ export const MyVocabularyPage: React.FC = () => {
       formCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 60);
     return true;
+  };
+
+  const handleAddFormSmartPaste = (
+    e: React.ClipboardEvent<HTMLInputElement>,
+    allowMultiLinePlain = true
+  ) => {
+    const pasted = e.clipboardData?.getData('text') ?? '';
+    if (!pasted.trim()) return;
+    const isMultiLineUnstructuredWord =
+      !allowMultiLinePlain && /\r?\n/.test(pasted.trim());
+    if (!isStructuredVocabularyPaste(pasted) && !isMultiLineUnstructuredWord) {
+      return;
+    }
+    e.preventDefault();
+    applyParsedToForm(pasted, 'clipboard');
+  };
+
+  const handleEditFormSmartPaste = (
+    e: React.ClipboardEvent<HTMLInputElement>,
+    allowMultiLinePlain = true
+  ) => {
+    const pasted = e.clipboardData?.getData('text') ?? '';
+    if (!pasted.trim()) return;
+    const isMultiLineUnstructuredWord =
+      !allowMultiLinePlain && /\r?\n/.test(pasted.trim());
+    if (!isStructuredVocabularyPaste(pasted) && !isMultiLineUnstructuredWord) {
+      return;
+    }
+    e.preventDefault();
+    const result = parseChatGptVocabularyResponse(pasted);
+    if (!result.ok) {
+      pushToast(result.error);
+      return;
+    }
+    setEditWord(result.data.word);
+    setEditMeaningEn(result.data.englishMeaning);
+    if (result.data.tamilMeaning) setEditMeaningTa(result.data.tamilMeaning);
+    if (result.data.exampleSentence) setEditExample(result.data.exampleSentence);
+    if (result.data.tamilExample) setEditExampleTa(result.data.tamilExample);
+    pushToast('Vocabulary fields autofilled!', 'success');
   };
 
   const handlePasteFromChatGpt = async () => {
@@ -386,7 +429,8 @@ export const MyVocabularyPage: React.FC = () => {
                     type="text"
                     value={newWord}
                     onChange={(e) => setNewWord(e.target.value)}
-                    placeholder="e.g. Highlight"
+                    onPaste={(e) => handleAddFormSmartPaste(e, false)}
+                    placeholder="e.g. Highlight (or paste WORD=... block)"
                     className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
@@ -398,6 +442,7 @@ export const MyVocabularyPage: React.FC = () => {
                     type="text"
                     value={newMeaningEn}
                     onChange={(e) => setNewMeaningEn(e.target.value)}
+                    onPaste={(e) => handleAddFormSmartPaste(e, true)}
                     placeholder="Simple and clear English meaning"
                     className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
@@ -416,6 +461,7 @@ export const MyVocabularyPage: React.FC = () => {
                     type="text"
                     value={newMeaningTa}
                     onChange={(e) => setNewMeaningTa(e.target.value)}
+                    onPaste={(e) => handleAddFormSmartPaste(e, true)}
                     placeholder="Simple Tamil meaning"
                     className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
@@ -428,6 +474,7 @@ export const MyVocabularyPage: React.FC = () => {
                     type="text"
                     value={newExample}
                     onChange={(e) => setNewExample(e.target.value)}
+                    onPaste={(e) => handleAddFormSmartPaste(e, true)}
                     placeholder="e.g. Please highlight the important points."
                     className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
@@ -445,6 +492,7 @@ export const MyVocabularyPage: React.FC = () => {
                   type="text"
                   value={newExampleTa}
                   onChange={(e) => setNewExampleTa(e.target.value)}
+                  onPaste={(e) => handleAddFormSmartPaste(e, true)}
                   placeholder="Optional Tamil example sentence"
                   className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                 />
@@ -574,6 +622,7 @@ export const MyVocabularyPage: React.FC = () => {
                             type="text"
                             value={editWord}
                             onChange={(e) => setEditWord(e.target.value)}
+                            onPaste={(e) => handleEditFormSmartPaste(e, false)}
                             className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-sm font-bold text-espresso focus:border-steel-blue focus:outline-none"
                           />
                         </div>
@@ -585,6 +634,7 @@ export const MyVocabularyPage: React.FC = () => {
                             type="text"
                             value={editMeaningEn}
                             onChange={(e) => setEditMeaningEn(e.target.value)}
+                            onPaste={(e) => handleEditFormSmartPaste(e, true)}
                             placeholder="Simple English meaning"
                             className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-xs font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                           />
@@ -603,6 +653,7 @@ export const MyVocabularyPage: React.FC = () => {
                             type="text"
                             value={editMeaningTa}
                             onChange={(e) => setEditMeaningTa(e.target.value)}
+                            onPaste={(e) => handleEditFormSmartPaste(e, true)}
                             placeholder="Tamil meaning"
                             className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-xs font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                           />
@@ -615,6 +666,7 @@ export const MyVocabularyPage: React.FC = () => {
                             type="text"
                             value={editExample}
                             onChange={(e) => setEditExample(e.target.value)}
+                            onPaste={(e) => handleEditFormSmartPaste(e, true)}
                             placeholder="Example sentence"
                             className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-xs font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                           />
@@ -633,6 +685,7 @@ export const MyVocabularyPage: React.FC = () => {
                             type="text"
                             value={editExampleTa}
                             onChange={(e) => setEditExampleTa(e.target.value)}
+                            onPaste={(e) => handleEditFormSmartPaste(e, true)}
                             placeholder="Tamil example sentence"
                             className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-xs font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                           />
@@ -759,9 +812,8 @@ export const MyVocabularyPage: React.FC = () => {
                               onClick={() => void handleToggleFavourite(item)}
                             >
                               <Star
-                                className={`h-3.5 w-3.5 ${
-                                  item.is_favourite ? 'fill-espresso' : ''
-                                }`}
+                                className={`h-3.5 w-3.5 ${item.is_favourite ? 'fill-espresso' : ''
+                                  }`}
                               />
                               {item.is_favourite ? 'Favourited' : 'Favourite'}
                             </Button>
@@ -867,7 +919,7 @@ export const MyVocabularyPage: React.FC = () => {
             </div>
 
             <p className="text-xs font-medium text-steel-blue">
-              Paste your ChatGPT vocabulary response below.
+              Paste your ChatGPT vocabulary content here.
             </p>
 
             {pasteError && (
@@ -885,7 +937,7 @@ export const MyVocabularyPage: React.FC = () => {
                 if (pasteError) setPasteError(null);
               }}
               placeholder={
-                '**Word:** Highlight\n**English Meaning:** To make something stand out or attract attention.\n**Tamil Meaning:** முக்கியத்துவம் கொடுத்து காட்டுதல்.\n**Example Sentence:** Please highlight the important points.\n**Tamil Example:** முக்கியமான குறிப்புகளைத் தெளிவாகக் காட்டுங்கள்.'
+                'WORD=Highlight\nENGLISH_MEANING=To make something stand out or attract attention.\nTAMIL_MEANING=முக்கியத்துவம் கொடுத்து காட்டுதல்.\nEXAMPLE_SENTENCE=Please highlight the important points in the document.\nTAMIL_EXAMPLE=ஆவணத்தில் உள்ள முக்கியமான குறிப்புகளைத் தெளிவாகக் காட்டுங்கள்.'
               }
               className="w-full rounded-xl border border-mocha bg-ice-white p-3 text-xs font-medium text-espresso focus:border-steel-blue focus:outline-none"
             />
@@ -910,7 +962,7 @@ export const MyVocabularyPage: React.FC = () => {
                   applyParsedToForm(pasteDraft, 'manual');
                 }}
               >
-                Parse Vocabulary
+                Parse and Autofill
               </Button>
             </div>
           </Card>

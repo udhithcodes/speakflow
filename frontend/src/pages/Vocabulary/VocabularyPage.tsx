@@ -28,6 +28,10 @@ import {
 } from '../../components/ui';
 import { TamilVoiceButton } from '../../components/TamilVoiceButton';
 import { buildChatGptWordPrompt, copyTextSafely } from '../../utils/promptClipboard';
+import {
+  isStructuredVocabularyPaste,
+  parseChatGptVocabularyResponse,
+} from '../../utils/vocabularyParser';
 
 type ActiveTab = 'daily' | 'mydict' | 'tamilquiz' | 'library';
 
@@ -52,6 +56,7 @@ export const VocabularyPage: React.FC = () => {
   const [newMeaningEn, setNewMeaningEn] = useState('');
   const [newMeaningTa, setNewMeaningTa] = useState('');
   const [newExample, setNewExample] = useState('');
+  const [newExampleTa, setNewExampleTa] = useState('');
   const [newNote, setNewNote] = useState('');
   const [markAsWeak, setMarkAsWeak] = useState(true);
   const [addingWord, setAddingWord] = useState(false);
@@ -140,9 +145,37 @@ export const VocabularyPage: React.FC = () => {
     }
   };
 
+  const handleDictSmartPaste = (
+    e: React.ClipboardEvent<HTMLInputElement>,
+    allowMultiLinePlain = true
+  ) => {
+    const pasted = e.clipboardData?.getData('text') ?? '';
+    if (!pasted.trim()) return;
+    const isMultiLineUnstructuredWord =
+      !allowMultiLinePlain && /\r?\n/.test(pasted.trim());
+    if (!isStructuredVocabularyPaste(pasted) && !isMultiLineUnstructuredWord) {
+      return;
+    }
+    e.preventDefault();
+    const result = parseChatGptVocabularyResponse(pasted);
+    if (!result.ok) {
+      pushToast(result.error);
+      return;
+    }
+    setNewWord(result.data.word);
+    setNewMeaningEn(result.data.englishMeaning);
+    setNewMeaningTa(result.data.tamilMeaning);
+    setNewExample(result.data.exampleSentence);
+    setNewExampleTa(result.data.tamilExample);
+    pushToast('Vocabulary fields autofilled!', 'success');
+  };
+
   const handleAddMyWord = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newWord.trim() || !newMeaningEn.trim()) return;
+    if (!newWord.trim() || !newMeaningEn.trim()) {
+      pushToast('Please enter a valid word and English meaning.');
+      return;
+    }
     setAddingWord(true);
     try {
       await speakflowApi.addMyDictionaryWord({
@@ -151,6 +184,7 @@ export const VocabularyPage: React.FC = () => {
         meaning_english: newMeaningEn.trim(),
         meaning_tamil: newMeaningTa.trim() || undefined,
         example_sentence: newExample.trim() || undefined,
+        example_tamil: newExampleTa.trim() || undefined,
         personal_note: newNote.trim() || undefined,
         is_weak_point: markAsWeak,
       });
@@ -158,6 +192,7 @@ export const VocabularyPage: React.FC = () => {
       setNewMeaningEn('');
       setNewMeaningTa('');
       setNewExample('');
+      setNewExampleTa('');
       setNewNote('');
       pushToast('Word saved successfully!', 'success');
       await Promise.all([
@@ -453,6 +488,7 @@ export const VocabularyPage: React.FC = () => {
                       required
                       value={newWord}
                       onChange={(e) => setNewWord(e.target.value)}
+                      onPaste={(e) => handleDictSmartPaste(e, false)}
                       placeholder="e.g. postpone, catch up"
                       className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                     />
@@ -482,6 +518,7 @@ export const VocabularyPage: React.FC = () => {
                     required
                     value={newMeaningEn}
                     onChange={(e) => setNewMeaningEn(e.target.value)}
+                    onPaste={(e) => handleDictSmartPaste(e, true)}
                     placeholder="What it means in plain English"
                     className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
@@ -495,6 +532,7 @@ export const VocabularyPage: React.FC = () => {
                     type="text"
                     value={newMeaningTa}
                     onChange={(e) => setNewMeaningTa(e.target.value)}
+                    onPaste={(e) => handleDictSmartPaste(e, true)}
                     placeholder="Optional Tamil meaning for reference"
                     className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
@@ -508,7 +546,22 @@ export const VocabularyPage: React.FC = () => {
                     type="text"
                     value={newExample}
                     onChange={(e) => setNewExample(e.target.value)}
+                    onPaste={(e) => handleDictSmartPaste(e, true)}
                     placeholder="Use the word in your own real-life sentence"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-espresso">
+                    Tamil Example (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={newExampleTa}
+                    onChange={(e) => setNewExampleTa(e.target.value)}
+                    onPaste={(e) => handleDictSmartPaste(e, true)}
+                    placeholder="Optional Tamil example sentence"
                     className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
