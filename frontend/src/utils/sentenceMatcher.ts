@@ -19,22 +19,32 @@ export interface SentenceEvaluationResult {
   feedbackDetail: string;
 }
 
-const ABBREVIATIONS = new Set([
-  'mr',
-  'mrs',
-  'ms',
-  'dr',
-  'prof',
-  'sr',
-  'jr',
-  'st',
-  'vs',
-  'etc',
-  'eg',
-  'ie',
-  'am',
-  'pm',
-]);
+export interface PassageWordToken {
+  raw: string;
+  index: number;
+  isSpeakable: boolean;
+  speakableIndex: number;
+  canonicalParts: string[];
+  cleanDisplay: string;
+}
+
+export interface IncomingSpeechToken {
+  raw: string;
+  canonicalParts: string[];
+  alternatives?: string[];
+  isPendingTail?: boolean;
+  confidence?: number;
+}
+
+export interface WordStreamState {
+  currentSpeakableIdx: number;
+  subPartIdx: number;
+  completedCount: number;
+  incorrectAttempts: number;
+  isCurrentIncorrect: boolean;
+  lastHeardWord: string | null;
+  statusDetail: string | null;
+}
 
 const CONTRACTION_EXPANSIONS: Record<string, string[]> = {
   "i'm": ['i', 'am'],
@@ -109,75 +119,84 @@ const DIGIT_WORDS: Record<string, string> = {
   '8': 'eight',
   '9': 'nine',
   '10': 'ten',
+  '11': 'eleven',
+  '12': 'twelve',
+  '15': 'fifteen',
+  '20': 'twenty',
+  '30': 'thirty',
+  '40': 'forty',
+  '50': 'fifty',
+  '60': 'sixty',
+  '100': 'hundred',
 };
 
-/**
- * Splits a reading passage into clean individual sentences while keeping the
- * original wording and punctuation intact for Speaking Practice.
- */
-export function extractPassageSentences(passage: string): string[] {
-  const cleaned = passage.replace(/\s+/g, ' ').trim();
-  if (!cleaned) return [];
+// Standard US/UK spelling equivalents & strict English homophone groups
+// so speech recognition homophone guesses (e.g. "their" vs "there") don't stall valid speech,
+// while distinct words remain strictly rejected.
+const SPELLING_VARIANTS: Record<string, string> = {
+  practise: 'practice',
+  practised: 'practiced',
+  practising: 'practicing',
+  colour: 'color',
+  colours: 'colors',
+  favourite: 'favorite',
+  favourites: 'favorites',
+  organise: 'organize',
+  organised: 'organized',
+  organising: 'organizing',
+  recognise: 'recognize',
+  recognised: 'recognized',
+  centre: 'center',
+  travelling: 'traveling',
+  travelled: 'traveled',
+  programme: 'program',
+  learnt: 'learned',
+  farther: 'further',
+};
 
-  const sentences: string[] = [];
-  let start = 0;
+const HOMOPHONE_GROUPS: string[][] = [
+  ['to', 'too', 'two'],
+  ['there', 'their'],
+  ['here', 'hear'],
+  ['know', 'no'],
+  ['new', 'knew'],
+  ['write', 'right'],
+  ['for', 'four'],
+  ['one', 'won'],
+  ['by', 'buy'],
+  ['see', 'sea'],
+  ['our', 'hour'],
+  ['son', 'sun'],
+  ['weak', 'week'],
+  ['wear', 'where'],
+  ['wait', 'weight'],
+  ['meet', 'meat'],
+  ['peace', 'piece'],
+  ['whole', 'hole'],
+  ['passed', 'past'],
+  ['aloud', 'allowed'],
+  ['break', 'brake'],
+  ['wood', 'would'],
+  ['read', 'red'],
+  ['hi', 'high'],
+  ['eye', 'i'],
+  ['ok', 'okay'],
+];
 
-  for (let i = 0; i < cleaned.length; i += 1) {
-    const ch = cleaned[i];
-    if (ch !== '.' && ch !== '!' && ch !== '?') continue;
-
-    // Avoid splitting inside decimal numbers like "3.5"
-    if (ch === '.' && i > 0 && i + 1 < cleaned.length && /\d/.test(cleaned[i - 1]) && /\d/.test(cleaned[i + 1])) {
-      continue;
-    }
-
-    // Consume trailing closing quotes/brackets or ellipsis dots
-    let end = i + 1;
-    while (end < cleaned.length && (cleaned[end] === '.' || cleaned[end] === '"' || cleaned[end] === "'" || cleaned[end] === ')' || cleaned[end] === '”' || cleaned[end] === '’')) {
-      end += 1;
-    }
-
-    // Avoid splitting on common abbreviations like "Mr." or "e.g."
-    if (ch === '.') {
-      const sliceBeforeDot = cleaned.slice(start, i);
-      const lastToken = sliceBeforeDot.split(/\s+/).pop()?.toLowerCase().replace(/[^a-z]/g, '') ?? '';
-      if (ABBREVIATIONS.has(lastToken)) {
-        i = end - 1;
-        continue;
-      }
-    }
-
-    // Check if followed by whitespace or end of string
-    if (end >= cleaned.length || /\s/.test(cleaned[end])) {
-      const candidate = cleaned.slice(start, end).trim();
-      if (candidate.length > 0) {
-        sentences.push(candidate);
-      }
-      start = end;
-      while (start < cleaned.length && /\s/.test(cleaned[start])) {
-        start += 1;
-      }
-      i = Math.max(i, start - 1);
-    }
+const CANONICAL_HOMOPHONE_MAP = new Map<string, Set<string>>();
+for (const group of HOMOPHONE_GROUPS) {
+  const shared = new Set(group);
+  for (const w of group) {
+    CANONICAL_HOMOPHONE_MAP.set(w, shared);
   }
-
-  if (start < cleaned.length) {
-    const tail = cleaned.slice(start).trim();
-    if (tail.length > 0) {
-      sentences.push(tail);
-    }
-  }
-
-  return sentences;
 }
 
-function normalizeRawToken(raw: string): string[] {
+export function normalizeRawToken(raw: string): string[] {
   const unifiedQuotes = raw
     .replace(/[’‘]/g, "'")
     .replace(/[“”]/g, '"')
     .toLowerCase();
 
-  // Strip leading/trailing punctuation while retaining internal apostrophes/hyphens
   const stripped = unifiedQuotes.replace(/^[^a-z0-9]+|[^a-z0-9']+$/g, '').replace(/'+$/g, '');
   if (!stripped) return [];
 
@@ -189,256 +208,250 @@ function normalizeRawToken(raw: string): string[] {
     return CONTRACTION_EXPANSIONS[stripped];
   }
 
-  // Split hyphenated compound words into comparable sub-tokens (e.g., "well-known" -> ["well", "known"])
   if (stripped.includes('-')) {
     const parts = stripped.split('-').flatMap((p) => normalizeRawToken(p));
     if (parts.length > 0) return parts;
   }
 
-  // Handle possessive trailing 's minimally if not in contraction map? Keep simple alnum+apostrophe
   const alnum = stripped.replace(/[^a-z0-9]/g, '');
-  return alnum ? [alnum] : [];
+  if (!alnum) return [];
+  return [SPELLING_VARIANTS[alnum] ?? alnum];
 }
 
-interface CanonicalTargetToken {
-  canonical: string;
-  displayIdx: number;
-}
+function areSingleTokensEquivalent(expectedCanonical: string, spokenCanonical: string): boolean {
+  const exp = SPELLING_VARIANTS[expectedCanonical] ?? expectedCanonical;
+  const spk = SPELLING_VARIANTS[spokenCanonical] ?? spokenCanonical;
+  if (exp === spk) return true;
 
-interface LcsPair {
-  tIdx: number;
-  sIdx: number;
-}
-
-function computeLcsPairs(target: CanonicalTargetToken[], spoken: string[]): LcsPair[] {
-  const m = target.length;
-  const n = spoken.length;
-  const dp: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
-
-  for (let i = m - 1; i >= 0; i -= 1) {
-    for (let j = n - 1; j >= 0; j -= 1) {
-      if (target[i].canonical === spoken[j]) {
-        dp[i][j] = 1 + dp[i + 1][j + 1];
-      } else {
-        dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
-      }
-    }
+  const homophones = CANONICAL_HOMOPHONE_MAP.get(exp);
+  if (homophones && homophones.has(spk)) {
+    return true;
   }
-
-  const pairs: LcsPair[] = [];
-  let i = 0;
-  let j = 0;
-  while (i < m && j < n) {
-    if (target[i].canonical === spoken[j]) {
-      pairs.push({ tIdx: i, sIdx: j });
-      i += 1;
-      j += 1;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      i += 1;
-    } else {
-      j += 1;
-    }
-  }
-
-  return pairs;
+  return false;
 }
 
 /**
- * Evaluates a speech recognition transcript against a target English sentence,
- * classifying each original word as correct, wrong_order, incorrect, or missing.
- * Supports punctuation insensitivity, case folding, contractions, and order checks.
+ * Splits a reading passage into display tokens while identifying speakable words
+ * and canonical sub-parts for contraction/punctuation-safe word-by-word matching.
  */
-export function evaluateSpokenSentence(
-  targetSentence: string,
-  spokenTranscript: string,
-): SentenceEvaluationResult {
-  const displayTokens = targetSentence.trim().split(/\s+/).filter(Boolean);
-  const spokenRawTokens = spokenTranscript.trim().split(/\s+/).filter(Boolean);
+export function tokenizePassageWords(passage: string): PassageWordToken[] {
+  const rawTokens = passage.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  let nextSpeakableIdx = 0;
 
-  const canonicalTarget: CanonicalTargetToken[] = [];
-  const displayCanonicalMap: string[][] = displayTokens.map((tok, displayIdx) => {
-    const norms = normalizeRawToken(tok);
-    norms.forEach((canonical) => {
-      canonicalTarget.push({ canonical, displayIdx });
+  return rawTokens.map((raw, index) => {
+    const canonicalParts = normalizeRawToken(raw);
+    const isSpeakable = canonicalParts.length > 0;
+    const speakableIndex = isSpeakable ? nextSpeakableIdx++ : -1;
+    const cleanDisplay =
+      raw
+        .replace(/[’‘]/g, "'")
+        .replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9']+$/g, '') || raw;
+
+    return {
+      raw,
+      index,
+      isSpeakable,
+      speakableIndex,
+      canonicalParts,
+      cleanDisplay,
+    };
+  });
+}
+
+/**
+ * Tokenizes a recognized speech transcript snippet into canonical word parts.
+ */
+export function tokenizeRecognizedTranscript(
+  transcript: string,
+  options?: { markLastAsPending?: boolean; alternativeTranscripts?: string[]; confidence?: number }
+): IncomingSpeechToken[] {
+  const words = transcript.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const altTokenLists = (options?.alternativeTranscripts ?? []).map((alt) =>
+    alt.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean)
+  );
+
+  const tokens: IncomingSpeechToken[] = [];
+  words.forEach((raw, idx) => {
+    const canonicalParts = normalizeRawToken(raw);
+    if (canonicalParts.length === 0) return;
+
+    const altCandidates: string[] = [];
+    for (const altWords of altTokenLists) {
+      const candidate = altWords[idx];
+      if (candidate) altCandidates.push(candidate);
+    }
+
+    tokens.push({
+      raw,
+      canonicalParts,
+      alternatives: altCandidates,
+      isPendingTail: Boolean(options?.markLastAsPending && idx === words.length - 1),
+      confidence: options?.confidence,
     });
-    return norms;
   });
 
-  const canonicalSpoken: string[] = spokenRawTokens.flatMap((tok) => normalizeRawToken(tok));
+  return tokens;
+}
 
-  if (canonicalSpoken.length === 0 || canonicalTarget.length === 0) {
-    const words: EvaluatedSentenceWord[] = displayTokens.map((text, idx) => ({
-      text,
-      normalized: displayCanonicalMap[idx].join(' '),
-      status: 'missing',
-    }));
-    return {
-      isMatchCorrect: false,
-      scorePct: 0,
-      words,
-      missingWords: displayTokens.map((w) => w.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9']+$/g, '') || w),
-      extraWords: [],
-      wrongOrderWords: [],
-      incorrectWords: [],
-      orderIssue: false,
-      feedbackTitle: "Good try! Let's practise again.",
-      feedbackDetail: 'No speech transcript was detected. Tap the microphone and speak clearly.',
-    };
-  }
+/**
+ * Advances real-time word-by-word speaking state from newly recognized tokens.
+ * - Never advances past an incorrect or uncertain word.
+ * - Handles multi-part contractions (e.g. "you'll" <-> "you will").
+ * - Holds pending interim tail tokens until matched, followed by another word, or finalized.
+ */
+export function advanceWordStream(
+  speakableWords: PassageWordToken[],
+  prevState: WordStreamState,
+  newTokens: IncomingSpeechToken[]
+): { nextState: WordStreamState; consumedTokens: number } {
+  let currentSpeakableIdx = prevState.currentSpeakableIdx;
+  let subPartIdx = prevState.subPartIdx;
+  let completedCount = prevState.completedCount;
+  let incorrectAttempts = prevState.incorrectAttempts;
+  let isCurrentIncorrect = prevState.isCurrentIncorrect;
+  let lastHeardWord = prevState.lastHeardWord;
+  let statusDetail = prevState.statusDetail;
+  let consumedTokens = 0;
 
-  const lcsPairs = computeLcsPairs(canonicalTarget, canonicalSpoken);
-  const matchedTargetIdx = new Set<number>(lcsPairs.map((p) => p.tIdx));
-  const matchedSpokenIdx = new Set<number>(lcsPairs.map((p) => p.sIdx));
+  for (let i = 0; i < newTokens.length; i += 1) {
+    if (currentSpeakableIdx >= speakableWords.length) break;
 
-  const targetTokenStatuses: WordMatchStatus[] = new Array<WordMatchStatus>(canonicalTarget.length).fill('missing');
-  lcsPairs.forEach((p) => {
-    targetTokenStatuses[p.tIdx] = 'correct';
-  });
+    const tok = newTokens[i];
+    const targetWord = speakableWords[currentSpeakableIdx];
+    const targetPart = targetWord.canonicalParts[subPartIdx];
 
-  // Track unused spoken indices for wrong-order detection first
-  const unusedSpokenPool = new Map<string, number[]>();
-  canonicalSpoken.forEach((tok, sIdx) => {
-    if (!matchedSpokenIdx.has(sIdx)) {
-      const list = unusedSpokenPool.get(tok) ?? [];
-      list.push(sIdx);
-      unusedSpokenPool.set(tok, list);
-    }
-  });
+    // Check low ASR confidence (< 0.35 when browser provides confidence score)
+    const isLowConfidence =
+      typeof tok.confidence === 'number' && tok.confidence > 0 && tok.confidence < 0.35;
 
-  const consumedSpokenAsReorder = new Set<number>();
-  let wrongOrderCount = 0;
-
-  for (let tIdx = 0; tIdx < canonicalTarget.length; tIdx += 1) {
-    if (matchedTargetIdx.has(tIdx)) continue;
-    const tok = canonicalTarget[tIdx].canonical;
-    const candidates = unusedSpokenPool.get(tok);
-    if (candidates && candidates.length > 0) {
-      const sIdx = candidates.shift()!;
-      consumedSpokenAsReorder.add(sIdx);
-      targetTokenStatuses[tIdx] = 'wrong_order';
-      wrongOrderCount += 1;
-    }
-  }
-
-  // Within each gap between consecutive LCS anchors, pair remaining target vs spoken tokens
-  // as substitutions ('incorrect'); unpaired targets stay 'missing', unpaired spoken become extraWords.
-  const anchors: LcsPair[] = [
-    { tIdx: -1, sIdx: -1 },
-    ...lcsPairs,
-    { tIdx: canonicalTarget.length, sIdx: canonicalSpoken.length },
-  ];
-
-  const extraWords: string[] = [];
-
-  for (let k = 0; k < anchors.length - 1; k += 1) {
-    const startT = anchors[k].tIdx + 1;
-    const endT = anchors[k + 1].tIdx;
-    const startS = anchors[k].sIdx + 1;
-    const endS = anchors[k + 1].sIdx;
-
-    const gapTargets: number[] = [];
-    for (let t = startT; t < endT; t += 1) {
-      if (targetTokenStatuses[t] !== 'wrong_order') {
-        gapTargets.push(t);
+    // Candidate part arrays from primary token + valid alternatives
+    const candidatePartLists: string[][] = [tok.canonicalParts];
+    if (!isLowConfidence && tok.alternatives) {
+      for (const altRaw of tok.alternatives) {
+        const altNorm = normalizeRawToken(altRaw);
+        if (altNorm.length > 0) candidatePartLists.push(altNorm);
       }
     }
 
-    const gapSpoken: number[] = [];
-    for (let s = startS; s < endS; s += 1) {
-      if (!consumedSpokenAsReorder.has(s)) {
-        gapSpoken.push(s);
+    // Attempt full/partial part matching against current target word
+    let matchedPartsCount = 0;
+    let matchedCompleteWord = false;
+    let advancedAcrossMultiWord = false;
+
+    if (!isLowConfidence) {
+      for (const candidateParts of candidatePartLists) {
+        // Case 1: Incoming token has multiple parts (e.g., ASR output "you'll" while passage has "you will")
+        if (
+          subPartIdx === 0 &&
+          targetWord.canonicalParts.length === 1 &&
+          candidateParts.length > 1 &&
+          currentSpeakableIdx + candidateParts.length <= speakableWords.length
+        ) {
+          let multiOk = true;
+          for (let m = 0; m < candidateParts.length; m += 1) {
+            const w = speakableWords[currentSpeakableIdx + m];
+            if (
+              w.canonicalParts.length !== 1 ||
+              !areSingleTokensEquivalent(w.canonicalParts[0], candidateParts[m])
+            ) {
+              multiOk = false;
+              break;
+            }
+          }
+          if (multiOk) {
+            currentSpeakableIdx += candidateParts.length;
+            completedCount = currentSpeakableIdx;
+            subPartIdx = 0;
+            isCurrentIncorrect = false;
+            lastHeardWord = tok.raw;
+            statusDetail = `Matched "${tok.raw}" cleanly.`;
+            consumedTokens += 1;
+            advancedAcrossMultiWord = true;
+            break;
+          }
+        }
+
+        // Case 2: Standard part-by-part matching (1-part word OR multi-part contraction/hyphen)
+        if (candidateParts.length === targetWord.canonicalParts.length - subPartIdx) {
+          let allMatch = true;
+          for (let k = 0; k < candidateParts.length; k += 1) {
+            if (
+              !areSingleTokensEquivalent(
+                targetWord.canonicalParts[subPartIdx + k],
+                candidateParts[k]
+              )
+            ) {
+              allMatch = false;
+              break;
+            }
+          }
+          if (allMatch) {
+            matchedPartsCount = candidateParts.length;
+            matchedCompleteWord = true;
+            break;
+          }
+        } else if (
+          candidateParts.length === 1 &&
+          targetPart &&
+          areSingleTokensEquivalent(targetPart, candidateParts[0])
+        ) {
+          matchedPartsCount = 1;
+          matchedCompleteWord = subPartIdx + 1 >= targetWord.canonicalParts.length;
+          break;
+        }
       }
     }
 
-    const subCount = Math.min(gapTargets.length, gapSpoken.length);
-    for (let idx = 0; idx < subCount; idx += 1) {
-      targetTokenStatuses[gapTargets[idx]] = 'incorrect';
+    if (advancedAcrossMultiWord) {
+      continue;
     }
-    for (let idx = subCount; idx < gapSpoken.length; idx += 1) {
-      extraWords.push(canonicalSpoken[gapSpoken[idx]]);
+
+    if (matchedPartsCount > 0) {
+      consumedTokens += 1;
+      lastHeardWord = tok.raw;
+      isCurrentIncorrect = false;
+
+      if (matchedCompleteWord) {
+        currentSpeakableIdx += 1;
+        completedCount = currentSpeakableIdx;
+        subPartIdx = 0;
+        statusDetail =
+          currentSpeakableIdx >= speakableWords.length
+            ? 'All words pronounced correctly!'
+            : `Correct: "${targetWord.cleanDisplay}"`;
+      } else {
+        subPartIdx += matchedPartsCount;
+        statusDetail = `Keep going: finish "${targetWord.cleanDisplay}"`;
+      }
+      continue;
     }
-  }
 
-  // Collapse canonical token statuses back to original display words
-  const displayStatuses: WordMatchStatus[] = new Array<WordMatchStatus>(displayTokens.length).fill('correct');
-  const displayBucket: Record<number, WordMatchStatus[]> = {};
-
-  canonicalTarget.forEach((ct, tIdx) => {
-    const list = displayBucket[ct.displayIdx] ?? [];
-    list.push(targetTokenStatuses[tIdx]);
-    displayBucket[ct.displayIdx] = list;
-  });
-
-  const missingWords: string[] = [];
-  const incorrectWords: string[] = [];
-  const wrongOrderWords: string[] = [];
-
-  const words: EvaluatedSentenceWord[] = displayTokens.map((text, idx) => {
-    const statuses = displayBucket[idx] ?? ['correct'];
-    let finalStatus: WordMatchStatus = 'correct';
-    if (statuses.includes('wrong_order')) {
-      finalStatus = 'wrong_order';
-    } else if (statuses.includes('incorrect')) {
-      finalStatus = 'incorrect';
-    } else if (statuses.includes('missing')) {
-      finalStatus = 'missing';
+    // If still interim at the very tail of speech buffer, wait briefly before flagging incorrect
+    if (tok.isPendingTail) {
+      break;
     }
-    displayStatuses[idx] = finalStatus;
 
-    const cleanLabel = text.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9']+$/g, '') || text;
-    if (finalStatus === 'missing') missingWords.push(cleanLabel);
-    if (finalStatus === 'incorrect') incorrectWords.push(cleanLabel);
-    if (finalStatus === 'wrong_order') wrongOrderWords.push(cleanLabel);
-
-    return {
-      text,
-      normalized: displayCanonicalMap[idx].join(' '),
-      status: finalStatus,
-    };
-  });
-
-  const m = canonicalTarget.length;
-  const n = canonicalSpoken.length;
-  const exactInOrderCount = lcsPairs.length;
-  const extraPenalty = extraWords.length > 0 ? (extraWords.length / Math.max(m, n)) * 50 : 0;
-  const rawScore = ((exactInOrderCount + wrongOrderCount * 0.45) / m) * 100 - extraPenalty;
-  const scorePct = Math.max(0, Math.min(100, Math.round(rawScore)));
-
-  const orderIssue = wrongOrderCount > 0;
-  const allowedExtra = m >= 10 ? 1 : 0;
-  const isMatchCorrect =
-    exactInOrderCount === m &&
-    !orderIssue &&
-    missingWords.length === 0 &&
-    incorrectWords.length === 0 &&
-    extraWords.length <= allowedExtra;
-
-  let feedbackTitle = "Good try! Let's practise again.";
-  let feedbackDetail = '';
-
-  if (isMatchCorrect) {
-    feedbackTitle = 'Excellent! You pronounced the sentence correctly.';
-    feedbackDetail =
-      'Transcript match: 100% of target words detected in order (speech recognition checks word accuracy, not acoustic accent/intonation).';
-  } else {
-    const hints: string[] = [];
-    if (missingWords.length > 0) hints.push(`Missing: ${missingWords.join(', ')}`);
-    if (incorrectWords.length > 0) hints.push(`Check words: ${incorrectWords.join(', ')}`);
-    if (wrongOrderWords.length > 0) hints.push(`Word order mismatch: ${wrongOrderWords.join(', ')}`);
-    if (extraWords.length > 0) hints.push(`Extra words heard: ${extraWords.join(', ')}`);
-    feedbackDetail = hints.join(' • ') || 'Try listening once more and speaking each word clearly.';
+    // Mismatch or uncertain recognition -> stay on currentSpeakableIdx!
+    consumedTokens += 1;
+    subPartIdx = 0;
+    incorrectAttempts += 1;
+    isCurrentIncorrect = true;
+    lastHeardWord = tok.raw;
+    statusDetail = isLowConfidence
+      ? `Recognition was uncertain for "${targetWord.cleanDisplay}". Please speak clearly and try again.`
+      : `Heard "${tok.raw}". Please say "${targetWord.cleanDisplay}" clearly to continue.`;
   }
 
   return {
-    isMatchCorrect,
-    scorePct,
-    words,
-    missingWords,
-    extraWords,
-    wrongOrderWords,
-    incorrectWords,
-    orderIssue,
-    feedbackTitle,
-    feedbackDetail,
+    consumedTokens,
+    nextState: {
+      currentSpeakableIdx,
+      subPartIdx,
+      completedCount,
+      incorrectAttempts,
+      isCurrentIncorrect,
+      lastHeardWord,
+      statusDetail,
+    },
   };
 }

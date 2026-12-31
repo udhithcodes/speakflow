@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Award,
@@ -9,9 +10,15 @@ import {
   CheckCircle2,
   Keyboard,
   Mic,
+  Pause,
+  Play,
+  RotateCcw,
   Sparkles,
+  Square,
+  Volume2,
 } from 'lucide-react';
 import { useToast } from '../../contexts/ToastContext';
+import { useWordByWordSpeaking } from '../../hooks/useWordByWordSpeaking';
 import { extractErrorMessage, speakflowApi } from '../../services/api';
 import type { LessonDetail, Level1DayState } from '../../types/api';
 import { Badge, Button, Card, PageHeader } from '../ui';
@@ -20,7 +27,6 @@ import {
   TypingPracticeTrainer,
   type TypingCompletionPayload,
 } from './TypingPracticeTrainer';
-import { SpeakingPracticeExercise } from './SpeakingPracticeExercise';
 import { Part2ConversationSection } from './Part2ConversationSection';
 import { Part3SpeakingReflectionSection } from './Part3SpeakingReflectionSection';
 
@@ -39,11 +45,12 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
   const queryClient = useQueryClient();
 
   const [showTypingTrainer, setShowTypingTrainer] = useState(false);
-  const [showSpeakingPractice, setShowSpeakingPractice] = useState(false);
+  const [speakingMode, setSpeakingMode] = useState(false);
   const [markingReading, setMarkingReading] = useState(false);
   const [savingTyping, setSavingTyping] = useState(false);
   const [completingDay, setCompletingDay] = useState(false);
   const [dayCompletionToast, setDayCompletionToast] = useState<string | null>(null);
+  const activeWordRef = useRef<HTMLSpanElement | null>(null);
 
   const refreshLesson = async () => {
     await Promise.all([
@@ -53,6 +60,28 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
       queryClient.invalidateQueries({ queryKey: ['progress-report'] }),
     ]);
   };
+
+  const speakingCompletedOnBackend = lesson.completed_sections.includes('part1_speaking');
+  const wordSpeech = useWordByWordSpeaking({
+    dayNumber: day,
+    passage: level1.reading_passage,
+    isBackendCompleted: speakingCompletedOnBackend,
+    onBackendCompleted: async () => {
+      pushToast('Word-by-word speaking completed and saved!', 'success');
+      await refreshLesson();
+    },
+  });
+
+  useEffect(() => {
+    setSpeakingMode(false);
+    setShowTypingTrainer(false);
+  }, [day]);
+
+  useEffect(() => {
+    if (speakingMode && activeWordRef.current) {
+      activeWordRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }, [speakingMode, wordSpeech.currentSpeakableIdx]);
 
   const handleMarkReadingDone = async () => {
     setMarkingReading(true);
@@ -236,11 +265,297 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
             />
           </div>
 
-          {/* Clean Reading Area */}
+          {/* Clean Reading Area (switches smoothly to inline word-by-word speaking mode when enabled) */}
           <div className="rounded-2xl border border-mocha/45 bg-ice-white p-5 sm:p-7 space-y-4">
-            <p className="text-base sm:text-lg font-medium text-espresso leading-relaxed">
-              {level1.reading_passage}
-            </p>
+            {speakingMode ? (
+              <p
+                className="text-base sm:text-lg font-medium text-espresso leading-relaxed"
+                aria-label="Reading passage word-by-word speaking practice"
+              >
+                {wordSpeech.tokens.map((tok, i) => {
+                  const isSpeakable = tok.isSpeakable;
+                  const isCompleted =
+                    isSpeakable && tok.speakableIndex < wordSpeech.currentSpeakableIdx;
+                  const isCurrent =
+                    isSpeakable && tok.speakableIndex === wordSpeech.currentSpeakableIdx;
+
+                  let spanClass = 'inline transition-colors duration-150';
+                  if (isCompleted) {
+                    spanClass = 'inline word-speech-correct text-espresso';
+                  } else if (isCurrent) {
+                    spanClass = wordSpeech.isCurrentIncorrect
+                      ? 'inline word-speech-incorrect text-espresso'
+                      : 'inline bg-sky-blue/55 outline outline-2 outline-steel-blue outline-offset-1 rounded-xs text-espresso';
+                  }
+
+                  return (
+                    <React.Fragment key={tok.index}>
+                      <span
+                        ref={isCurrent ? activeWordRef : undefined}
+                        className={spanClass}
+                      >
+                        {tok.raw}
+                      </span>
+                      {i < wordSpeech.tokens.length - 1 ? ' ' : ''}
+                    </React.Fragment>
+                  );
+                })}
+              </p>
+            ) : (
+              <p className="text-base sm:text-lg font-medium text-espresso leading-relaxed">
+                {level1.reading_passage}
+              </p>
+            )}
+
+            {speakingMode && (
+              <div className="border-t border-mocha/35 pt-4 space-y-4">
+                {/* Inline Word Legend & Live Listening Status */}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-3 font-semibold text-steel-blue">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-block h-2.5 w-4 rounded-xs bg-sky-blue/65 border border-steel-blue" />
+                      Current word
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="word-speech-correct text-espresso font-bold">Word</span>
+                      Correctly pronounced
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="word-speech-incorrect px-1 text-espresso font-bold">Word</span>
+                      Incorrect / try again
+                    </span>
+                  </div>
+
+                  {wordSpeech.status === 'listening' && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-steel-blue bg-sky-blue/35 px-3 py-1 font-extrabold text-espresso">
+                      <span className="h-2 w-2 rounded-full bg-steel-blue animate-pulse" />
+                      Listening continuously...
+                    </span>
+                  )}
+                  {wordSpeech.status === 'paused' && (
+                    <Badge tone="mocha">Speaking Paused</Badge>
+                  )}
+                </div>
+
+                {/* Browser Compatibility or Permission Error */}
+                {!wordSpeech.speechSupported && (
+                  <div className="rounded-xl border border-mocha bg-mocha/20 px-4 py-3 text-xs font-semibold text-espresso flex items-start gap-2">
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-espresso" />
+                    <span>
+                      Your current browser does not support automatic Web Speech Recognition. Open
+                      SpeakFlow in Google Chrome, Microsoft Edge, or Safari to practise real-time
+                      word-by-word pronunciation.
+                    </span>
+                  </div>
+                )}
+
+                {wordSpeech.errorMessage && (
+                  <div className="rounded-xl border border-mocha bg-mocha/20 px-4 py-3 text-xs font-semibold text-espresso flex items-start gap-2">
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-espresso" />
+                    <span>{wordSpeech.errorMessage}</span>
+                  </div>
+                )}
+
+                {/* Incorrect Pronunciation Guidance + Listen to Correct Pronunciation */}
+                {wordSpeech.status !== 'completed' && wordSpeech.currentWord && (
+                  <div
+                    className={`rounded-xl border px-4 py-3 space-y-2 ${
+                      wordSpeech.isCurrentIncorrect
+                        ? 'border-mocha bg-mocha/15'
+                        : 'border-mocha/40 bg-sky-blue/15'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-xs sm:text-sm space-y-0.5">
+                        <p className="font-extrabold text-espresso">
+                          Current word:{' '}
+                          <span className="rounded-md bg-sky-blue/60 px-2 py-0.5 border border-steel-blue/50">
+                            {wordSpeech.currentWord.cleanDisplay}
+                          </span>
+                        </p>
+                        {wordSpeech.statusDetail ? (
+                          <p className="text-xs font-semibold text-espresso/85">
+                            {wordSpeech.statusDetail}
+                          </p>
+                        ) : (
+                          <p className="text-xs font-medium text-steel-blue">
+                            Click Start Speaking and read smoothly. The highlight moves automatically
+                            as each word is pronounced clearly.
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          loading={wordSpeech.listeningWordTts}
+                          onClick={wordSpeech.listenToCurrentWord}
+                        >
+                          <Volume2 className="h-3.5 w-3.5" />
+                          Listen to &ldquo;{wordSpeech.currentWord.cleanDisplay}&rdquo;
+                        </Button>
+                        {wordSpeech.isCurrentIncorrect && (
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="secondary"
+                            onClick={wordSpeech.retryCurrentWord}
+                          >
+                            <RotateCcw className="h-3.5 w-3.5" />
+                            Try Again
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+
+                    {wordSpeech.status === 'listening' && wordSpeech.liveTranscript && (
+                      <p className="text-[11px] font-semibold text-steel-blue truncate">
+                        Recognised speech: &ldquo;{wordSpeech.liveTranscript}&rdquo;
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {/* Passage Completion Summary Banner */}
+                {wordSpeech.status === 'completed' && (
+                  <div className="rounded-xl border-2 border-steel-blue bg-sky-blue/25 p-4 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 className="h-5 w-5 text-steel-blue" />
+                        <h3 className="text-sm sm:text-base font-extrabold text-espresso">
+                          Speaking Practice Completed! You read every word in the passage aloud.
+                        </h3>
+                      </div>
+                      <Badge tone="steel">100% Completed</Badge>
+                    </div>
+                    <p className="text-xs font-semibold text-steel-blue">
+                      Correctly pronounced words: <strong className="text-espresso">{wordSpeech.correctCount}</strong>
+                      {' • '}
+                      Speaking accuracy: <strong className="text-espresso">{wordSpeech.accuracyPct}%</strong>
+                      {' • '}
+                      Progress: <strong className="text-espresso">{wordSpeech.progressPct}%</strong>
+                      {wordSpeech.savingCompletion
+                        ? ' • Saving completion...'
+                        : wordSpeech.completionSaved
+                          ? ' • Saved to your progress'
+                          : ''}
+                    </p>
+                  </div>
+                )}
+
+                {/* Progress Bar & Word Counts */}
+                <div className="space-y-2">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full border border-mocha/40 bg-mocha/20">
+                    <div
+                      className="h-full rounded-full bg-steel-blue transition-all duration-200"
+                      style={{ width: `${wordSpeech.progressPct}%` }}
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <div className="rounded-lg border border-mocha/40 bg-sky-blue/15 px-3 py-1.5">
+                      <span className="text-steel-blue font-semibold">Correct words: </span>
+                      <strong className="text-espresso">{wordSpeech.correctCount}</strong>
+                    </div>
+                    <div className="rounded-lg border border-mocha/40 bg-sky-blue/15 px-3 py-1.5">
+                      <span className="text-steel-blue font-semibold">Remaining words: </span>
+                      <strong className="text-espresso">{wordSpeech.remainingCount}</strong>
+                    </div>
+                    <div className="rounded-lg border border-mocha/40 bg-sky-blue/15 px-3 py-1.5">
+                      <span className="text-steel-blue font-semibold">Progress: </span>
+                      <strong className="text-espresso">{wordSpeech.progressPct}%</strong>
+                    </div>
+                    <div className="rounded-lg border border-mocha/40 bg-sky-blue/15 px-3 py-1.5">
+                      <span className="text-steel-blue font-semibold">Accuracy: </span>
+                      <strong className="text-espresso">{wordSpeech.accuracyPct}%</strong>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Microphone Controls: Start / Pause / Resume / Stop / Restart */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(wordSpeech.status === 'idle' || wordSpeech.status === 'completed') && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="primary"
+                        onClick={wordSpeech.startSpeaking}
+                        disabled={!wordSpeech.speechSupported}
+                      >
+                        <Mic className="h-4 w-4" />
+                        {wordSpeech.status === 'completed' ? 'Practise Again' : 'Start Speaking'}
+                      </Button>
+                    )}
+
+                    {wordSpeech.status === 'listening' && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        onClick={wordSpeech.pauseSpeaking}
+                      >
+                        <Pause className="h-4 w-4" />
+                        Pause Speaking
+                      </Button>
+                    )}
+
+                    {(wordSpeech.status === 'paused' || wordSpeech.status === 'error') && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="primary"
+                        onClick={wordSpeech.resumeSpeaking}
+                        disabled={!wordSpeech.speechSupported}
+                      >
+                        <Play className="h-4 w-4" />
+                        Resume Speaking
+                      </Button>
+                    )}
+
+                    {(wordSpeech.status === 'listening' ||
+                      wordSpeech.status === 'paused' ||
+                      wordSpeech.status === 'error') && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={wordSpeech.stopSpeaking}
+                      >
+                        <Square className="h-4 w-4" />
+                        Stop Speaking
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {wordSpeech.correctCount > 0 && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={wordSpeech.resetProgress}
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        Reset
+                      </Button>
+                    )}
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        wordSpeech.stopSpeaking();
+                        setSpeakingMode(false);
+                      }}
+                    >
+                      Close Speaking Mode
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Reading & Typing Completion Controls */}
@@ -260,22 +575,29 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
 
               <Button
                 type="button"
-                variant={showSpeakingPractice ? 'highlight' : 'secondary'}
+                variant={speakingMode ? 'highlight' : 'secondary'}
                 onClick={() => {
-                  setShowSpeakingPractice((v) => !v);
+                  setSpeakingMode((v) => {
+                    const next = !v;
+                    if (!next) {
+                      wordSpeech.stopSpeaking();
+                    }
+                    return next;
+                  });
                   setShowTypingTrainer(false);
                 }}
               >
                 <Mic className="h-4 w-4" />
-                {showSpeakingPractice ? 'Hide Speaking Practice' : 'Practice Speaking'}
+                {speakingMode ? 'Hide Speaking Mode' : 'Practice Speaking'}
               </Button>
 
               <Button
                 type="button"
                 variant="primary"
                 onClick={() => {
+                  wordSpeech.stopSpeaking();
+                  setSpeakingMode(false);
                   setShowTypingTrainer((v) => !v);
-                  setShowSpeakingPractice(false);
                 }}
               >
                 <Keyboard className="h-4 w-4" />
@@ -287,6 +609,12 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
 
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-steel-blue">
               <span>Reading: {level1.reading_completed ? 'Done' : 'Pending'}</span>
+              <span>
+                • Speaking:{' '}
+                {wordSpeech.completionSaved || speakingCompletedOnBackend
+                  ? 'Done'
+                  : `${wordSpeech.progressPct}%`}
+              </span>
               <span>• Typing: {level1.typing_results.length > 0 ? 'Done' : 'Pending'}</span>
             </div>
           </div>
@@ -306,15 +634,6 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
             </div>
           )}
         </Card>
-
-        {showSpeakingPractice && (
-          <SpeakingPracticeExercise
-            dayNumber={day}
-            readingTitle={level1.reading_title}
-            passage={level1.reading_passage}
-            onExit={() => setShowSpeakingPractice(false)}
-          />
-        )}
 
         {showTypingTrainer && (
           <TypingPracticeTrainer
