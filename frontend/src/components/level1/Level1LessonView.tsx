@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Check,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -20,6 +21,7 @@ import {
   Square,
   Volume2,
 } from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { useWordByWordSpeaking } from '../../hooks/useWordByWordSpeaking';
 import { extractErrorMessage, speakflowApi } from '../../services/api';
@@ -44,6 +46,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
   level1,
   day,
 }) => {
+  const { auth } = useAuth();
   const { pushToast } = useToast();
   const queryClient = useQueryClient();
 
@@ -55,7 +58,48 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
   const [dayCompletionToast, setDayCompletionToast] = useState<string | null>(null);
   const [visibleTamilPoints, setVisibleTamilPoints] = useState<Record<number, boolean>>({});
   const [visibleTanglishPoints, setVisibleTanglishPoints] = useState<Record<number, boolean>>({});
+  const checkedStorageKey = useMemo(() => {
+    const uid = auth?.user?.id || 'guest';
+    return `speakflow:reading_points_checked:v1:${uid}:day-${day}`;
+  }, [auth?.user?.id, day]);
+  const [checkedPoints, setCheckedPoints] = useState<Record<number, boolean>>(() => {
+    if (typeof window === 'undefined') return {};
+    try {
+      const raw = window.localStorage.getItem(checkedStorageKey);
+      if (!raw) return {};
+      const arr = JSON.parse(raw) as unknown;
+      if (!Array.isArray(arr)) return {};
+      const map: Record<number, boolean> = {};
+      arr.forEach((n) => {
+        if (typeof n === 'number') map[n] = true;
+      });
+      return map;
+    } catch {
+      return {};
+    }
+  });
   const activeWordRef = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const raw = window.localStorage.getItem(checkedStorageKey);
+      if (!raw) {
+        setCheckedPoints({});
+        return;
+      }
+      const arr = JSON.parse(raw) as unknown;
+      const map: Record<number, boolean> = {};
+      if (Array.isArray(arr)) {
+        arr.forEach((n) => {
+          if (typeof n === 'number') map[n] = true;
+        });
+      }
+      setCheckedPoints(map);
+    } catch {
+      setCheckedPoints({});
+    }
+  }, [checkedStorageKey]);
 
   const readingPoints = useMemo<Level1ReadingPoint[]>(() => {
     if (level1.reading_points && level1.reading_points.length > 0) {
@@ -102,6 +146,48 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
       if (pt.tanglish) next[pt.point_number] = true;
     });
     setVisibleTanglishPoints(next);
+  };
+
+  const checkedPointsCount = readingPoints.filter((pt) => Boolean(checkedPoints[pt.point_number])).length;
+
+  const togglePointChecked = (pointNumber: number) => {
+    setCheckedPoints((prev) => {
+      const next = { ...prev, [pointNumber]: !prev[pointNumber] };
+      if (!next[pointNumber]) {
+        delete next[pointNumber];
+      }
+      const checkedNumbers = Object.keys(next)
+        .map(Number)
+        .filter((n) => next[n])
+        .sort((a, b) => a - b);
+      if (typeof window !== 'undefined') {
+        try {
+          window.localStorage.setItem(checkedStorageKey, JSON.stringify(checkedNumbers));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+      if (
+        readingPoints.length > 0 &&
+        checkedNumbers.length === readingPoints.length &&
+        !level1.reading_completed
+      ) {
+        pushToast(
+          `All ${readingPoints.length} points ticked! Click "I Finished Reading This Passage" below when ready.`,
+          'success'
+        );
+      }
+      void speakflowApi
+        .submitLessonActivity(day, {
+          activity_type: 'part1_reading_pts',
+          user_response: {
+            checked_points: checkedNumbers,
+            total_points: readingPoints.length,
+          },
+        })
+        .catch(() => undefined);
+      return next;
+    });
   };
 
   const refreshLesson = async () => {
@@ -307,6 +393,9 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                 <Badge tone="sky">
                   {readingPoints.length} Points • {level1.reading_word_count} Words
                 </Badge>
+                <Badge tone={checkedPointsCount === readingPoints.length && readingPoints.length > 0 ? 'steel' : 'ice'}>
+                  Read: {checkedPointsCount} / {readingPoints.length}
+                </Badge>
                 {level1.part1_completed && (
                   <Badge tone="espresso">
                     <CheckCircle2 className="h-3.5 w-3.5 text-sky-blue" /> Completed
@@ -379,6 +468,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
 
               const showTamil = Boolean(visibleTamilPoints[pt.point_number]);
               const showTanglish = Boolean(visibleTanglishPoints[pt.point_number]);
+              const isReadChecked = Boolean(checkedPoints[pt.point_number]);
 
               return (
                 <div
@@ -386,16 +476,32 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                   className={`rounded-2xl border p-4 sm:p-5 space-y-3 transition-all ${
                     isPointActive
                       ? 'border-2 border-steel-blue bg-sky-blue/15 shadow-card'
-                      : isPointCompleted
-                        ? 'border-steel-blue/70 bg-sky-blue/10'
+                      : isPointCompleted || isReadChecked
+                        ? 'border-steel-blue/70 bg-sky-blue/15'
                         : 'border-mocha/45 bg-ice-white'
                   }`}
                 >
                   <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                    <div className="flex items-start gap-3 flex-1 min-w-0">
+                    <div className="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={isReadChecked}
+                        aria-label={`Mark point ${pt.point_number} as read`}
+                        title={isReadChecked ? 'Read — click to uncheck' : 'Tick after reading this point'}
+                        onClick={() => togglePointChecked(pt.point_number)}
+                        className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 transition-colors cursor-pointer ${
+                          isReadChecked
+                            ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
+                            : 'border-mocha/70 bg-ice-white text-transparent hover:border-steel-blue hover:bg-sky-blue/25'
+                        }`}
+                      >
+                        <Check className="h-4 w-4 stroke-[3]" />
+                      </button>
+
                       <span
                         className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border text-xs font-extrabold ${
-                          isPointActive || isPointCompleted
+                          isPointActive || isPointCompleted || isReadChecked
                             ? 'border-steel-blue bg-steel-blue text-ice-white'
                             : 'border-mocha/60 bg-sky-blue/30 text-espresso'
                         }`}
