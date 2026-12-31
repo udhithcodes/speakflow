@@ -59,11 +59,10 @@ export const RoadmapPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setSelectedLevel('all')}
-          className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${
-            selectedLevel === 'all'
-              ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
-              : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
-          }`}
+          className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${selectedLevel === 'all'
+            ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
+            : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
+            }`}
         >
           All 6 Levels (60 Days)
         </button>
@@ -72,11 +71,10 @@ export const RoadmapPage: React.FC = () => {
             type="button"
             key={lvl.id}
             onClick={() => setSelectedLevel(lvl.level_number)}
-            className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${
-              selectedLevel === lvl.level_number
-                ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
-                : 'bg-ice-white text-espresso border-mocha/70 hover:bg-sky-blue/30 hover:border-steel-blue'
-            }`}
+            className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${selectedLevel === lvl.level_number
+              ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
+              : 'bg-ice-white text-espresso border-mocha/70 hover:bg-sky-blue/30 hover:border-steel-blue'
+              }`}
           >
             Level {lvl.level_number} ({lvl.day_start}–{lvl.day_end})
           </button>
@@ -112,31 +110,28 @@ export const RoadmapPage: React.FC = () => {
                     <Link
                       key={lesson.id}
                       to={`/lessons/${lesson.day_number}`}
-                      className={`rounded-xl border p-4 transition-all flex flex-col justify-between gap-3 ${
-                        isCurrent
-                          ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
-                          : isDone
-                            ? 'bg-sky-blue/35 text-espresso border-steel-blue hover:bg-sky-blue/50'
-                            : 'bg-ice-white text-espresso border-mocha/60 hover:border-steel-blue hover:bg-sky-blue/15'
-                      }`}
+                      className={`rounded-xl border p-4 transition-all flex flex-col justify-between gap-3 ${isCurrent
+                        ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
+                        : isDone
+                          ? 'bg-sky-blue/35 text-espresso border-steel-blue hover:bg-sky-blue/50'
+                          : 'bg-ice-white text-espresso border-mocha/60 hover:border-steel-blue hover:bg-sky-blue/15'
+                        }`}
                     >
                       <div className="flex items-center justify-between">
                         <span
-                          className={`text-xs font-extrabold uppercase ${
-                            isCurrent
-                              ? 'text-sky-blue'
-                              : isDone
-                                ? 'text-steel-blue'
-                                : 'text-mocha'
-                          }`}
+                          className={`text-xs font-extrabold uppercase ${isCurrent
+                            ? 'text-sky-blue'
+                            : isDone
+                              ? 'text-steel-blue'
+                              : 'text-mocha'
+                            }`}
                         >
                           Day {lesson.day_number}
                         </span>
                         {isDone ? (
                           <CheckCircle2
-                            className={`h-4 w-4 shrink-0 ${
-                              isCurrent ? 'text-sky-blue' : 'text-steel-blue'
-                            }`}
+                            className={`h-4 w-4 shrink-0 ${isCurrent ? 'text-sky-blue' : 'text-steel-blue'
+                              }`}
                           />
                         ) : (
                           <Circle className="h-4 w-4 shrink-0 opacity-60" />
@@ -145,9 +140,8 @@ export const RoadmapPage: React.FC = () => {
                       <div>
                         <h3 className="text-sm font-bold leading-snug">{lesson.title}</h3>
                         <p
-                          className={`mt-1 text-xs font-medium ${
-                            isCurrent ? 'text-ice-white/85' : 'text-steel-blue'
-                          }`}
+                          className={`mt-1 text-xs font-medium ${isCurrent ? 'text-ice-white/85' : 'text-steel-blue'
+                            }`}
                         >
                           {lesson.is_assessment_day
                             ? 'Milestone Check'

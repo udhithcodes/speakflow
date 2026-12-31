@@ -149,11 +149,10 @@ export const ProctorPage: React.FC = () => {
               type="button"
               key={item.id}
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer ${
-                tab === item.id
-                  ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
-                  : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-              }`}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer ${tab === item.id
+                ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
+                : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+                }`}
             >
               <Icon className="h-4 w-4" />
               {item.label}

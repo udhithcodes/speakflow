@@ -102,11 +102,10 @@ export const ListeningLabPage: React.FC = () => {
               setAnswers({});
               setConfidences({});
             }}
-            className={`rounded-xl border px-4 py-2 text-xs font-bold cursor-pointer ${
-              difficulty === f.val
-                ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
-                : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
-            }`}
+            className={`rounded-xl border px-4 py-2 text-xs font-bold cursor-pointer ${difficulty === f.val
+              ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
+              : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
+              }`}
           >
             {f.label}
           </button>
@@ -133,17 +132,15 @@ export const ListeningLabPage: React.FC = () => {
                   setResult(null);
                   setReplayCount(1);
                 }}
-                className={`w-full rounded-xl border p-4 text-left transition-all cursor-pointer ${
-                  active.id === ex.id
-                    ? 'border-steel-blue bg-sky-blue/35 text-espresso shadow-card'
-                    : 'border-mocha/60 bg-ice-white text-espresso hover:border-steel-blue'
-                }`}
+                className={`w-full rounded-xl border p-4 text-left transition-all cursor-pointer ${active.id === ex.id
+                  ? 'border-steel-blue bg-sky-blue/35 text-espresso shadow-card'
+                  : 'border-mocha/60 bg-ice-white text-espresso hover:border-steel-blue'
+                  }`}
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-xs font-bold uppercase ${
-                      active.id === ex.id ? 'text-steel-blue' : 'text-mocha'
-                    }`}
+                    className={`text-xs font-bold uppercase ${active.id === ex.id ? 'text-steel-blue' : 'text-mocha'
+                      }`}
                   >
                     {ex.difficulty_level}
                   </span>
@@ -170,11 +167,10 @@ export const ListeningLabPage: React.FC = () => {
                     type="button"
                     key={s}
                     onClick={() => setSpeed(s)}
-                    className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
-                      speed === s
-                        ? 'bg-sky-blue text-espresso border-steel-blue'
-                        : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
-                    }`}
+                    className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${speed === s
+                      ? 'bg-sky-blue text-espresso border-steel-blue'
+                      : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
+                      }`}
                   >
                     {s}x
                   </button>
@@ -262,11 +258,10 @@ export const ListeningLabPage: React.FC = () => {
                         type="button"
                         key={opt}
                         onClick={() => setAnswers((prev) => ({ ...prev, [idx]: opt }))}
-                        className={`w-full rounded-xl border px-3 py-2 text-left text-xs font-semibold cursor-pointer ${
-                          answers[idx] === opt
-                            ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
-                            : 'bg-ice-white text-espresso border-mocha/60 hover:bg-sky-blue/25 hover:border-steel-blue'
-                        }`}
+                        className={`w-full rounded-xl border px-3 py-2 text-left text-xs font-semibold cursor-pointer ${answers[idx] === opt
+                          ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
+                          : 'bg-ice-white text-espresso border-mocha/60 hover:bg-sky-blue/25 hover:border-steel-blue'
+                          }`}
                       >
                         {opt}
                       </button>

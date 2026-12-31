@@ -119,11 +119,10 @@ export const InitialAssessmentPage: React.FC = () => {
                       onClick={() =>
                         setSelectedAnswers((prev) => ({ ...prev, [q.id]: opt }))
                       }
-                      className={`w-full rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all cursor-pointer ${
-                        active
-                          ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                          : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-                      }`}
+                      className={`w-full rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all cursor-pointer ${active
+                        ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                        : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+                        }`}
                     >
                       {opt}
                     </button>
@@ -172,11 +171,10 @@ export const InitialAssessmentPage: React.FC = () => {
                   type="button"
                   key={item.val}
                   onClick={() => setConfidence(item.val)}
-                  className={`rounded-xl border py-3 px-2 text-xs font-bold cursor-pointer ${
-                    confidence === item.val
-                      ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                      : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-                  }`}
+                  className={`rounded-xl border py-3 px-2 text-xs font-bold cursor-pointer ${confidence === item.val
+                    ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                    : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+                    }`}
                 >
                   {item.label}
                 </button>

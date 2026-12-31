@@ -8,6 +8,7 @@ import {
   BookOpen,
   CheckCircle2,
   Keyboard,
+  Mic,
   Sparkles,
 } from 'lucide-react';
 import { useToast } from '../../contexts/ToastContext';
@@ -19,6 +20,7 @@ import {
   TypingPracticeTrainer,
   type TypingCompletionPayload,
 } from './TypingPracticeTrainer';
+import { SpeakingPracticeExercise } from './SpeakingPracticeExercise';
 import { Part2ConversationSection } from './Part2ConversationSection';
 import { Part3SpeakingReflectionSection } from './Part3SpeakingReflectionSection';
 
@@ -37,6 +39,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
   const queryClient = useQueryClient();
 
   const [showTypingTrainer, setShowTypingTrainer] = useState(false);
+  const [showSpeakingPractice, setShowSpeakingPractice] = useState(false);
   const [markingReading, setMarkingReading] = useState(false);
   const [savingTyping, setSavingTyping] = useState(false);
   const [completingDay, setCompletingDay] = useState(false);
@@ -240,27 +243,6 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
             </p>
           </div>
 
-          {/* Useful Vocabulary Highlights from Reading */}
-          {level1.highlights.length > 0 && (
-            <div className="space-y-2">
-              <p className="text-xs font-extrabold uppercase tracking-wide text-steel-blue">
-                Key Vocabulary Highlights in This Passage
-              </p>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {level1.highlights.map((h, i) => (
-                  <div
-                    key={i}
-                    className="rounded-xl border border-mocha/45 bg-sky-blue/15 p-3 space-y-1 text-xs"
-                  >
-                    <p className="font-extrabold text-espresso">{h.word}</p>
-                    <p className="font-medium text-steel-blue">{h.meaning}</p>
-                    <p className="font-semibold text-espresso/85">{h.tamil}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Reading & Typing Completion Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mocha/40 pt-4">
             <div className="flex flex-wrap items-center gap-2">
@@ -278,8 +260,23 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
 
               <Button
                 type="button"
+                variant={showSpeakingPractice ? 'highlight' : 'secondary'}
+                onClick={() => {
+                  setShowSpeakingPractice((v) => !v);
+                  setShowTypingTrainer(false);
+                }}
+              >
+                <Mic className="h-4 w-4" />
+                {showSpeakingPractice ? 'Hide Speaking Practice' : 'Practice Speaking'}
+              </Button>
+
+              <Button
+                type="button"
                 variant="primary"
-                onClick={() => setShowTypingTrainer((v) => !v)}
+                onClick={() => {
+                  setShowTypingTrainer((v) => !v);
+                  setShowSpeakingPractice(false);
+                }}
               >
                 <Keyboard className="h-4 w-4" />
                 {showTypingTrainer
@@ -309,6 +306,15 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
             </div>
           )}
         </Card>
+
+        {showSpeakingPractice && (
+          <SpeakingPracticeExercise
+            dayNumber={day}
+            readingTitle={level1.reading_title}
+            passage={level1.reading_passage}
+            onExit={() => setShowSpeakingPractice(false)}
+          />
+        )}
 
         {showTypingTrainer && (
           <TypingPracticeTrainer

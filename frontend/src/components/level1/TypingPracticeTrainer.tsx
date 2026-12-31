@@ -1,5 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Keyboard, RotateCcw, Timer } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Keyboard,
+  RotateCcw,
+  Timer,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import {
+  getTypingSoundPreference,
+  playKeypressSound,
+  setTypingSoundPreference,
+} from '../../utils/typingSound';
 import { Badge, Button, Card } from '../ui';
 
 interface MistakeRecord {
@@ -45,6 +58,7 @@ export const TypingPracticeTrainer: React.FC<TypingPracticeTrainerProps> = ({
   const [totalMistakes, setTotalMistakes] = useState(0);
   const [mistakesLog, setMistakesLog] = useState<MistakeRecord[]>([]);
   const [finishedResult, setFinishedResult] = useState<TypingCompletionPayload | null>(null);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => getTypingSoundPreference());
 
   const captureRef = useRef<HTMLTextAreaElement | null>(null);
   const caretRef = useRef<HTMLSpanElement | null>(null);
@@ -100,6 +114,30 @@ export const TypingPracticeTrainer: React.FC<TypingPracticeTrainerProps> = ({
     setMistakesLog([]);
     setFinishedResult(null);
     window.setTimeout(focusInput, 30);
+  };
+
+  const handleToggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      setTypingSoundPreference(next);
+      return next;
+    });
+    focusInput();
+  };
+
+  const handleTypingKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (!soundEnabled || finishedResult) return;
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (
+      e.key === 'Shift' ||
+      e.key === 'CapsLock' ||
+      e.key === 'Tab' ||
+      e.key === 'Escape' ||
+      e.key.startsWith('Arrow')
+    ) {
+      return;
+    }
+    playKeypressSound(e.key);
   };
 
   const handleTypingChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -187,6 +225,16 @@ export const TypingPracticeTrainer: React.FC<TypingPracticeTrainerProps> = ({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            size="sm"
+            variant={soundEnabled ? 'highlight' : 'outline'}
+            onClick={handleToggleSound}
+            aria-pressed={soundEnabled}
+          >
+            {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+            Typing Sound: {soundEnabled ? 'ON' : 'OFF'}
+          </Button>
           <Button type="button" size="sm" variant="secondary" onClick={handleRestart}>
             <RotateCcw className="h-3.5 w-3.5" />
             Restart
@@ -243,6 +291,7 @@ export const TypingPracticeTrainer: React.FC<TypingPracticeTrainerProps> = ({
           ref={captureRef}
           aria-label="Type the displayed reading passage"
           value={typed}
+          onKeyDown={handleTypingKeyDown}
           onChange={handleTypingChange}
           spellCheck={false}
           autoComplete="off"

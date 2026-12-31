@@ -273,11 +273,10 @@ export const ConversationRoomPage: React.FC = () => {
                 {rooms.map((room) => (
                   <div
                     key={room.id}
-                    className={`rounded-xl border p-3 space-y-2 ${
-                      activeRoom?.id === room.id
-                        ? 'border-steel-blue bg-sky-blue/35 text-espresso shadow-card'
-                        : 'border-mocha/60 bg-ice-white text-espresso'
-                    }`}
+                    className={`rounded-xl border p-3 space-y-2 ${activeRoom?.id === room.id
+                      ? 'border-steel-blue bg-sky-blue/35 text-espresso shadow-card'
+                      : 'border-mocha/60 bg-ice-white text-espresso'
+                      }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <button
@@ -361,11 +360,10 @@ export const ConversationRoomPage: React.FC = () => {
                   return (
                     <div
                       key={m.id}
-                      className={`rounded-xl border p-3 text-sm ${
-                        isSelf
-                          ? 'bg-steel-blue border-steel-blue text-ice-white ml-8'
-                          : 'bg-sky-blue/25 border-sky-blue text-espresso mr-8'
-                      }`}
+                      className={`rounded-xl border p-3 text-sm ${isSelf
+                        ? 'bg-steel-blue border-steel-blue text-ice-white ml-8'
+                        : 'bg-sky-blue/25 border-sky-blue text-espresso mr-8'
+                        }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-xs font-bold mb-1">
                         <span className={isSelf ? 'text-sky-blue' : 'text-steel-blue'}>

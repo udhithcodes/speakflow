@@ -203,11 +203,10 @@ export const OnboardingPage: React.FC = () => {
                       type="button"
                       key={opt.id}
                       onClick={() => setCurrentLevel(opt.id as typeof currentLevel)}
-                      className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all cursor-pointer ${
-                        currentLevel === opt.id
-                          ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                          : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-                      }`}
+                      className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all cursor-pointer ${currentLevel === opt.id
+                        ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                        : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+                        }`}
                     >
                       {opt.label}
                     </button>
@@ -246,11 +245,10 @@ export const OnboardingPage: React.FC = () => {
                       type="button"
                       key={lang.id}
                       onClick={() => setExplanationLanguage(lang.id as typeof explanationLanguage)}
-                      className={`rounded-xl border px-4 py-3 text-sm font-semibold cursor-pointer ${
-                        explanationLanguage === lang.id
-                          ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                          : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-                      }`}
+                      className={`rounded-xl border px-4 py-3 text-sm font-semibold cursor-pointer ${explanationLanguage === lang.id
+                        ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                        : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+                        }`}
                     >
                       {lang.label}
                     </button>
@@ -269,11 +267,10 @@ export const OnboardingPage: React.FC = () => {
                         type="button"
                         key={mins}
                         onClick={() => setDailyMinutes(mins)}
-                        className={`rounded-xl border py-2 text-sm font-semibold cursor-pointer ${
-                          dailyMinutes === mins
-                            ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                            : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-                        }`}
+                        className={`rounded-xl border py-2 text-sm font-semibold cursor-pointer ${dailyMinutes === mins
+                          ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                          : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+                          }`}
                       >
                         {mins} min
                       </button>
