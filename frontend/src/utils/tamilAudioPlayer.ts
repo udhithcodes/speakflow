@@ -378,12 +378,12 @@ class SpeakFlowAudioManager {
     }
   }
 
-  private buildSpeechQueue(rawText: string, orderedSentences: boolean, language: SpeechLanguage): string[] {
+  private buildSpeechQueue(rawText: string, orderedSentences: boolean, _language: SpeechLanguage): string[] {
     const clean = this.normalizeText(rawText);
     if (!clean) return [];
 
-    // Automatically split long passages by sentence for instant, glitch-free speech chaining
-    if (orderedSentences || (language === 'en' && clean.length > 130)) {
+    // Split into ordered sentences when explicitly requested or when exceeding backend 800-char limit
+    if (orderedSentences || clean.length > 720) {
       const items = extractOrderedSentences(rawText)
         .items.map((item) => this.normalizeText(item.text))
         .filter((s) => s.length > 0);
@@ -393,18 +393,14 @@ class SpeakFlowAudioManager {
   }
 
   /**
-   * Silently preloads cloud audio clips (e.g. on hover/touchstart for Tamil)
-   * so clicking feels instantaneous.
+   * Silently preloads neural MP3 clips (on hover/touchstart/selection)
+   * so the exact old neural voice plays almost instantaneously when clicked.
    */
   prefetch(
     rawText: string,
     opts: { language?: SpeechLanguage; speed?: SpeechSpeed; orderedSentences?: boolean } = {}
   ) {
     const language = opts.language ?? 'ta';
-    if (language === 'en' && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      refreshBrowserVoices();
-      return;
-    }
     const speed = opts.speed ?? 'normal';
     const chunks = this.buildSpeechQueue(rawText, Boolean(opts.orderedSentences), language);
     if (chunks.length === 0) return;
@@ -466,14 +462,6 @@ class SpeakFlowAudioManager {
     this.queueSpeed = speed;
     this.queueOnError = onError;
 
-    // Instant zero-latency playback for English synchronously inside the tap gesture
-    if (
-      language === 'en' &&
-      this.tryBrowserSpeech(itemId, seq, language, chunks[0], speed, onError, true)
-    ) {
-      return;
-    }
-
     await this.playChunkAtIndex(itemId, seq, 0);
   }
 
@@ -509,13 +497,6 @@ class SpeakFlowAudioManager {
     const onError = this.queueOnError;
     const key = this.cacheKey(chunkText, language, speed);
 
-    // If using instant native English speech, continue chaining natively with zero network delay
-    if (language === 'en' && !this.cacheGet(key)) {
-      if (this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError, true)) {
-        return;
-      }
-    }
-
     // Warm next 2 sentences silently in background for gapless ordered playback
     if (index + 1 < this.queue.length) {
       this.prefetchChunk(this.queue[index + 1], language, speed);
@@ -533,7 +514,7 @@ class SpeakFlowAudioManager {
         if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
       } catch {
         if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
-        const ok = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError, false);
+        const ok = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError);
         if (!ok) {
           this.stop();
           onError?.(
@@ -554,7 +535,7 @@ class SpeakFlowAudioManager {
     const playedWebAudio = await this.tryWebAudio(itemId, seq, entry.blob, onError);
     if (playedWebAudio || seq !== this.requestSeq) return;
 
-    const playedSpeech = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError, false);
+    const playedSpeech = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError);
     if (!playedSpeech && seq === this.requestSeq) {
       this.stop();
       onError?.('Unable to play audio in this browser.');
@@ -645,41 +626,13 @@ class SpeakFlowAudioManager {
     this.emit();
   }
 
-  private async fallbackToCloudAudio(itemId: string, seq: number) {
-    if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
-    const chunkText = this.queue[this.queueIndex];
-    if (!chunkText) {
-      this.stop();
-      return;
-    }
-    this.status = 'loading';
-    this.emit();
-    try {
-      const entry = await this.fetchAndCacheClip(chunkText, this.queueLanguage, this.queueSpeed);
-      if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
-      const ok =
-        (await this.tryHtmlAudio(itemId, seq, entry.url)) ||
-        (await this.tryWebAudio(itemId, seq, entry.blob, this.queueOnError));
-      if (!ok && seq === this.requestSeq) {
-        this.stop();
-        this.queueOnError?.('Unable to play audio in this browser.');
-      }
-    } catch {
-      if (seq === this.requestSeq) {
-        this.stop();
-        this.queueOnError?.('Unable to play audio right now.');
-      }
-    }
-  }
-
   private tryBrowserSpeech(
     itemId: string,
     seq: number,
     language: SpeechLanguage,
     text: string,
     speed: SpeechSpeed,
-    onError?: (message: string) => void,
-    allowCloudFallbackOnError = false
+    onError?: (message: string) => void
   ): boolean {
     if (
       typeof window === 'undefined' ||
@@ -724,10 +677,6 @@ class SpeakFlowAudioManager {
         const errCode = (ev as { error?: string } | undefined)?.error;
         if (errCode === 'canceled' || errCode === 'interrupted') return;
 
-        if (allowCloudFallbackOnError) {
-          void this.fallbackToCloudAudio(itemId, seq);
-          return;
-        }
         this.stop();
         onError?.(
           language === 'ta'

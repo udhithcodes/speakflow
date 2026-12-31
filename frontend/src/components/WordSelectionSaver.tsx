@@ -114,6 +114,7 @@ export const WordSelectionSaver: React.FC<{
       placeBelow,
       mobileBottomDock,
     });
+    speakflowAudioManager.prefetch(clean, { language: 'en', speed: 'normal' });
   }, [containerRef]);
 
   useEffect(() => {
