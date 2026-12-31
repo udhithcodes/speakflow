@@ -34,10 +34,26 @@ import type {
   WritingSubmission,
 } from '../types/api';
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+const isLocalHostname =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/v1\/?$/, '');
+const configuredApiUrl = (import.meta.env.VITE_API_BASE_URL || '').trim();
+const isLocalConfiguredUrl =
+  configuredApiUrl.includes('localhost') || configuredApiUrl.includes('127.0.0.1');
+
+export const API_BASE_URL =
+  configuredApiUrl && (isLocalHostname || !isLocalConfiguredUrl)
+    ? configuredApiUrl.replace(/\/+$/, '')
+    : isLocalHostname
+      ? 'http://localhost:8000/api/v1'
+      : '/api/v1';
+
+export const BACKEND_ORIGIN = API_BASE_URL.startsWith('/')
+  ? typeof window !== 'undefined'
+    ? window.location.origin
+    : ''
+  : API_BASE_URL.replace(/\/api\/v1\/?$/, '');
 
 let cachedCsrfToken: string | null = null;
 

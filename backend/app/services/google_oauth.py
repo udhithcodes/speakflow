@@ -59,11 +59,17 @@ class GoogleOAuthService:
                 code="GOOGLE_OAUTH_NOT_CONFIGURED",
             )
 
-    def build_authorization_url(self, state: str, nonce: str, code_challenge: str) -> str:
+    def build_authorization_url(
+        self,
+        state: str,
+        nonce: str,
+        code_challenge: str,
+        redirect_uri: Optional[str] = None,
+    ) -> str:
         self.ensure_configured()
         params = {
             "client_id": self.settings.GOOGLE_CLIENT_ID,
-            "redirect_uri": self.settings.GOOGLE_REDIRECT_URI,
+            "redirect_uri": redirect_uri or self.settings.GOOGLE_REDIRECT_URI,
             "response_type": "code",
             "scope": ALLOWED_SCOPES,
             "state": state,
@@ -76,7 +82,11 @@ class GoogleOAuthService:
         return f"{GOOGLE_AUTH_URL}?{urlencode(params)}"
 
     async def exchange_code_and_verify(
-        self, code: str, code_verifier: str, expected_nonce: str
+        self,
+        code: str,
+        code_verifier: str,
+        expected_nonce: str,
+        redirect_uri: Optional[str] = None,
     ) -> GoogleUserClaims:
         self.ensure_configured()
         async with httpx.AsyncClient(timeout=15.0) as client:
@@ -86,7 +96,7 @@ class GoogleOAuthService:
                     "code": code,
                     "client_id": self.settings.GOOGLE_CLIENT_ID,
                     "client_secret": self.settings.GOOGLE_CLIENT_SECRET,
-                    "redirect_uri": self.settings.GOOGLE_REDIRECT_URI,
+                    "redirect_uri": redirect_uri or self.settings.GOOGLE_REDIRECT_URI,
                     "grant_type": "authorization_code",
                     "code_verifier": code_verifier,
                 },

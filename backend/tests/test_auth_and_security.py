@@ -98,6 +98,62 @@ def test_google_oauth_flow_creates_user_and_enforces_state(
     assert me_res.json()["user"]["onboarding_completed"] is False
 
 
+def test_google_oauth_vercel_proxy_preserves_https_frontend_origin(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", "test-google-client-id")
+    monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "test-google-client-secret")
+    monkeypatch.setenv(
+        "GOOGLE_REDIRECT_URI", "http://localhost:8000/api/v1/auth/google/callback"
+    )
+    get_settings.cache_clear()
+
+    async def fake_exchange(
+        self, code: str, code_verifier: str, expected_nonce: str, redirect_uri: str | None = None
+    ):
+        assert redirect_uri == "https://speakflow-orcin-three.vercel.app/api/v1/auth/google/callback"
+        return GoogleUserClaims(
+            sub="google-sub-vercel",
+            email="mobile.learner@example.com",
+            email_verified=True,
+            full_name="Mobile Learner",
+            first_name="Mobile",
+            last_name="Learner",
+            avatar_url=None,
+        )
+
+    monkeypatch.setattr(GoogleOAuthService, "exchange_code_and_verify", fake_exchange)
+
+    login_res = client.get(
+        "/api/v1/auth/google/login",
+        headers={
+            "Referer": "https://speakflow-orcin-three.vercel.app/login",
+            "x-forwarded-proto": "https",
+        },
+        follow_redirects=False,
+    )
+    assert login_res.status_code == 302
+    params = parse_qs(urlparse(login_res.headers["location"]).query)
+    assert (
+        params["redirect_uri"][0]
+        == "https://speakflow-orcin-three.vercel.app/api/v1/auth/google/callback"
+    )
+    assert "Secure" in login_res.headers.get("set-cookie", "")
+
+    oauth_tx = login_res.cookies.get("speakflow_oauth_tx")
+    assert oauth_tx
+    cb_res = client.get(
+        f"/api/v1/auth/google/callback?code=code-mobile&state={params['state'][0]}",
+        cookies={"speakflow_oauth_tx": oauth_tx},
+        headers={"x-forwarded-proto": "https"},
+        follow_redirects=False,
+    )
+    assert cb_res.status_code == 302
+    assert cb_res.headers["location"] == "https://speakflow-orcin-three.vercel.app/onboarding"
+    assert "Secure" in cb_res.headers.get("set-cookie", "")
+
+
 def test_csrf_protection_and_logout_and_account_deletion(client: TestClient):
     auth = create_authenticated_user()
     client.cookies.update(auth["cookies"])

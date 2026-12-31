@@ -1,5 +1,6 @@
+import os
 from datetime import datetime, timezone
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 
 from fastapi import APIRouter, Depends, Query, Request, Response
 from fastapi.responses import RedirectResponse
@@ -40,8 +41,37 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 OAUTH_COOKIE_NAME = "speakflow_oauth_tx"
 
 
+def _is_https_request(request: Request, settings) -> bool:
+    proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
+    return bool(settings.COOKIE_SECURE or proto == "https" or request.url.scheme == "https")
+
+
+def _resolve_frontend_base(request: Request, settings) -> str:
+    configured = settings.FRONTEND_URL.rstrip("/")
+    allowed = {configured}
+    for origin in settings.cors_origin_list:
+        cleaned = origin.rstrip("/")
+        if cleaned:
+            allowed.add(cleaned)
+
+    for header_name in ("origin", "referer"):
+        raw = request.headers.get(header_name, "").strip()
+        if raw:
+            parsed = urlparse(raw)
+            if parsed.scheme and parsed.netloc:
+                candidate = f"{parsed.scheme}://{parsed.netloc}".rstrip("/")
+                if candidate in allowed or (
+                    bool(os.environ.get("VERCEL"))
+                    and parsed.scheme == "https"
+                    and parsed.netloc.endswith(".vercel.app")
+                    and parsed.netloc.startswith("speakflow")
+                ):
+                    return candidate
+    return configured
+
+
 def _set_auth_cookies(
-    response: Response, raw_session: str, raw_csrf: str
+    response: Response, raw_session: str, raw_csrf: str, secure_cookie: bool
 ) -> None:
     settings = get_settings()
     max_age = settings.SESSION_TTL_HOURS * 3600
@@ -49,7 +79,7 @@ def _set_auth_cookies(
         key=settings.SESSION_COOKIE_NAME,
         value=raw_session,
         httponly=True,
-        secure=settings.COOKIE_SECURE,
+        secure=secure_cookie,
         samesite=settings.COOKIE_SAMESITE,  # type: ignore[arg-type]
         max_age=max_age,
         path="/",
@@ -58,7 +88,7 @@ def _set_auth_cookies(
         key="speakflow_csrf",
         value=raw_csrf,
         httponly=False,
-        secure=settings.COOKIE_SECURE,
+        secure=secure_cookie,
         samesite=settings.COOKIE_SAMESITE,  # type: ignore[arg-type]
         max_age=max_age,
         path="/",
@@ -75,10 +105,20 @@ def _clear_auth_cookies(response: Response) -> None:
     "/google/login",
     dependencies=[Depends(rate_limit_dependency("oauth_login", max_requests=20, window_seconds=60))],
 )
-def google_login():
+def google_login(request: Request):
     settings = get_settings()
     oauth = GoogleOAuthService(settings)
     oauth.ensure_configured()
+
+    frontend_base = _resolve_frontend_base(request, settings)
+    configured_redirect = settings.GOOGLE_REDIRECT_URI.strip()
+    effective_redirect_uri = (
+        f"{frontend_base}/api/v1/auth/google/callback"
+        if os.environ.get("VERCEL")
+        and frontend_base.startswith("https://")
+        and ("localhost" in configured_redirect or "127.0.0.1" in configured_redirect)
+        else configured_redirect
+    )
 
     state = generate_opaque_token(24)
     nonce = generate_opaque_token(24)
@@ -88,9 +128,16 @@ def google_login():
         state=state,
         nonce=nonce,
         code_challenge=code_challenge,
+        redirect_uri=effective_redirect_uri,
     )
     signed_tx = sign_oauth_state_payload(
-        {"state": state, "nonce": nonce, "code_verifier": code_verifier},
+        {
+            "state": state,
+            "nonce": nonce,
+            "code_verifier": code_verifier,
+            "frontend_base": frontend_base,
+            "redirect_uri": effective_redirect_uri,
+        },
         settings=settings,
     )
 
@@ -99,7 +146,7 @@ def google_login():
         key=OAUTH_COOKIE_NAME,
         value=signed_tx,
         httponly=True,
-        secure=settings.COOKIE_SECURE,
+        secure=_is_https_request(request, settings),
         samesite="lax",
         max_age=600,
         path="/",
@@ -119,7 +166,9 @@ async def google_callback(
     db: Session = Depends(get_db),
 ):
     settings = get_settings()
-    frontend_base = settings.FRONTEND_URL.rstrip("/")
+    tx_cookie = request.cookies.get(OAUTH_COOKIE_NAME)
+    tx_data = verify_oauth_state_payload(tx_cookie, settings=settings) if tx_cookie else None
+    frontend_base = str((tx_data or {}).get("frontend_base") or _resolve_frontend_base(request, settings)).rstrip("/")
 
     if error:
         qs = urlencode({"error": f"Google sign-in was cancelled or denied ({error})."})
@@ -128,20 +177,29 @@ async def google_callback(
     if not code or not state:
         raise AuthenticationError("Missing Google OAuth authorization code or state.")
 
-    tx_cookie = request.cookies.get(OAUTH_COOKIE_NAME)
     if not tx_cookie:
         raise AuthenticationError("OAuth session expired. Please try signing in again.")
 
-    tx_data = verify_oauth_state_payload(tx_cookie, settings=settings)
     if not tx_data or not constant_time_equals(str(tx_data.get("state", "")), state):
         raise AuthenticationError("Invalid OAuth state parameter.", code="INVALID_OAUTH_STATE")
 
     oauth = GoogleOAuthService(settings)
-    claims = await oauth.exchange_code_and_verify(
-        code=code,
-        code_verifier=str(tx_data["code_verifier"]),
-        expected_nonce=str(tx_data["nonce"]),
+    effective_redirect_uri = str(
+        tx_data.get("redirect_uri") or settings.GOOGLE_REDIRECT_URI
     )
+    if effective_redirect_uri != settings.GOOGLE_REDIRECT_URI:
+        claims = await oauth.exchange_code_and_verify(
+            code=code,
+            code_verifier=str(tx_data["code_verifier"]),
+            expected_nonce=str(tx_data["nonce"]),
+            redirect_uri=effective_redirect_uri,
+        )
+    else:
+        claims = await oauth.exchange_code_and_verify(
+            code=code,
+            code_verifier=str(tx_data["code_verifier"]),
+            expected_nonce=str(tx_data["nonce"]),
+        )
 
     now = datetime.now(timezone.utc)
     auth_account = db.scalar(
@@ -228,7 +286,12 @@ async def google_callback(
     target_path = "/dashboard" if user.onboarding_completed else "/onboarding"
     redirect = RedirectResponse(url=f"{frontend_base}{target_path}", status_code=302)
     redirect.delete_cookie(key=OAUTH_COOKIE_NAME, path="/")
-    _set_auth_cookies(redirect, raw_session, raw_csrf)
+    _set_auth_cookies(
+        redirect,
+        raw_session,
+        raw_csrf,
+        secure_cookie=_is_https_request(request, settings),
+    )
     return redirect
 
 
