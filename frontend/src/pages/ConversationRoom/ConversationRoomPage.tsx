@@ -325,7 +325,7 @@ export const ConversationRoomPage: React.FC = () => {
         {/* Active Room Feed */}
         <Card
           tone="ice"
-          className="lg:col-span-8 flex flex-col min-h-[520px] justify-between space-y-4 border-mocha/55"
+          className="lg:col-span-8 flex flex-col min-h-[360px] lg:min-h-[520px] justify-between space-y-4 border-mocha/55"
         >
           {!activeRoom ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center space-y-2">
@@ -361,8 +361,8 @@ export const ConversationRoomPage: React.FC = () => {
                     <div
                       key={m.id}
                       className={`rounded-xl border p-3 text-sm ${isSelf
-                        ? 'bg-steel-blue border-steel-blue text-ice-white ml-8'
-                        : 'bg-sky-blue/25 border-sky-blue text-espresso mr-8'
+                        ? 'bg-steel-blue border-steel-blue text-ice-white ml-3 sm:ml-8'
+                        : 'bg-sky-blue/25 border-sky-blue text-espresso mr-3 sm:mr-8'
                         }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-xs font-bold mb-1">
@@ -423,7 +423,7 @@ export const ConversationRoomPage: React.FC = () => {
                   value={messageInput}
                   onChange={(e) => setMessageInput(e.target.value)}
                   placeholder="Share an English message..."
-                  className="flex-1 min-w-[180px] rounded-xl border border-mocha bg-ice-white px-4 py-2.5 text-sm font-medium text-espresso focus:border-steel-blue focus:outline-none"
+                  className="flex-1 min-w-0 w-full sm:w-auto rounded-xl border border-mocha bg-ice-white px-4 py-2.5 text-sm font-medium text-espresso focus:border-steel-blue focus:outline-none"
                 />
                 <Button
                   type="button"

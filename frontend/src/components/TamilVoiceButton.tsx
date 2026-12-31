@@ -143,6 +143,27 @@ export const VoiceListenButton: React.FC<VoiceListenButtonProps> = ({
   return (
     <button
       type="button"
+      onMouseEnter={() =>
+        speakflowAudioManager.prefetch(cleanText, {
+          language,
+          speed,
+          orderedSentences,
+        })
+      }
+      onFocus={() =>
+        speakflowAudioManager.prefetch(cleanText, {
+          language,
+          speed,
+          orderedSentences,
+        })
+      }
+      onTouchStart={() =>
+        speakflowAudioManager.prefetch(cleanText, {
+          language,
+          speed,
+          orderedSentences,
+        })
+      }
       onClick={() => {
         onListen?.();
         void speakflowAudioManager.play(effectiveId, cleanText, {
@@ -152,10 +173,10 @@ export const VoiceListenButton: React.FC<VoiceListenButtonProps> = ({
           onError: handleError,
         });
       }}
-      className={`inline-flex items-center gap-1.5 rounded-xl border border-mocha bg-ice-white px-2.5 py-1 text-xs font-bold text-espresso hover:border-steel-blue hover:bg-sky-blue/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue transition-colors cursor-pointer ${className}`}
+      className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-mocha bg-ice-white px-2.5 py-1.5 text-xs font-bold text-espresso hover:border-steel-blue hover:bg-sky-blue/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue transition-colors cursor-pointer ${className}`}
       aria-label={`Listen to ${language === 'ta' ? 'Tamil' : 'English'} audio: ${cleanText}`}
     >
-      <Volume2 className="h-3.5 w-3.5 text-steel-blue" />
+      <Volume2 className="h-3.5 w-3.5 text-steel-blue shrink-0" />
       <span>{label}</span>
     </button>
   );

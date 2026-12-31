@@ -8,6 +8,7 @@ local OS speech voices.
 
 from __future__ import annotations
 
+import asyncio
 import base64
 from collections import OrderedDict
 import logging
@@ -45,10 +46,15 @@ MAX_TTS_CHARS = 800
 MAX_CACHE_ITEMS = 256
 
 _audio_cache: OrderedDict[tuple[str, str, str], bytes] = OrderedDict()
+_SSL_CONTEXT: Optional[ssl.SSLContext] = None
+_inflight_synthesis: dict[tuple[int, str, str, str], asyncio.Task[tuple[bytes, str]]] = {}
 
 
 def _ssl_context() -> ssl.SSLContext:
-    return ssl.create_default_context(cafile=certifi.where())
+    global _SSL_CONTEXT
+    if _SSL_CONTEXT is None:
+        _SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+    return _SSL_CONTEXT
 
 
 def normalize_tts_text(raw_text: str) -> str:
@@ -118,8 +124,8 @@ async def _synthesize_via_edge_tts(
         voice=voice,
         rate=rate,
         connector=connector,
-        connect_timeout=10,
-        receive_timeout=25,
+        connect_timeout=5,
+        receive_timeout=15,
         max_retries=1,
     )
     chunks: list[bytes] = []
@@ -130,6 +136,44 @@ async def _synthesize_via_edge_tts(
     if not audio_bytes:
         raise RuntimeError(f"Edge TTS returned zero audio bytes for voice {voice}.")
     return audio_bytes
+
+
+async def _run_tts_pipeline(
+    clean_text: str,
+    language: SpeechLanguage,
+    speed: SpeedPreset,
+    preferred_voice: str,
+    default_voices: tuple[str, ...],
+    edge_rate: str,
+    cache_key: tuple[str, str, str],
+) -> tuple[bytes, str]:
+    settings = get_settings()
+    google_key = (getattr(settings, "GOOGLE_TTS_API_KEY", "") or "").strip()
+    if google_key:
+        try:
+            audio, g_voice = await _synthesize_via_google_tts(clean_text, speed, google_key, language)
+            _cache_set(cache_key, audio)
+            return audio, g_voice
+        except Exception as exc:
+            logger.warning("Google TTS failed (%s), falling back to Edge neural voice: %s", language, exc)
+
+    voices_to_try = [preferred_voice] + [v for v in default_voices if v != preferred_voice]
+    last_error: Optional[Exception] = None
+    for voice_name in voices_to_try:
+        try:
+            audio = await _synthesize_via_edge_tts(clean_text, voice_name, edge_rate)
+            _cache_set(cache_key, audio)
+            return audio, voice_name
+        except Exception as exc:
+            last_error = exc
+            logger.warning("TTS synthesis failed for %s: %s", voice_name, exc)
+
+    raise SpeakFlowError(
+        "Cloud speech voice is temporarily unreachable.",
+        status_code=503,
+        code="TTS_UNAVAILABLE",
+        details={"reason": str(last_error) if last_error else "unknown", "language": language},
+    )
 
 
 async def synthesize_speech_audio(
@@ -162,32 +206,28 @@ async def synthesize_speech_audio(
     if cached is not None:
         return cached, preferred_voice
 
-    google_key = (getattr(settings, "GOOGLE_TTS_API_KEY", "") or "").strip()
-    if google_key:
-        try:
-            audio, g_voice = await _synthesize_via_google_tts(clean_text, speed, google_key, language)
-            _cache_set(cache_key, audio)
-            return audio, g_voice
-        except Exception as exc:
-            logger.warning("Google TTS failed (%s), falling back to Edge neural voice: %s", language, exc)
+    loop = asyncio.get_running_loop()
+    inflight_key = (id(loop), cache_key[0], cache_key[1], cache_key[2])
+    task = _inflight_synthesis.get(inflight_key)
+    if task is None or task.done():
+        task = asyncio.create_task(
+            _run_tts_pipeline(
+                clean_text=clean_text,
+                language=language,
+                speed=speed,
+                preferred_voice=preferred_voice,
+                default_voices=default_voices,
+                edge_rate=edge_rate,
+                cache_key=cache_key,
+            )
+        )
+        _inflight_synthesis[inflight_key] = task
 
-    voices_to_try = [preferred_voice] + [v for v in default_voices if v != preferred_voice]
-    last_error: Optional[Exception] = None
-    for voice_name in voices_to_try:
-        try:
-            audio = await _synthesize_via_edge_tts(clean_text, voice_name, edge_rate)
-            _cache_set(cache_key, audio)
-            return audio, voice_name
-        except Exception as exc:
-            last_error = exc
-            logger.warning("TTS synthesis failed for %s: %s", voice_name, exc)
-
-    raise SpeakFlowError(
-        "Cloud speech voice is temporarily unreachable.",
-        status_code=503,
-        code="TTS_UNAVAILABLE",
-        details={"reason": str(last_error) if last_error else "unknown", "language": language},
-    )
+    try:
+        return await asyncio.shield(task)
+    finally:
+        if task.done() and _inflight_synthesis.get(inflight_key) is task:
+            _inflight_synthesis.pop(inflight_key, None)
 
 
 async def synthesize_tamil_audio(

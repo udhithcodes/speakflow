@@ -33,7 +33,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       {children}
       <div
         aria-live="polite"
-        className="fixed bottom-20 right-4 z-50 flex flex-col gap-2 md:bottom-6 max-w-sm"
+        className="fixed top-16 left-3 right-3 sm:left-auto sm:right-4 z-50 flex flex-col gap-2 lg:top-auto lg:bottom-6 sm:max-w-sm"
       >
         {toasts.map((toast) => (
           <div

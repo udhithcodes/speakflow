@@ -68,7 +68,10 @@ export const TypingPracticeTrainer: React.FC<TypingPracticeTrainerProps> = ({
   };
 
   useEffect(() => {
-    focusInput();
+    // Only auto-focus on desktop viewports so opening the trainer on mobile doesn't pop up the soft keyboard unexpectedly
+    if (typeof window !== 'undefined' && window.innerWidth >= 768) {
+      focusInput();
+    }
   }, [targetText]);
 
   useEffect(() => {
@@ -285,7 +288,7 @@ export const TypingPracticeTrainer: React.FC<TypingPracticeTrainerProps> = ({
             focusInput();
           }
         }}
-        className="relative cursor-text rounded-2xl border-2 border-mocha/70 bg-ice-white p-5 sm:p-6 max-h-72 overflow-y-auto focus:outline-none focus:border-steel-blue"
+        className="relative cursor-text rounded-2xl border-2 border-mocha/70 bg-ice-white p-3.5 sm:p-6 max-h-60 sm:max-h-72 overflow-y-auto focus:outline-none focus:border-steel-blue"
       >
         <textarea
           ref={captureRef}
@@ -296,11 +299,12 @@ export const TypingPracticeTrainer: React.FC<TypingPracticeTrainerProps> = ({
           spellCheck={false}
           autoComplete="off"
           autoCorrect="off"
-          autoCapitalize="off"
-          className="absolute opacity-0 pointer-events-none h-1 w-1"
+          autoCapitalize="none"
+          enterKeyHint="done"
+          className="sticky top-0 left-0 opacity-0 h-1 w-full text-base"
         />
 
-        <p className="font-mono text-base sm:text-lg leading-loose tracking-wide select-none break-words whitespace-pre-wrap">
+        <p className="font-mono text-sm sm:text-lg leading-loose tracking-wide select-none break-words whitespace-pre-wrap">
           {targetText.split('').map((char, idx) => {
             const isTyped = idx < typed.length;
             const isCurrent = idx === typed.length && !finishedResult;
@@ -329,10 +333,15 @@ export const TypingPracticeTrainer: React.FC<TypingPracticeTrainerProps> = ({
         </p>
       </div>
 
-      <p className="text-xs font-medium text-steel-blue">
-        Tip: Correct letters highlight in Sky Blue; mistakes highlight in dark Espresso so you can
-        press Backspace to correct them cleanly.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-medium text-steel-blue">
+          Tip: Tap the box and type; correct letters turn Sky Blue and mistakes highlight in Espresso.
+        </p>
+        <Button type="button" size="sm" variant="outline" className="sm:hidden" onClick={focusInput}>
+          <Keyboard className="h-3.5 w-3.5" />
+          Open Keyboard
+        </Button>
+      </div>
 
       {/* Final Typing Results & Corrections */}
       {finishedResult && (

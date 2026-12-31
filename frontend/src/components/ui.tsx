@@ -52,7 +52,7 @@ export const Card: React.FC<CardProps> = ({ children, className = '', tone = 'ic
   }[tone];
 
   return (
-    <div className={`rounded-2xl border p-6 shadow-card transition-all ${toneClass} ${className}`}>
+    <div className={`rounded-2xl border p-4 sm:p-6 shadow-card transition-all ${toneClass} ${className}`}>
       {children}
     </div>
   );

@@ -31,8 +31,53 @@ type Listener = (snapshot: SpeechPlaybackSnapshot) => void;
 const SILENT_UNLOCK_WAV =
   'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
-const MAX_CACHED_CLIPS = 200;
-const INTER_SENTENCE_PAUSE_MS = 230;
+const MAX_CACHED_CLIPS = 250;
+const INTER_SENTENCE_PAUSE_MS = 180;
+const TTS_BROWSER_CACHE_NAME = 'speakflow-tts-audio-v1';
+
+// Pre-warm native browser voices immediately at load time so first spoken word has 0ms delay
+let preloadedVoices: SpeechSynthesisVoice[] = [];
+function refreshBrowserVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  try {
+    const list = window.speechSynthesis.getVoices();
+    if (list.length > 0) {
+      preloadedVoices = list;
+    }
+    return preloadedVoices;
+  } catch {
+    return [];
+  }
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  refreshBrowserVoices();
+  try {
+    window.speechSynthesis.addEventListener('voiceschanged', refreshBrowserVoices);
+  } catch {
+    // Fallback for browsers without EventTarget on speechSynthesis
+    window.speechSynthesis.onvoiceschanged = refreshBrowserVoices;
+  }
+}
+
+function selectPreferredEnglishVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+  const englishVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
+  if (englishVoices.length === 0) return undefined;
+
+  // Rank clear, natural English voices first
+  const preferredMatchers: Array<(v: SpeechSynthesisVoice) => boolean> = [
+    (v) => /natural|neural|google us english|samantha|ava|daniel|rishi|veena/i.test(v.name),
+    (v) => v.lang.toLowerCase() === 'en-in',
+    (v) => v.lang.toLowerCase() === 'en-us',
+    (v) => v.lang.toLowerCase() === 'en-gb',
+  ];
+
+  for (const matcher of preferredMatchers) {
+    const found = englishVoices.find(matcher);
+    if (found) return found;
+  }
+  return englishVoices[0];
+}
 
 class SpeakFlowAudioManager {
   private activeItemId: string | null = null;
@@ -47,9 +92,11 @@ class SpeakFlowAudioManager {
   private queueSpeed: SpeechSpeed = 'normal';
   private queueOnError?: (message: string) => void;
   private gapTimer: number | null = null;
+  private activeUtterance: SpeechSynthesisUtterance | null = null;
 
-  // Bounded client-side clip cache keyed by `${language}:${speed}:${normalizedText}`
+  // Bounded client-side clip cache + in-flight request dedup
   private cache = new Map<string, { blob: Blob; url: string }>();
+  private inflightFetches = new Map<string, Promise<{ blob: Blob; url: string }>>();
 
   private audioEl: HTMLAudioElement | null = null;
   private audioUnlocked = false;
@@ -117,6 +164,65 @@ class SpeakFlowAudioManager {
     return { blob: mp3Blob, url };
   }
 
+  private async readBrowserCacheStorage(key: string): Promise<Blob | null> {
+    if (typeof window === 'undefined' || !('caches' in window)) return null;
+    try {
+      const store = await window.caches.open(TTS_BROWSER_CACHE_NAME);
+      const reqUrl = `https://speakflow-tts-cache.local/${encodeURIComponent(key)}`;
+      const res = await store.match(reqUrl);
+      if (!res) return null;
+      return await res.blob();
+    } catch {
+      return null;
+    }
+  }
+
+  private async writeBrowserCacheStorage(key: string, blob: Blob): Promise<void> {
+    if (typeof window === 'undefined' || !('caches' in window)) return;
+    try {
+      const store = await window.caches.open(TTS_BROWSER_CACHE_NAME);
+      const reqUrl = `https://speakflow-tts-cache.local/${encodeURIComponent(key)}`;
+      await store.put(
+        reqUrl,
+        new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } })
+      );
+    } catch {
+      // Ignore browser storage limits cleanly
+    }
+  }
+
+  private fetchAndCacheClip(
+    chunkText: string,
+    language: SpeechLanguage,
+    speed: SpeechSpeed
+  ): Promise<{ blob: Blob; url: string }> {
+    const key = this.cacheKey(chunkText, language, speed);
+    const memoryHit = this.cacheGet(key);
+    if (memoryHit) return Promise.resolve(memoryHit);
+
+    const existing = this.inflightFetches.get(key);
+    if (existing) return existing;
+
+    const promise = (async () => {
+      const persisted = await this.readBrowserCacheStorage(key);
+      if (persisted && persisted.size > 0) {
+        return this.cacheSet(key, persisted);
+      }
+      const blob = await speakflowApi.synthesizeSpeech(chunkText, language, speed);
+      const stored = this.cacheSet(key, blob);
+      void this.writeBrowserCacheStorage(key, stored.blob);
+      return stored;
+    })();
+
+    this.inflightFetches.set(key, promise);
+    void promise.finally(() => {
+      if (this.inflightFetches.get(key) === promise) {
+        this.inflightFetches.delete(key);
+      }
+    });
+    return promise;
+  }
+
   private ensureUnlockedInsideGesture() {
     if (typeof window === 'undefined') return;
     if (!this.audioEl) {
@@ -126,9 +232,15 @@ class SpeakFlowAudioManager {
     if (!this.audioUnlocked) {
       try {
         this.audioEl.src = SILENT_UNLOCK_WAV;
-        void this.audioEl.play().catch(() => undefined);
-        this.audioEl.pause();
-        this.audioUnlocked = true;
+        const p = this.audioEl.play();
+        if (p) {
+          void p
+            .then(() => {
+              this.audioEl?.pause();
+              this.audioUnlocked = true;
+            })
+            .catch(() => undefined);
+        }
       } catch {
         // Ignore gesture unlock exceptions cleanly
       }
@@ -155,6 +267,11 @@ class SpeakFlowAudioManager {
 
   private teardownActiveMedia() {
     this.clearGapTimer();
+    if (this.activeUtterance) {
+      this.activeUtterance.onend = null;
+      this.activeUtterance.onerror = null;
+      this.activeUtterance = null;
+    }
     if (this.audioEl) {
       this.audioEl.onended = null;
       this.audioEl.onerror = null;
@@ -180,7 +297,11 @@ class SpeakFlowAudioManager {
     this.webAudioStartedAt = 0;
 
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore cancel errors
+      }
     }
     this.mode = null;
   }
@@ -257,14 +378,37 @@ class SpeakFlowAudioManager {
     }
   }
 
-  private buildSpeechQueue(rawText: string, orderedSentences: boolean): string[] {
-    if (orderedSentences) {
-      return extractOrderedSentences(rawText)
+  private buildSpeechQueue(rawText: string, orderedSentences: boolean, language: SpeechLanguage): string[] {
+    const clean = this.normalizeText(rawText);
+    if (!clean) return [];
+
+    // Automatically split long passages by sentence for instant, glitch-free speech chaining
+    if (orderedSentences || (language === 'en' && clean.length > 130)) {
+      const items = extractOrderedSentences(rawText)
         .items.map((item) => this.normalizeText(item.text))
         .filter((s) => s.length > 0);
+      if (items.length > 0) return items;
     }
-    const clean = this.normalizeText(rawText);
-    return clean ? [clean] : [];
+    return [clean];
+  }
+
+  /**
+   * Silently preloads cloud audio clips (e.g. on hover/touchstart for Tamil)
+   * so clicking feels instantaneous.
+   */
+  prefetch(
+    rawText: string,
+    opts: { language?: SpeechLanguage; speed?: SpeechSpeed; orderedSentences?: boolean } = {}
+  ) {
+    const language = opts.language ?? 'ta';
+    if (language === 'en' && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      refreshBrowserVoices();
+      return;
+    }
+    const speed = opts.speed ?? 'normal';
+    const chunks = this.buildSpeechQueue(rawText, Boolean(opts.orderedSentences), language);
+    if (chunks.length === 0) return;
+    this.prefetchChunk(chunks[0], language, speed);
   }
 
   async replay(
@@ -303,7 +447,7 @@ class SpeakFlowAudioManager {
     const onError = opts.onError;
     const forceRestart = Boolean(opts.forceRestart);
 
-    const chunks = this.buildSpeechQueue(rawText, orderedSentences);
+    const chunks = this.buildSpeechQueue(rawText, orderedSentences, language);
     if (chunks.length === 0) return;
 
     if (!forceRestart && this.activeItemId === itemId && this.status === 'paused') {
@@ -322,20 +466,19 @@ class SpeakFlowAudioManager {
     this.queueSpeed = speed;
     this.queueOnError = onError;
 
+    // Instant zero-latency playback for English synchronously inside the tap gesture
+    if (
+      language === 'en' &&
+      this.tryBrowserSpeech(itemId, seq, language, chunks[0], speed, onError, true)
+    ) {
+      return;
+    }
+
     await this.playChunkAtIndex(itemId, seq, 0);
   }
 
   private prefetchChunk(chunkText: string, language: SpeechLanguage, speed: SpeechSpeed) {
-    const key = this.cacheKey(chunkText, language, speed);
-    if (this.cacheGet(key)) return;
-    void speakflowApi
-      .synthesizeSpeech(chunkText, language, speed)
-      .then((blob) => {
-        if (!this.cacheGet(key)) {
-          this.cacheSet(key, blob);
-        }
-      })
-      .catch(() => undefined);
+    void this.fetchAndCacheClip(chunkText, language, speed).catch(() => undefined);
   }
 
   private handleChunkCompleted(itemId: string, seq: number) {
@@ -366,9 +509,19 @@ class SpeakFlowAudioManager {
     const onError = this.queueOnError;
     const key = this.cacheKey(chunkText, language, speed);
 
-    // Warm next sentence silently in background for gapless ordered playback
+    // If using instant native English speech, continue chaining natively with zero network delay
+    if (language === 'en' && !this.cacheGet(key)) {
+      if (this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError, true)) {
+        return;
+      }
+    }
+
+    // Warm next 2 sentences silently in background for gapless ordered playback
     if (index + 1 < this.queue.length) {
       this.prefetchChunk(this.queue[index + 1], language, speed);
+    }
+    if (index + 2 < this.queue.length) {
+      this.prefetchChunk(this.queue[index + 2], language, speed);
     }
 
     let entry = this.cacheGet(key);
@@ -376,12 +529,11 @@ class SpeakFlowAudioManager {
       this.status = 'loading';
       this.emit();
       try {
-        const blob = await speakflowApi.synthesizeSpeech(chunkText, language, speed);
+        entry = await this.fetchAndCacheClip(chunkText, language, speed);
         if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
-        entry = this.cacheSet(key, blob);
       } catch {
         if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
-        const ok = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError);
+        const ok = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError, false);
         if (!ok) {
           this.stop();
           onError?.(
@@ -402,7 +554,7 @@ class SpeakFlowAudioManager {
     const playedWebAudio = await this.tryWebAudio(itemId, seq, entry.blob, onError);
     if (playedWebAudio || seq !== this.requestSeq) return;
 
-    const playedSpeech = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError);
+    const playedSpeech = this.tryBrowserSpeech(itemId, seq, language, chunkText, speed, onError, false);
     if (!playedSpeech && seq === this.requestSeq) {
       this.stop();
       onError?.('Unable to play audio in this browser.');
@@ -493,49 +645,97 @@ class SpeakFlowAudioManager {
     this.emit();
   }
 
+  private async fallbackToCloudAudio(itemId: string, seq: number) {
+    if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
+    const chunkText = this.queue[this.queueIndex];
+    if (!chunkText) {
+      this.stop();
+      return;
+    }
+    this.status = 'loading';
+    this.emit();
+    try {
+      const entry = await this.fetchAndCacheClip(chunkText, this.queueLanguage, this.queueSpeed);
+      if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
+      const ok =
+        (await this.tryHtmlAudio(itemId, seq, entry.url)) ||
+        (await this.tryWebAudio(itemId, seq, entry.blob, this.queueOnError));
+      if (!ok && seq === this.requestSeq) {
+        this.stop();
+        this.queueOnError?.('Unable to play audio in this browser.');
+      }
+    } catch {
+      if (seq === this.requestSeq) {
+        this.stop();
+        this.queueOnError?.('Unable to play audio right now.');
+      }
+    }
+  }
+
   private tryBrowserSpeech(
     itemId: string,
     seq: number,
     language: SpeechLanguage,
     text: string,
     speed: SpeechSpeed,
-    onError?: (message: string) => void
+    onError?: (message: string) => void,
+    allowCloudFallbackOnError = false
   ): boolean {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    if (
+      typeof window === 'undefined' ||
+      !('speechSynthesis' in window) ||
+      typeof SpeechSynthesisUtterance === 'undefined'
+    ) {
       return false;
     }
-    const voices = window.speechSynthesis.getVoices();
+    const voices = refreshBrowserVoices();
     const matchedVoice =
       language === 'ta'
         ? voices.find((v) => v.lang.toLowerCase() === 'ta-in') ||
           voices.find((v) => v.lang.toLowerCase().startsWith('ta'))
-        : voices.find((v) => v.lang.toLowerCase() === 'en-us') ||
-          voices.find((v) => v.lang.toLowerCase().startsWith('en'));
+        : selectPreferredEnglishVoice(voices);
 
-    // Require an actual Tamil voice for Tamil so English voices never garble Tamil text
-    if (language === 'ta' && !matchedVoice && voices.length > 0) {
+    // Require an actual Tamil voice for local Tamil fallback so English voices never garble Tamil text
+    if (language === 'ta' && !matchedVoice) {
       return false;
     }
 
     try {
+      if (this.activeUtterance) {
+        this.activeUtterance.onend = null;
+        this.activeUtterance.onerror = null;
+      }
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = language === 'ta' ? 'ta-IN' : 'en-US';
+      utterance.lang = language === 'ta' ? 'ta-IN' : matchedVoice?.lang || 'en-US';
       if (matchedVoice) utterance.voice = matchedVoice;
-      utterance.rate = speed === 'slow' ? 0.78 : speed === 'fast' ? 1.05 : 0.92;
+      utterance.rate = speed === 'slow' ? 0.8 : speed === 'fast' ? 1.08 : 0.96;
       utterance.onend = () => {
+        if (this.activeUtterance === utterance) {
+          this.activeUtterance = null;
+        }
         this.handleChunkCompleted(itemId, seq);
       };
-      utterance.onerror = () => {
-        if (seq === this.requestSeq && this.activeItemId === itemId) {
-          this.stop();
-          onError?.(
-            language === 'ta'
-              ? 'Tamil browser voice could not play this text.'
-              : 'English browser voice could not play this text.'
-          );
+      utterance.onerror = (ev) => {
+        if (this.activeUtterance === utterance) {
+          this.activeUtterance = null;
         }
+        if (seq !== this.requestSeq || this.activeItemId !== itemId) return;
+        const errCode = (ev as { error?: string } | undefined)?.error;
+        if (errCode === 'canceled' || errCode === 'interrupted') return;
+
+        if (allowCloudFallbackOnError) {
+          void this.fallbackToCloudAudio(itemId, seq);
+          return;
+        }
+        this.stop();
+        onError?.(
+          language === 'ta'
+            ? 'Tamil browser voice could not play this text.'
+            : 'English browser voice could not play this text.'
+        );
       };
+      this.activeUtterance = utterance;
       this.mode = 'speech';
       window.speechSynthesis.speak(utterance);
       this.status = 'playing';

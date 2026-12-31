@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2, Eye, EyeOff, Headphones, RotateCcw, Volume2 } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, Headphones, RotateCcw, Square, Volume2 } from 'lucide-react';
 import { useToast } from '../../contexts/ToastContext';
 import { extractErrorMessage, speakflowApi } from '../../services/api';
+import {
+  speakflowAudioManager,
+  type SpeechPlaybackSnapshot,
+} from '../../utils/tamilAudioPlayer';
 import { Badge, Button, Card, ConfidenceSelector, LoadingState, PageHeader } from '../../components/ui';
 
 export const ListeningLabPage: React.FC = () => {
@@ -27,6 +31,17 @@ export const ListeningLabPage: React.FC = () => {
     }>;
   } | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [audioSnap, setAudioSnap] = useState<SpeechPlaybackSnapshot>(() =>
+    speakflowAudioManager.getSnapshot()
+  );
+
+  useEffect(() => {
+    const unsub = speakflowAudioManager.subscribe(setAudioSnap);
+    return () => {
+      unsub();
+      speakflowAudioManager.stop('listening-lab-dialogue');
+    };
+  }, []);
 
   const exercisesQuery = useQuery({
     queryKey: ['listening-exercises', difficulty],
@@ -35,17 +50,18 @@ export const ListeningLabPage: React.FC = () => {
 
   const exercises = exercisesQuery.data || [];
   const active = exercises.find((e) => e.id === selectedId) || exercises[0] || null;
+  const isPlayingDialogue =
+    audioSnap.activeItemId === 'listening-lab-dialogue' && audioSnap.status !== 'idle';
 
   const playDialogue = (text: string) => {
-    if (!('speechSynthesis' in window)) {
-      pushToast('Audio speech synthesis is unavailable in this browser.');
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'en-US';
-    utter.rate = speed;
-    window.speechSynthesis.speak(utter);
+    const preset = speed <= 0.8 ? 'slow' : speed >= 1.15 ? 'fast' : 'normal';
+    void speakflowAudioManager.play('listening-lab-dialogue', text, {
+      language: 'en',
+      speed: preset,
+      orderedSentences: true,
+      forceRestart: true,
+      onError: (msg) => pushToast(msg),
+    });
     setReplayCount((c) => c + 1);
   };
 
@@ -203,6 +219,16 @@ export const ListeningLabPage: React.FC = () => {
                 <RotateCcw className="h-4 w-4" />
                 Replay ({replayCount})
               </Button>
+              {isPlayingDialogue && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() => speakflowAudioManager.stop('listening-lab-dialogue')}
+                >
+                  <Square className="h-4 w-4" />
+                  Stop Audio
+                </Button>
+              )}
               <Button
                 type="button"
                 variant="outlineDark"

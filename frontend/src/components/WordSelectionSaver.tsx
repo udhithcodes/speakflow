@@ -15,6 +15,7 @@ interface SelectionState {
   top: number;
   left: number;
   placeBelow: boolean;
+  mobileBottomDock: boolean;
 }
 
 const SKIP_TAGS = new Set(['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'BUTTON']);
@@ -96,6 +97,7 @@ export const WordSelectionSaver: React.FC<{
       return;
     }
 
+    const mobileBottomDock = window.innerWidth < 768;
     const placeBelow = rect.top < 76;
     const rawTop = placeBelow ? rect.bottom + 10 : rect.top - 52;
     const center = rect.left + rect.width / 2;
@@ -110,6 +112,7 @@ export const WordSelectionSaver: React.FC<{
       top: Math.max(10, Math.min(window.innerHeight - 60, rawTop)),
       left: clampedLeft,
       placeBelow,
+      mobileBottomDock,
     });
   }, [containerRef]);
 
@@ -229,18 +232,26 @@ export const WordSelectionSaver: React.FC<{
   return (
     <div
       data-no-word-saver="true"
-      style={{ top: `${selection.top}px`, left: `${selection.left}px` }}
+      style={
+        selection.mobileBottomDock
+          ? undefined
+          : { top: `${selection.top}px`, left: `${selection.left}px` }
+      }
       onMouseDown={(e) => e.preventDefault()}
-      className="fixed z-50 flex max-w-[calc(100vw-24px)] items-center gap-2 rounded-xl border border-sky-blue bg-espresso px-3 py-2 text-ice-white shadow-soft animate-fade-in"
+      className={
+        selection.mobileBottomDock
+          ? 'fixed bottom-20 left-3 right-3 mx-auto w-fit max-w-[calc(100vw-24px)] z-50 flex items-center gap-2 rounded-2xl border border-sky-blue bg-espresso px-3 py-2 text-ice-white shadow-soft animate-fade-in'
+          : 'fixed z-50 flex max-w-[calc(100vw-24px)] items-center gap-2 rounded-xl border border-sky-blue bg-espresso px-3 py-2 text-ice-white shadow-soft animate-fade-in'
+      }
     >
-      <span className="max-w-28 truncate text-xs font-extrabold text-sky-blue">
+      <span className="max-w-24 sm:max-w-28 truncate text-xs font-extrabold text-sky-blue">
         “{selection.word}”
       </span>
       <button
         type="button"
         disabled={saving}
         onClick={() => void handleSave()}
-        className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg bg-sky-blue px-3 py-1.5 text-xs font-bold text-espresso hover:bg-steel-blue hover:text-ice-white transition-colors cursor-pointer disabled:opacity-50"
+        className="inline-flex min-h-[36px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg bg-sky-blue px-3 py-1.5 text-xs font-bold text-espresso hover:bg-steel-blue hover:text-ice-white transition-colors cursor-pointer disabled:opacity-50"
       >
         <BookmarkPlus className="h-3.5 w-3.5" />
         {saving ? 'Saving...' : 'Save to Vocabulary'}
@@ -254,18 +265,18 @@ export const WordSelectionSaver: React.FC<{
         }
         title={isAudioPlaying ? 'Stop pronunciation' : `Listen to "${selection.word}"`}
         onClick={handlePronounce}
-        className={`inline-flex shrink-0 items-center justify-center rounded-lg border p-1.5 transition-colors cursor-pointer ${
+        className={`inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg border p-2 transition-colors cursor-pointer ${
           isAudioLoading || isAudioPlaying
             ? 'border-sky-blue bg-steel-blue text-ice-white'
             : 'border-mocha/60 bg-ice-white/10 text-sky-blue hover:bg-sky-blue hover:text-espresso'
         }`}
       >
         {isAudioLoading ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          <Loader2 className="h-4 w-4 animate-spin" />
         ) : isAudioPlaying ? (
-          <Square className="h-3.5 w-3.5" />
+          <Square className="h-4 w-4" />
         ) : (
-          <Volume2 className="h-3.5 w-3.5" />
+          <Volume2 className="h-4 w-4" />
         )}
       </button>
       <button
@@ -275,9 +286,9 @@ export const WordSelectionSaver: React.FC<{
           speakflowAudioManager.stop(POPUP_AUDIO_ID);
           setSelection(null);
         }}
-        className="shrink-0 rounded-lg p-1 text-ice-white/75 hover:text-sky-blue cursor-pointer"
+        className="inline-flex min-h-[36px] min-w-[32px] shrink-0 items-center justify-center rounded-lg p-1.5 text-ice-white/75 hover:text-sky-blue cursor-pointer"
       >
-        <X className="h-3.5 w-3.5" />
+        <X className="h-4 w-4" />
       </button>
     </div>
   );
