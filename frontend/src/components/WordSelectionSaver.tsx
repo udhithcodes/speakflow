@@ -1,8 +1,14 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { BookmarkPlus, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { BookmarkPlus, Loader2, Square, Volume2, X } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useToast } from '../contexts/ToastContext';
 import { extractErrorCode, extractErrorMessage, speakflowApi } from '../services/api';
+import {
+  speakflowAudioManager,
+  type SpeechPlaybackSnapshot,
+} from '../utils/tamilAudioPlayer';
+
+const POPUP_AUDIO_ID = 'word-selection-saver-pronounce';
 
 interface SelectionState {
   word: string;
@@ -45,6 +51,18 @@ export const WordSelectionSaver: React.FC<{
   const queryClient = useQueryClient();
   const [selection, setSelection] = useState<SelectionState | null>(null);
   const [saving, setSaving] = useState(false);
+  const [audioSnap, setAudioSnap] = useState<SpeechPlaybackSnapshot>(() =>
+    speakflowAudioManager.getSnapshot()
+  );
+  const interactingWithPopupRef = useRef(false);
+
+  useEffect(() => {
+    const unsub = speakflowAudioManager.subscribe(setAudioSnap);
+    return () => {
+      unsub();
+      speakflowAudioManager.stop(POPUP_AUDIO_ID);
+    };
+  }, []);
 
   const inspectSelection = useCallback(() => {
     const sel = window.getSelection();
@@ -81,7 +99,11 @@ export const WordSelectionSaver: React.FC<{
     const placeBelow = rect.top < 76;
     const rawTop = placeBelow ? rect.bottom + 10 : rect.top - 52;
     const center = rect.left + rect.width / 2;
-    const clampedLeft = Math.max(12, Math.min(window.innerWidth - 260, center - 120));
+    const estimatedWidth = Math.min(340, window.innerWidth - 24);
+    const clampedLeft = Math.max(
+      12,
+      Math.min(window.innerWidth - estimatedWidth - 12, center - estimatedWidth / 2)
+    );
 
     setSelection({
       word: clean,
@@ -93,26 +115,49 @@ export const WordSelectionSaver: React.FC<{
 
   useEffect(() => {
     let touchTimer: number | null = null;
+    let interactGuardTimer: number | null = null;
 
-    const handleMouseUp = () => {
+    const handleMouseUp = (e: MouseEvent) => {
+      if (e.target instanceof HTMLElement && e.target.closest('[data-no-word-saver="true"]')) {
+        return;
+      }
       window.setTimeout(inspectSelection, 10);
     };
 
     const handleSelectionChange = () => {
+      if (interactingWithPopupRef.current) return;
       if (touchTimer) window.clearTimeout(touchTimer);
       touchTimer = window.setTimeout(() => {
-        inspectSelection();
+        if (!interactingWithPopupRef.current) {
+          inspectSelection();
+        }
       }, 220);
     };
 
+    const handlePointerDownOutside = (e: PointerEvent) => {
+      if (e.target instanceof HTMLElement && e.target.closest('[data-no-word-saver="true"]')) {
+        interactingWithPopupRef.current = true;
+        if (interactGuardTimer) window.clearTimeout(interactGuardTimer);
+        interactGuardTimer = window.setTimeout(() => {
+          interactingWithPopupRef.current = false;
+        }, 450);
+      } else {
+        interactingWithPopupRef.current = false;
+      }
+    };
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelection(null);
+      if (e.key === 'Escape') {
+        speakflowAudioManager.stop(POPUP_AUDIO_ID);
+        setSelection(null);
+      }
     };
 
     const handleScroll = () => {
       setSelection(null);
     };
 
+    document.addEventListener('pointerdown', handlePointerDownOutside, true);
     document.addEventListener('mouseup', handleMouseUp);
     document.addEventListener('selectionchange', handleSelectionChange);
     document.addEventListener('keydown', handleKeyDown);
@@ -120,12 +165,33 @@ export const WordSelectionSaver: React.FC<{
 
     return () => {
       if (touchTimer) window.clearTimeout(touchTimer);
+      if (interactGuardTimer) window.clearTimeout(interactGuardTimer);
+      document.removeEventListener('pointerdown', handlePointerDownOutside, true);
       document.removeEventListener('mouseup', handleMouseUp);
       document.removeEventListener('selectionchange', handleSelectionChange);
       document.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('scroll', handleScroll);
     };
   }, [inspectSelection]);
+
+  const isPopupAudioActive = audioSnap.activeItemId === POPUP_AUDIO_ID;
+  const isAudioLoading = isPopupAudioActive && audioSnap.status === 'loading';
+  const isAudioPlaying =
+    isPopupAudioActive && (audioSnap.status === 'playing' || audioSnap.status === 'paused');
+
+  const handlePronounce = () => {
+    if (!selection) return;
+    if (isAudioLoading || isAudioPlaying) {
+      speakflowAudioManager.stop(POPUP_AUDIO_ID);
+      return;
+    }
+    void speakflowAudioManager.play(POPUP_AUDIO_ID, selection.word, {
+      language: 'en',
+      speed: 'normal',
+      forceRestart: true,
+      onError: (msg) => pushToast(msg),
+    });
+  };
 
   const handleSave = async () => {
     if (!selection || saving) return;
@@ -165,7 +231,7 @@ export const WordSelectionSaver: React.FC<{
       data-no-word-saver="true"
       style={{ top: `${selection.top}px`, left: `${selection.left}px` }}
       onMouseDown={(e) => e.preventDefault()}
-      className="fixed z-50 flex items-center gap-2 rounded-xl border border-sky-blue bg-espresso px-3 py-2 text-ice-white shadow-soft animate-fade-in"
+      className="fixed z-50 flex max-w-[calc(100vw-24px)] items-center gap-2 rounded-xl border border-sky-blue bg-espresso px-3 py-2 text-ice-white shadow-soft animate-fade-in"
     >
       <span className="max-w-28 truncate text-xs font-extrabold text-sky-blue">
         “{selection.word}”
@@ -174,16 +240,42 @@ export const WordSelectionSaver: React.FC<{
         type="button"
         disabled={saving}
         onClick={() => void handleSave()}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-sky-blue px-3 py-1.5 text-xs font-bold text-espresso hover:bg-steel-blue hover:text-ice-white transition-colors cursor-pointer disabled:opacity-50"
+        className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg bg-sky-blue px-3 py-1.5 text-xs font-bold text-espresso hover:bg-steel-blue hover:text-ice-white transition-colors cursor-pointer disabled:opacity-50"
       >
         <BookmarkPlus className="h-3.5 w-3.5" />
         {saving ? 'Saving...' : 'Save to Vocabulary'}
       </button>
       <button
         type="button"
+        aria-label={
+          isAudioLoading || isAudioPlaying
+            ? `Stop pronouncing ${selection.word}`
+            : `Listen to pronunciation of ${selection.word}`
+        }
+        title={isAudioPlaying ? 'Stop pronunciation' : `Listen to "${selection.word}"`}
+        onClick={handlePronounce}
+        className={`inline-flex shrink-0 items-center justify-center rounded-lg border p-1.5 transition-colors cursor-pointer ${
+          isAudioLoading || isAudioPlaying
+            ? 'border-sky-blue bg-steel-blue text-ice-white'
+            : 'border-mocha/60 bg-ice-white/10 text-sky-blue hover:bg-sky-blue hover:text-espresso'
+        }`}
+      >
+        {isAudioLoading ? (
+          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        ) : isAudioPlaying ? (
+          <Square className="h-3.5 w-3.5" />
+        ) : (
+          <Volume2 className="h-3.5 w-3.5" />
+        )}
+      </button>
+      <button
+        type="button"
         aria-label="Close selection menu"
-        onClick={() => setSelection(null)}
-        className="rounded-lg p-1 text-ice-white/75 hover:text-sky-blue cursor-pointer"
+        onClick={() => {
+          speakflowAudioManager.stop(POPUP_AUDIO_ID);
+          setSelection(null);
+        }}
+        className="shrink-0 rounded-lg p-1 text-ice-white/75 hover:text-sky-blue cursor-pointer"
       >
         <X className="h-3.5 w-3.5" />
       </button>
