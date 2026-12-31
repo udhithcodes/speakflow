@@ -38,11 +38,10 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`animate-fade-in flex items-start gap-3 rounded-xl border px-4 py-3 shadow-soft ${
-              toast.tone === 'success'
-                ? 'bg-espresso border-sky-blue text-ice-white'
-                : 'bg-steel-blue border-sky-blue/70 text-ice-white'
-            }`}
+            className={`animate-fade-in flex items-start gap-3 rounded-xl border px-4 py-3 shadow-soft ${toast.tone === 'success'
+              ? 'bg-espresso border-sky-blue text-ice-white'
+              : 'bg-steel-blue border-sky-blue/70 text-ice-white'
+              }`}
           >
             {toast.tone === 'success' ? (
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-blue" />

@@ -60,6 +60,7 @@ body {
 }
 
 @keyframes speakflowWave {
+
   0%,
   100% {
     transform: scaleY(0.32);
@@ -102,23 +103,19 @@ body {
 }
 
 .speakflow-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(150, 112, 96, 0.1) 20%,
-    rgba(169, 216, 255, 0.45) 50%,
-    rgba(150, 112, 96, 0.1) 80%
-  );
+  background: linear-gradient(90deg,
+      rgba(150, 112, 96, 0.1) 20%,
+      rgba(169, 216, 255, 0.45) 50%,
+      rgba(150, 112, 96, 0.1) 80%);
   background-size: 200% 100%;
   animation: speakflowShimmer 1.5s linear infinite;
 }
 
 .speakflow-shimmer-dark {
-  background: linear-gradient(
-    90deg,
-    rgba(150, 112, 96, 0.24) 20%,
-    rgba(169, 216, 255, 0.35) 50%,
-    rgba(150, 112, 96, 0.24) 80%
-  );
+  background: linear-gradient(90deg,
+      rgba(150, 112, 96, 0.24) 20%,
+      rgba(169, 216, 255, 0.35) 50%,
+      rgba(150, 112, 96, 0.24) 80%);
   background-size: 200% 100%;
   animation: speakflowShimmer 1.5s linear infinite;
 }

@@ -28,17 +28,15 @@ export const AchievementsPage: React.FC = () => {
           <Card
             key={ach.id}
             tone={ach.unlocked ? 'sky' : 'ice'}
-            className={`space-y-3 ${
-              ach.unlocked ? 'border-steel-blue shadow-soft' : 'border-mocha/55 opacity-90'
-            }`}
+            className={`space-y-3 ${ach.unlocked ? 'border-steel-blue shadow-soft' : 'border-mocha/55 opacity-90'
+              }`}
           >
             <div className="flex items-center justify-between">
               <div
-                className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
-                  ach.unlocked
-                    ? 'bg-steel-blue text-ice-white border-steel-blue'
-                    : 'bg-ice-white text-mocha border-mocha/60'
-                }`}
+                className={`flex h-10 w-10 items-center justify-center rounded-xl border ${ach.unlocked
+                  ? 'bg-steel-blue text-ice-white border-steel-blue'
+                  : 'bg-ice-white text-mocha border-mocha/60'
+                  }`}
               >
                 {ach.unlocked ? <Award className="h-5 w-5 text-sky-blue" /> : <Lock className="h-4 w-4" />}
               </div>
