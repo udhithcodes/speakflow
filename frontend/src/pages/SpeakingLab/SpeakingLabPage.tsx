@@ -170,9 +170,9 @@ export const SpeakingLabPage: React.FC = () => {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Recorder Studio */}
-        <Card tone="ivory" className="lg:col-span-7 space-y-5 border-soft-mauve">
+        <Card tone="ice" className="lg:col-span-7 space-y-5 border-mocha/55">
           <div className="space-y-2">
-            <label className="text-xs font-extrabold uppercase tracking-wide text-royal-plum">
+            <label className="text-xs font-extrabold uppercase tracking-wide text-espresso">
               Choose a Speaking Prompt
             </label>
             <div className="flex flex-wrap gap-2">
@@ -186,8 +186,8 @@ export const SpeakingLabPage: React.FC = () => {
                   }}
                   className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
                     topic === item.topic
-                      ? 'bg-midnight text-blush-pink border-blush-pink'
-                      : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
+                      ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
+                      : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
                   }`}
                 >
                   {item.topic}
@@ -196,17 +196,17 @@ export const SpeakingLabPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-xl border border-soft-mauve bg-midnight p-4 text-ivory">
-            <p className="text-xs font-bold text-blush-pink uppercase tracking-wider">Prompt</p>
+          <div className="rounded-xl border border-mocha/50 bg-espresso p-4 text-ice-white">
+            <p className="text-xs font-bold text-sky-blue uppercase tracking-wider">Prompt</p>
             <p className="mt-1 text-base font-bold">{prompt}</p>
           </div>
 
-          <label className="flex items-start gap-3 rounded-xl border border-soft-mauve bg-ivory p-3.5 text-xs font-semibold text-deep-night cursor-pointer">
+          <label className="flex items-start gap-3 rounded-xl border border-mocha/60 bg-ice-white p-3.5 text-xs font-semibold text-espresso cursor-pointer">
             <input
               type="checkbox"
               checked={consentChecked}
               onChange={(e) => setConsentChecked(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-blush-pink"
+              className="mt-0.5 h-4 w-4 accent-steel-blue"
             />
             <span>
               I consent to SpeakFlow recording and privately storing my practice audio so I can
@@ -221,23 +221,23 @@ export const SpeakingLabPage: React.FC = () => {
                 Start Recording
               </Button>
             ) : (
-              <Button type="button" size="lg" variant="secondary" onClick={stopRecording}>
-                <Square className="h-4 w-4 text-blush-pink" />
+              <Button type="button" size="lg" variant="highlight" onClick={stopRecording}>
+                <Square className="h-4 w-4 text-espresso" />
                 Stop ({elapsedSeconds}s)
               </Button>
             )}
-            <Badge tone="midnight">{isRecording ? `Recording: ${elapsedSeconds}s` : 'Ready'}</Badge>
+            <Badge tone="sky">{isRecording ? `Recording: ${elapsedSeconds}s` : 'Ready'}</Badge>
           </div>
 
           {previewUrl && (
-            <div className="space-y-4 rounded-xl border border-soft-mauve bg-midnight p-4 text-ivory">
-              <div className="flex items-center gap-2 text-sm font-bold text-blush-pink">
+            <div className="space-y-4 rounded-xl border border-sky-blue bg-sky-blue/20 p-4 text-espresso">
+              <div className="flex items-center gap-2 text-sm font-bold text-steel-blue">
                 <Volume2 className="h-4 w-4" />
                 Preview Your Recording ({elapsedSeconds}s)
               </div>
               <audio controls src={previewUrl} className="w-full" />
               <div>
-                <label className="mb-1 block text-xs font-bold text-ivory/80">
+                <label className="mb-1 block text-xs font-bold text-espresso">
                   Self-Transcript / Notes (optional)
                 </label>
                 <textarea
@@ -245,7 +245,7 @@ export const SpeakingLabPage: React.FC = () => {
                   value={transcriptInput}
                   onChange={(e) => setTranscriptInput(e.target.value)}
                   placeholder="Write or paste what you practiced saying for your own review..."
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory p-3 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
+                  className="w-full rounded-xl border border-mocha bg-ice-white p-3 text-sm font-medium text-espresso focus:border-steel-blue focus:outline-none"
                 />
               </div>
               <Button
@@ -261,16 +261,16 @@ export const SpeakingLabPage: React.FC = () => {
         </Card>
 
         {/* Self-Review Speaking Guide */}
-        <Card tone="midnight" className="lg:col-span-5 space-y-4 border-soft-mauve">
+        <Card tone="espresso" className="lg:col-span-5 space-y-4 border-mocha/60">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-blush-pink" />
-            <h2 className="text-lg font-bold text-ivory">Self-Review Speaking Checklist</h2>
+            <ShieldCheck className="h-5 w-5 text-sky-blue" />
+            <h2 className="text-lg font-bold text-ice-white">Self-Review Speaking Checklist</h2>
           </div>
-          <p className="text-sm font-medium text-ivory/85 leading-relaxed">
+          <p className="text-sm font-medium text-ice-white/90 leading-relaxed">
             Listening to your own voice is one of the fastest ways to replace hesitation with
             natural rhythm.
           </p>
-          <div className="rounded-xl border border-soft-mauve bg-deep-night p-4 space-y-2 text-xs font-semibold text-ivory">
+          <div className="rounded-xl border border-sky-blue/50 bg-steel-blue/25 p-4 space-y-2 text-xs font-semibold text-ice-white">
             <p>• Speak continuously for 30–60 seconds without stopping to translate.</p>
             <p>• Replay your recording and check clear pacing and complete sentences.</p>
             <p>• Your audio stays private to your account and can be deleted anytime.</p>
@@ -280,12 +280,12 @@ export const SpeakingLabPage: React.FC = () => {
 
       {/* Speaking History */}
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-royal-plum">Your Speaking History</h2>
+        <h2 className="text-xl font-bold text-espresso">Your Speaking History</h2>
         {recordingsQuery.isLoading ? (
           <LoadingState compact label="Loading recordings..." />
         ) : (recordingsQuery.data || []).length === 0 ? (
-          <Card tone="ivory" className="border-soft-mauve">
-            <p className="text-sm font-semibold text-deep-night/80">
+          <Card tone="ice" className="border-mocha/55">
+            <p className="text-sm font-semibold text-steel-blue">
               No recordings yet. Record your first speaking prompt above to start building
               confidence!
             </p>
@@ -293,17 +293,17 @@ export const SpeakingLabPage: React.FC = () => {
         ) : (
           <div className="space-y-4">
             {(recordingsQuery.data || []).map((rec) => (
-              <Card key={rec.id} tone="ivory" className="space-y-4 border-soft-mauve">
+              <Card key={rec.id} tone="ice" className="space-y-4 border-mocha/55">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Badge tone="plum">{rec.topic}</Badge>
-                      <span className="text-xs font-semibold text-soft-mauve">
+                      <Badge tone="sky">{rec.topic}</Badge>
+                      <span className="text-xs font-semibold text-steel-blue">
                         {Math.round(rec.duration_seconds)}s •{' '}
                         {new Date(rec.created_at).toLocaleString()}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-sm font-bold text-deep-night">{rec.prompt}</p>
+                    <p className="mt-1.5 text-sm font-bold text-espresso">{rec.prompt}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Button
@@ -326,8 +326,8 @@ export const SpeakingLabPage: React.FC = () => {
                 />
 
                 {rec.transcript && (
-                  <p className="rounded-xl border border-soft-mauve bg-ivory p-3 text-sm font-medium text-deep-night">
-                    <span className="font-bold text-royal-plum">Notes / Transcript:</span>{' '}
+                  <p className="rounded-xl border border-mocha/50 bg-sky-blue/15 p-3 text-sm font-medium text-espresso">
+                    <span className="font-bold text-steel-blue">Notes / Transcript:</span>{' '}
                     {rec.transcript}
                   </p>
                 )}

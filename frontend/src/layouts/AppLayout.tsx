@@ -113,9 +113,9 @@ export const AppLayout: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-ivory text-deep-night flex">
-      {/* Desktop Sidebar — Midnight */}
-      <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 border-r border-soft-mauve/60 bg-midnight px-4 py-6">
+    <div className="min-h-screen bg-ice-white text-espresso flex">
+      {/* Desktop Sidebar — Dark Espresso */}
+      <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 border-r border-mocha/45 bg-espresso px-4 py-6">
         <div className="px-2 mb-6">
           <SpeakFlowLogo tone="dark" />
         </div>
@@ -135,8 +135,8 @@ export const AppLayout: React.FC = () => {
                 className={({ isActive }) =>
                   `group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
                     isActive
-                      ? 'bg-blush-pink/15 text-ivory border-l-4 border-blush-pink shadow-card'
-                      : 'text-ivory/90 hover:bg-royal-plum/60 hover:text-ivory'
+                      ? 'bg-steel-blue text-ice-white border-l-4 border-sky-blue shadow-card'
+                      : 'text-ice-white/90 hover:bg-steel-blue/45 hover:text-ice-white'
                   }`
                 }
               >
@@ -145,12 +145,12 @@ export const AppLayout: React.FC = () => {
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
                         isActive
-                          ? 'text-blush-pink'
-                          : 'text-blush-pink/80 group-hover:text-blush-pink'
+                          ? 'text-sky-blue'
+                          : 'text-mocha group-hover:text-sky-blue'
                       }`}
                     />
                     <span className="flex-1">{item.label}</span>
-                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-blush-pink" />}
+                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-sky-blue" />}
                   </>
                 )}
               </NavLink>
@@ -158,26 +158,26 @@ export const AppLayout: React.FC = () => {
           })}
         </nav>
 
-        <div className="mt-4 border-t border-soft-mauve/50 pt-4">
-          <div className="mb-3 flex items-center gap-3 rounded-xl bg-deep-night p-3 border border-soft-mauve/60">
+        <div className="mt-4 border-t border-mocha/45 pt-4">
+          <div className="mb-3 flex items-center gap-3 rounded-xl bg-steel-blue/25 p-3 border border-mocha/60">
             {user?.avatar_url && !avatarFailed ? (
               <img
                 src={user.avatar_url}
                 alt={profile?.display_name || user.full_name}
                 referrerPolicy="no-referrer"
                 onError={() => setAvatarFailed(true)}
-                className="h-9 w-9 rounded-full object-cover border border-blush-pink"
+                className="h-9 w-9 rounded-full object-cover border border-sky-blue"
               />
             ) : (
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-royal-plum text-ivory font-bold text-sm border border-blush-pink">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-steel-blue text-ice-white font-bold text-sm border border-sky-blue">
                 {(profile?.display_name || user?.full_name || 'S').charAt(0).toUpperCase()}
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold text-ivory">
+              <p className="truncate text-sm font-bold text-ice-white">
                 {profile?.display_name || user?.full_name}
               </p>
-              <p className="truncate text-xs font-medium text-blush-pink">
+              <p className="truncate text-xs font-medium text-sky-blue">
                 {profile?.preferred_explanation_language === 'tamil'
                   ? 'English + Tamil Meanings'
                   : 'English'}
@@ -188,22 +188,22 @@ export const AppLayout: React.FC = () => {
           <button
             type="button"
             onClick={() => void signOut()}
-            className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ivory hover:bg-royal-plum transition-colors cursor-pointer"
+            className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ice-white hover:bg-steel-blue/60 transition-colors cursor-pointer"
           >
-            <LogOut className="h-4 w-4 text-blush-pink" />
+            <LogOut className="h-4 w-4 text-sky-blue" />
             <span>Sign out</span>
           </button>
         </div>
       </aside>
 
-      {/* Main Content Area — Ivory */}
+      {/* Main Content Area — Ice White */}
       <div className="flex-1 lg:pl-72 flex flex-col min-w-0">
-        {/* Mobile & Tablet Top Bar — Midnight */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-soft-mauve bg-midnight px-4 py-3 lg:hidden">
+        {/* Mobile & Tablet Top Bar — Dark Espresso */}
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-mocha/50 bg-espresso px-4 py-3 lg:hidden">
           <SpeakFlowLogo tone="dark" />
           <NavLink
             to="/settings"
-            className="rounded-xl border border-blush-pink/70 bg-royal-plum px-3 py-1.5 text-xs font-semibold text-ivory hover:bg-blush-pink hover:text-deep-night transition-colors"
+            className="rounded-xl border border-sky-blue/60 bg-steel-blue px-3 py-1.5 text-xs font-semibold text-ice-white hover:bg-sky-blue hover:text-espresso transition-colors"
           >
             Settings
           </NavLink>
@@ -218,10 +218,10 @@ export const AppLayout: React.FC = () => {
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation — Midnight */}
+      {/* Mobile Bottom Navigation — Dark Espresso */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-soft-mauve bg-midnight px-2 py-2 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-mocha/50 bg-espresso px-2 py-2 lg:hidden"
       >
         {mobileNav.map((item) => {
           const Icon = item.icon;
@@ -232,8 +232,8 @@ export const AppLayout: React.FC = () => {
               className={({ isActive }) =>
                 `flex flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'bg-royal-plum text-blush-pink border border-blush-pink/60'
-                    : 'text-ivory'
+                    ? 'bg-steel-blue text-sky-blue border border-sky-blue/60'
+                    : 'text-ice-white'
                 }`
               }
             >

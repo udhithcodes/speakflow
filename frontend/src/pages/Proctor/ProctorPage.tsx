@@ -47,7 +47,13 @@ export const ProctorPage: React.FC = () => {
     queryFn: speakflowApi.getProctorSessions,
   });
 
-  const getDraft = (testId: string, existingClarity?: number | null, existingFluency?: number | null, existingOverall?: number | null, existingRemarks?: string | null) =>
+  const getDraft = (
+    testId: string,
+    existingClarity?: number | null,
+    existingFluency?: number | null,
+    existingOverall?: number | null,
+    existingRemarks?: string | null
+  ) =>
     grades[testId] || {
       clarity: existingClarity ?? 85,
       fluency: existingFluency ?? 85,
@@ -126,7 +132,7 @@ export const ProctorPage: React.FC = () => {
       <PageHeader
         title="Proctor Evaluation Console"
         subtitle="Review student 100-sentence oral tests, listen to loud-reading clips, grade clarity & fluency, and schedule weekly checks."
-        action={<Badge tone="blush">Proctor Access</Badge>}
+        action={<Badge tone="sky">Proctor Access</Badge>}
       />
 
       <div className="flex flex-wrap gap-2">
@@ -145,8 +151,8 @@ export const ProctorPage: React.FC = () => {
               onClick={() => setTab(item.id)}
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer ${
                 tab === item.id
-                  ? 'border-blush-pink bg-midnight text-blush-pink'
-                  : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                  ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
+                  : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -159,11 +165,11 @@ export const ProctorPage: React.FC = () => {
       {/* TAB 1: WEEKLY TESTS */}
       {tab === 'tests' && (
         <div className="space-y-4">
-          <Card tone="midnight" className="flex flex-wrap gap-3 border-soft-mauve">
+          <Card tone="espresso" className="flex flex-wrap gap-3 border-mocha/60">
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-xs font-bold text-deep-night focus:border-blush-pink focus:outline-none"
+              className="rounded-xl border border-mocha bg-ice-white px-3 py-2 text-xs font-bold text-espresso focus:border-steel-blue focus:outline-none"
             >
               <option value="">All Statuses</option>
               <option value="submitted">Pending Review</option>
@@ -173,7 +179,7 @@ export const ProctorPage: React.FC = () => {
             <select
               value={weekFilter}
               onChange={(e) => setWeekFilter(e.target.value)}
-              className="rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-xs font-bold text-deep-night focus:border-blush-pink focus:outline-none"
+              className="rounded-xl border border-mocha bg-ice-white px-3 py-2 text-xs font-bold text-espresso focus:border-steel-blue focus:outline-none"
             >
               <option value="">All Weeks (1–10)</option>
               {Array.from({ length: 10 }, (_, i) => i + 1).map((w) => (
@@ -187,8 +193,8 @@ export const ProctorPage: React.FC = () => {
           {testsQuery.isLoading ? (
             <LoadingState compact label="Loading submitted weekly tests..." />
           ) : (testsQuery.data || []).length === 0 ? (
-            <Card tone="ivory" className="border-soft-mauve">
-              <p className="text-sm font-medium text-deep-night/80">
+            <Card tone="ice" className="border-mocha/55">
+              <p className="text-sm font-medium text-steel-blue">
                 No weekly proctor test submissions match this filter.
               </p>
             </Card>
@@ -203,21 +209,21 @@ export const ProctorPage: React.FC = () => {
                   t.proctor_remarks
                 );
                 return (
-                  <Card key={t.id} tone="ivory" className="space-y-4 border-soft-mauve">
+                  <Card key={t.id} tone="ice" className="space-y-4 border-mocha/55">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <Badge tone={t.status === 'passed' ? 'blush' : 'plum'}>
+                          <Badge tone={t.status === 'passed' ? 'sky' : 'steel'}>
                             Week {t.week_number} • {t.status}
                           </Badge>
-                          <span className="text-sm font-extrabold text-royal-plum">
+                          <span className="text-sm font-extrabold text-espresso">
                             {t.student_name || 'Learner'}
                           </span>
-                          <span className="text-xs font-medium text-soft-mauve">
+                          <span className="text-xs font-medium text-steel-blue">
                             {t.student_email}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs font-semibold text-soft-mauve">
+                        <p className="mt-1 text-xs font-semibold text-steel-blue">
                           Submitted {new Date(t.submitted_at).toLocaleString()} • {t.clips.length}{' '}
                           recorded sentence clip(s)
                         </p>
@@ -229,9 +235,9 @@ export const ProctorPage: React.FC = () => {
                       {t.clips.map((c, idx) => (
                         <div
                           key={idx}
-                          className="rounded-xl border border-soft-mauve bg-midnight p-3 space-y-2 text-ivory"
+                          className="rounded-xl border border-mocha/50 bg-espresso p-3 space-y-2 text-ice-white"
                         >
-                          <p className="text-xs font-bold text-blush-pink">
+                          <p className="text-xs font-bold text-sky-blue">
                             Sentence #{c.sentence_number} ({Math.round(c.duration_seconds)}s)
                           </p>
                           <p className="text-xs font-medium">“{c.english_text}”</p>
@@ -248,8 +254,8 @@ export const ProctorPage: React.FC = () => {
                     </div>
 
                     {t.quiz_answers.length > 0 && (
-                      <div className="rounded-xl border border-soft-mauve bg-midnight p-3 space-y-1 text-xs text-ivory">
-                        <p className="font-bold text-blush-pink">
+                      <div className="rounded-xl border border-sky-blue bg-sky-blue/20 p-3 space-y-1 text-xs text-espresso">
+                        <p className="font-bold text-steel-blue">
                           Tamil Match &amp; Answer Confidence:
                         </p>
                         {t.quiz_answers.map((qa, qi) => (
@@ -262,16 +268,16 @@ export const ProctorPage: React.FC = () => {
                     )}
 
                     {t.student_notes && (
-                      <p className="text-xs font-semibold text-deep-night">
+                      <p className="text-xs font-semibold text-espresso">
                         Student note: “{t.student_notes}”
                       </p>
                     )}
 
                     {/* Grading Form */}
-                    <div className="rounded-xl border border-soft-mauve bg-royal-plum/10 p-4 space-y-3">
+                    <div className="rounded-xl border border-mocha/50 bg-sky-blue/15 p-4 space-y-3">
                       <div className="grid gap-3 sm:grid-cols-3">
                         <div>
-                          <label className="mb-1 block text-xs font-bold text-royal-plum">
+                          <label className="mb-1 block text-xs font-bold text-espresso">
                             Clarity (0–100)
                           </label>
                           <input
@@ -280,11 +286,11 @@ export const ProctorPage: React.FC = () => {
                             max={100}
                             value={draft.clarity}
                             onChange={(e) => setDraftField(t.id, 'clarity', Number(e.target.value))}
-                            className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-1.5 text-sm font-bold text-deep-night"
+                            className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-sm font-bold text-espresso"
                           />
                         </div>
                         <div>
-                          <label className="mb-1 block text-xs font-bold text-royal-plum">
+                          <label className="mb-1 block text-xs font-bold text-espresso">
                             Fluency (0–100)
                           </label>
                           <input
@@ -293,11 +299,11 @@ export const ProctorPage: React.FC = () => {
                             max={100}
                             value={draft.fluency}
                             onChange={(e) => setDraftField(t.id, 'fluency', Number(e.target.value))}
-                            className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-1.5 text-sm font-bold text-deep-night"
+                            className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-sm font-bold text-espresso"
                           />
                         </div>
                         <div>
-                          <label className="mb-1 block text-xs font-bold text-royal-plum">
+                          <label className="mb-1 block text-xs font-bold text-espresso">
                             Overall (0–100)
                           </label>
                           <input
@@ -306,7 +312,7 @@ export const ProctorPage: React.FC = () => {
                             max={100}
                             value={draft.overall}
                             onChange={(e) => setDraftField(t.id, 'overall', Number(e.target.value))}
-                            className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-1.5 text-sm font-bold text-deep-night"
+                            className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-sm font-bold text-espresso"
                           />
                         </div>
                       </div>
@@ -316,7 +322,7 @@ export const ProctorPage: React.FC = () => {
                         value={draft.remarks}
                         onChange={(e) => setDraftField(t.id, 'remarks', e.target.value)}
                         placeholder="Write clear proctor feedback on pronunciation, pace, and sentence endings..."
-                        className="w-full rounded-xl border border-soft-mauve bg-ivory p-2.5 text-xs font-semibold text-deep-night"
+                        className="w-full rounded-xl border border-mocha bg-ice-white p-2.5 text-xs font-semibold text-espresso"
                       />
 
                       <div className="flex flex-wrap gap-2">
@@ -352,8 +358,8 @@ export const ProctorPage: React.FC = () => {
 
       {/* TAB 2: 100 SENTENCES TRACKER */}
       {tab === 'students' && (
-        <Card tone="ivory" className="space-y-4 border-soft-mauve">
-          <h2 className="text-lg font-bold text-royal-plum">
+        <Card tone="ice" className="space-y-4 border-mocha/55">
+          <h2 className="text-lg font-bold text-espresso">
             Student 100-Sentence Read-Aloud Tracker
           </h2>
           {studentsQuery.isLoading ? (
@@ -363,24 +369,24 @@ export const ProctorPage: React.FC = () => {
               {(studentsQuery.data || []).map((st) => (
                 <div
                   key={st.user_id}
-                  className="rounded-xl border border-soft-mauve bg-ivory p-4 space-y-2"
+                  className="rounded-xl border border-mocha/50 bg-ice-white p-4 space-y-2"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-sm font-extrabold text-royal-plum">{st.display_name}</p>
-                      <p className="text-xs font-medium text-soft-mauve">{st.email}</p>
+                      <p className="text-sm font-extrabold text-espresso">{st.display_name}</p>
+                      <p className="text-xs font-medium text-steel-blue">{st.email}</p>
                     </div>
                     <div className="flex gap-2">
-                      <Badge tone="plum">{st.passed_weekly_tests} passed</Badge>
+                      <Badge tone="steel">{st.passed_weekly_tests} passed</Badge>
                       {st.pending_weekly_tests > 0 && (
-                        <Badge tone="blush">{st.pending_weekly_tests} pending</Badge>
+                        <Badge tone="sky">{st.pending_weekly_tests} pending</Badge>
                       )}
                     </div>
                   </div>
                   <ProgressBar
                     value={st.sentences_read_count}
                     label={`${st.sentences_read_count} / 100 sentences read loudly`}
-                    tone="plum"
+                    tone="steel"
                   />
                 </div>
               ))}
@@ -392,25 +398,23 @@ export const ProctorPage: React.FC = () => {
       {/* TAB 3: SCHEDULE LIVE PROCTOR SESSIONS */}
       {tab === 'sessions' && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <Card tone="ivory" className="lg:col-span-5 space-y-4 border-soft-mauve">
-            <h2 className="text-lg font-bold text-royal-plum">
-              Publish Weekly Live Proctor Session
-            </h2>
+          <Card tone="ice" className="lg:col-span-5 space-y-4 border-mocha/55">
+            <h2 className="text-lg font-bold text-espresso">Publish Weekly Live Proctor Session</h2>
             <form onSubmit={handleCreateSession} className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-royal-plum">Week (1–10)</label>
+                  <label className="mb-1 block text-xs font-bold text-espresso">Week (1–10)</label>
                   <input
                     type="number"
                     min={1}
                     max={10}
                     value={sessWeek}
                     onChange={(e) => setSessWeek(Number(e.target.value))}
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-bold text-deep-night"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-bold text-espresso"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-royal-plum">
+                  <label className="mb-1 block text-xs font-bold text-espresso">
                     Date &amp; Time *
                   </label>
                   <input
@@ -418,40 +422,40 @@ export const ProctorPage: React.FC = () => {
                     required
                     value={sessWhen}
                     onChange={(e) => setSessWhen(e.target.value)}
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-xs font-bold text-deep-night"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-xs font-bold text-espresso"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-royal-plum">Title *</label>
+                <label className="mb-1 block text-xs font-bold text-espresso">Title *</label>
                 <input
                   type="text"
                   required
                   value={sessTitle}
                   onChange={(e) => setSessTitle(e.target.value)}
                   placeholder="e.g. Week 2 Live Sentence Test Batch A"
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-royal-plum">Proctor Name</label>
+                <label className="mb-1 block text-xs font-bold text-espresso">Proctor Name</label>
                 <input
                   type="text"
                   value={sessProctorName}
                   onChange={(e) => setSessProctorName(e.target.value)}
                   placeholder="Defaults to your display name"
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-royal-plum">
+                <label className="mb-1 block text-xs font-bold text-espresso">
                   Room / Meeting Link
                 </label>
                 <input
                   type="text"
                   value={sessMeeting}
                   onChange={(e) => setSessMeeting(e.target.value)}
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso"
                 />
               </div>
               <textarea
@@ -459,7 +463,7 @@ export const ProctorPage: React.FC = () => {
                 value={sessNotes}
                 onChange={(e) => setSessNotes(e.target.value)}
                 placeholder="Instructions for students joining..."
-                className="w-full rounded-xl border border-soft-mauve bg-ivory p-2.5 text-xs font-semibold text-deep-night"
+                className="w-full rounded-xl border border-mocha bg-ice-white p-2.5 text-xs font-semibold text-espresso"
               />
               <Button type="submit" variant="primary" loading={creatingSess} className="w-full">
                 Create Live Proctor Session
@@ -467,19 +471,19 @@ export const ProctorPage: React.FC = () => {
             </form>
           </Card>
 
-          <Card tone="ivory" className="lg:col-span-7 space-y-3 border-soft-mauve">
-            <h2 className="text-lg font-bold text-royal-plum">Active Proctor Schedule</h2>
+          <Card tone="ice" className="lg:col-span-7 space-y-3 border-mocha/55">
+            <h2 className="text-lg font-bold text-espresso">Active Proctor Schedule</h2>
             {(sessionsQuery.data || []).map((s) => (
               <div
                 key={s.id}
-                className="rounded-xl border border-soft-mauve bg-midnight p-3.5 text-ivory space-y-1"
+                className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3.5 text-espresso space-y-1"
               >
                 <div className="flex items-center justify-between">
-                  <Badge tone="blush">Week {s.week_number}</Badge>
-                  <span className="text-xs font-bold text-blush-pink">{s.proctor_name}</span>
+                  <Badge tone="steel">Week {s.week_number}</Badge>
+                  <span className="text-xs font-bold text-steel-blue">{s.proctor_name}</span>
                 </div>
                 <p className="text-sm font-bold">{s.title}</p>
-                <p className="text-xs text-ivory/80">
+                <p className="text-xs text-steel-blue">
                   {new Date(s.scheduled_at).toLocaleString()} • {s.meeting_info}
                 </p>
               </div>

@@ -12,7 +12,7 @@ export const ProtectedRoute: React.FC<{
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-ivory flex items-center justify-center">
+      <div className="min-h-screen bg-ice-white flex items-center justify-center">
         <LoadingState fullscreen label="Restoring your SpeakFlow session..." />
       </div>
     );

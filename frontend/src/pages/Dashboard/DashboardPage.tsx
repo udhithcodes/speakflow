@@ -99,12 +99,12 @@ export const DashboardPage: React.FC = () => {
         subtitle="Ready to improve your English today? • SpeakFlow – 60 Days to Confident English"
         action={
           <div className="flex items-center gap-2">
-            <Badge tone="midnight">
-              <Flame className="h-3.5 w-3.5 text-blush-pink" />
+            <Badge tone="espresso">
+              <Flame className="h-3.5 w-3.5 text-sky-blue" />
               {data.current_streak} day streak
             </Badge>
-            <Badge tone="blush">
-              <Sparkles className="h-3.5 w-3.5" />
+            <Badge tone="sky">
+              <Sparkles className="h-3.5 w-3.5 text-steel-blue" />
               {data.total_xp} XP
             </Badge>
           </div>
@@ -114,27 +114,27 @@ export const DashboardPage: React.FC = () => {
       {/* Today's Learning & Overall Progress */}
       <div className="grid gap-5 lg:grid-cols-12">
         <Card
-          tone="midnight"
-          className="lg:col-span-7 flex flex-col justify-between space-y-6 border-soft-mauve"
+          tone="ice"
+          className="lg:col-span-7 flex flex-col justify-between space-y-6 border-mocha/55 border-l-4 border-l-steel-blue"
         >
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <Badge tone="plum">
+              <Badge tone="steel">
                 Level {data.current_level_number}: {data.current_level_title}
               </Badge>
-              <Badge tone="blush" className="capitalize">
+              <Badge tone="sky" className="capitalize">
                 {data.today_lesson_status.replace('_', ' ')}
               </Badge>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-blush-pink">
+              <p className="text-xs font-bold uppercase tracking-wider text-steel-blue">
                 Today’s Lesson • Day {data.current_day} of {data.total_days}
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-ivory sm:text-3xl">
+              <h2 className="mt-1 text-2xl font-extrabold text-espresso sm:text-3xl">
                 {data.today_topic}
               </h2>
             </div>
-            <p className="text-sm font-medium text-ivory/80">
+            <p className="text-sm font-medium text-steel-blue">
               Goal: {data.learning_goal} • Target: {data.daily_study_minutes} mins/day
             </p>
           </div>
@@ -147,49 +147,52 @@ export const DashboardPage: React.FC = () => {
               </Button>
             </Link>
             <Link to="/roadmap">
-              <Button variant="outlineDark">View 60-Day Roadmap</Button>
+              <Button variant="secondary">View 60-Day Roadmap</Button>
             </Link>
           </div>
         </Card>
 
-        <Card tone="ivory" className="lg:col-span-5 space-y-4 border-soft-mauve">
+        <Card tone="ice" className="lg:col-span-5 space-y-4 border-mocha/55">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-royal-plum">Progress Overview</h2>
-            <span className="text-xs font-bold text-soft-mauve">
+            <h2 className="text-lg font-bold text-espresso">Progress Overview</h2>
+            <span className="text-xs font-bold text-steel-blue">
               {data.completed_days} / {data.total_days} days
             </span>
           </div>
-          <ProgressBar value={data.progress.overall_course} label="60-Day Course" tone="blush" />
-          <ProgressBar value={data.progress.speaking} label="Speaking" tone="plum" />
-          <ProgressBar value={data.progress.listening} label="Listening" tone="mauve" />
-          <ProgressBar value={data.progress.writing} label="Writing" tone="mauve" />
+          <ProgressBar value={data.progress.overall_course} label="60-Day Course" tone="steel" />
+          <ProgressBar value={data.progress.speaking} label="Speaking" tone="steel" />
+          <ProgressBar value={data.progress.listening} label="Listening" tone="sky" />
+          <ProgressBar value={data.progress.writing} label="Writing" tone="sky" />
           <ProgressBar
             value={Math.min(100, data.sentences_read_count ?? 0)}
             label={`100 Read-Aloud Sentences (${data.sentences_read_count ?? 0}/100)`}
-            tone="blush"
+            tone="sky"
           />
-          <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-deep-night/80">
+          <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-steel-blue">
             <Link
               to="/my-vocabulary"
-              className="inline-flex items-center gap-1 font-bold text-royal-plum underline hover:text-soft-mauve"
+              className="inline-flex items-center gap-1 font-bold text-steel-blue underline hover:text-espresso"
             >
               <BookmarkPlus className="h-3.5 w-3.5" />
               My Vocabulary
             </Link>
             <Link
               to="/vocabulary?tab=mydict"
-              className="inline-flex items-center gap-1 font-bold text-royal-plum underline hover:text-soft-mauve"
+              className="inline-flex items-center gap-1 font-bold text-steel-blue underline hover:text-espresso"
             >
               Weak Points ({data.weak_points_count ?? 0})
             </Link>
             <Link
               to="/reading-practice"
-              className="inline-flex items-center gap-1 font-bold text-royal-plum underline hover:text-soft-mauve"
+              className="inline-flex items-center gap-1 font-bold text-steel-blue underline hover:text-espresso"
             >
               <PenTool className="h-3.5 w-3.5" />
               Weekly Proctor Test
             </Link>
-            <Link to="/progress" className="font-bold text-royal-plum underline hover:text-soft-mauve">
+            <Link
+              to="/progress"
+              className="font-bold text-steel-blue underline hover:text-espresso"
+            >
               Full Report
             </Link>
           </div>
@@ -198,25 +201,21 @@ export const DashboardPage: React.FC = () => {
 
       {/* Quick Access */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-royal-plum">Quick Access</h2>
+        <h2 className="text-lg font-bold text-espresso">Quick Access</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
           {quickActions.map((act) => {
             const Icon = act.icon;
             return (
               <Link key={act.to} to={act.to} className="group">
                 <Card
-                  tone="ivory"
-                  className="h-full p-4 border-soft-mauve hover:border-blush-pink hover:bg-midnight hover:text-ivory transition-all space-y-2"
+                  tone="ice"
+                  className="h-full p-4 border-mocha/50 hover:border-steel-blue hover:bg-sky-blue/25 transition-all space-y-2"
                 >
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-royal-plum text-blush-pink border border-soft-mauve">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-blue/45 text-steel-blue border border-sky-blue group-hover:bg-steel-blue group-hover:text-ice-white transition-colors">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h3 className="text-sm font-bold text-royal-plum group-hover:text-ivory">
-                    {act.title}
-                  </h3>
-                  <p className="text-xs font-medium text-deep-night/80 group-hover:text-ivory/80 line-clamp-2">
-                    {act.desc}
-                  </p>
+                  <h3 className="text-sm font-bold text-espresso">{act.title}</h3>
+                  <p className="text-xs font-medium text-steel-blue line-clamp-2">{act.desc}</p>
                 </Card>
               </Link>
             );
@@ -225,15 +224,15 @@ export const DashboardPage: React.FC = () => {
       </section>
 
       {/* Weekly Progress */}
-      <Card tone="ivory" className="space-y-4 border-soft-mauve">
+      <Card tone="ice" className="space-y-4 border-mocha/55">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-bold text-royal-plum">Weekly Study Activity</h2>
-            <p className="text-xs font-medium text-deep-night/75">
+            <h2 className="text-lg font-bold text-espresso">Weekly Study Activity</h2>
+            <p className="text-xs font-medium text-steel-blue">
               Minutes practiced each day over the last 7 days
             </p>
           </div>
-          <Badge tone="blush">Best streak: {data.longest_streak} days</Badge>
+          <Badge tone="sky">Best streak: {data.longest_streak} days</Badge>
         </div>
 
         <div className="grid grid-cols-7 gap-2 sm:gap-4 pt-3 items-end h-44">
@@ -244,18 +243,18 @@ export const DashboardPage: React.FC = () => {
             );
             return (
               <div key={day.date} className="flex flex-col items-center gap-2 h-full justify-end">
-                <span className="text-xs font-bold text-royal-plum">
+                <span className="text-xs font-bold text-steel-blue">
                   {day.minutes_spent > 0 ? `${day.minutes_spent}m` : '0m'}
                 </span>
-                <div className="w-full max-w-10 flex-1 flex items-end rounded-xl bg-royal-plum/10 border border-soft-mauve/60 p-1">
+                <div className="w-full max-w-10 flex-1 flex items-end rounded-xl bg-sky-blue/20 border border-mocha/40 p-1">
                   <div
                     className={`w-full rounded-lg transition-all duration-500 ${
-                      day.minutes_spent > 0 ? 'bg-royal-plum' : 'bg-soft-mauve/35'
+                      day.minutes_spent > 0 ? 'bg-steel-blue' : 'bg-mocha/30'
                     }`}
                     style={{ height: `${heightPct}%` }}
                   />
                 </div>
-                <span className="text-xs font-bold text-deep-night">{day.day_label}</span>
+                <span className="text-xs font-bold text-espresso">{day.day_label}</span>
               </div>
             );
           })}

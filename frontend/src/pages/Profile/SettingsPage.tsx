@@ -85,15 +85,15 @@ export const SettingsPage: React.FC = () => {
         subtitle="Control your explanation language, audio speed, and data privacy."
       />
 
-      <Card tone="ivory" className="space-y-5 border-soft-mauve">
+      <Card tone="ice" className="space-y-5 border-mocha/55">
         <div className="flex items-center gap-2">
-          <Languages className="h-5 w-5 text-royal-plum" />
-          <h2 className="text-lg font-bold text-royal-plum">Language & Audio Preferences</h2>
+          <Languages className="h-5 w-5 text-steel-blue" />
+          <h2 className="text-lg font-bold text-espresso">Language & Audio Preferences</h2>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-royal-plum">
+            <label className="mb-1.5 block text-xs font-bold text-espresso">
               Explanation Language
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -102,8 +102,8 @@ export const SettingsPage: React.FC = () => {
                 onClick={() => setExplanationLang('english')}
                 className={`rounded-xl border py-2.5 text-sm font-bold cursor-pointer ${
                   explanationLang === 'english'
-                    ? 'bg-blush-pink text-deep-night border-blush-pink'
-                    : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
+                    ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
+                    : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
                 }`}
               >
                 English
@@ -113,8 +113,8 @@ export const SettingsPage: React.FC = () => {
                 onClick={() => setExplanationLang('tamil')}
                 className={`rounded-xl border py-2.5 text-sm font-bold cursor-pointer ${
                   explanationLang === 'tamil'
-                    ? 'bg-blush-pink text-deep-night border-blush-pink'
-                    : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
+                    ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
+                    : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
                 }`}
               >
                 English + Tamil Meanings
@@ -123,13 +123,13 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-bold text-royal-plum">
+            <label className="mb-1.5 block text-xs font-bold text-espresso">
               Default Audio Speed
             </label>
             <select
               value={ttsSpeed}
               onChange={(e) => setTtsSpeed(e.target.value as typeof ttsSpeed)}
-              className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2.5 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+              className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2.5 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
             >
               <option value="slow">Slow (0.85x)</option>
               <option value="normal">Normal (1.0x)</option>
@@ -139,39 +139,39 @@ export const SettingsPage: React.FC = () => {
         </div>
       </Card>
 
-      <Card tone="ivory" className="space-y-4 border-soft-mauve">
+      <Card tone="ice" className="space-y-4 border-mocha/55">
         <div className="flex items-center gap-2">
-          <Shield className="h-5 w-5 text-royal-plum" />
-          <h2 className="text-lg font-bold text-royal-plum">Privacy & Consent</h2>
+          <Shield className="h-5 w-5 text-steel-blue" />
+          <h2 className="text-lg font-bold text-espresso">Privacy & Consent</h2>
         </div>
 
-        <label className="flex items-center justify-between rounded-xl border border-soft-mauve bg-ivory p-4 text-sm font-semibold text-deep-night cursor-pointer">
+        <label className="flex items-center justify-between rounded-xl border border-mocha/60 bg-ice-white p-4 text-sm font-semibold text-espresso cursor-pointer">
           <span>Microphone & private voice recording consent</span>
           <input
             type="checkbox"
             checked={recordingConsent}
             onChange={(e) => setRecordingConsent(e.target.checked)}
-            className="h-4 w-4 accent-blush-pink"
+            className="h-4 w-4 accent-steel-blue"
           />
         </label>
 
-        <label className="flex items-center justify-between rounded-xl border border-soft-mauve bg-ivory p-4 text-sm font-semibold text-deep-night cursor-pointer">
+        <label className="flex items-center justify-between rounded-xl border border-mocha/60 bg-ice-white p-4 text-sm font-semibold text-espresso cursor-pointer">
           <span>Allow Conversation Room invitations</span>
           <input
             type="checkbox"
             checked={roomInvites}
             onChange={(e) => setRoomInvites(e.target.checked)}
-            className="h-4 w-4 accent-blush-pink"
+            className="h-4 w-4 accent-steel-blue"
           />
         </label>
 
-        <label className="flex items-center justify-between rounded-xl border border-soft-mauve bg-ivory p-4 text-sm font-semibold text-deep-night cursor-pointer">
+        <label className="flex items-center justify-between rounded-xl border border-mocha/60 bg-ice-white p-4 text-sm font-semibold text-espresso cursor-pointer">
           <span>Show my display name in rooms</span>
           <input
             type="checkbox"
             checked={profileVisible}
             onChange={(e) => setProfileVisible(e.target.checked)}
-            className="h-4 w-4 accent-blush-pink"
+            className="h-4 w-4 accent-steel-blue"
           />
         </label>
 
@@ -180,24 +180,24 @@ export const SettingsPage: React.FC = () => {
         </Button>
       </Card>
 
-      <Card tone="midnight" className="space-y-4 border-soft-mauve">
-        <h2 className="text-lg font-bold text-ivory">Data & Account Removal</h2>
+      <Card tone="espresso" className="space-y-4 border-mocha/60">
+        <h2 className="text-lg font-bold text-ice-white">Data & Account Removal</h2>
         <div className="flex flex-wrap gap-3">
           <Button
             type="button"
             variant="outlineDark"
             onClick={() => void handleDeleteAllRecordings()}
           >
-            <Trash2 className="h-4 w-4 text-blush-pink" />
+            <Trash2 className="h-4 w-4 text-sky-blue" />
             Delete All Stored Voice Recordings
           </Button>
           <Button
             type="button"
-            variant="secondary"
+            variant="highlight"
             loading={deleting}
             onClick={() => void handleDeleteAccount()}
           >
-            <Trash2 className="h-4 w-4 text-blush-pink" />
+            <Trash2 className="h-4 w-4 text-espresso" />
             Delete SpeakFlow Account
           </Button>
         </div>

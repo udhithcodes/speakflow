@@ -175,15 +175,15 @@ export const ReadAloudPage: React.FC = () => {
       />
 
       {/* Overall 100 Sentences Progress */}
-      <Card tone="midnight" className="space-y-4 border-soft-mauve">
+      <Card tone="espresso" className="space-y-4 border-mocha/60">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Volume2 className="h-5 w-5 text-blush-pink" />
-            <h2 className="text-lg font-bold text-ivory">
+            <Volume2 className="h-5 w-5 text-sky-blue" />
+            <h2 className="text-lg font-bold text-ice-white">
               100-Sentence Loud Reading Challenge
             </h2>
           </div>
-          <Badge tone="blush">
+          <Badge tone="sky">
             {overview?.completed_count ?? 0} / {overview?.total_sentences ?? 100} Completed
           </Badge>
         </div>
@@ -191,15 +191,15 @@ export const ReadAloudPage: React.FC = () => {
           value={progressPct}
           label="Loud Speaking Progress"
           surface="dark"
-          tone="blush"
+          tone="sky"
         />
 
-        <label className="flex items-start gap-2.5 rounded-xl border border-soft-mauve bg-deep-night p-3 text-xs font-semibold text-ivory cursor-pointer">
+        <label className="flex items-start gap-2.5 rounded-xl border border-mocha/50 bg-steel-blue/25 p-3 text-xs font-semibold text-ice-white cursor-pointer">
           <input
             type="checkbox"
             checked={consentChecked}
             onChange={(e) => setConsentChecked(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-blush-pink"
+            className="mt-0.5 h-4 w-4 accent-sky-blue"
           />
           <span>
             I consent to SpeakFlow recording my practice sentences privately so I can replay them
@@ -215,8 +215,8 @@ export const ReadAloudPage: React.FC = () => {
           onClick={() => setTab('sentences')}
           className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer ${
             tab === 'sentences'
-              ? 'border-blush-pink bg-midnight text-blush-pink'
-              : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+              ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
+              : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
           }`}
         >
           <Mic className="h-4 w-4" />
@@ -227,8 +227,8 @@ export const ReadAloudPage: React.FC = () => {
           onClick={() => setTab('weeklytest')}
           className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer ${
             tab === 'weeklytest'
-              ? 'border-blush-pink bg-midnight text-blush-pink'
-              : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+              ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
+              : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
           }`}
         >
           <ClipboardCheck className="h-4 w-4" />
@@ -245,8 +245,8 @@ export const ReadAloudPage: React.FC = () => {
               onClick={() => setShowAll100(true)}
               className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
                 showAll100
-                  ? 'border-blush-pink bg-midnight text-blush-pink'
-                  : 'border-soft-mauve bg-ivory text-deep-night hover:border-royal-plum'
+                  ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                  : 'border-mocha/70 bg-ice-white text-espresso hover:border-steel-blue'
               }`}
             >
               All 100
@@ -261,8 +261,8 @@ export const ReadAloudPage: React.FC = () => {
                 }}
                 className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
                   !showAll100 && weekFilter === w
-                    ? 'border-blush-pink bg-midnight text-blush-pink'
-                    : 'border-soft-mauve bg-ivory text-deep-night hover:border-royal-plum'
+                    ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                    : 'border-mocha/70 bg-ice-white text-espresso hover:border-steel-blue'
                 }`}
               >
                 Week {w} (#{(w - 1) * 10 + 1}–{w * 10})
@@ -277,33 +277,33 @@ export const ReadAloudPage: React.FC = () => {
               {(overview?.sentences || []).map((s) => (
                 <Card
                   key={s.id}
-                  tone="ivory"
-                  className={`space-y-3 border-soft-mauve ${
-                    s.is_completed ? 'border-l-4 border-l-blush-pink' : ''
+                  tone="ice"
+                  className={`space-y-3 border-mocha/55 ${
+                    s.is_completed ? 'border-l-4 border-l-steel-blue' : ''
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Badge tone={s.is_completed ? 'blush' : 'plum'}>
+                      <Badge tone={s.is_completed ? 'sky' : 'steel'}>
                         Sentence #{s.sentence_number}
                       </Badge>
-                      <Badge tone="ivory">{s.category}</Badge>
+                      <Badge tone="ice">{s.category}</Badge>
                     </div>
                     {s.is_completed && (
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-royal-plum">
-                        <CheckCircle2 className="h-4 w-4 text-blush-pink" />
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-steel-blue">
+                        <CheckCircle2 className="h-4 w-4 text-steel-blue" />
                         Read {s.read_aloud_count}x
                       </span>
                     )}
                   </div>
 
-                  <p className="text-base font-extrabold text-deep-night leading-snug">
+                  <p className="text-base font-extrabold text-espresso leading-snug">
                     “{s.english_text}”
                   </p>
-                  <p className="text-xs font-semibold text-soft-mauve">{s.tamil_meaning}</p>
+                  <p className="text-xs font-semibold text-steel-blue">{s.tamil_meaning}</p>
                   {s.pronunciation_tip && (
-                    <p className="rounded-xl bg-midnight p-2.5 text-xs font-medium text-ivory">
-                      <strong className="text-blush-pink">Speech Tip:</strong>{' '}
+                    <p className="rounded-xl bg-sky-blue/25 p-2.5 text-xs font-medium text-espresso border border-sky-blue">
+                      <strong className="text-steel-blue">Speech Tip:</strong>{' '}
                       {s.pronunciation_tip}
                     </p>
                   )}
@@ -349,15 +349,15 @@ export const ReadAloudPage: React.FC = () => {
       {/* TAB 2: WEEKLY PROCTOR TEST */}
       {tab === 'weeklytest' && (
         <div className="space-y-6">
-          <Card tone="midnight" className="flex flex-wrap items-center justify-between gap-3 border-soft-mauve">
+          <Card tone="espresso" className="flex flex-wrap items-center justify-between gap-3 border-mocha/60">
             <div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-blush-pink" />
-                <h2 className="text-lg font-bold text-ivory">
+                <ShieldCheck className="h-5 w-5 text-sky-blue" />
+                <h2 className="text-lg font-bold text-ice-white">
                   Week {testWeek} Proctored Sentence Test
                 </h2>
               </div>
-              <p className="text-xs font-medium text-ivory/80 mt-1">
+              <p className="text-xs font-medium text-sky-blue mt-1">
                 Record this week&apos;s sentences loudly and answer the Tamil translation check. Your
                 SpeakFlow Proctor will listen, verify, and send clarity &amp; fluency scores.
               </p>
@@ -370,7 +370,7 @@ export const ReadAloudPage: React.FC = () => {
                 setQuizAnswers({});
                 setQuizConfidences({});
               }}
-              className="rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-xs font-bold text-deep-night focus:border-blush-pink focus:outline-none"
+              className="rounded-xl border border-mocha bg-ice-white px-3 py-2 text-xs font-bold text-espresso focus:border-steel-blue focus:outline-none"
             >
               {Array.from({ length: 10 }, (_, i) => i + 1).map((w) => (
                 <option key={w} value={w}>
@@ -386,8 +386,8 @@ export const ReadAloudPage: React.FC = () => {
             <>
               {/* Live Proctor Slots */}
               {weeklyOverview.sessions.filter((s) => s.week_number === testWeek).length > 0 && (
-                <Card tone="ivory" className="space-y-3 border-soft-mauve">
-                  <h3 className="text-sm font-bold text-royal-plum">
+                <Card tone="ice" className="space-y-3 border-mocha/55">
+                  <h3 className="text-sm font-bold text-espresso">
                     Scheduled Live Proctor Sessions (Week {testWeek})
                   </h3>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -400,11 +400,11 @@ export const ReadAloudPage: React.FC = () => {
                           onClick={() => setSelectedSessionId(sess.id)}
                           className={`rounded-xl border p-3.5 text-left cursor-pointer ${
                             selectedSessionId === sess.id
-                              ? 'border-blush-pink bg-midnight text-ivory'
-                              : 'border-soft-mauve bg-ivory text-deep-night hover:border-royal-plum'
+                              ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                              : 'border-mocha/60 bg-ice-white text-espresso hover:border-steel-blue'
                           }`}
                         >
-                          <p className="text-xs font-bold text-blush-pink">
+                          <p className="text-xs font-bold text-steel-blue">
                             Proctor: {sess.proctor_name}
                           </p>
                           <p className="text-sm font-bold mt-0.5">{sess.title}</p>
@@ -418,13 +418,13 @@ export const ReadAloudPage: React.FC = () => {
               )}
 
               {/* Step 1: Record Test Sentences for Proctor */}
-              <Card tone="ivory" className="space-y-4 border-soft-mauve">
+              <Card tone="ice" className="space-y-4 border-mocha/55">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-lg font-bold text-royal-plum">
+                  <h3 className="text-lg font-bold text-espresso">
                     1. Record Week {testWeek} Sentences Aloud ({uploadedClips.length} /{' '}
                     {weeklyOverview.sentences.length} recorded)
                   </h3>
-                  <Badge tone="blush">Min 1 clip required (10 recommended)</Badge>
+                  <Badge tone="sky">Min 1 clip required (10 recommended)</Badge>
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-2">
@@ -435,19 +435,19 @@ export const ReadAloudPage: React.FC = () => {
                     return (
                       <div
                         key={s.id}
-                        className="rounded-xl border border-soft-mauve bg-ivory p-4 space-y-2.5"
+                        className="rounded-xl border border-mocha/50 bg-ice-white p-4 space-y-2.5"
                       >
                         <div className="flex items-center justify-between">
-                          <Badge tone={clip ? 'blush' : 'plum'}>
+                          <Badge tone={clip ? 'sky' : 'steel'}>
                             #{s.sentence_number}
                           </Badge>
                           {clip && (
-                            <span className="text-xs font-bold text-royal-plum">
+                            <span className="text-xs font-bold text-steel-blue">
                               Recorded ({Math.round(clip.duration_seconds)}s) ✓
                             </span>
                           )}
                         </div>
-                        <p className="text-sm font-bold text-deep-night">“{s.english_text}”</p>
+                        <p className="text-sm font-bold text-espresso">“{s.english_text}”</p>
                         <LoudVoiceRecorder
                           consentChecked={consentChecked}
                           saving={uploadingClipNum === s.sentence_number}
@@ -464,16 +464,16 @@ export const ReadAloudPage: React.FC = () => {
               </Card>
 
               {/* Step 2: English -> Tamil Quiz with Confidence */}
-              <Card tone="ivory" className="space-y-4 border-soft-mauve">
-                <h3 className="text-lg font-bold text-royal-plum">
+              <Card tone="ice" className="space-y-4 border-mocha/55">
+                <h3 className="text-lg font-bold text-espresso">
                   2. Meaning Check: Choose the Best Tamil Sentence + Rate Confidence
                 </h3>
                 {weeklyOverview.translation_quiz.map((q, idx) => (
                   <div
                     key={q.id}
-                    className="space-y-2 rounded-xl border border-soft-mauve bg-ivory p-4"
+                    className="space-y-2 rounded-xl border border-mocha/50 bg-ice-white p-4"
                   >
-                    <p className="text-sm font-bold text-deep-night">
+                    <p className="text-sm font-bold text-espresso">
                       {idx + 1}. “{q.english_sentence}”
                     </p>
                     <div className="space-y-1.5">
@@ -484,8 +484,8 @@ export const ReadAloudPage: React.FC = () => {
                           onClick={() => setQuizAnswers((prev) => ({ ...prev, [q.id]: opt }))}
                           className={`w-full rounded-xl border px-3.5 py-2 text-left text-xs font-semibold cursor-pointer ${
                             quizAnswers[q.id] === opt
-                              ? 'border-blush-pink bg-blush-pink text-deep-night'
-                              : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                              ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                              : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
                           }`}
                         >
                           {opt}
@@ -503,7 +503,7 @@ export const ReadAloudPage: React.FC = () => {
                 ))}
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-royal-plum">
+                  <label className="mb-1 block text-xs font-bold text-espresso">
                     Note for Your Proctor (Optional)
                   </label>
                   <textarea
@@ -511,7 +511,7 @@ export const ReadAloudPage: React.FC = () => {
                     value={studentNotes}
                     onChange={(e) => setStudentNotes(e.target.value)}
                     placeholder="Mention any words you struggled to pronounce..."
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory p-3 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
+                    className="w-full rounded-xl border border-mocha bg-ice-white p-3 text-sm font-medium text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
 
@@ -528,12 +528,10 @@ export const ReadAloudPage: React.FC = () => {
               </Card>
 
               {/* Step 3: Submitted Tests & Proctor Results */}
-              <Card tone="ivory" className="space-y-4 border-soft-mauve">
-                <h3 className="text-lg font-bold text-royal-plum">
-                  My Weekly Proctor Evaluations
-                </h3>
+              <Card tone="ice" className="space-y-4 border-mocha/55">
+                <h3 className="text-lg font-bold text-espresso">My Weekly Proctor Evaluations</h3>
                 {weeklyOverview.my_tests.length === 0 ? (
-                  <p className="text-sm font-medium text-deep-night/80">
+                  <p className="text-sm font-medium text-steel-blue">
                     No weekly tests submitted yet.
                   </p>
                 ) : (
@@ -541,11 +539,11 @@ export const ReadAloudPage: React.FC = () => {
                     {weeklyOverview.my_tests.map((t) => (
                       <div
                         key={t.id}
-                        className="rounded-xl border border-soft-mauve bg-midnight p-4 space-y-2.5 text-ivory"
+                        className="rounded-xl border border-mocha/50 bg-ice-white p-4 space-y-2.5 text-espresso"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <Badge tone={t.status === 'passed' ? 'blush' : 'plum'}>
+                            <Badge tone={t.status === 'passed' ? 'sky' : 'steel'}>
                               Week {t.week_number} •{' '}
                               {t.status === 'passed'
                                 ? 'Proctor Passed'
@@ -553,24 +551,24 @@ export const ReadAloudPage: React.FC = () => {
                                 ? 'Retry Requested'
                                 : 'Pending Proctor Review'}
                             </Badge>
-                            <span className="text-xs text-ivory/75">
+                            <span className="text-xs text-steel-blue">
                               {new Date(t.submitted_at).toLocaleString()}
                             </span>
                           </div>
                           {t.overall_score !== null && t.overall_score !== undefined && (
-                            <span className="text-sm font-extrabold text-blush-pink">
+                            <span className="text-sm font-extrabold text-steel-blue">
                               Overall: {t.overall_score}%
                             </span>
                           )}
                         </div>
 
                         {t.proctor_remarks && (
-                          <div className="rounded-xl bg-deep-night p-3 border border-soft-mauve text-xs space-y-1">
-                            <p className="font-bold text-blush-pink">
+                          <div className="rounded-xl bg-sky-blue/25 p-3 border border-sky-blue text-xs space-y-1">
+                            <p className="font-bold text-espresso">
                               Proctor ({t.proctor_name || 'SpeakFlow Proctor'}):
                             </p>
                             <p>{t.proctor_remarks}</p>
-                            <p className="text-ivory/80">
+                            <p className="text-steel-blue font-semibold">
                               Clarity: {t.clarity_score ?? '—'}% • Fluency: {t.fluency_score ?? '—'}
                               %
                             </p>

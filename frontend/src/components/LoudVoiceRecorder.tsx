@@ -140,12 +140,12 @@ export const LoudVoiceRecorder: React.FC<LoudVoiceRecorderProps> = ({
           </Button>
         ) : (
           <Button type="button" size="sm" variant="secondary" onClick={stopRecording}>
-            <Square className="h-3.5 w-3.5 text-blush-pink" />
+            <Square className="h-3.5 w-3.5 text-steel-blue" />
             Stop & Save ({elapsedSeconds}s)
           </Button>
         )}
         {isRecording && (
-          <Badge tone={liveVolume >= 25 ? 'blush' : 'midnight'}>
+          <Badge tone={liveVolume >= 25 ? 'sky' : 'espresso'}>
             <Volume2 className="h-3 w-3" />
             {liveVolume >= 25 ? `Loud & Clear (${liveVolume}%)` : `Speak Louder (${liveVolume}%)`}
           </Badge>
@@ -153,15 +153,15 @@ export const LoudVoiceRecorder: React.FC<LoudVoiceRecorderProps> = ({
       </div>
 
       {isRecording && (
-        <div className="h-2 w-full overflow-hidden rounded-full bg-royal-plum/20 border border-soft-mauve/50">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-mocha/25 border border-mocha/40">
           <div
-            className="h-full bg-blush-pink transition-all duration-75"
+            className="h-full bg-sky-blue transition-all duration-75"
             style={{ width: `${Math.max(5, liveVolume)}%` }}
           />
         </div>
       )}
       {!isRecording && peakVolume > 0 && (
-        <p className="text-[11px] font-semibold text-soft-mauve">
+        <p className="text-[11px] font-semibold text-steel-blue">
           Peak vocal energy: {peakVolume}%
         </p>
       )}

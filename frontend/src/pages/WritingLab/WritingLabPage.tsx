@@ -79,7 +79,7 @@ export const WritingLabPage: React.FC = () => {
         subtitle="Practice clear English sentences and paragraphs, add self-review notes, and track your writing journal."
       />
 
-      <Card tone="ivory" className="space-y-4 border-soft-mauve">
+      <Card tone="ice" className="space-y-4 border-mocha/55">
         <div className="flex flex-wrap gap-2">
           {DAILY_WRITING_PROMPTS.map((p, i) => (
             <button
@@ -88,8 +88,8 @@ export const WritingLabPage: React.FC = () => {
               onClick={() => setPrompt(p)}
               className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
                 prompt === p
-                  ? 'bg-midnight text-blush-pink border-blush-pink'
-                  : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
+                  ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
+                  : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
               }`}
             >
               Prompt {i + 1}
@@ -100,20 +100,20 @@ export const WritingLabPage: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-bold text-royal-plum">Writing Prompt</label>
+              <label className="mb-1 block text-xs font-bold text-espresso">Writing Prompt</label>
               <input
                 type="text"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-bold text-royal-plum">Format</label>
+              <label className="mb-1 block text-xs font-bold text-espresso">Format</label>
               <select
                 value={submissionType}
                 onChange={(e) => setSubmissionType(e.target.value as typeof submissionType)}
-                className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
               >
                 <option value="sentence">Sentence Correction</option>
                 <option value="paragraph">Paragraph Correction</option>
@@ -123,21 +123,19 @@ export const WritingLabPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-royal-plum">
-              Your English Text
-            </label>
+            <label className="mb-1 block text-xs font-bold text-espresso">Your English Text</label>
             <textarea
               rows={4}
               required
               value={originalText}
               onChange={(e) => setOriginalText(e.target.value)}
               placeholder="Write naturally here—don't worry about mistakes..."
-              className="w-full rounded-xl border border-soft-mauve bg-ivory p-4 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
+              className="w-full rounded-xl border border-mocha bg-ice-white p-4 text-sm font-medium text-espresso focus:border-steel-blue focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-royal-plum">
+            <label className="mb-1 block text-xs font-bold text-espresso">
               Self-Review Notes or Alternate Phrasing (Optional)
             </label>
             <textarea
@@ -145,7 +143,7 @@ export const WritingLabPage: React.FC = () => {
               value={selfNotes}
               onChange={(e) => setSelfNotes(e.target.value)}
               placeholder="Write a second way to phrase it or note grammar rules you want to remember..."
-              className="w-full rounded-xl border border-soft-mauve bg-ivory p-3 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
+              className="w-full rounded-xl border border-mocha bg-ice-white p-3 text-sm font-medium text-espresso focus:border-steel-blue focus:outline-none"
             />
           </div>
 
@@ -158,33 +156,33 @@ export const WritingLabPage: React.FC = () => {
 
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <PenTool className="h-5 w-5 text-royal-plum" />
-          <h2 className="text-xl font-bold text-royal-plum">Writing History</h2>
+          <PenTool className="h-5 w-5 text-steel-blue" />
+          <h2 className="text-xl font-bold text-espresso">Writing History</h2>
         </div>
 
         {submissionsQuery.isLoading ? (
           <LoadingState compact label="Loading writing history..." />
         ) : (submissionsQuery.data || []).length === 0 ? (
-          <Card tone="ivory" className="border-soft-mauve">
-            <p className="text-sm font-semibold text-deep-night/80">
+          <Card tone="ice" className="border-mocha/55">
+            <p className="text-sm font-semibold text-steel-blue">
               No writing submissions yet. Try one of the prompts above!
             </p>
           </Card>
         ) : (
           <div className="space-y-4">
             {(submissionsQuery.data || []).map((item) => (
-              <Card key={item.id} tone="ivory" className="space-y-3 border-soft-mauve">
+              <Card key={item.id} tone="ice" className="space-y-3 border-mocha/55">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Badge tone="plum" className="capitalize">
+                      <Badge tone="steel" className="capitalize">
                         {item.submission_type.replace('_', ' ')}
                       </Badge>
                       {item.score !== null && item.score !== undefined && (
-                        <Badge tone="blush">Score: {Math.round(item.score)}%</Badge>
+                        <Badge tone="sky">Score: {Math.round(item.score)}%</Badge>
                       )}
                     </div>
-                    <p className="mt-1 text-xs font-semibold text-soft-mauve">{item.prompt}</p>
+                    <p className="mt-1 text-xs font-semibold text-steel-blue">{item.prompt}</p>
                   </div>
                   <Button
                     type="button"
@@ -198,15 +196,13 @@ export const WritingLabPage: React.FC = () => {
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-2">
-                  <div className="rounded-xl border border-soft-mauve bg-ivory p-3">
-                    <p className="text-xs font-bold text-royal-plum">Your Original</p>
-                    <p className="mt-1 text-sm font-medium text-deep-night">
-                      {item.original_text}
-                    </p>
+                  <div className="rounded-xl border border-mocha/50 bg-ice-white p-3">
+                    <p className="text-xs font-bold text-steel-blue">Your Original</p>
+                    <p className="mt-1 text-sm font-medium text-espresso">{item.original_text}</p>
                   </div>
-                  <div className="rounded-xl border border-soft-mauve bg-midnight p-3 text-ivory">
-                    <p className="text-xs font-bold text-blush-pink">Your Self-Review / Notes</p>
-                    <p className="mt-1 text-sm font-bold text-ivory">
+                  <div className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3 text-espresso">
+                    <p className="text-xs font-bold text-steel-blue">Your Self-Review / Notes</p>
+                    <p className="mt-1 text-sm font-bold text-espresso">
                       {item.natural_rewrite ||
                         item.corrected_text ||
                         'Saved to your Writing Journal.'}
@@ -215,14 +211,14 @@ export const WritingLabPage: React.FC = () => {
                 </div>
 
                 {item.explanation && (
-                  <p className="text-sm font-medium text-deep-night">{item.explanation}</p>
+                  <p className="text-sm font-medium text-espresso">{item.explanation}</p>
                 )}
 
                 {item.grammar_feedback.length > 0 && (
-                  <div className="space-y-1.5 rounded-xl border border-soft-mauve bg-midnight p-3 text-xs text-ivory">
+                  <div className="space-y-1.5 rounded-xl border border-sky-blue bg-sky-blue/20 p-3 text-xs text-espresso">
                     {item.grammar_feedback.map((g, i) => (
                       <p key={i}>
-                        <strong className="text-blush-pink">{g.issue}:</strong> {g.correction} —{' '}
+                        <strong className="text-steel-blue">{g.issue}:</strong> {g.correction} —{' '}
                         {g.explanation}
                       </p>
                     ))}

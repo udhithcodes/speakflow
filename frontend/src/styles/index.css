@@ -2,12 +2,11 @@
 
 @theme {
   --color-*: initial;
-  --color-deep-night: #00030E;
-  --color-midnight: #0B0E1A;
-  --color-royal-plum: #2C1B2F;
-  --color-soft-mauve: #5E3A5C;
-  --color-blush-pink: #B47A9A;
-  --color-ivory: #F3E9EC;
+  --color-espresso: #4A3028;
+  --color-mocha: #967060;
+  --color-sky-blue: #A9D8FF;
+  --color-ice-white: #F3FAFF;
+  --color-steel-blue: #426B8F;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -15,34 +14,33 @@
 }
 
 :root {
-  --color-deep-night: #00030E;
-  --color-midnight: #0B0E1A;
-  --color-royal-plum: #2C1B2F;
-  --color-soft-mauve: #5E3A5C;
-  --color-blush-pink: #B47A9A;
-  --color-ivory: #F3E9EC;
+  --color-espresso: #4A3028;
+  --color-mocha: #967060;
+  --color-sky-blue: #A9D8FF;
+  --color-ice-white: #F3FAFF;
+  --color-steel-blue: #426B8F;
 }
 
 html,
 body {
-  background-color: var(--color-ivory);
-  color: var(--color-deep-night);
+  background-color: var(--color-ice-white);
+  color: var(--color-espresso);
   font-family: var(--font-sans);
   min-height: 100%;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: rgba(180, 122, 154, 0.35);
-  color: var(--color-deep-night);
+  background-color: rgba(169, 216, 255, 0.55);
+  color: var(--color-espresso);
 }
 
 .shadow-soft {
-  box-shadow: 0 12px 28px -12px rgba(0, 3, 14, 0.28);
+  box-shadow: 0 12px 28px -12px rgba(74, 48, 40, 0.16);
 }
 
 .shadow-card {
-  box-shadow: 0 4px 14px -4px rgba(11, 14, 26, 0.14);
+  box-shadow: 0 4px 14px -4px rgba(66, 107, 143, 0.12);
 }
 
 @keyframes speakflowFadeIn {
@@ -62,7 +60,6 @@ body {
 }
 
 @keyframes speakflowWave {
-
   0%,
   100% {
     transform: scaleY(0.32);
@@ -105,19 +102,23 @@ body {
 }
 
 .speakflow-shimmer {
-  background: linear-gradient(90deg,
-      rgba(94, 58, 92, 0.1) 20%,
-      rgba(180, 122, 154, 0.26) 50%,
-      rgba(94, 58, 92, 0.1) 80%);
+  background: linear-gradient(
+    90deg,
+    rgba(150, 112, 96, 0.1) 20%,
+    rgba(169, 216, 255, 0.45) 50%,
+    rgba(150, 112, 96, 0.1) 80%
+  );
   background-size: 200% 100%;
   animation: speakflowShimmer 1.5s linear infinite;
 }
 
 .speakflow-shimmer-dark {
-  background: linear-gradient(90deg,
-      rgba(94, 58, 92, 0.24) 20%,
-      rgba(180, 122, 154, 0.38) 50%,
-      rgba(94, 58, 92, 0.24) 80%);
+  background: linear-gradient(
+    90deg,
+    rgba(150, 112, 96, 0.24) 20%,
+    rgba(169, 216, 255, 0.35) 50%,
+    rgba(150, 112, 96, 0.24) 80%
+  );
   background-size: 200% 100%;
   animation: speakflowShimmer 1.5s linear infinite;
 }
@@ -129,21 +130,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-ivory);
+  background: var(--color-ice-white);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-soft-mauve);
+  background: var(--color-mocha);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-royal-plum);
+  background: var(--color-steel-blue);
 }
 
 .sidebar-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(180, 122, 154, 0.55) var(--color-midnight);
+  scrollbar-color: rgba(169, 216, 255, 0.55) var(--color-espresso);
 }
 
 .sidebar-scroll::-webkit-scrollbar {
@@ -151,14 +152,14 @@ body {
 }
 
 .sidebar-scroll::-webkit-scrollbar-track {
-  background: var(--color-midnight);
+  background: var(--color-espresso);
 }
 
 .sidebar-scroll::-webkit-scrollbar-thumb {
-  background: rgba(180, 122, 154, 0.55);
+  background: rgba(169, 216, 255, 0.55);
   border-radius: 9999px;
 }
 
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--color-blush-pink);
+  background: var(--color-sky-blue);
 }

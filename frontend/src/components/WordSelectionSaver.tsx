@@ -165,16 +165,16 @@ export const WordSelectionSaver: React.FC<{
       data-no-word-saver="true"
       style={{ top: `${selection.top}px`, left: `${selection.left}px` }}
       onMouseDown={(e) => e.preventDefault()}
-      className="fixed z-50 flex items-center gap-2 rounded-xl border border-blush-pink bg-midnight px-3 py-2 text-ivory shadow-soft animate-fade-in"
+      className="fixed z-50 flex items-center gap-2 rounded-xl border border-sky-blue bg-espresso px-3 py-2 text-ice-white shadow-soft animate-fade-in"
     >
-      <span className="max-w-28 truncate text-xs font-extrabold text-blush-pink">
+      <span className="max-w-28 truncate text-xs font-extrabold text-sky-blue">
         “{selection.word}”
       </span>
       <button
         type="button"
         disabled={saving}
         onClick={() => void handleSave()}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-blush-pink px-3 py-1.5 text-xs font-bold text-deep-night hover:bg-soft-mauve hover:text-ivory transition-colors cursor-pointer disabled:opacity-50"
+        className="inline-flex items-center gap-1.5 rounded-lg bg-sky-blue px-3 py-1.5 text-xs font-bold text-espresso hover:bg-steel-blue hover:text-ice-white transition-colors cursor-pointer disabled:opacity-50"
       >
         <BookmarkPlus className="h-3.5 w-3.5" />
         {saving ? 'Saving...' : 'Save to Vocabulary'}
@@ -183,7 +183,7 @@ export const WordSelectionSaver: React.FC<{
         type="button"
         aria-label="Close selection menu"
         onClick={() => setSelection(null)}
-        className="rounded-lg p-1 text-ivory/75 hover:text-blush-pink cursor-pointer"
+        className="rounded-lg p-1 text-ice-white/75 hover:text-sky-blue cursor-pointer"
       >
         <X className="h-3.5 w-3.5" />
       </button>

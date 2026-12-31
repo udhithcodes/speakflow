@@ -37,19 +37,19 @@ export const RoadmapPage: React.FC = () => {
         }
       />
 
-      <Card tone="midnight" className="space-y-3 border-soft-mauve">
+      <Card tone="espresso" className="space-y-3 border-mocha/60">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-ivory">
-            <Compass className="h-5 w-5 text-blush-pink" />
+          <div className="flex items-center gap-2 text-ice-white">
+            <Compass className="h-5 w-5 text-sky-blue" />
             <span className="font-bold">
               {data.completed_days} of {data.total_days} days completed
             </span>
           </div>
-          <Badge tone="blush">Current Day: {data.current_day}</Badge>
+          <Badge tone="sky">Current Day: {data.current_day}</Badge>
         </div>
         <ProgressBar
           value={(data.completed_days / data.total_days) * 100}
-          tone="blush"
+          tone="sky"
           surface="dark"
         />
       </Card>
@@ -61,8 +61,8 @@ export const RoadmapPage: React.FC = () => {
           onClick={() => setSelectedLevel('all')}
           className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${
             selectedLevel === 'all'
-              ? 'bg-midnight text-blush-pink border-blush-pink'
-              : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
+              ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
+              : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
           }`}
         >
           All 6 Levels (60 Days)
@@ -74,8 +74,8 @@ export const RoadmapPage: React.FC = () => {
             onClick={() => setSelectedLevel(lvl.level_number)}
             className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${
               selectedLevel === lvl.level_number
-                ? 'bg-midnight text-blush-pink border-blush-pink'
-                : 'bg-ivory text-deep-night border-soft-mauve hover:bg-royal-plum hover:text-ivory'
+                ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
+                : 'bg-ice-white text-espresso border-mocha/70 hover:bg-sky-blue/30 hover:border-steel-blue'
             }`}
           >
             Level {lvl.level_number} ({lvl.day_start}–{lvl.day_end})
@@ -88,19 +88,19 @@ export const RoadmapPage: React.FC = () => {
         {visibleLevels.map((level) => {
           const completedInLevel = level.lessons.filter((l) => l.status === 'completed').length;
           return (
-            <Card key={level.id} tone="ivory" className="space-y-4 border-soft-mauve">
+            <Card key={level.id} tone="ice" className="space-y-4 border-mocha/55">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Badge tone="midnight">
+                    <Badge tone="steel">
                       Level {level.level_number} • Days {level.day_start}–{level.day_end}
                     </Badge>
-                    <span className="text-xs font-bold text-soft-mauve">
+                    <span className="text-xs font-bold text-steel-blue">
                       {completedInLevel}/10 completed
                     </span>
                   </div>
-                  <h2 className="mt-1.5 text-xl font-bold text-royal-plum">{level.title}</h2>
-                  <p className="text-sm font-medium text-deep-night/80">{level.description}</p>
+                  <h2 className="mt-1.5 text-xl font-bold text-espresso">{level.title}</h2>
+                  <p className="text-sm font-medium text-steel-blue">{level.description}</p>
                 </div>
               </div>
 
@@ -114,26 +114,30 @@ export const RoadmapPage: React.FC = () => {
                       to={`/lessons/${lesson.day_number}`}
                       className={`rounded-xl border p-4 transition-all flex flex-col justify-between gap-3 ${
                         isCurrent
-                          ? 'bg-midnight text-ivory border-blush-pink shadow-card'
+                          ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
                           : isDone
-                            ? 'bg-royal-plum text-ivory border-soft-mauve hover:border-blush-pink'
-                            : 'bg-ivory text-deep-night border-soft-mauve hover:border-royal-plum'
+                            ? 'bg-sky-blue/35 text-espresso border-steel-blue hover:bg-sky-blue/50'
+                            : 'bg-ice-white text-espresso border-mocha/60 hover:border-steel-blue hover:bg-sky-blue/15'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span
                           className={`text-xs font-extrabold uppercase ${
                             isCurrent
-                              ? 'text-blush-pink'
+                              ? 'text-sky-blue'
                               : isDone
-                                ? 'text-blush-pink'
-                                : 'text-soft-mauve'
+                                ? 'text-steel-blue'
+                                : 'text-mocha'
                           }`}
                         >
                           Day {lesson.day_number}
                         </span>
                         {isDone ? (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-blush-pink" />
+                          <CheckCircle2
+                            className={`h-4 w-4 shrink-0 ${
+                              isCurrent ? 'text-sky-blue' : 'text-steel-blue'
+                            }`}
+                          />
                         ) : (
                           <Circle className="h-4 w-4 shrink-0 opacity-60" />
                         )}
@@ -142,7 +146,7 @@ export const RoadmapPage: React.FC = () => {
                         <h3 className="text-sm font-bold leading-snug">{lesson.title}</h3>
                         <p
                           className={`mt-1 text-xs font-medium ${
-                            isCurrent || isDone ? 'text-ivory/80' : 'text-soft-mauve'
+                            isCurrent ? 'text-ice-white/85' : 'text-steel-blue'
                           }`}
                         >
                           {lesson.is_assessment_day

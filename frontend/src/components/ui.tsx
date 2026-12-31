@@ -11,24 +11,24 @@ export const SpeakFlowLogo: React.FC<{
       <div
         className={`flex h-10 w-10 items-center justify-center rounded-xl border shadow-card ${
           isDarkSurface
-            ? 'bg-royal-plum border-soft-mauve text-ivory'
-            : 'bg-royal-plum border-soft-mauve text-ivory'
+            ? 'bg-steel-blue border-sky-blue/50 text-ice-white'
+            : 'bg-espresso border-mocha text-ice-white'
         }`}
       >
-        <MessageSquareText className="h-5 w-5 text-blush-pink" />
+        <MessageSquareText className="h-5 w-5 text-sky-blue" />
       </div>
       {!compact && (
         <div className="leading-tight">
           <span
             className={`block text-lg font-bold tracking-tight ${
-              isDarkSurface ? 'text-ivory' : 'text-royal-plum'
+              isDarkSurface ? 'text-ice-white' : 'text-espresso'
             }`}
           >
             SpeakFlow
           </span>
           <span
             className={`block text-xs font-medium ${
-              isDarkSurface ? 'text-ivory/75' : 'text-soft-mauve'
+              isDarkSurface ? 'text-sky-blue' : 'text-steel-blue'
             }`}
           >
             60 Days to Confident English
@@ -42,15 +42,15 @@ export const SpeakFlowLogo: React.FC<{
 interface CardProps {
   children: React.ReactNode;
   className?: string;
-  tone?: 'ivory' | 'midnight' | 'plum' | 'night';
+  tone?: 'ice' | 'sky' | 'espresso' | 'steel';
 }
 
-export const Card: React.FC<CardProps> = ({ children, className = '', tone = 'ivory' }) => {
+export const Card: React.FC<CardProps> = ({ children, className = '', tone = 'ice' }) => {
   const toneClass = {
-    ivory: 'bg-ivory border-soft-mauve/60 text-deep-night',
-    midnight: 'bg-midnight border-soft-mauve text-ivory',
-    plum: 'bg-royal-plum border-soft-mauve text-ivory',
-    night: 'bg-deep-night border-soft-mauve text-ivory',
+    ice: 'bg-ice-white border-mocha/45 text-espresso',
+    sky: 'bg-sky-blue/25 border-sky-blue text-espresso',
+    espresso: 'bg-espresso border-mocha/60 text-ice-white',
+    steel: 'bg-steel-blue border-sky-blue/50 text-ice-white',
   }[tone];
 
   return (
@@ -61,7 +61,7 @@ export const Card: React.FC<CardProps> = ({ children, className = '', tone = 'iv
 };
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'outlineDark' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'highlight' | 'outline' | 'outlineDark' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
 }
@@ -77,15 +77,17 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variantClasses = {
     primary:
-      'bg-blush-pink text-deep-night border border-blush-pink hover:bg-soft-mauve hover:text-ivory hover:border-soft-mauve active:bg-royal-plum active:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink shadow-card',
+      'bg-steel-blue text-ice-white border border-steel-blue hover:bg-espresso hover:text-ice-white hover:border-espresso active:bg-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue shadow-card',
     secondary:
-      'bg-royal-plum text-ivory border border-soft-mauve hover:bg-soft-mauve hover:text-ivory active:bg-midnight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink',
+      'bg-ice-white text-espresso border border-mocha hover:bg-sky-blue/35 hover:border-steel-blue hover:text-espresso active:bg-sky-blue/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue',
+    highlight:
+      'bg-sky-blue text-espresso border border-sky-blue hover:bg-steel-blue hover:text-ice-white hover:border-steel-blue active:bg-espresso active:text-ice-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue shadow-card',
     outline:
-      'bg-ivory text-deep-night border border-soft-mauve hover:bg-royal-plum hover:text-ivory hover:border-royal-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink',
+      'bg-ice-white text-espresso border border-mocha hover:bg-sky-blue/30 hover:border-steel-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue',
     outlineDark:
-      'bg-transparent text-ivory border border-soft-mauve hover:bg-royal-plum hover:border-blush-pink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink',
+      'bg-transparent text-ice-white border border-mocha hover:bg-steel-blue hover:border-sky-blue hover:text-ice-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue',
     ghost:
-      'bg-transparent text-royal-plum hover:bg-royal-plum/10 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-pink',
+      'bg-transparent text-steel-blue hover:bg-sky-blue/25 hover:text-espresso border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue',
   }[variant];
 
   const sizeClasses = {
@@ -108,15 +110,15 @@ export const Button: React.FC<ButtonProps> = ({
 
 export const Badge: React.FC<{
   children: React.ReactNode;
-  tone?: 'blush' | 'plum' | 'mauve' | 'midnight' | 'ivory';
+  tone?: 'sky' | 'steel' | 'espresso' | 'mocha' | 'ice';
   className?: string;
-}> = ({ children, tone = 'plum', className = '' }) => {
+}> = ({ children, tone = 'sky', className = '' }) => {
   const toneClasses = {
-    blush: 'bg-blush-pink text-deep-night border border-blush-pink',
-    plum: 'bg-royal-plum text-ivory border border-soft-mauve',
-    mauve: 'bg-soft-mauve text-ivory border border-soft-mauve',
-    midnight: 'bg-midnight text-ivory border border-soft-mauve',
-    ivory: 'bg-ivory text-royal-plum border border-soft-mauve',
+    sky: 'bg-sky-blue text-espresso border border-sky-blue',
+    steel: 'bg-steel-blue text-ice-white border border-steel-blue',
+    espresso: 'bg-espresso text-ice-white border border-mocha/60',
+    mocha: 'bg-mocha text-ice-white border border-mocha',
+    ice: 'bg-ice-white text-espresso border border-mocha/60',
   }[tone];
 
   return (
@@ -132,18 +134,19 @@ export const ProgressBar: React.FC<{
   value: number;
   label?: string;
   showPercent?: boolean;
-  tone?: 'plum' | 'mauve' | 'blush';
+  tone?: 'steel' | 'sky' | 'espresso' | 'mocha';
   surface?: 'light' | 'dark';
-}> = ({ value, label, showPercent = true, tone = 'plum', surface = 'light' }) => {
+}> = ({ value, label, showPercent = true, tone = 'steel', surface = 'light' }) => {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
   const fillClass = {
-    plum: 'bg-royal-plum',
-    mauve: 'bg-soft-mauve',
-    blush: 'bg-blush-pink',
+    steel: 'bg-steel-blue',
+    sky: 'bg-sky-blue',
+    espresso: 'bg-espresso',
+    mocha: 'bg-mocha',
   }[tone];
-  const trackClass = surface === 'dark' ? 'bg-deep-night/80' : 'bg-royal-plum/15';
-  const labelColor = surface === 'dark' ? 'text-ivory' : 'text-deep-night';
-  const pctColor = surface === 'dark' ? 'text-blush-pink' : 'text-royal-plum';
+  const trackClass = surface === 'dark' ? 'bg-ice-white/20' : 'bg-mocha/20';
+  const labelColor = surface === 'dark' ? 'text-ice-white' : 'text-espresso';
+  const pctColor = surface === 'dark' ? 'text-sky-blue' : 'text-steel-blue';
 
   return (
     <div className="space-y-1.5">
@@ -168,11 +171,11 @@ export const PageHeader: React.FC<{
   subtitle?: string;
   action?: React.ReactNode;
 }> = ({ title, subtitle, action }) => (
-  <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-soft-mauve/40 pb-5">
+  <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-mocha/35 pb-5">
     <div>
-      <h1 className="text-2xl font-bold tracking-tight text-royal-plum sm:text-3xl">{title}</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-espresso sm:text-3xl">{title}</h1>
       {subtitle && (
-        <p className="mt-1 text-sm font-medium text-deep-night/80 sm:text-base">{subtitle}</p>
+        <p className="mt-1 text-sm font-medium text-steel-blue sm:text-base">{subtitle}</p>
       )}
     </div>
     {action && <div className="shrink-0">{action}</div>}
@@ -188,26 +191,26 @@ export const LoadingState: React.FC<{
 
   if (compact) {
     return (
-      <div className="rounded-2xl border border-soft-mauve/70 bg-midnight p-5 text-ivory shadow-card space-y-3 animate-fade-in">
+      <div className="rounded-2xl border border-mocha/50 bg-ice-white p-5 text-espresso shadow-card space-y-3 animate-fade-in">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 items-end gap-1 rounded-xl bg-royal-plum px-2.5 py-2 border border-blush-pink/50">
+          <div className="flex h-9 items-end gap-1 rounded-xl bg-espresso px-2.5 py-2 border border-steel-blue">
             {waveHeights.map((h, i) => (
               <span
                 key={i}
-                className={`speakflow-wave-bar w-1 rounded-full bg-blush-pink ${h}`}
+                className={`speakflow-wave-bar w-1 rounded-full bg-sky-blue ${h}`}
                 style={{ animationDelay: `${i * 110}ms` }}
               />
             ))}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold text-ivory truncate">{label}</p>
-            <p className="text-[11px] font-medium text-blush-pink">
+            <p className="text-sm font-bold text-espresso truncate">{label}</p>
+            <p className="text-[11px] font-semibold text-steel-blue">
               SpeakFlow • 60 Days to Confident English
             </p>
           </div>
         </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-deep-night border border-soft-mauve/40">
-          <div className="speakflow-glide-bar h-full w-2/5 rounded-full bg-blush-pink" />
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-mocha/20 border border-mocha/30">
+          <div className="speakflow-glide-bar h-full w-2/5 rounded-full bg-steel-blue" />
         </div>
       </div>
     );
@@ -219,48 +222,48 @@ export const LoadingState: React.FC<{
         fullscreen ? 'mx-auto w-full max-w-4xl px-4 py-12' : ''
       }`}
     >
-      {/* Sleek Branded Voice-Wave Loader Header */}
-      <div className="rounded-2xl border border-soft-mauve bg-midnight p-6 text-ivory shadow-soft space-y-4">
+      {/* Clean Editorial Voice-Wave Loader Header */}
+      <div className="rounded-2xl border border-mocha/50 bg-espresso p-6 text-ice-white shadow-soft space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 items-end gap-1 rounded-xl bg-royal-plum px-3 py-2.5 border border-blush-pink/60">
+            <div className="flex h-11 items-end gap-1 rounded-xl bg-steel-blue px-3 py-2.5 border border-sky-blue/60">
               {waveHeights.map((h, i) => (
                 <span
                   key={i}
-                  className={`speakflow-wave-bar w-1.5 rounded-full bg-blush-pink ${h}`}
+                  className={`speakflow-wave-bar w-1.5 rounded-full bg-sky-blue ${h}`}
                   style={{ animationDelay: `${i * 120}ms` }}
                 />
               ))}
             </div>
             <div>
-              <p className="text-base font-extrabold text-ivory">{label}</p>
-              <p className="text-xs font-semibold text-blush-pink">
+              <p className="text-base font-extrabold text-ice-white">{label}</p>
+              <p className="text-xs font-semibold text-sky-blue">
                 Syncing your lessons &amp; progress...
               </p>
             </div>
           </div>
-          <span className="rounded-full border border-soft-mauve bg-royal-plum px-3 py-1 text-[11px] font-bold text-ivory">
+          <span className="rounded-full border border-sky-blue/50 bg-steel-blue px-3 py-1 text-[11px] font-bold text-ice-white">
             SpeakFlow
           </span>
         </div>
 
-        <div className="h-2 w-full overflow-hidden rounded-full bg-deep-night border border-soft-mauve/50">
-          <div className="speakflow-glide-bar h-full w-1/3 rounded-full bg-blush-pink" />
+        <div className="h-2 w-full overflow-hidden rounded-full bg-ice-white/15 border border-mocha/40">
+          <div className="speakflow-glide-bar h-full w-1/3 rounded-full bg-sky-blue" />
         </div>
       </div>
 
       {/* Calibrated Skeleton Layout Preview */}
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-2xl border border-soft-mauve/50 bg-midnight p-6 space-y-4">
-          <div className="speakflow-shimmer-dark h-4 w-32 rounded-full" />
-          <div className="speakflow-shimmer-dark h-7 w-3/4 rounded-xl" />
-          <div className="speakflow-shimmer-dark h-4 w-1/2 rounded-full" />
+        <div className="lg:col-span-7 rounded-2xl border border-mocha/45 bg-ice-white p-6 space-y-4">
+          <div className="speakflow-shimmer h-4 w-32 rounded-full" />
+          <div className="speakflow-shimmer h-7 w-3/4 rounded-xl" />
+          <div className="speakflow-shimmer h-4 w-1/2 rounded-full" />
           <div className="pt-2 flex gap-3">
-            <div className="speakflow-shimmer-dark h-10 w-36 rounded-xl" />
-            <div className="speakflow-shimmer-dark h-10 w-32 rounded-xl" />
+            <div className="speakflow-shimmer h-10 w-36 rounded-xl" />
+            <div className="speakflow-shimmer h-10 w-32 rounded-xl" />
           </div>
         </div>
-        <div className="lg:col-span-5 rounded-2xl border border-soft-mauve/50 bg-ivory p-6 space-y-3">
+        <div className="lg:col-span-5 rounded-2xl border border-mocha/45 bg-ice-white p-6 space-y-3">
           <div className="speakflow-shimmer h-5 w-40 rounded-full" />
           <div className="speakflow-shimmer h-3 w-full rounded-full" />
           <div className="speakflow-shimmer h-3 w-5/6 rounded-full" />
@@ -273,7 +276,7 @@ export const LoadingState: React.FC<{
         {[0, 1, 2, 3].map((idx) => (
           <div
             key={idx}
-            className="rounded-2xl border border-soft-mauve/50 bg-ivory p-5 space-y-3"
+            className="rounded-2xl border border-mocha/45 bg-ice-white p-5 space-y-3"
           >
             <div className="speakflow-shimmer h-8 w-8 rounded-xl" />
             <div className="speakflow-shimmer h-4 w-2/3 rounded-full" />
@@ -290,11 +293,11 @@ export const ServiceNotice: React.FC<{
   message: string;
   envHint?: string;
 }> = ({ title, message, envHint }) => (
-  <div className="rounded-2xl border border-blush-pink/60 bg-midnight p-4 text-ivory shadow-card">
-    <p className="text-sm font-bold text-blush-pink">{title}</p>
-    <p className="mt-1 text-sm text-ivory/90">{message}</p>
+  <div className="rounded-2xl border border-steel-blue bg-sky-blue/25 p-4 text-espresso shadow-card">
+    <p className="text-sm font-bold text-espresso">{title}</p>
+    <p className="mt-1 text-sm font-medium text-steel-blue">{message}</p>
     {envHint && (
-      <p className="mt-2 inline-block rounded-lg bg-deep-night px-2.5 py-1 text-xs font-semibold text-ivory border border-soft-mauve">
+      <p className="mt-2 inline-block rounded-lg bg-ice-white px-2.5 py-1 text-xs font-semibold text-espresso border border-mocha">
         Env required: {envHint}
       </p>
     )}
@@ -317,7 +320,7 @@ export const SpeakAloudButton: React.FC<{
 
   return (
     <Button type="button" variant="secondary" size="sm" onClick={handleSpeak}>
-      <Volume2 className="h-3.5 w-3.5 text-blush-pink" />
+      <Volume2 className="h-3.5 w-3.5 text-steel-blue" />
       {label}
     </Button>
   );
@@ -337,15 +340,15 @@ export const ConfidenceSelector: React.FC<{
   showTamil?: boolean;
   questionLabel?: string;
 }> = ({ value, onChange, questionLabel = 'How confident are you with this answer?' }) => (
-  <div className="mt-3 rounded-xl border border-soft-mauve/70 bg-royal-plum/10 p-3 space-y-2">
+  <div className="mt-3 rounded-xl border border-mocha/50 bg-sky-blue/15 p-3 space-y-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <p className="text-xs font-bold text-royal-plum">{questionLabel}</p>
+      <p className="text-xs font-bold text-espresso">{questionLabel}</p>
       {value ? (
-        <span className="rounded-full bg-midnight px-2.5 py-0.5 text-[11px] font-bold text-blush-pink">
+        <span className="rounded-full bg-espresso px-2.5 py-0.5 text-[11px] font-bold text-sky-blue">
           {CONFIDENCE_OPTIONS.find((o) => o.value === value)?.label}
         </span>
       ) : (
-        <span className="text-[11px] font-semibold text-soft-mauve">Select confidence level</span>
+        <span className="text-[11px] font-semibold text-steel-blue">Select confidence level</span>
       )}
     </div>
     <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
@@ -358,8 +361,8 @@ export const ConfidenceSelector: React.FC<{
             onClick={() => onChange(opt.value)}
             className={`rounded-lg border px-2 py-1.5 text-[11px] font-bold transition-all cursor-pointer ${
               selected
-                ? 'border-blush-pink bg-blush-pink text-deep-night'
-                : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/35 hover:border-steel-blue'
             }`}
           >
             {opt.label}

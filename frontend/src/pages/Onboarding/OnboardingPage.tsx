@@ -77,45 +77,45 @@ export const OnboardingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-ivory text-deep-night">
-      <div className="bg-midnight border-b border-soft-mauve px-4 py-4 sm:px-6">
+    <div className="min-h-screen bg-ice-white text-espresso">
+      <div className="bg-espresso border-b border-mocha/50 px-4 py-4 sm:px-6">
         <div className="mx-auto flex max-w-2xl items-center justify-between">
           <SpeakFlowLogo tone="dark" />
-          <Badge tone="blush">Step {step} of 4</Badge>
+          <Badge tone="sky">Step {step} of 4</Badge>
         </div>
       </div>
 
       <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 space-y-6 animate-fade-in">
         {step === 1 ? (
-          <Card tone="ivory" className="p-6 sm:p-8 space-y-6 border-soft-mauve shadow-soft">
+          <Card tone="ice" className="p-6 sm:p-8 space-y-6 border-mocha/60 shadow-soft">
             <div>
-              <h1 className="text-2xl font-bold text-royal-plum">Confirm your personal profile</h1>
-              <p className="mt-1 text-sm font-medium text-deep-night/80">
+              <h1 className="text-2xl font-bold text-espresso">Confirm your personal profile</h1>
+              <p className="mt-1 text-sm font-medium text-steel-blue">
                 We pre-filled what Google shared and never assume details like age or city.
               </p>
             </div>
 
-            <div className="flex items-center gap-4 rounded-xl border border-soft-mauve bg-midnight p-4 text-ivory">
+            <div className="flex items-center gap-4 rounded-xl border border-sky-blue bg-sky-blue/25 p-4 text-espresso">
               {auth?.user.avatar_url ? (
                 <img
                   src={auth.user.avatar_url}
                   alt={auth.user.full_name}
-                  className="h-14 w-14 rounded-full border-2 border-blush-pink object-cover"
+                  className="h-14 w-14 rounded-full border-2 border-steel-blue object-cover"
                 />
               ) : (
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-royal-plum text-lg font-bold text-ivory border border-blush-pink">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-steel-blue text-lg font-bold text-ice-white border-2 border-sky-blue">
                   {(auth?.user.full_name || 'S').charAt(0)}
                 </div>
               )}
               <div>
-                <p className="font-bold text-ivory">{auth?.user.full_name}</p>
-                <p className="text-sm font-medium text-blush-pink">{auth?.user.email}</p>
+                <p className="font-bold text-espresso">{auth?.user.full_name}</p>
+                <p className="text-sm font-semibold text-steel-blue">{auth?.user.email}</p>
               </div>
             </div>
 
             <form onSubmit={handlePersonalSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-sm font-bold text-royal-plum">
+                <label className="mb-1.5 block text-sm font-bold text-espresso">
                   Preferred display name
                 </label>
                 <input
@@ -123,24 +123,24 @@ export const OnboardingPage: React.FC = () => {
                   required
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-4 py-2.5 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-4 py-2.5 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-sm font-bold text-royal-plum">Country</label>
+                  <label className="mb-1.5 block text-sm font-bold text-espresso">Country</label>
                   <input
                     type="text"
                     required
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
                     placeholder="e.g., India"
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory px-4 py-2.5 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-4 py-2.5 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm font-bold text-royal-plum">
+                  <label className="mb-1.5 block text-sm font-bold text-espresso">
                     City (optional)
                   </label>
                   <input
@@ -148,19 +148,19 @@ export const OnboardingPage: React.FC = () => {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="e.g., Chennai"
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory px-4 py-2.5 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-4 py-2.5 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-bold text-royal-plum">
+                <label className="mb-1.5 block text-sm font-bold text-espresso">
                   Age range (optional)
                 </label>
                 <select
                   value={ageRange}
                   onChange={(e) => setAgeRange(e.target.value)}
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-4 py-2.5 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-4 py-2.5 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                 >
                   <option value="">Prefer not to say</option>
                   <option value="18-24">18–24</option>
@@ -171,7 +171,7 @@ export const OnboardingPage: React.FC = () => {
               </div>
 
               <div className="flex justify-end pt-2">
-                <Button type="submit" loading={saving}>
+                <Button type="submit" variant="primary" loading={saving}>
                   Continue to Learning Goals
                   <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -179,17 +179,17 @@ export const OnboardingPage: React.FC = () => {
             </form>
           </Card>
         ) : (
-          <Card tone="ivory" className="p-6 sm:p-8 space-y-6 border-soft-mauve shadow-soft">
+          <Card tone="ice" className="p-6 sm:p-8 space-y-6 border-mocha/60 shadow-soft">
             <div>
-              <h1 className="text-2xl font-bold text-royal-plum">Personalize your 60-day plan</h1>
-              <p className="mt-1 text-sm font-medium text-deep-night/80">
+              <h1 className="text-2xl font-bold text-espresso">Personalize your 60-day plan</h1>
+              <p className="mt-1 text-sm font-medium text-steel-blue">
                 Choose how lessons and explanations adapt to you. You can update these anytime.
               </p>
             </div>
 
             <form onSubmit={handleLearningSubmit} className="space-y-5">
               <div>
-                <label className="mb-2 block text-sm font-bold text-royal-plum">
+                <label className="mb-2 block text-sm font-bold text-espresso">
                   1. What is your current English level?
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -205,8 +205,8 @@ export const OnboardingPage: React.FC = () => {
                       onClick={() => setCurrentLevel(opt.id as typeof currentLevel)}
                       className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all cursor-pointer ${
                         currentLevel === opt.id
-                          ? 'border-blush-pink bg-blush-pink text-deep-night'
-                          : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                          ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                          : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
                       }`}
                     >
                       {opt.label}
@@ -216,13 +216,13 @@ export const OnboardingPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-royal-plum">
+                <label className="mb-2 block text-sm font-bold text-espresso">
                   2. What is your main learning goal?
                 </label>
                 <select
                   value={learningGoal}
                   onChange={(e) => setLearningGoal(e.target.value)}
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-4 py-2.5 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-4 py-2.5 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                 >
                   <option>Speak English confidently</option>
                   <option>Improve daily conversations</option>
@@ -234,7 +234,7 @@ export const OnboardingPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-royal-plum">
+                <label className="mb-2 block text-sm font-bold text-espresso">
                   3. Preferred explanation language
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -248,8 +248,8 @@ export const OnboardingPage: React.FC = () => {
                       onClick={() => setExplanationLanguage(lang.id as typeof explanationLanguage)}
                       className={`rounded-xl border px-4 py-3 text-sm font-semibold cursor-pointer ${
                         explanationLanguage === lang.id
-                          ? 'border-blush-pink bg-blush-pink text-deep-night'
-                          : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                          ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                          : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
                       }`}
                     >
                       {lang.label}
@@ -260,7 +260,7 @@ export const OnboardingPage: React.FC = () => {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-bold text-royal-plum">
+                  <label className="mb-2 block text-sm font-bold text-espresso">
                     4. Daily study time
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -271,8 +271,8 @@ export const OnboardingPage: React.FC = () => {
                         onClick={() => setDailyMinutes(mins)}
                         className={`rounded-xl border py-2 text-sm font-semibold cursor-pointer ${
                           dailyMinutes === mins
-                            ? 'border-blush-pink bg-blush-pink text-deep-night'
-                            : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                            ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                            : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
                         }`}
                       >
                         {mins} min
@@ -282,13 +282,13 @@ export const OnboardingPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-bold text-royal-plum">
+                  <label className="mb-2 block text-sm font-bold text-espresso">
                     5. Priority skill
                   </label>
                   <select
                     value={focusSkill}
                     onChange={(e) => setFocusSkill(e.target.value as typeof focusSkill)}
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory px-4 py-2.5 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-4 py-2.5 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   >
                     <option value="speaking">Speaking</option>
                     <option value="listening">Listening</option>
@@ -304,7 +304,7 @@ export const OnboardingPage: React.FC = () => {
                 <Button type="button" variant="secondary" onClick={() => setStep(1)}>
                   Back
                 </Button>
-                <Button type="submit" loading={saving}>
+                <Button type="submit" variant="primary" loading={saving}>
                   <CheckCircle2 className="h-4 w-4" />
                   Continue to Quick Check-In
                 </Button>

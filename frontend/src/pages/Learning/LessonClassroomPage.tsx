@@ -273,7 +273,7 @@ export const LessonClassroomPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/roadmap"
-          className="inline-flex items-center gap-2 text-sm font-bold text-royal-plum hover:text-soft-mauve"
+          className="inline-flex items-center gap-2 text-sm font-bold text-steel-blue hover:text-espresso"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to 60-Day Roadmap
@@ -281,14 +281,14 @@ export const LessonClassroomPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <Button
             type="button"
-            variant={showTamil ? 'primary' : 'secondary'}
+            variant={showTamil ? 'highlight' : 'secondary'}
             size="sm"
             onClick={() => setShowTamil((v) => !v)}
           >
             <Languages className="h-4 w-4" />
             {showTamil ? 'Tamil Meanings: ON' : 'Show Tamil Meanings'}
           </Button>
-          <Badge tone="midnight">
+          <Badge tone="espresso">
             Level {lesson.level_number} • Day {lesson.day_number}
           </Badge>
         </div>
@@ -299,44 +299,44 @@ export const LessonClassroomPage: React.FC = () => {
         subtitle={`${lesson.level_title} • ${lesson.estimated_minutes} min guided session`}
       />
 
-      {/* 1–4: Objective & Concept */}
-      <Card tone="midnight" className="space-y-4 border-soft-mauve">
+      {/* 1–2: Objective & Concept */}
+      <Card tone="espresso" className="space-y-4 border-mocha/60">
         <div className="space-y-1">
-          <Badge tone="blush">1. Today’s Learning Objective</Badge>
-          <p className="pt-2 text-base font-bold text-ivory">{lesson.objective}</p>
+          <Badge tone="sky">1. Today’s Learning Objective</Badge>
+          <p className="pt-2 text-base font-bold text-ice-white">{lesson.objective}</p>
         </div>
 
-        <div className="rounded-xl border border-soft-mauve bg-deep-night p-5 space-y-2">
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-blush-pink">
+        <div className="rounded-xl border border-sky-blue/50 bg-steel-blue/25 p-5 space-y-2">
+          <h2 className="text-sm font-extrabold uppercase tracking-wide text-sky-blue">
             2. Simple Concept Explanation
           </h2>
-          <p className="text-sm sm:text-base font-medium text-ivory leading-relaxed">
+          <p className="text-sm sm:text-base font-medium text-ice-white leading-relaxed">
             {lesson.concept_explanation}
           </p>
           {showTamil && tamil && (
-            <p className="pt-2 border-t border-soft-mauve/50 text-sm font-medium text-ivory/80 leading-relaxed">
+            <p className="pt-2 border-t border-mocha/50 text-sm font-medium text-sky-blue leading-relaxed">
               Tamil explanation: {tamil.concept_explanation}
             </p>
           )}
         </div>
       </Card>
 
-      {/* 5: Useful Sentences */}
-      <Card tone="ivory" className="space-y-4 border-soft-mauve">
+      {/* 3: Useful Sentences */}
+      <Card tone="ice" className="space-y-4 border-mocha/55">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-royal-plum">3. Useful Everyday Sentences</h2>
-          <span className="text-xs font-bold text-soft-mauve">Listen & repeat aloud</span>
+          <h2 className="text-lg font-bold text-espresso">3. Useful Everyday Sentences</h2>
+          <span className="text-xs font-bold text-steel-blue">Listen & repeat aloud</span>
         </div>
         <div className="space-y-3">
           {lesson.useful_sentences.map((s, idx) => (
             <div
               key={idx}
-              className="rounded-xl border border-soft-mauve bg-ivory p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+              className="rounded-xl border border-mocha/50 bg-ice-white p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="space-y-1">
-                <Badge tone="plum">{s.context}</Badge>
-                <p className="text-base font-bold text-deep-night">{s.en}</p>
-                {showTamil && <p className="text-sm font-medium text-soft-mauve">{s.ta}</p>}
+                <Badge tone="sky">{s.context}</Badge>
+                <p className="text-base font-bold text-espresso">{s.en}</p>
+                {showTamil && <p className="text-sm font-medium text-steel-blue">{s.ta}</p>}
               </div>
               <SpeakAloudButton text={s.en} />
             </div>
@@ -344,16 +344,16 @@ export const LessonClassroomPage: React.FC = () => {
         </div>
       </Card>
 
-      {/* 6: 15 Daily Speaking Words */}
-      <Card tone="ivory" className="space-y-4 border-soft-mauve">
+      {/* 4: 15 Daily Speaking Words */}
+      <Card tone="ice" className="space-y-4 border-mocha/55">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-royal-plum" />
-            <h2 className="text-lg font-bold text-royal-plum">
+            <BookOpen className="h-5 w-5 text-steel-blue" />
+            <h2 className="text-lg font-bold text-espresso">
               4. Today&apos;s {lesson.vocabulary_items.length} Speaking Words &amp; Meanings
             </h2>
           </div>
-          <Badge tone="blush">
+          <Badge tone="sky">
             {lesson.vocabulary_items.filter((v) => v.spoken_count > 0).length} /{' '}
             {lesson.vocabulary_items.length} spoken
           </Badge>
@@ -362,23 +362,23 @@ export const LessonClassroomPage: React.FC = () => {
           {lesson.vocabulary_items.map((v) => (
             <div
               key={v.id}
-              className="rounded-xl border border-soft-mauve bg-ivory p-4 space-y-2 flex flex-col justify-between"
+              className="rounded-xl border border-mocha/50 bg-ice-white p-4 space-y-2 flex flex-col justify-between"
             >
               <div className="space-y-1.5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-base font-extrabold text-royal-plum">{v.word}</span>
+                    <span className="text-base font-extrabold text-espresso">{v.word}</span>
                     {v.phonetic && (
-                      <span className="block text-xs font-medium text-soft-mauve">
+                      <span className="block text-xs font-medium text-steel-blue">
                         {v.phonetic}
                       </span>
                     )}
                   </div>
                   <SpeakAloudButton text={`${v.word}. ${v.example_sentence}`} />
                 </div>
-                <p className="text-xs font-semibold text-deep-night">{v.meaning_english}</p>
-                <p className="text-xs font-semibold text-soft-mauve">{v.meaning_tamil}</p>
-                <p className="rounded-xl bg-midnight px-3 py-2 text-xs font-medium text-ivory border border-soft-mauve">
+                <p className="text-xs font-semibold text-espresso">{v.meaning_english}</p>
+                <p className="text-xs font-semibold text-steel-blue">{v.meaning_tamil}</p>
+                <p className="rounded-xl bg-sky-blue/25 px-3 py-2 text-xs font-medium text-espresso border border-sky-blue">
                   “{v.example_sentence}”
                 </p>
               </div>
@@ -386,7 +386,7 @@ export const LessonClassroomPage: React.FC = () => {
                 <Button
                   type="button"
                   size="sm"
-                  variant={v.spoken_count > 0 ? 'primary' : 'outline'}
+                  variant={v.spoken_count > 0 ? 'primary' : 'secondary'}
                   onClick={() => void handleVocabSpeak(v.id)}
                 >
                   <Mic className="h-3 w-3" />
@@ -395,7 +395,7 @@ export const LessonClassroomPage: React.FC = () => {
                 <Button
                   type="button"
                   size="sm"
-                  variant={v.is_weak_point ? 'secondary' : 'outline'}
+                  variant={v.is_weak_point ? 'highlight' : 'outline'}
                   onClick={() => void handleVocabWeakPointToggle(v.id, !v.is_weak_point)}
                 >
                   <BookmarkPlus className="h-3 w-3" />
@@ -409,21 +409,21 @@ export const LessonClassroomPage: React.FC = () => {
 
       {/* English -> Tamil: Choose the Best Answer */}
       {lesson.translation_quiz && lesson.translation_quiz.length > 0 && (
-        <Card tone="ivory" className="space-y-4 border-soft-mauve">
+        <Card tone="ice" className="space-y-4 border-mocha/55">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <Languages className="h-5 w-5 text-royal-plum" />
-              <h2 className="text-lg font-bold text-royal-plum">
+              <Languages className="h-5 w-5 text-steel-blue" />
+              <h2 className="text-lg font-bold text-espresso">
                 English → Tamil: Choose the Best Answer
               </h2>
             </div>
-            <Badge tone="plum">Sentence Meaning Check</Badge>
+            <Badge tone="steel">Sentence Meaning Check</Badge>
           </div>
 
           {lesson.translation_quiz.map((tq, idx) => (
-            <div key={tq.id} className="space-y-2 rounded-xl border border-soft-mauve bg-ivory p-4">
+            <div key={tq.id} className="space-y-2 rounded-xl border border-mocha/50 bg-ice-white p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm font-bold text-deep-night">
+                <p className="text-sm font-bold text-espresso">
                   {idx + 1}. “{tq.english_sentence}”
                 </p>
                 <SpeakAloudButton text={tq.english_sentence} />
@@ -436,8 +436,8 @@ export const LessonClassroomPage: React.FC = () => {
                     onClick={() => setTranslationChoices((prev) => ({ ...prev, [tq.id]: opt }))}
                     className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold cursor-pointer ${
                       translationChoices[tq.id] === opt
-                        ? 'border-blush-pink bg-blush-pink text-deep-night'
-                        : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                        ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                        : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
                     }`}
                   >
                     {opt}
@@ -455,21 +455,21 @@ export const LessonClassroomPage: React.FC = () => {
           ))}
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button type="button" size="sm" onClick={handleTranslationQuizCheck}>
+            <Button type="button" size="sm" variant="primary" onClick={handleTranslationQuizCheck}>
               Check Tamil Translations
             </Button>
             {translationFeedback && (
-              <span className="text-sm font-bold text-royal-plum">
+              <span className="text-sm font-bold text-steel-blue">
                 {translationFeedback.message}
               </span>
             )}
           </div>
 
           {translationFeedback && translationFeedback.results.length > 0 && (
-            <div className="rounded-xl border border-soft-mauve bg-midnight p-4 space-y-2 text-xs text-ivory">
+            <div className="rounded-xl border border-sky-blue bg-sky-blue/20 p-4 space-y-2 text-xs text-espresso">
               {translationFeedback.results.map((r, i) => (
                 <p key={r.question_id}>
-                  <strong className="text-blush-pink">#{i + 1}:</strong>{' '}
+                  <strong className="text-steel-blue">#{i + 1}:</strong>{' '}
                   {r.is_correct ? 'Correct Tamil match!' : `Best Tamil match: "${r.correct_tamil}"`}
                   {r.confidence ? ` • Confidence: ${r.confidence}/5` : ''}
                 </p>
@@ -479,15 +479,15 @@ export const LessonClassroomPage: React.FC = () => {
         </Card>
       )}
 
-      {/* 7: Sentence Formation Practice */}
+      {/* 5: Sentence Formation Practice */}
       {sentenceActivity && (
-        <Card tone="ivory" className="space-y-4 border-soft-mauve">
-          <h2 className="text-lg font-bold text-royal-plum">5. Sentence Formation Practice</h2>
-          <p className="text-sm font-semibold text-deep-night">{sentenceActivity.instructions}</p>
+        <Card tone="ice" className="space-y-4 border-mocha/55">
+          <h2 className="text-lg font-bold text-espresso">5. Sentence Formation Practice</h2>
+          <p className="text-sm font-semibold text-steel-blue">{sentenceActivity.instructions}</p>
 
-          <div className="min-h-14 rounded-xl border border-soft-mauve bg-midnight p-3 flex flex-wrap gap-2 items-center">
+          <div className="min-h-14 rounded-xl border border-mocha/50 bg-sky-blue/15 p-3 flex flex-wrap gap-2 items-center">
             {selectedTokens.length === 0 ? (
-              <span className="text-xs font-semibold text-ivory/75">
+              <span className="text-xs font-semibold text-steel-blue">
                 Tap the words below in order to build the sentence...
               </span>
             ) : (
@@ -498,7 +498,7 @@ export const LessonClassroomPage: React.FC = () => {
                   onClick={() =>
                     setSelectedTokens((prev) => prev.filter((_, i) => i !== idx))
                   }
-                  className="rounded-xl bg-blush-pink px-3 py-1.5 text-sm font-bold text-deep-night cursor-pointer"
+                  className="rounded-xl bg-steel-blue px-3 py-1.5 text-sm font-bold text-ice-white cursor-pointer"
                 >
                   {tok}
                 </button>
@@ -512,7 +512,7 @@ export const LessonClassroomPage: React.FC = () => {
                 type="button"
                 key={`${tok}-${idx}`}
                 onClick={() => setSelectedTokens((prev) => [...prev, tok])}
-                className="rounded-xl border border-soft-mauve bg-ivory px-3 py-1.5 text-sm font-semibold text-deep-night hover:bg-royal-plum hover:text-ivory cursor-pointer"
+                className="rounded-xl border border-mocha/70 bg-ice-white px-3 py-1.5 text-sm font-semibold text-espresso hover:bg-sky-blue/35 hover:border-steel-blue cursor-pointer"
               >
                 {tok}
               </button>
@@ -520,7 +520,7 @@ export const LessonClassroomPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button type="button" size="sm" onClick={handleSentenceCheck}>
+            <Button type="button" size="sm" variant="primary" onClick={handleSentenceCheck}>
               Check Sentence
             </Button>
             <Button
@@ -536,18 +536,18 @@ export const LessonClassroomPage: React.FC = () => {
               Reset
             </Button>
             {sentenceFeedback && (
-              <span className="text-sm font-bold text-royal-plum">{sentenceFeedback}</span>
+              <span className="text-sm font-bold text-steel-blue">{sentenceFeedback}</span>
             )}
           </div>
         </Card>
       )}
 
-      {/* 8: Grammar Through Real Examples */}
-      <Card tone="ivory" className="space-y-4 border-soft-mauve">
-        <h2 className="text-lg font-bold text-royal-plum">6. Grammar Through Real Examples</h2>
-        <p className="text-sm font-semibold text-deep-night">{lesson.grammar_tip}</p>
+      {/* 6: Grammar Through Real Examples */}
+      <Card tone="ice" className="space-y-4 border-mocha/55">
+        <h2 className="text-lg font-bold text-espresso">6. Grammar Through Real Examples</h2>
+        <p className="text-sm font-semibold text-steel-blue">{lesson.grammar_tip}</p>
         {showTamil && tamil && (
-          <p className="text-sm font-semibold text-soft-mauve">
+          <p className="text-sm font-semibold text-espresso">
             Tamil grammar tip: {tamil.grammar_tip}
           </p>
         )}
@@ -555,39 +555,39 @@ export const LessonClassroomPage: React.FC = () => {
           {lesson.grammar_examples.map((ex, i) => (
             <div
               key={i}
-              className="rounded-xl border border-soft-mauve bg-midnight p-4 space-y-2 text-ivory"
+              className="rounded-xl border border-sky-blue bg-sky-blue/20 p-4 space-y-2 text-espresso"
             >
-              <Badge tone="blush">{ex.pattern}</Badge>
-              <p className="text-sm font-bold text-ivory">Say: “{ex.example}”</p>
-              <p className="text-xs font-medium text-blush-pink">Avoid: “{ex.avoid}”</p>
-              <p className="text-xs font-medium text-ivory/80">{ex.why}</p>
+              <Badge tone="steel">{ex.pattern}</Badge>
+              <p className="text-sm font-bold text-espresso">Say: “{ex.example}”</p>
+              <p className="text-xs font-semibold text-mocha">Avoid: “{ex.avoid}”</p>
+              <p className="text-xs font-medium text-steel-blue">{ex.why}</p>
             </div>
           ))}
         </div>
       </Card>
 
-      {/* 9: Listening Activity */}
-      <Card tone="ivory" className="space-y-4 border-soft-mauve">
+      {/* 7: Listening Activity */}
+      <Card tone="ice" className="space-y-4 border-mocha/55">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Headphones className="h-5 w-5 text-royal-plum" />
-            <h2 className="text-lg font-bold text-royal-plum">
+            <Headphones className="h-5 w-5 text-steel-blue" />
+            <h2 className="text-lg font-bold text-espresso">
               7. Listening Practice: {lesson.listening_script.title}
             </h2>
           </div>
           <SpeakAloudButton text={fullListeningDialogue} rate={0.95} label="Play Dialogue" />
         </div>
-        <p className="text-sm font-medium text-deep-night/80">{lesson.listening_script.situation}</p>
-        <div className="space-y-2 rounded-xl border border-soft-mauve bg-midnight p-4 text-ivory">
+        <p className="text-sm font-medium text-steel-blue">{lesson.listening_script.situation}</p>
+        <div className="space-y-2 rounded-xl border border-mocha/50 bg-espresso p-4 text-ice-white">
           {lesson.listening_script.lines.map((line, i) => (
             <p key={i} className="text-sm font-medium">
-              <span className="font-extrabold text-blush-pink">{line.speaker}:</span> {line.text}
+              <span className="font-extrabold text-sky-blue">{line.speaker}:</span> {line.text}
             </p>
           ))}
         </div>
 
         <div className="space-y-2">
-          <p className="text-sm font-bold text-deep-night">{lesson.listening_script.question}</p>
+          <p className="text-sm font-bold text-espresso">{lesson.listening_script.question}</p>
           <div className="grid gap-2 sm:grid-cols-3">
             {lesson.listening_script.options.map((opt) => (
               <button
@@ -596,8 +596,8 @@ export const LessonClassroomPage: React.FC = () => {
                 onClick={() => setListeningChoice(opt)}
                 className={`rounded-xl border px-3 py-2.5 text-left text-xs font-semibold cursor-pointer ${
                   listeningChoice === opt
-                    ? 'border-blush-pink bg-blush-pink text-deep-night'
-                    : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                    ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                    : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
                 }`}
               >
                 {opt}
@@ -610,11 +610,11 @@ export const LessonClassroomPage: React.FC = () => {
             onChange={setListeningConfidence}
           />
           <div className="flex items-center gap-3 pt-1">
-            <Button type="button" size="sm" onClick={handleListeningCheck}>
+            <Button type="button" size="sm" variant="primary" onClick={handleListeningCheck}>
               Check Listening Answer
             </Button>
             {listeningFeedback && (
-              <span className="text-sm font-bold text-royal-plum">{listeningFeedback}</span>
+              <span className="text-sm font-bold text-steel-blue">{listeningFeedback}</span>
             )}
           </div>
         </div>
@@ -622,15 +622,15 @@ export const LessonClassroomPage: React.FC = () => {
 
       {/* 8 & 9: Guided Speaking Practice & Daily Speaking Challenge */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card tone="midnight" className="space-y-4 border-soft-mauve">
+        <Card tone="espresso" className="space-y-4 border-mocha/60">
           <div className="flex items-center gap-2">
-            <Mic className="h-5 w-5 text-blush-pink" />
-            <h2 className="text-lg font-bold text-ivory">8. Guided Speaking Practice</h2>
+            <Mic className="h-5 w-5 text-sky-blue" />
+            <h2 className="text-lg font-bold text-ice-white">8. Guided Speaking Practice</h2>
           </div>
-          <p className="text-sm font-semibold text-ivory">{lesson.speaking_prompt}</p>
+          <p className="text-sm font-semibold text-ice-white/95">{lesson.speaking_prompt}</p>
           <div className="flex flex-wrap gap-2">
             <Link to={`/speaking-lab?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
-              <Button size="sm" variant="primary">
+              <Button size="sm" variant="highlight">
                 Open Speaking Lab
               </Button>
             </Link>
@@ -645,26 +645,26 @@ export const LessonClassroomPage: React.FC = () => {
           </div>
         </Card>
 
-        <Card tone="ivory" className="space-y-4 border-soft-mauve">
+        <Card tone="ice" className="space-y-4 border-mocha/55">
           <div className="flex items-center gap-2">
-            <Mic className="h-5 w-5 text-royal-plum" />
-            <h2 className="text-lg font-bold text-royal-plum">9. Daily Speaking Challenge</h2>
+            <Mic className="h-5 w-5 text-steel-blue" />
+            <h2 className="text-lg font-bold text-espresso">9. Daily Speaking Challenge</h2>
           </div>
-          <p className="text-sm font-semibold text-deep-night">{lesson.daily_challenge_prompt}</p>
+          <p className="text-sm font-semibold text-steel-blue">{lesson.daily_challenge_prompt}</p>
           <Link to={`/speaking-lab?topic=${encodeURIComponent(lesson.title)}&lessonId=${lesson.id}`}>
-            <Button size="sm" variant="secondary">
+            <Button size="sm" variant="primary">
               Open Speaking Lab Recorder
             </Button>
           </Link>
         </Card>
       </div>
 
-      {/* Quick Writing Warmup */}
-      <Card tone="ivory" className="space-y-3 border-soft-mauve">
+      {/* 10: Quick Writing Warmup */}
+      <Card tone="ice" className="space-y-3 border-mocha/55">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <PenTool className="h-5 w-5 text-royal-plum" />
-            <h2 className="text-lg font-bold text-royal-plum">10. Practical Writing Prompt</h2>
+            <PenTool className="h-5 w-5 text-steel-blue" />
+            <h2 className="text-lg font-bold text-espresso">10. Practical Writing Prompt</h2>
           </div>
           <Link
             to={`/writing-lab?prompt=${encodeURIComponent(lesson.writing_prompt)}&lessonId=${lesson.id}`}
@@ -674,22 +674,22 @@ export const LessonClassroomPage: React.FC = () => {
             </Button>
           </Link>
         </div>
-        <p className="text-sm font-medium text-deep-night/80">{lesson.writing_prompt}</p>
+        <p className="text-sm font-medium text-steel-blue">{lesson.writing_prompt}</p>
         <textarea
           rows={3}
           value={writingDraft}
           onChange={(e) => setWritingDraft(e.target.value)}
           placeholder="Draft your sentences here before checking in Writing Lab..."
-          className="w-full rounded-xl border border-soft-mauve bg-ivory p-3 text-sm font-medium text-deep-night focus:border-blush-pink focus:outline-none"
+          className="w-full rounded-xl border border-mocha bg-ice-white p-3 text-sm font-medium text-espresso focus:border-steel-blue focus:outline-none"
         />
       </Card>
 
-      {/* 12: Short Assessment */}
-      <Card tone="ivory" className="space-y-4 border-soft-mauve">
-        <h2 className="text-lg font-bold text-royal-plum">11. Short Lesson Assessment</h2>
+      {/* 11: Short Assessment */}
+      <Card tone="ice" className="space-y-4 border-mocha/55">
+        <h2 className="text-lg font-bold text-espresso">11. Short Lesson Assessment</h2>
         {lesson.assessment_questions.map((q, idx) => (
-          <div key={q.id} className="space-y-2 rounded-xl border border-soft-mauve bg-ivory p-4">
-            <p className="text-sm font-bold text-deep-night">
+          <div key={q.id} className="space-y-2 rounded-xl border border-mocha/50 bg-ice-white p-4">
+            <p className="text-sm font-bold text-espresso">
               {idx + 1}. {q.prompt}
             </p>
             <div className="space-y-1.5">
@@ -700,8 +700,8 @@ export const LessonClassroomPage: React.FC = () => {
                   onClick={() => setQuizChoices((prev) => ({ ...prev, [q.id]: opt }))}
                   className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold cursor-pointer ${
                     quizChoices[q.id] === opt
-                      ? 'border-blush-pink bg-blush-pink text-deep-night'
-                      : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                      ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                      : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
                   }`}
                 >
                   {opt}
@@ -717,7 +717,7 @@ export const LessonClassroomPage: React.FC = () => {
         ))}
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <Button type="button" size="lg" loading={submitting} onClick={handleCompleteLesson}>
+          <Button type="button" size="lg" variant="primary" loading={submitting} onClick={handleCompleteLesson}>
             <CheckCircle2 className="h-4 w-4" />
             Complete Day {lesson.day_number} Lesson
           </Button>
@@ -732,14 +732,14 @@ export const LessonClassroomPage: React.FC = () => {
         </div>
       </Card>
 
-      {/* 13: Lesson Completion Summary */}
+      {/* 12: Lesson Completion Summary */}
       {(completionResult || lesson.progress_status === 'completed') && (
-        <Card tone="plum" className="space-y-3 shadow-soft border-blush-pink">
+        <Card tone="steel" className="space-y-3 shadow-soft border-sky-blue">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-blush-pink" />
-            <h2 className="text-xl font-bold text-ivory">Lesson Completion Summary</h2>
+            <Sparkles className="h-5 w-5 text-sky-blue" />
+            <h2 className="text-xl font-bold text-ice-white">Lesson Completion Summary</h2>
           </div>
-          <p className="text-sm font-medium text-ivory/90">
+          <p className="text-sm font-medium text-ice-white">
             Day {lesson.day_number} score: {completionResult?.score ?? lesson.score ?? 100}% • XP
             earned: {completionResult?.xp_earned ?? lesson.xp_earned}
             {completionResult
@@ -747,7 +747,7 @@ export const LessonClassroomPage: React.FC = () => {
               : ''}
           </p>
           {completionResult && completionResult.newly_unlocked_achievements.length > 0 && (
-            <p className="text-sm font-bold text-blush-pink">
+            <p className="text-sm font-bold text-sky-blue">
               Unlocked: {completionResult.newly_unlocked_achievements.join(', ')}
             </p>
           )}

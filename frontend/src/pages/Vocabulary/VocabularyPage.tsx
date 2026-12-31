@@ -296,8 +296,8 @@ export const VocabularyPage: React.FC = () => {
               onClick={() => switchTab(item.id)}
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer transition-all ${
                 active
-                  ? 'border-blush-pink bg-midnight text-blush-pink shadow-card'
-                  : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                  ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
+                  : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -314,28 +314,28 @@ export const VocabularyPage: React.FC = () => {
             <LoadingState label="Loading today's 15 speaking words..." />
           ) : (
             <>
-              <Card tone="midnight" className="space-y-4 border-soft-mauve">
+              <Card tone="espresso" className="space-y-4 border-mocha/60">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <Badge tone="blush">
+                    <Badge tone="sky">
                       Day {dailyData.day_number} • {dailyData.total_words} Daily Words
                     </Badge>
-                    <h2 className="mt-2 text-xl font-bold text-ivory">
+                    <h2 className="mt-2 text-xl font-bold text-ice-white">
                       {dailyData.lesson_title}
                     </h2>
-                    <p className="text-xs font-medium text-ivory/80">
+                    <p className="text-xs font-medium text-ice-white/85">
                       Listen to each word, speak it aloud in the example sentence, and track all 15
                       daily words.
                     </p>
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-blush-pink">
+                    <label className="mb-1 block text-xs font-bold text-sky-blue">
                       Choose Day
                     </label>
                     <select
                       value={dailyData.day_number}
                       onChange={(e) => setSelectedDay(Number(e.target.value))}
-                      className="rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-xs font-bold text-deep-night focus:border-blush-pink focus:outline-none"
+                      className="rounded-xl border border-mocha bg-ice-white px-3 py-2 text-xs font-bold text-espresso focus:border-steel-blue focus:outline-none"
                     >
                       {Array.from({ length: 60 }, (_, i) => i + 1).map((d) => (
                         <option key={d} value={d}>
@@ -350,7 +350,7 @@ export const VocabularyPage: React.FC = () => {
                   value={(dailyData.spoken_today_count / Math.max(1, dailyData.total_words)) * 100}
                   label={`${dailyData.spoken_today_count} of ${dailyData.total_words} words spoken aloud`}
                   surface="dark"
-                  tone="blush"
+                  tone="sky"
                 />
               </Card>
 
@@ -358,17 +358,17 @@ export const VocabularyPage: React.FC = () => {
                 {dailyData.words.map((item, idx) => (
                   <Card
                     key={item.id}
-                    tone="ivory"
-                    className="space-y-3 border-soft-mauve flex flex-col justify-between"
+                    tone="ice"
+                    className="space-y-3 border-mocha/55 flex flex-col justify-between"
                   >
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="text-[11px] font-bold text-soft-mauve">
+                          <span className="text-[11px] font-bold text-steel-blue">
                             Word {idx + 1} of {dailyData.total_words}
                           </span>
-                          <h3 className="text-lg font-extrabold text-royal-plum">{item.word}</h3>
-                          <p className="text-xs font-semibold text-soft-mauve">
+                          <h3 className="text-lg font-extrabold text-espresso">{item.word}</h3>
+                          <p className="text-xs font-semibold text-steel-blue">
                             {item.part_of_speech} {item.phonetic ? `• ${item.phonetic}` : ''}
                           </p>
                         </div>
@@ -376,18 +376,18 @@ export const VocabularyPage: React.FC = () => {
                       </div>
 
                       <div className="space-y-1">
-                        <p className="text-sm font-semibold text-deep-night">
+                        <p className="text-sm font-semibold text-espresso">
                           {item.meaning_english}
                         </p>
-                        <p className="text-xs font-semibold text-soft-mauve">{item.meaning_tamil}</p>
+                        <p className="text-xs font-semibold text-steel-blue">{item.meaning_tamil}</p>
                       </div>
 
-                      <p className="rounded-xl border border-soft-mauve bg-midnight p-3 text-xs font-medium text-ivory">
+                      <p className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3 text-xs font-medium text-espresso">
                         “{item.example_sentence}”
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-soft-mauve/30">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-mocha/30">
                       <Button
                         type="button"
                         size="sm"
@@ -409,7 +409,7 @@ export const VocabularyPage: React.FC = () => {
                       <Button
                         type="button"
                         size="sm"
-                        variant={item.is_weak_point ? 'primary' : 'outline'}
+                        variant={item.is_weak_point ? 'highlight' : 'outline'}
                         onClick={() =>
                           void handleVocabUpdate(
                             item.id,
@@ -437,15 +437,15 @@ export const VocabularyPage: React.FC = () => {
         <div className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-12">
             {/* Add Word Form */}
-            <Card tone="ivory" className="lg:col-span-5 space-y-4 border-soft-mauve">
+            <Card tone="ice" className="lg:col-span-5 space-y-4 border-mocha/55">
               <div className="flex items-center gap-2">
-                <Plus className="h-5 w-5 text-royal-plum" />
-                <h2 className="text-lg font-bold text-royal-plum">Add New Word to My Dict</h2>
+                <Plus className="h-5 w-5 text-steel-blue" />
+                <h2 className="text-lg font-bold text-espresso">Add New Word to My Dict</h2>
               </div>
               <form onSubmit={handleAddMyWord} className="space-y-3">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-royal-plum">
+                    <label className="mb-1 block text-xs font-bold text-espresso">
                       Word or Phrase *
                     </label>
                     <input
@@ -454,15 +454,15 @@ export const VocabularyPage: React.FC = () => {
                       value={newWord}
                       onChange={(e) => setNewWord(e.target.value)}
                       placeholder="e.g. postpone, catch up"
-                      className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                      className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-royal-plum">Type</label>
+                    <label className="mb-1 block text-xs font-bold text-espresso">Type</label>
                     <select
                       value={newPos}
                       onChange={(e) => setNewPos(e.target.value)}
-                      className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                      className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                     >
                       <option value="phrase">Phrase</option>
                       <option value="verb">Verb</option>
@@ -474,7 +474,7 @@ export const VocabularyPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-royal-plum">
+                  <label className="mb-1 block text-xs font-bold text-espresso">
                     English Meaning *
                   </label>
                   <input
@@ -483,12 +483,12 @@ export const VocabularyPage: React.FC = () => {
                     value={newMeaningEn}
                     onChange={(e) => setNewMeaningEn(e.target.value)}
                     placeholder="What it means in plain English"
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-royal-plum">
+                  <label className="mb-1 block text-xs font-bold text-espresso">
                     Tamil Meaning (Optional)
                   </label>
                   <input
@@ -496,12 +496,12 @@ export const VocabularyPage: React.FC = () => {
                     value={newMeaningTa}
                     onChange={(e) => setNewMeaningTa(e.target.value)}
                     placeholder="Optional Tamil meaning for reference"
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-royal-plum">
+                  <label className="mb-1 block text-xs font-bold text-espresso">
                     Example Sentence
                   </label>
                   <input
@@ -509,12 +509,12 @@ export const VocabularyPage: React.FC = () => {
                     value={newExample}
                     onChange={(e) => setNewExample(e.target.value)}
                     placeholder="Use the word in your own real-life sentence"
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-royal-plum">
+                  <label className="mb-1 block text-xs font-bold text-espresso">
                     Weak-Point Note / Tip
                   </label>
                   <input
@@ -522,16 +522,16 @@ export const VocabularyPage: React.FC = () => {
                     value={newNote}
                     onChange={(e) => setNewNote(e.target.value)}
                     placeholder="Why do I forget or mispronounce this word?"
-                    className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                    className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
 
-                <label className="flex items-center gap-2 text-xs font-bold text-deep-night cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-bold text-espresso cursor-pointer">
                   <input
                     type="checkbox"
                     checked={markAsWeak}
                     onChange={(e) => setMarkAsWeak(e.target.checked)}
-                    className="h-4 w-4 accent-blush-pink"
+                    className="h-4 w-4 accent-steel-blue"
                   />
                   Mark as Weak Point for frequent drill queue
                 </label>
@@ -544,37 +544,40 @@ export const VocabularyPage: React.FC = () => {
             </Card>
 
             {/* Weak Points Frequent Practice Flashcard Deck */}
-            <Card tone="midnight" className="lg:col-span-7 space-y-5 border-soft-mauve flex flex-col justify-between">
+            <Card
+              tone="espresso"
+              className="lg:col-span-7 space-y-5 border-mocha/60 flex flex-col justify-between"
+            >
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Repeat className="h-5 w-5 text-blush-pink" />
-                    <h2 className="text-lg font-bold text-ivory">Frequent Weak-Point Practice</h2>
+                    <Repeat className="h-5 w-5 text-sky-blue" />
+                    <h2 className="text-lg font-bold text-ice-white">Frequent Weak-Point Practice</h2>
                   </div>
-                  <Badge tone="blush">{weakDrillDeck.length} weak words queued</Badge>
+                  <Badge tone="sky">{weakDrillDeck.length} weak words queued</Badge>
                 </div>
-                <p className="text-xs font-medium text-ivory/80">
+                <p className="text-xs font-medium text-ice-white/85">
                   Words you added or flagged as weak points appear here sorted by fewest repetitions
                   so you drill them daily until comfortable.
                 </p>
 
                 {weakDrillDeck.length === 0 ? (
-                  <div className="rounded-xl border border-soft-mauve bg-deep-night p-5 text-sm font-semibold text-ivory/85">
+                  <div className="rounded-xl border border-mocha/50 bg-steel-blue/25 p-5 text-sm font-semibold text-ice-white">
                     Add your first weak word on the left—or tap &ldquo;+ Weak&rdquo; on any daily
                     vocabulary card—to build your custom drill deck!
                   </div>
                 ) : !drillMode ? (
-                  <div className="rounded-xl border border-soft-mauve bg-deep-night p-6 space-y-3">
-                    <p className="text-sm font-bold text-ivory">
-                      Next up: <span className="text-blush-pink">{weakDrillDeck[0].word}</span>
+                  <div className="rounded-xl border border-mocha/50 bg-steel-blue/25 p-6 space-y-3">
+                    <p className="text-sm font-bold text-ice-white">
+                      Next up: <span className="text-sky-blue">{weakDrillDeck[0].word}</span>
                     </p>
-                    <p className="text-xs text-ivory/75">
+                    <p className="text-xs text-ice-white/85">
                       Drill through {weakDrillDeck.length} saved weak words, listen aloud, say each
                       sentence out loud, and log practice!
                     </p>
                     <Button
                       type="button"
-                      variant="primary"
+                      variant="highlight"
                       onClick={() => {
                         setDrillMode(true);
                         setDrillIndex(0);
@@ -587,22 +590,22 @@ export const VocabularyPage: React.FC = () => {
                   </div>
                 ) : (
                   activeDrillItem && (
-                    <div className="rounded-xl border border-blush-pink bg-deep-night p-5 space-y-4">
+                    <div className="rounded-xl border border-sky-blue bg-steel-blue/25 p-5 space-y-4">
                       <div className="flex items-center justify-between">
-                        <Badge tone="plum">
+                        <Badge tone="sky">
                           Card {(drillIndex % weakDrillDeck.length) + 1} / {weakDrillDeck.length}
                         </Badge>
-                        <span className="text-xs font-bold text-blush-pink">
+                        <span className="text-xs font-bold text-sky-blue">
                           Practiced {activeDrillItem.count}x
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between gap-2">
                         <div>
-                          <p className="text-2xl font-extrabold text-ivory">
+                          <p className="text-2xl font-extrabold text-ice-white">
                             {activeDrillItem.word}
                           </p>
-                          <p className="text-xs font-semibold text-blush-pink">
+                          <p className="text-xs font-semibold text-sky-blue">
                             {activeDrillItem.pos}
                           </p>
                         </div>
@@ -616,18 +619,18 @@ export const VocabularyPage: React.FC = () => {
                       </div>
 
                       {drillRevealed ? (
-                        <div className="space-y-2 rounded-xl border border-soft-mauve bg-midnight p-3 text-sm text-ivory">
+                        <div className="space-y-2 rounded-xl border border-sky-blue/50 bg-espresso p-3 text-sm text-ice-white">
                           <p className="font-bold">{activeDrillItem.meaningEn}</p>
                           {activeDrillItem.meaningTa && (
-                            <p className="text-xs text-blush-pink">{activeDrillItem.meaningTa}</p>
+                            <p className="text-xs text-sky-blue">{activeDrillItem.meaningTa}</p>
                           )}
                           {activeDrillItem.example && (
-                            <p className="text-xs italic text-ivory/85">
+                            <p className="text-xs italic text-ice-white/85">
                               “{activeDrillItem.example}”
                             </p>
                           )}
                           {activeDrillItem.note && (
-                            <p className="text-xs text-ivory/75">Note: {activeDrillItem.note}</p>
+                            <p className="text-xs text-ice-white/80">Note: {activeDrillItem.note}</p>
                           )}
                         </div>
                       ) : (
@@ -645,7 +648,7 @@ export const VocabularyPage: React.FC = () => {
                         <Button
                           type="button"
                           size="sm"
-                          variant="primary"
+                          variant="highlight"
                           onClick={() => {
                             if (activeDrillItem.kind === 'personal') {
                               void handlePracticeCustomWord(
@@ -712,10 +715,10 @@ export const VocabularyPage: React.FC = () => {
           </div>
 
           {/* Search & List Personal Words */}
-          <Card tone="ivory" className="space-y-4 border-soft-mauve">
+          <Card tone="ice" className="space-y-4 border-mocha/55">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-lg font-bold text-royal-plum">Saved Vocabulary Words</h2>
+                <h2 className="text-lg font-bold text-espresso">Saved Vocabulary Words</h2>
                 <Link to="/my-vocabulary">
                   <Button size="sm" variant="secondary">
                     Open Full My Vocabulary Page
@@ -723,23 +726,23 @@ export const VocabularyPage: React.FC = () => {
                 </Link>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <label className="inline-flex items-center gap-2 text-xs font-bold text-deep-night cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-bold text-espresso cursor-pointer">
                   <input
                     type="checkbox"
                     checked={weakOnly}
                     onChange={(e) => setWeakOnly(e.target.checked)}
-                    className="h-4 w-4 accent-blush-pink"
+                    className="h-4 w-4 accent-steel-blue"
                   />
                   Weak points only
                 </label>
                 <div className="relative">
-                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-soft-mauve" />
+                  <Search className="absolute left-3 top-2.5 h-4 w-4 text-steel-blue" />
                   <input
                     type="text"
                     value={dictSearch}
                     onChange={(e) => setDictSearch(e.target.value)}
                     placeholder="Filter My Dict..."
-                    className="rounded-xl border border-soft-mauve bg-ivory pl-9 pr-3 py-1.5 text-xs font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                    className="rounded-xl border border-mocha bg-ice-white pl-9 pr-3 py-1.5 text-xs font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                   />
                 </div>
               </div>
@@ -749,22 +752,22 @@ export const VocabularyPage: React.FC = () => {
               <LoadingState compact label="Loading My Dictionary..." />
             ) : (myDictQuery.data?.personal_words || []).length === 0 &&
               (myDictQuery.data?.weak_curriculum_words || []).length === 0 ? (
-              <p className="text-sm font-medium text-deep-night/80">
+              <p className="text-sm font-medium text-steel-blue">
                 No personal or weak-point words saved yet.
               </p>
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 {(myDictQuery.data?.personal_words || []).map((w) => (
-                  <Card key={w.id} tone="ivory" className="space-y-2.5 border-soft-mauve p-4">
+                  <Card key={w.id} tone="ice" className="space-y-2.5 border-mocha/55 p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-base font-extrabold text-royal-plum">{w.word}</h3>
-                        <span className="text-xs font-semibold text-soft-mauve">
+                        <h3 className="text-base font-extrabold text-espresso">{w.word}</h3>
+                        <span className="text-xs font-semibold text-steel-blue">
                           {w.part_of_speech} • practiced {w.practice_count}x
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        {w.is_weak_point && <Badge tone="blush">Weak Point</Badge>}
+                        {w.is_weak_point && <Badge tone="sky">Weak Point</Badge>}
                         <Button
                           type="button"
                           size="sm"
@@ -776,12 +779,12 @@ export const VocabularyPage: React.FC = () => {
                         </Button>
                       </div>
                     </div>
-                    <p className="text-sm font-semibold text-deep-night">{w.meaning_english}</p>
+                    <p className="text-sm font-semibold text-espresso">{w.meaning_english}</p>
                     {w.meaning_tamil && (
-                      <p className="text-xs font-semibold text-soft-mauve">{w.meaning_tamil}</p>
+                      <p className="text-xs font-semibold text-steel-blue">{w.meaning_tamil}</p>
                     )}
                     {w.example_sentence && (
-                      <p className="rounded-xl bg-midnight p-2.5 text-xs text-ivory">
+                      <p className="rounded-xl bg-sky-blue/25 border border-sky-blue p-2.5 text-xs text-espresso">
                         “{w.example_sentence}”
                       </p>
                     )}
@@ -838,25 +841,25 @@ export const VocabularyPage: React.FC = () => {
                         });
                       }}
                     >
-                      <Copy className="h-3.5 w-3.5 text-blush-pink" />
+                      <Copy className="h-3.5 w-3.5 text-steel-blue" />
                       Copy Prompt
                     </Button>
                   </Card>
                 ))}
 
                 {(myDictQuery.data?.weak_curriculum_words || []).map((w) => (
-                  <Card key={w.id} tone="ivory" className="space-y-2.5 border-soft-mauve p-4">
+                  <Card key={w.id} tone="ice" className="space-y-2.5 border-mocha/55 p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-base font-extrabold text-royal-plum">{w.word}</h3>
-                        <span className="text-xs font-semibold text-soft-mauve">
+                        <h3 className="text-base font-extrabold text-espresso">{w.word}</h3>
+                        <span className="text-xs font-semibold text-steel-blue">
                           Course Word • spoke {w.spoken_count}x
                         </span>
                       </div>
-                      <Badge tone="blush">Curriculum Weak Point</Badge>
+                      <Badge tone="sky">Curriculum Weak Point</Badge>
                     </div>
-                    <p className="text-sm font-semibold text-deep-night">{w.meaning_english}</p>
-                    <p className="text-xs font-semibold text-soft-mauve">{w.meaning_tamil}</p>
+                    <p className="text-sm font-semibold text-espresso">{w.meaning_english}</p>
+                    <p className="text-xs font-semibold text-steel-blue">{w.meaning_tamil}</p>
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       <SpeakAloudButton text={`${w.word}. ${w.example_sentence}`} />
                       <Button
@@ -899,12 +902,15 @@ export const VocabularyPage: React.FC = () => {
       {/* TAB 3: ENGLISH -> TAMIL CHOOSE THE BEST ANSWER */}
       {tab === 'tamilquiz' && (
         <div className="space-y-5">
-          <Card tone="midnight" className="flex flex-wrap items-center justify-between gap-3 border-soft-mauve">
+          <Card
+            tone="espresso"
+            className="flex flex-wrap items-center justify-between gap-3 border-mocha/60"
+          >
             <div>
-              <h2 className="text-lg font-bold text-ivory">
+              <h2 className="text-lg font-bold text-ice-white">
                 English → Tamil: Choose the Best Sentence
               </h2>
-              <p className="text-xs font-medium text-ivory/80">
+              <p className="text-xs font-medium text-sky-blue">
                 Read or listen to the English sentence, choose the accurate Tamil translation, and
                 rate your answer confidence.
               </p>
@@ -917,7 +923,7 @@ export const VocabularyPage: React.FC = () => {
                 setTamilConfidences({});
                 setTamilResult(null);
               }}
-              className="rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-xs font-bold text-deep-night focus:border-blush-pink focus:outline-none"
+              className="rounded-xl border border-mocha bg-ice-white px-3 py-2 text-xs font-bold text-espresso focus:border-steel-blue focus:outline-none"
             >
               {Array.from({ length: 60 }, (_, i) => i + 1).map((d) => (
                 <option key={d} value={d}>
@@ -932,9 +938,9 @@ export const VocabularyPage: React.FC = () => {
           ) : (
             <div className="space-y-4">
               {(translationQuizQuery.data || []).map((q, idx) => (
-                <Card key={q.id} tone="ivory" className="space-y-3 border-soft-mauve">
+                <Card key={q.id} tone="ice" className="space-y-3 border-mocha/55">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-royal-plum">
+                    <p className="text-sm font-bold text-espresso">
                       {idx + 1}. “{q.english_sentence}”
                     </p>
                     <SpeakAloudButton text={q.english_sentence} />
@@ -947,8 +953,8 @@ export const VocabularyPage: React.FC = () => {
                         onClick={() => setTamilAnswers((prev) => ({ ...prev, [q.id]: opt }))}
                         className={`w-full rounded-xl border px-4 py-2.5 text-left text-xs font-semibold cursor-pointer ${
                           tamilAnswers[q.id] === opt
-                            ? 'border-blush-pink bg-blush-pink text-deep-night'
-                            : 'border-soft-mauve bg-ivory text-deep-night hover:bg-royal-plum hover:text-ivory'
+                            ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                            : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
                         }`}
                       >
                         {opt}
@@ -971,7 +977,7 @@ export const VocabularyPage: React.FC = () => {
                   Submit Tamil Match Answers
                 </Button>
                 {tamilResult && (
-                  <Badge tone="blush">
+                  <Badge tone="sky">
                     Score: {tamilResult.score}% ({tamilResult.correct_count}/
                     {tamilResult.total_questions})
                   </Badge>
@@ -979,10 +985,10 @@ export const VocabularyPage: React.FC = () => {
               </div>
 
               {tamilResult && tamilResult.results.length > 0 && (
-                <Card tone="midnight" className="space-y-2 border-soft-mauve text-xs text-ivory">
+                <Card tone="sky" className="space-y-2 border-sky-blue text-xs text-espresso">
                   {tamilResult.results.map((r, i) => (
                     <p key={r.question_id}>
-                      <strong className="text-blush-pink">#{i + 1}:</strong>{' '}
+                      <strong className="text-steel-blue">#{i + 1}:</strong>{' '}
                       {r.is_correct
                         ? 'Correct match!'
                         : `Best Tamil answer: "${r.correct_tamil}"`}
@@ -1000,23 +1006,23 @@ export const VocabularyPage: React.FC = () => {
       {tab === 'library' && (
         <div className="space-y-4">
           <Card
-            tone="midnight"
-            className="flex flex-col gap-3 sm:flex-row sm:items-center border-soft-mauve"
+            tone="ice"
+            className="flex flex-col gap-3 sm:flex-row sm:items-center border-mocha/55"
           >
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-3 h-4 w-4 text-soft-mauve" />
+              <Search className="absolute left-3.5 top-3 h-4 w-4 text-steel-blue" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search words or expressions..."
-                className="w-full rounded-xl border border-soft-mauve bg-ivory pl-10 pr-4 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                className="w-full rounded-xl border border-mocha bg-ice-white pl-10 pr-4 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
               />
             </div>
             <select
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
-              className="rounded-xl border border-soft-mauve bg-ivory px-4 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+              className="rounded-xl border border-mocha bg-ice-white px-4 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
             >
               <option value="">All Levels</option>
               <option value="beginner">Beginner</option>
@@ -1030,28 +1036,28 @@ export const VocabularyPage: React.FC = () => {
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               {(vocabQuery.data || []).map((item) => (
-                <Card key={item.id} tone="ivory" className="space-y-3 border-soft-mauve">
+                <Card key={item.id} tone="ice" className="space-y-3 border-mocha/55">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <BookOpen className="h-4 w-4 text-royal-plum" />
-                        <h3 className="text-lg font-extrabold text-royal-plum">{item.word}</h3>
+                        <BookOpen className="h-4 w-4 text-steel-blue" />
+                        <h3 className="text-lg font-extrabold text-espresso">{item.word}</h3>
                       </div>
-                      <p className="text-xs font-semibold text-soft-mauve">
+                      <p className="text-xs font-semibold text-steel-blue">
                         {item.part_of_speech} {item.phonetic ? `• ${item.phonetic}` : ''}
                       </p>
                     </div>
-                    <Badge tone={item.mastery_status === 'mastered' ? 'blush' : 'plum'}>
+                    <Badge tone={item.mastery_status === 'mastered' ? 'sky' : 'steel'}>
                       {item.mastery_status}
                     </Badge>
                   </div>
 
                   <div className="space-y-1">
-                    <p className="text-sm font-semibold text-deep-night">{item.meaning_english}</p>
-                    <p className="text-xs font-semibold text-soft-mauve">{item.meaning_tamil}</p>
+                    <p className="text-sm font-semibold text-espresso">{item.meaning_english}</p>
+                    <p className="text-xs font-semibold text-steel-blue">{item.meaning_tamil}</p>
                   </div>
 
-                  <p className="rounded-xl border border-soft-mauve bg-midnight p-3 text-xs font-medium text-ivory">
+                  <p className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3 text-xs font-medium text-espresso">
                     Example: “{item.example_sentence}”
                   </p>
 
@@ -1061,7 +1067,7 @@ export const VocabularyPage: React.FC = () => {
                       <Button
                         type="button"
                         size="sm"
-                        variant={item.is_weak_point ? 'primary' : 'outline'}
+                        variant={item.is_weak_point ? 'highlight' : 'outline'}
                         onClick={() =>
                           void handleVocabUpdate(
                             item.id,

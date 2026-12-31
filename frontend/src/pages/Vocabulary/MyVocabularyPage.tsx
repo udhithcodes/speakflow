@@ -196,36 +196,36 @@ export const MyVocabularyPage: React.FC = () => {
       />
 
       {/* Tip Banner */}
-      <Card tone="midnight" className="border-soft-mauve flex flex-wrap items-center justify-between gap-3">
+      <Card tone="espresso" className="border-mocha/60 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-royal-plum border border-blush-pink/50 text-blush-pink">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-steel-blue border border-sky-blue/60 text-sky-blue">
             <BookmarkPlus className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold text-ivory">
+            <p className="text-sm font-bold text-ice-white">
               Highlight any word in your lessons or reading pages
             </p>
-            <p className="text-xs font-medium text-ivory/80">
+            <p className="text-xs font-medium text-ice-white/85">
               Select a word with your mouse or finger and tap{' '}
-              <strong className="text-blush-pink">Save to Vocabulary</strong> to save it here
+              <strong className="text-sky-blue">Save to Vocabulary</strong> to save it here
               instantly.
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Badge tone="blush">{data?.total_personal ?? 0} saved words</Badge>
-          <Badge tone="plum">{data?.total_favourites ?? 0} favourites</Badge>
+          <Badge tone="sky">{data?.total_personal ?? 0} saved words</Badge>
+          <Badge tone="steel">{data?.total_favourites ?? 0} favourites</Badge>
         </div>
       </Card>
 
       {/* Collapsible Add Form */}
       {showAddForm && (
-        <Card tone="ivory" className="space-y-4 border-soft-mauve">
-          <h2 className="text-lg font-bold text-royal-plum">Save a New Word to My Vocabulary</h2>
+        <Card tone="ice" className="space-y-4 border-mocha/55">
+          <h2 className="text-lg font-bold text-espresso">Save a New Word to My Vocabulary</h2>
           <form onSubmit={handleAddWord} className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-bold text-royal-plum">
+                <label className="mb-1 block text-xs font-bold text-espresso">
                   English Word or Phrase *
                 </label>
                 <input
@@ -234,11 +234,11 @@ export const MyVocabularyPage: React.FC = () => {
                   value={newWord}
                   onChange={(e) => setNewWord(e.target.value)}
                   placeholder="e.g. Improve"
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-royal-plum">
+                <label className="mb-1 block text-xs font-bold text-espresso">
                   English Meaning (Optional)
                 </label>
                 <input
@@ -246,14 +246,14 @@ export const MyVocabularyPage: React.FC = () => {
                   value={newMeaningEn}
                   onChange={(e) => setNewMeaningEn(e.target.value)}
                   placeholder="Leave blank if you want to ask ChatGPT first"
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-bold text-royal-plum">
+                <label className="mb-1 block text-xs font-bold text-espresso">
                   Tamil Meaning (Optional)
                 </label>
                 <input
@@ -261,11 +261,11 @@ export const MyVocabularyPage: React.FC = () => {
                   value={newMeaningTa}
                   onChange={(e) => setNewMeaningTa(e.target.value)}
                   placeholder="Optional Tamil meaning for reference"
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-royal-plum">
+                <label className="mb-1 block text-xs font-bold text-espresso">
                   Example Sentence (Optional)
                 </label>
                 <input
@@ -273,17 +273,17 @@ export const MyVocabularyPage: React.FC = () => {
                   value={newExample}
                   onChange={(e) => setNewExample(e.target.value)}
                   placeholder="e.g. Daily practice helps improve my English."
-                  className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                  className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                 />
               </div>
             </div>
 
-            <label className="inline-flex items-center gap-2 text-xs font-bold text-deep-night cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs font-bold text-espresso cursor-pointer">
               <input
                 type="checkbox"
                 checked={newFavourite}
                 onChange={(e) => setNewFavourite(e.target.checked)}
-                className="h-4 w-4 accent-blush-pink"
+                className="h-4 w-4 accent-steel-blue"
               />
               Add to Favourites
             </label>
@@ -292,7 +292,7 @@ export const MyVocabularyPage: React.FC = () => {
               <Button type="submit" variant="primary" loading={adding}>
                 Save Word
               </Button>
-              <Button type="button" variant="outline" onClick={() => setShowAddForm(false)}>
+              <Button type="button" variant="secondary" onClick={() => setShowAddForm(false)}>
                 Cancel
               </Button>
             </div>
@@ -301,16 +301,16 @@ export const MyVocabularyPage: React.FC = () => {
       )}
 
       {/* Search, Filter, & Sort Controls */}
-      <Card tone="ivory" className="space-y-4 border-soft-mauve">
+      <Card tone="ice" className="space-y-4 border-mocha/55">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-soft-mauve" />
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-steel-blue" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search your saved words or meanings..."
-              className="w-full rounded-xl border border-soft-mauve bg-ivory pl-10 pr-4 py-2 text-sm font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+              className="w-full rounded-xl border border-mocha bg-ice-white pl-10 pr-4 py-2 text-sm font-semibold text-espresso focus:border-steel-blue focus:outline-none"
             />
           </div>
 
@@ -328,21 +328,21 @@ export const MyVocabularyPage: React.FC = () => {
                 onClick={() => setFilterMode(f.id)}
                 className={`rounded-xl border px-3.5 py-2 text-xs font-bold cursor-pointer transition-colors ${
                   filterMode === f.id
-                    ? 'border-blush-pink bg-midnight text-blush-pink'
-                    : 'border-soft-mauve bg-ivory text-deep-night hover:border-royal-plum'
+                    ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                    : 'border-mocha/70 bg-ice-white text-espresso hover:border-steel-blue'
                 }`}
               >
                 {f.label}
               </button>
             ))}
 
-            <div className="inline-flex items-center gap-1.5 rounded-xl border border-soft-mauve bg-ivory px-3 py-1.5">
-              <ArrowUpDown className="h-3.5 w-3.5 text-royal-plum" />
+            <div className="inline-flex items-center gap-1.5 rounded-xl border border-mocha bg-ice-white px-3 py-1.5">
+              <ArrowUpDown className="h-3.5 w-3.5 text-steel-blue" />
               <select
                 aria-label="Sort vocabulary words"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'recent' | 'alphabetical')}
-                className="bg-transparent text-xs font-bold text-deep-night focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-bold text-espresso focus:outline-none cursor-pointer"
               >
                 <option value="recent">Recently Added</option>
                 <option value="alphabetical">Alphabetical (A–Z)</option>
@@ -356,9 +356,9 @@ export const MyVocabularyPage: React.FC = () => {
       {dictQuery.isLoading ? (
         <LoadingState compact label="Loading your saved vocabulary..." />
       ) : words.length === 0 ? (
-        <Card tone="ivory" className="p-8 text-center space-y-3 border-soft-mauve">
-          <p className="text-base font-bold text-royal-plum">No saved vocabulary words found</p>
-          <p className="text-sm font-medium text-deep-night/80">
+        <Card tone="ice" className="p-8 text-center space-y-3 border-mocha/55">
+          <p className="text-base font-bold text-espresso">No saved vocabulary words found</p>
+          <p className="text-sm font-medium text-steel-blue">
             Select any English word in a lesson or click &ldquo;Add New Word&rdquo; above to start
             building your personal dictionary.
           </p>
@@ -370,22 +370,22 @@ export const MyVocabularyPage: React.FC = () => {
             return (
               <Card
                 key={item.id}
-                tone="ivory"
-                className="flex flex-col justify-between space-y-4 border-soft-mauve hover:border-blush-pink transition-all"
+                tone="ice"
+                className="flex flex-col justify-between space-y-4 border-mocha/55 hover:border-steel-blue transition-all"
               >
                 {isEditing ? (
                   <div className="space-y-3">
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-royal-plum">Word</label>
+                      <label className="mb-1 block text-xs font-bold text-espresso">Word</label>
                       <input
                         type="text"
                         value={editWord}
                         onChange={(e) => setEditWord(e.target.value)}
-                        className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-1.5 text-sm font-bold text-deep-night focus:border-blush-pink focus:outline-none"
+                        className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-sm font-bold text-espresso focus:border-steel-blue focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-royal-plum">
+                      <label className="mb-1 block text-xs font-bold text-espresso">
                         English Meaning
                       </label>
                       <input
@@ -393,11 +393,11 @@ export const MyVocabularyPage: React.FC = () => {
                         value={editMeaningEn}
                         onChange={(e) => setEditMeaningEn(e.target.value)}
                         placeholder="Simple English meaning"
-                        className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-1.5 text-xs font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                        className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-xs font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-royal-plum">
+                      <label className="mb-1 block text-xs font-bold text-espresso">
                         Tamil Meaning (Optional)
                       </label>
                       <input
@@ -405,11 +405,11 @@ export const MyVocabularyPage: React.FC = () => {
                         value={editMeaningTa}
                         onChange={(e) => setEditMeaningTa(e.target.value)}
                         placeholder="Tamil meaning"
-                        className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-1.5 text-xs font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                        className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-xs font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-royal-plum">
+                      <label className="mb-1 block text-xs font-bold text-espresso">
                         Example Sentence (Optional)
                       </label>
                       <input
@@ -417,7 +417,7 @@ export const MyVocabularyPage: React.FC = () => {
                         value={editExample}
                         onChange={(e) => setEditExample(e.target.value)}
                         placeholder="Example sentence"
-                        className="w-full rounded-xl border border-soft-mauve bg-ivory px-3 py-1.5 text-xs font-semibold text-deep-night focus:border-blush-pink focus:outline-none"
+                        className="w-full rounded-xl border border-mocha bg-ice-white px-3 py-1.5 text-xs font-semibold text-espresso focus:border-steel-blue focus:outline-none"
                       />
                     </div>
                     <div className="flex gap-2 pt-1">
@@ -434,7 +434,7 @@ export const MyVocabularyPage: React.FC = () => {
                       <Button
                         type="button"
                         size="sm"
-                        variant="outline"
+                        variant="secondary"
                         onClick={() => setEditingId(null)}
                       >
                         Cancel
@@ -446,10 +446,10 @@ export const MyVocabularyPage: React.FC = () => {
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h2 className="text-xl font-extrabold text-royal-plum break-words">
+                          <h2 className="text-xl font-extrabold text-espresso break-words">
                             {item.word}
                           </h2>
-                          <p className="mt-0.5 text-xs font-semibold text-soft-mauve">
+                          <p className="mt-0.5 text-xs font-semibold text-steel-blue">
                             Saved on {formatDate(item.created_at)}
                           </p>
                         </div>
@@ -463,40 +463,40 @@ export const MyVocabularyPage: React.FC = () => {
                       </div>
 
                       {item.meaning_english ? (
-                        <p className="text-sm font-semibold text-deep-night">
+                        <p className="text-sm font-semibold text-espresso">
                           {item.meaning_english}
                         </p>
                       ) : (
-                        <p className="text-xs font-medium text-soft-mauve">
+                        <p className="text-xs font-medium text-steel-blue">
                           Meaning not added yet. Click Copy Prompt below to ask ChatGPT, or click
                           Edit to add it.
                         </p>
                       )}
 
                       {item.meaning_tamil && (
-                        <p className="text-xs font-semibold text-soft-mauve">
+                        <p className="text-xs font-semibold text-steel-blue">
                           Tamil meaning: {item.meaning_tamil}
                         </p>
                       )}
 
                       {item.example_sentence && (
-                        <p className="rounded-xl border border-soft-mauve bg-midnight p-3 text-xs font-medium text-ivory">
+                        <p className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3 text-xs font-medium text-espresso">
                           “{item.example_sentence}”
                         </p>
                       )}
                     </div>
 
-                    <div className="space-y-2.5 pt-2 border-t border-soft-mauve/35">
+                    <div className="space-y-2.5 pt-2 border-t border-mocha/35">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <Button
                           type="button"
                           size="sm"
-                          variant={item.is_favourite ? 'primary' : 'outline'}
+                          variant={item.is_favourite ? 'highlight' : 'outline'}
                           onClick={() => void handleToggleFavourite(item)}
                         >
                           <Star
                             className={`h-3.5 w-3.5 ${
-                              item.is_favourite ? 'fill-deep-night' : ''
+                              item.is_favourite ? 'fill-espresso' : ''
                             }`}
                           />
                           {item.is_favourite ? 'Favourited' : 'Favourite'}
@@ -526,11 +526,11 @@ export const MyVocabularyPage: React.FC = () => {
                       <Button
                         type="button"
                         size="sm"
-                        variant="secondary"
+                        variant="primary"
                         className="w-full"
                         onClick={() => void handleCopyPrompt(item.word)}
                       >
-                        <Copy className="h-3.5 w-3.5 text-blush-pink" />
+                        <Copy className="h-3.5 w-3.5 text-sky-blue" />
                         Copy Prompt
                       </Button>
                     </div>
@@ -544,22 +544,22 @@ export const MyVocabularyPage: React.FC = () => {
 
       {/* Manual Copy Fallback Modal when Browser Blocks Clipboard */}
       {manualPromptModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep-night/80 p-4">
-          <Card tone="ivory" className="max-w-lg w-full space-y-4 border-soft-mauve shadow-soft">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-espresso/75 p-4">
+          <Card tone="ice" className="max-w-lg w-full space-y-4 border-mocha shadow-soft">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-royal-plum">
+              <h3 className="text-lg font-bold text-espresso">
                 Copy Prompt for “{manualPromptModal.word}”
               </h3>
               <button
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setManualPromptModal(null)}
-                className="text-royal-plum hover:text-soft-mauve cursor-pointer"
+                className="text-espresso hover:text-steel-blue cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="text-xs font-medium text-deep-night/80">
+            <p className="text-xs font-medium text-steel-blue">
               Select all text below and copy it, then paste into ChatGPT, Gemini, or any AI tool:
             </p>
             <textarea
@@ -567,10 +567,10 @@ export const MyVocabularyPage: React.FC = () => {
               rows={10}
               value={manualPromptModal.prompt}
               onFocus={(e) => e.target.select()}
-              className="w-full rounded-xl border border-soft-mauve bg-ivory p-3 text-xs font-medium text-deep-night"
+              className="w-full rounded-xl border border-mocha bg-ice-white p-3 text-xs font-medium text-espresso"
             />
             <div className="flex justify-end">
-              <Button size="sm" onClick={() => setManualPromptModal(null)}>
+              <Button size="sm" variant="primary" onClick={() => setManualPromptModal(null)}>
                 Done
               </Button>
             </div>
