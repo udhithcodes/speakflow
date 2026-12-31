@@ -5,7 +5,6 @@ import {
   Award,
   BarChart3,
   BookmarkPlus,
-  BookOpen,
   ClipboardCheck,
   Compass,
   Headphones,
@@ -48,12 +47,6 @@ export const AppLayout: React.FC = () => {
         queryFn: speakflowApi.getRoadmap,
         staleTime,
       });
-    } else if (to === '/vocabulary') {
-      void queryClient.prefetchQuery({
-        queryKey: ['daily-words', undefined],
-        queryFn: () => speakflowApi.getDailyWords(undefined),
-        staleTime,
-      });
     } else if (to === '/my-vocabulary') {
       void queryClient.prefetchQuery({
         queryKey: ['my-dictionary', 'all', 'recent', ''],
@@ -86,7 +79,6 @@ export const AppLayout: React.FC = () => {
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/roadmap', label: 'My 60-Day Journey', icon: Compass },
     { to: '/my-vocabulary', label: 'My Vocabulary', icon: BookmarkPlus },
-    { to: '/vocabulary', label: '15 Daily Words', icon: BookOpen },
     { to: '/speaking-lab', label: 'Speaking Lab', icon: Mic },
     { to: '/reading-practice', label: '100 Sentences & Test', icon: Volume2 },
     { to: '/listening-lab', label: 'Listening Lab', icon: Headphones },

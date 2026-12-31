@@ -17,6 +17,7 @@ interface VoiceListenButtonProps {
   speed?: SpeechSpeed;
   orderedSentences?: boolean;
   className?: string;
+  onListen?: () => void;
 }
 
 /**
@@ -32,6 +33,7 @@ export const VoiceListenButton: React.FC<VoiceListenButtonProps> = ({
   speed = 'normal',
   orderedSentences = false,
   className = '',
+  onListen,
 }) => {
   const autoId = useId();
   const effectiveId = itemId || `voice-${language}-${autoId}`;
@@ -141,14 +143,15 @@ export const VoiceListenButton: React.FC<VoiceListenButtonProps> = ({
   return (
     <button
       type="button"
-      onClick={() =>
+      onClick={() => {
+        onListen?.();
         void speakflowAudioManager.play(effectiveId, cleanText, {
           language,
           speed,
           orderedSentences,
           onError: handleError,
-        })
-      }
+        });
+      }}
       className={`inline-flex items-center gap-1.5 rounded-xl border border-mocha bg-ice-white px-2.5 py-1 text-xs font-bold text-espresso hover:border-steel-blue hover:bg-sky-blue/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue transition-colors cursor-pointer ${className}`}
       aria-label={`Listen to ${language === 'ta' ? 'Tamil' : 'English'} audio: ${cleanText}`}
     >
@@ -165,6 +168,7 @@ interface TamilVoiceButtonProps {
   speed?: SpeechSpeed;
   orderedSentences?: boolean;
   className?: string;
+  onListen?: () => void;
 }
 
 /** Convenience wrapper pre-configured for Indian Tamil (ta-IN) audio playback. */

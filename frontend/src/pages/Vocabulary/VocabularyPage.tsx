@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Copy,
   Languages,
-  Mic,
   Plus,
   Repeat,
   Search,
@@ -23,7 +22,6 @@ import {
   ConfidenceSelector,
   LoadingState,
   PageHeader,
-  ProgressBar,
   SpeakAloudButton,
 } from '../../components/ui';
 import {
@@ -37,11 +35,13 @@ import {
   parseChatGptVocabularyResponse,
 } from '../../utils/vocabularyParser';
 
-type ActiveTab = 'daily' | 'mydict' | 'tamilquiz' | 'library';
+type ActiveTab = 'mydict' | 'tamilquiz' | 'library';
 
 export const VocabularyPage: React.FC = () => {
   const [params, setParams] = useSearchParams();
-  const initialTab = (params.get('tab') as ActiveTab) || 'daily';
+  const requestedTab = params.get('tab');
+  const initialTab: ActiveTab =
+    requestedTab === 'tamilquiz' || requestedTab === 'library' ? requestedTab : 'mydict';
   const [tab, setTab] = useState<ActiveTab>(initialTab);
   const { auth } = useAuth();
   const { pushToast } = useToast();
@@ -49,10 +49,7 @@ export const VocabularyPage: React.FC = () => {
 
   const showTamil = auth?.profile.preferred_explanation_language === 'tamil';
 
-  // Tab 1: Daily 15 Speaking Words state
-  const [selectedDay, setSelectedDay] = useState<number | undefined>(undefined);
-
-  // Tab 2: My Dictionary & Weak Points state
+  // Tab 1: My Dictionary & Weak Points state
   const [dictSearch, setDictSearch] = useState('');
   const [weakOnly, setWeakOnly] = useState(false);
   const [newWord, setNewWord] = useState('');
@@ -89,14 +86,9 @@ export const VocabularyPage: React.FC = () => {
     }>;
   } | null>(null);
 
-  // Tab 4: Library filter
+  // Library filter
   const [search, setSearch] = useState('');
   const [difficulty, setDifficulty] = useState('');
-
-  const dailyWordsQuery = useQuery({
-    queryKey: ['daily-words', selectedDay],
-    queryFn: () => speakflowApi.getDailyWords(selectedDay),
-  });
 
   const myDictQuery = useQuery({
     queryKey: ['my-dictionary', weakOnly, dictSearch],
@@ -139,7 +131,6 @@ export const VocabularyPage: React.FC = () => {
       await speakflowApi.reviewVocabulary(id, payload);
       pushToast(toastMsg, 'success');
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['daily-words'] }),
         queryClient.invalidateQueries({ queryKey: ['vocabulary'] }),
         queryClient.invalidateQueries({ queryKey: ['my-dictionary'] }),
         queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
@@ -304,20 +295,18 @@ export const VocabularyPage: React.FC = () => {
   }, [myDictQuery.data]);
 
   const activeDrillItem = weakDrillDeck[drillIndex % Math.max(1, weakDrillDeck.length)];
-  const dailyData = dailyWordsQuery.data;
 
   return (
     <div className="space-y-6 animate-fade-in">
       <PageHeader
-        title="Vocabulary, 15 Daily Words & My Dictionary"
-        subtitle="Speak 15 new words every day, save tough words into My Dictionary for frequent weak-point drills, and practice English → Tamil match."
+        title="Vocabulary & Weak-Point Practice"
+        subtitle="Practice weak-point words, test English → Tamil matching, and browse core SpeakFlow vocabulary."
       />
 
       {/* Navigation Tabs */}
       <div className="flex flex-wrap gap-2">
         {(
           [
-            { id: 'daily', label: '15 Daily Words', icon: Mic },
             {
               id: 'mydict',
               label: `My Dict & Weak Points (${myDictQuery.data?.total_weak_points ?? 0})`,
@@ -346,132 +335,7 @@ export const VocabularyPage: React.FC = () => {
         })}
       </div>
 
-      {/* TAB 1: TODAY'S 15 DAILY WORDS TO SPEAK */}
-      {tab === 'daily' && (
-        <div className="space-y-5">
-          {dailyWordsQuery.isLoading || !dailyData ? (
-            <LoadingState label="Loading today's 15 speaking words..." />
-          ) : (
-            <>
-              <Card tone="espresso" className="space-y-4 border-mocha/60">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <Badge tone="sky">
-                      Day {dailyData.day_number} • {dailyData.total_words} Daily Words
-                    </Badge>
-                    <h2 className="mt-2 text-xl font-bold text-ice-white">
-                      {dailyData.lesson_title}
-                    </h2>
-                    <p className="text-xs font-medium text-ice-white/85">
-                      Listen to each word, speak it aloud in the example sentence, and track all 15
-                      daily words.
-                    </p>
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-bold text-sky-blue">
-                      Choose Day
-                    </label>
-                    <select
-                      value={dailyData.day_number}
-                      onChange={(e) => setSelectedDay(Number(e.target.value))}
-                      className="rounded-xl border border-mocha bg-ice-white px-3 py-2 text-xs font-bold text-espresso focus:border-steel-blue focus:outline-none"
-                    >
-                      {Array.from({ length: 60 }, (_, i) => i + 1).map((d) => (
-                        <option key={d} value={d}>
-                          Day {d} (15 Words)
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <ProgressBar
-                  value={(dailyData.spoken_today_count / Math.max(1, dailyData.total_words)) * 100}
-                  label={`${dailyData.spoken_today_count} of ${dailyData.total_words} words spoken aloud`}
-                  surface="dark"
-                  tone="sky"
-                />
-              </Card>
-
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {dailyData.words.map((item, idx) => (
-                  <Card
-                    key={item.id}
-                    tone="ice"
-                    className="space-y-3 border-mocha/55 flex flex-col justify-between"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <span className="text-[11px] font-bold text-steel-blue">
-                            Word {idx + 1} of {dailyData.total_words}
-                          </span>
-                          <h3 className="text-lg font-extrabold text-espresso">{item.word}</h3>
-                          <p className="text-xs font-semibold text-steel-blue">
-                            {item.part_of_speech} {item.phonetic ? `• ${item.phonetic}` : ''}
-                          </p>
-                        </div>
-                        <SpeakAloudButton text={`${item.word}. ${item.example_sentence}`} />
-                      </div>
-
-                      <div className="space-y-1">
-                        <p className="text-sm font-semibold text-espresso">
-                          {item.meaning_english}
-                        </p>
-                        <p className="text-xs font-semibold text-steel-blue">{item.meaning_tamil}</p>
-                      </div>
-
-                      <p className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3 text-xs font-medium text-espresso">
-                        “{item.example_sentence}”
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-mocha/30">
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant={item.spoken_count > 0 ? 'primary' : 'secondary'}
-                        onClick={() =>
-                          void handleVocabUpdate(
-                            item.id,
-                            { spoken_practiced: true },
-                            `Spoke "${item.word}" aloud! +3 XP`
-                          )
-                        }
-                      >
-                        <Mic className="h-3.5 w-3.5" />
-                        {item.spoken_count > 0
-                          ? `Spoke (${item.spoken_count}x)`
-                          : 'Spoke This Aloud'}
-                      </Button>
-
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant={item.is_weak_point ? 'highlight' : 'outline'}
-                        onClick={() =>
-                          void handleVocabUpdate(
-                            item.id,
-                            { is_weak_point: !item.is_weak_point },
-                            item.is_weak_point
-                              ? 'Removed from Weak Points.'
-                              : 'Added to My Dict Weak Points!'
-                          )
-                        }
-                      >
-                        <BookmarkPlus className="h-3.5 w-3.5" />
-                        {item.is_weak_point ? 'Weak Point' : '+ Weak'}
-                      </Button>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      )}
-
-      {/* TAB 2: MY DICTIONARY & WEAK POINTS PRACTICE */}
+      {/* TAB 1: MY DICTIONARY & WEAK POINTS PRACTICE */}
       {tab === 'mydict' && (
         <div className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-12">
@@ -1144,17 +1008,62 @@ export const VocabularyPage: React.FC = () => {
                     </Badge>
                   </div>
 
-                  <div className="space-y-1">
-                    <p className="text-sm font-semibold text-espresso">{item.meaning_english}</p>
-                    <p className="text-xs font-semibold text-steel-blue">{item.meaning_tamil}</p>
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-sm font-semibold text-espresso">{item.meaning_english}</p>
+                      <VoiceListenButton
+                        itemId={`lib-en-word-${item.id}`}
+                        language="en"
+                        text={item.word}
+                      />
+                    </div>
+                    {item.meaning_tamil && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mocha/40 bg-ice-white px-2.5 py-2">
+                        <span className="text-xs font-semibold text-steel-blue">
+                          {item.meaning_tamil}
+                        </span>
+                        <TamilVoiceButton
+                          itemId={`lib-ta-meaning-${item.id}`}
+                          text={item.meaning_tamil}
+                        />
+                      </div>
+                    )}
                   </div>
 
-                  <p className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3 text-xs font-medium text-espresso">
-                    Example: “{item.example_sentence}”
-                  </p>
+                  {item.example_sentence && (
+                    <div className="rounded-xl border border-sky-blue bg-sky-blue/25 p-3 space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wide text-steel-blue">
+                          English Example
+                        </span>
+                        <VoiceListenButton
+                          itemId={`lib-en-example-${item.id}`}
+                          language="en"
+                          orderedSentences
+                          text={item.example_sentence}
+                        />
+                      </div>
+                      <OrderedSentenceList text={item.example_sentence} />
+                    </div>
+                  )}
+
+                  {item.example_tamil && (
+                    <div className="rounded-xl border border-mocha/40 bg-ice-white p-3 space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wide text-steel-blue">
+                          Tamil Example
+                        </span>
+                        <TamilVoiceButton
+                          itemId={`lib-ta-example-${item.id}`}
+                          orderedSentences
+                          text={item.example_tamil}
+                        />
+                      </div>
+                      <OrderedSentenceList text={item.example_tamil} />
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <SpeakAloudButton text={`${item.word}. ${item.example_sentence}`} />
                     <div className="flex flex-wrap gap-1.5">
                       <Button
                         type="button"

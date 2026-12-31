@@ -101,6 +101,8 @@ export interface VocabularyItem {
   weak_note?: string | null;
   spoken_count: number;
   spoken_today: boolean;
+  listened_count?: number;
+  listened_today?: boolean;
 }
 
 export interface DailyWordsResponse {
@@ -108,6 +110,9 @@ export interface DailyWordsResponse {
   lesson_title: string;
   total_words: number;
   spoken_today_count: number;
+  listened_count?: number;
+  completed_count?: number;
+  weak_count?: number;
   words: VocabularyItem[];
 }
 

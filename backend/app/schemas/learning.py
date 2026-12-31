@@ -67,6 +67,8 @@ class VocabularyItemOut(BaseModel):
     weak_note: Optional[str] = None
     spoken_count: int = 0
     spoken_today: bool = False
+    listened_count: int = 0
+    listened_today: bool = False
 
 
 class VocabularyReviewRequest(BaseModel):
@@ -74,6 +76,7 @@ class VocabularyReviewRequest(BaseModel):
     is_weak_point: Optional[bool] = None
     weak_note: Optional[str] = Field(default=None, max_length=300)
     spoken_practiced: bool = False
+    listened_practiced: bool = False
 
 
 class TranslationQuizQuestionOut(BaseModel):

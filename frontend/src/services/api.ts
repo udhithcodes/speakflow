@@ -198,6 +198,7 @@ export const speakflowApi = {
       is_weak_point?: boolean;
       weak_note?: string;
       spoken_practiced?: boolean;
+      listened_practiced?: boolean;
     }
   ) => (await apiClient.post<VocabularyItem>(`/vocabulary/${vocabularyId}/review`, payload)).data,
 

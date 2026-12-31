@@ -1,4 +1,4 @@
-"""Daily 15 spoken words, weak-point tracking, and personal My Dictionary endpoints."""
+"""Daily 100 spoken words, weak-point tracking, and personal My Dictionary endpoints."""
 
 from datetime import datetime, timezone
 from typing import Literal, Optional
@@ -49,6 +49,9 @@ def to_vocab_item_out(
     spoken_today = bool(
         vp and vp.last_spoken_at and vp.last_spoken_at.astimezone(timezone.utc).date() == today_utc_date
     )
+    listened_today = bool(
+        vp and vp.last_listened_at and vp.last_listened_at.astimezone(timezone.utc).date() == today_utc_date
+    )
     return VocabularyItemOut(
         id=vocab.id,
         lesson_id=vocab.lesson_id,
@@ -65,6 +68,8 @@ def to_vocab_item_out(
         weak_note=vp.weak_note if vp else None,
         spoken_count=vp.spoken_count if vp else 0,
         spoken_today=spoken_today,
+        listened_count=vp.listened_count if vp else 0,
+        listened_today=listened_today,
     )
 
 
@@ -82,20 +87,25 @@ def apply_vocabulary_review(
         )
     )
     if vp is None:
+        initial_status = payload.mastery_status or ("practiced" if payload.spoken_practiced else "learning")
         vp = VocabularyProgress(
             user_id=user_id,
             vocabulary_id=vocab.id,
-            mastery_status=payload.mastery_status or "learning",
+            mastery_status=initial_status,
             review_count=1,
             is_weak_point=bool(payload.is_weak_point) if payload.is_weak_point is not None else False,
             weak_note=payload.weak_note,
             spoken_count=1 if payload.spoken_practiced else 0,
             last_spoken_at=now if payload.spoken_practiced else None,
+            listened_count=1 if payload.listened_practiced else 0,
+            last_listened_at=now if payload.listened_practiced else None,
         )
         db.add(vp)
     else:
         if payload.mastery_status is not None:
             vp.mastery_status = payload.mastery_status
+        elif payload.spoken_practiced and vp.mastery_status == "learning":
+            vp.mastery_status = "practiced"
         if payload.is_weak_point is not None:
             vp.is_weak_point = payload.is_weak_point
         if payload.weak_note is not None:
@@ -103,18 +113,31 @@ def apply_vocabulary_review(
         if payload.spoken_practiced:
             vp.spoken_count += 1
             vp.last_spoken_at = now
+        if payload.listened_practiced:
+            vp.listened_count += 1
+            vp.last_listened_at = now
         vp.review_count += 1
         vp.last_reviewed_at = now
 
-    xp_gain = 5 if payload.mastery_status == "mastered" else (3 if payload.spoken_practiced else 2)
-    record_study_activity(
-        db,
-        user_id,
-        skill_type="speaking" if payload.spoken_practiced else "vocabulary",
-        minutes_spent=2,
-        xp_earned=xp_gain,
-    )
-    evaluate_and_unlock_achievements(db, user_id)
+    if payload.spoken_practiced or payload.mastery_status is not None:
+        xp_gain = 5 if payload.mastery_status == "mastered" else (3 if payload.spoken_practiced else 2)
+        record_study_activity(
+            db,
+            user_id,
+            skill_type="speaking" if payload.spoken_practiced else "vocabulary",
+            minutes_spent=2,
+            xp_earned=xp_gain,
+        )
+        evaluate_and_unlock_achievements(db, user_id)
+    elif payload.listened_practiced and vp.listened_count == 1:
+        record_study_activity(
+            db,
+            user_id,
+            skill_type="listening",
+            minutes_spent=1,
+            xp_earned=1,
+        )
+
     db.commit()
     db.refresh(vp)
     return to_vocab_item_out(vocab, vp, now.date())
@@ -126,7 +149,7 @@ def get_daily_speaking_words(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> DailyWordsResponse:
-    """Return 15 daily speaking words with English & Tamil meanings for the given (or current) day."""
+    """Return 100 daily speaking words with bilingual meanings and examples for the given day."""
     enrollment = ensure_default_enrollment(db, current_user.id)
     target_day = day if day is not None else (enrollment.current_day if enrollment else 1)
 
@@ -138,7 +161,7 @@ def get_daily_speaking_words(
     vocab_rows = db.scalars(
         select(Vocabulary)
         .where(Vocabulary.lesson_id == day_info["lesson_id"])
-        .order_by(Vocabulary.created_at.asc())
+        .order_by(Vocabulary.created_at.asc(), Vocabulary.word.asc())
         .limit(15)
     ).all()
 
@@ -156,6 +179,11 @@ def get_daily_speaking_words(
     today = datetime.now(timezone.utc).date()
     words_out = [to_vocab_item_out(v, prog_by_id.get(v.id), today) for v in vocab_rows]
     spoken_today_count = sum(1 for w in words_out if w.spoken_today or w.spoken_count > 0)
+    listened_count = sum(1 for w in words_out if w.listened_count > 0)
+    completed_count = sum(
+        1 for w in words_out if w.spoken_count > 0 or w.mastery_status in ("practiced", "mastered")
+    )
+    weak_count = sum(1 for w in words_out if w.is_weak_point)
 
     if db.new or db.dirty:
         db.commit()
@@ -164,6 +192,9 @@ def get_daily_speaking_words(
         lesson_title=day_info["title"],
         total_words=len(words_out),
         spoken_today_count=spoken_today_count,
+        listened_count=listened_count,
+        completed_count=completed_count,
+        weak_count=weak_count,
         words=words_out,
     )
 

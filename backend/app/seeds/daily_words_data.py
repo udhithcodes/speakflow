@@ -1,4 +1,6 @@
-"""Combined daily speaking words (15 unique words per day for Days 1-60)."""
+"""Daily speaking words loader across Days 1-60."""
+
+from typing import Dict, List
 
 from app.seeds.daily_words_1_30 import DAILY_WORDS_1_TO_30
 from app.seeds.daily_words_31_60 import DAILY_WORDS_31_TO_60
@@ -11,7 +13,8 @@ def _rw(word: str, phonetic: str, pos: str, en: str, ta: str, example: str) -> d
         "pos": pos,
         "en": en,
         "ta": ta,
-        "example": example,
+        "example_sentence": example,
+        "example_tamil": None,
     }
 
 

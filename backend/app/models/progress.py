@@ -133,6 +133,10 @@ class VocabularyProgress(UUIDTimestampMixin, Base):
         Integer, default=0, server_default="0", nullable=False
     )
     last_spoken_at: Mapped[Optional[datetime]] = mapped_column(UTCDateTime(), nullable=True)
+    listened_count: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", nullable=False
+    )
+    last_listened_at: Mapped[Optional[datetime]] = mapped_column(UTCDateTime(), nullable=True)
     last_reviewed_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utc_now, nullable=False)
 
 

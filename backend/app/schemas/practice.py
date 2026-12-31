@@ -1,4 +1,4 @@
-"""Pydantic schemas for Personal Dictionary, Daily 15 Words, English->Tamil Quiz, 100 Sentences, and Proctor Tests."""
+"""Pydantic schemas for Personal Dictionary, Daily Words, English->Tamil Quiz, 100 Sentences, and Proctor Tests."""
 
 from datetime import datetime
 from typing import Any, Dict, List, Literal, Optional
@@ -13,6 +13,9 @@ class DailyWordsResponse(BaseModel):
     lesson_title: str
     total_words: int
     spoken_today_count: int
+    listened_count: int = 0
+    completed_count: int = 0
+    weak_count: int = 0
     words: List[VocabularyItemOut]
 
 

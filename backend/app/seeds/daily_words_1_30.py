@@ -428,7 +428,7 @@ DAILY_WORDS_1_TO_30 = {
         _w("mindset", "/ˈmaɪnd.set/", "noun", "Your usual attitude and confidence level.", "மனநிலை", "A calm growth mindset changes everything."),
         _w("confidence", "/ˈkɒn.fɪ.dəns/", "noun", "Trust in your own speaking ability.", "தன்னம்பிக்கை", "Confidence comes directly from active practice."),
         _w("listen", "/ˈlɪs.ən/", "verb", "Hear yourself and others carefully.", "கவனித்துக் கேட்டல்", "Listen to your own recordings without judgment."),
-        _w("daily", "/ˈdeɪ.li/", "adverb", "Happening every single day.", "தினமும்", "Learning 15 words daily steadily builds richness."),
+        _w("daily", "/ˈdeɪ.li/", "adverb", "Happening every single day.", "தினமும்", "Learning 100 words daily steadily builds richness."),
         _w("narrative", "/ˈnær.ə.tɪv/", "noun", "Clear connected story from start to finish.", "தொடர் கதை / விவரணம்", "Every good answer follows a simple narrative."),
         _w("progress", "/ˈprɒɡ.res/", "noun", "Real measurable movement forward.", "முன்னேற்றம்", "Look back at Day 1 to see your progress."),
         _w("rhythm", "/ˈrɪð.əm/", "noun", "Natural rise, fall, and beat in spoken English.", "சந்தம் / ஓசை", "Stressing action words gives English its rhythm."),

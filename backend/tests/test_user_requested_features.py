@@ -108,7 +108,7 @@ def test_issue2_daily_15_words_and_issue4_my_dictionary_weak_points(client: Test
     other = create_authenticated_user(email="dictother@speakflow.test")
     client.cookies.update(owner["cookies"])
 
-    # Issue #2: Daily endpoint returns 15 words with meanings across days
+    # Daily endpoint returns 15 words with IPA, part of speech, English & Tamil meanings across days
     for day_check in (1, 15, 31, 60):
         daily = client.get(f"/api/v1/vocabulary/daily?day={day_check}")
         assert daily.status_code == 200
@@ -116,12 +116,25 @@ def test_issue2_daily_15_words_and_issue4_my_dictionary_weak_points(client: Test
         assert payload["day_number"] == day_check
         assert payload["total_words"] == 15
         assert len(payload["words"]) == 15
-        assert payload["words"][0]["meaning_english"]
-        assert payload["words"][0]["meaning_tamil"]
+        first = payload["words"][0]
+        assert first["part_of_speech"]
+        assert first["phonetic"]
+        assert first["meaning_english"]
+        assert first["meaning_tamil"]
+        assert first["example_sentence"]
 
-    # Mark first word as spoken aloud & weak point
+    # Record listened, spoken aloud, & weak point for persistence across sessions
     day1_words = client.get("/api/v1/vocabulary/daily?day=1").json()["words"]
     w0 = day1_words[0]
+    listened = client.post(
+        f"/api/v1/vocabulary/{w0['id']}/review",
+        json={"listened_practiced": True},
+        headers=owner["headers"],
+    )
+    assert listened.status_code == 200
+    assert listened.json()["listened_count"] == 1
+    assert listened.json()["listened_today"] is True
+
     rev = client.post(
         f"/api/v1/vocabulary/{w0['id']}/review",
         json={"spoken_practiced": True, "is_weak_point": True, "weak_note": "Tricky ending"},
@@ -130,6 +143,12 @@ def test_issue2_daily_15_words_and_issue4_my_dictionary_weak_points(client: Test
     assert rev.status_code == 200
     assert rev.json()["spoken_count"] == 1
     assert rev.json()["is_weak_point"] is True
+
+    daily_after = client.get("/api/v1/vocabulary/daily?day=1").json()
+    assert daily_after["listened_count"] == 1
+    assert daily_after["spoken_today_count"] == 1
+    assert daily_after["completed_count"] == 1
+    assert daily_after["weak_count"] == 1
 
     # Issue #4: Add custom word to My Dictionary & practice weak points frequently
     created = client.post(

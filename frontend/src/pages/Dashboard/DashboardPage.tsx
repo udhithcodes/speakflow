@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
   BookmarkPlus,
-  BookOpen,
   Compass,
   Flame,
   Headphones,
@@ -59,12 +58,6 @@ export const DashboardPage: React.FC = () => {
       desc: 'Save words & copy ChatGPT prompts',
       to: '/my-vocabulary',
       icon: BookmarkPlus,
-    },
-    {
-      title: '15 Daily Words',
-      desc: `${data.daily_words_spoken_count ?? 0}/15 spoken today`,
-      to: '/vocabulary',
-      icon: BookOpen,
     },
     {
       title: '100 Sentences & Proctor Test',
@@ -202,7 +195,7 @@ export const DashboardPage: React.FC = () => {
       {/* Quick Access */}
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-espresso">Quick Access</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {quickActions.map((act) => {
             const Icon = act.icon;
             return (

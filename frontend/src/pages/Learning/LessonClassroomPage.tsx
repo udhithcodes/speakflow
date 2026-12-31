@@ -26,6 +26,11 @@ import {
   PageHeader,
   SpeakAloudButton,
 } from '../../components/ui';
+import {
+  OrderedSentenceList,
+  TamilVoiceButton,
+  VoiceListenButton,
+} from '../../components/TamilVoiceButton';
 
 export const LessonClassroomPage: React.FC = () => {
   const { dayNumber } = useParams();
@@ -37,6 +42,7 @@ export const LessonClassroomPage: React.FC = () => {
   const [showTamil, setShowTamil] = useState(
     auth?.profile.preferred_explanation_language === 'tamil'
   );
+  const [showAllLessonVocab, setShowAllLessonVocab] = useState(false);
   const [selectedTokens, setSelectedTokens] = useState<string[]>([]);
   const [sentenceFeedback, setSentenceFeedback] = useState<string | null>(null);
   const [listeningChoice, setListeningChoice] = useState('');
@@ -344,43 +350,93 @@ export const LessonClassroomPage: React.FC = () => {
         </div>
       </Card>
 
-      {/* 4: 15 Daily Speaking Words */}
+      {/* 4: Lesson Vocabulary */}
       <Card tone="ice" className="space-y-4 border-mocha/55">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-steel-blue" />
             <h2 className="text-lg font-bold text-espresso">
-              4. Today&apos;s {lesson.vocabulary_items.length} Speaking Words &amp; Meanings
+              4. Today&apos;s Vocabulary &amp; Meanings
             </h2>
           </div>
-          <Badge tone="sky">
-            {lesson.vocabulary_items.filter((v) => v.spoken_count > 0).length} /{' '}
-            {lesson.vocabulary_items.length} spoken
-          </Badge>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="sky">
+              {lesson.vocabulary_items.filter((v) => v.spoken_count > 0).length} /{' '}
+              {lesson.vocabulary_items.length} spoken
+            </Badge>
+            <Link to="/my-vocabulary">
+              <Button type="button" size="sm" variant="secondary">
+                Open My Vocabulary
+              </Button>
+            </Link>
+          </div>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {lesson.vocabulary_items.map((v) => (
+          {(showAllLessonVocab
+            ? lesson.vocabulary_items
+            : lesson.vocabulary_items.slice(0, 12)
+          ).map((v) => (
             <div
               key={v.id}
               className="rounded-xl border border-mocha/50 bg-ice-white p-4 space-y-2 flex flex-col justify-between"
             >
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <span className="text-base font-extrabold text-espresso">{v.word}</span>
                     {v.phonetic && (
                       <span className="block text-xs font-medium text-steel-blue">
-                        {v.phonetic}
+                        {v.part_of_speech} • {v.phonetic}
                       </span>
                     )}
                   </div>
-                  <SpeakAloudButton text={`${v.word}. ${v.example_sentence}`} />
+                  <VoiceListenButton
+                    itemId={`lesson-en-word-${v.id}`}
+                    language="en"
+                    text={v.word}
+                  />
                 </div>
                 <p className="text-xs font-semibold text-espresso">{v.meaning_english}</p>
-                <p className="text-xs font-semibold text-steel-blue">{v.meaning_tamil}</p>
-                <p className="rounded-xl bg-sky-blue/25 px-3 py-2 text-xs font-medium text-espresso border border-sky-blue">
-                  “{v.example_sentence}”
-                </p>
+                {v.meaning_tamil && (
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-xl border border-mocha/40 bg-ice-white px-2.5 py-2">
+                    <span className="text-xs font-semibold text-steel-blue">{v.meaning_tamil}</span>
+                    <TamilVoiceButton
+                      itemId={`lesson-ta-meaning-${v.id}`}
+                      text={v.meaning_tamil}
+                    />
+                  </div>
+                )}
+                {v.example_sentence && (
+                  <div className="rounded-xl bg-sky-blue/25 px-3 py-2 space-y-1 border border-sky-blue">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="text-[11px] font-bold uppercase text-steel-blue">
+                        English Example
+                      </span>
+                      <VoiceListenButton
+                        itemId={`lesson-en-example-${v.id}`}
+                        language="en"
+                        orderedSentences
+                        text={v.example_sentence}
+                      />
+                    </div>
+                    <OrderedSentenceList text={v.example_sentence} />
+                  </div>
+                )}
+                {v.example_tamil && (
+                  <div className="rounded-xl border border-mocha/40 bg-ice-white px-3 py-2 space-y-1">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="text-[11px] font-bold uppercase text-steel-blue">
+                        Tamil Example
+                      </span>
+                      <TamilVoiceButton
+                        itemId={`lesson-ta-example-${v.id}`}
+                        orderedSentences
+                        text={v.example_tamil}
+                      />
+                    </div>
+                    <OrderedSentenceList text={v.example_tamil} />
+                  </div>
+                )}
               </div>
               <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2">
                 <Button
@@ -405,6 +461,20 @@ export const LessonClassroomPage: React.FC = () => {
             </div>
           ))}
         </div>
+        {lesson.vocabulary_items.length > 12 && (
+          <div className="flex justify-center pt-1">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setShowAllLessonVocab((prev) => !prev)}
+            >
+              {showAllLessonVocab
+                ? 'Show First 12 Words'
+                : `Show All ${lesson.vocabulary_items.length} Words`}
+            </Button>
+          </div>
+        )}
       </Card>
 
       {/* English -> Tamil: Choose the Best Answer */}

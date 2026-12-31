@@ -1,4 +1,4 @@
-"""Idempotent database seeder for SpeakFlow's 60-day curriculum, assessments, 15 daily words, and 100 sentences."""
+"""Idempotent database seeder for SpeakFlow's 60-day curriculum, assessments, 100 daily words, and 100 sentences."""
 
 from datetime import datetime, timedelta, timezone
 
@@ -30,7 +30,7 @@ COURSE_SLUG = "speakflow-60-days"
 
 
 def seed_database(db: Session) -> dict:
-    """Seed SpeakFlow course, 6 levels, 60 days, 15 words/day, 100 sentences, exercises, and achievements."""
+    """Seed SpeakFlow course, 6 levels, 60 days, vocabulary words, 100 sentences, exercises, and achievements."""
     existing_course = db.scalar(select(Course).where(Course.slug == COURSE_SLUG))
     if existing_course is None:
         course = Course(
@@ -70,10 +70,34 @@ def seed_database(db: Session) -> dict:
         ls.day_number: ls
         for ls in db.scalars(select(Lesson).where(Lesson.course_id == course.id)).all()
     }
+    existing_vocab_rows_by_key: dict[tuple, Vocabulary] = {}
     existing_vocab_by_lesson: dict = {}
-    for lid, word_val in db.execute(select(Vocabulary.lesson_id, Vocabulary.word)).all():
-        if lid:
-            existing_vocab_by_lesson.setdefault(lid, set()).add(word_val.strip().lower())
+    for vocab_row in db.scalars(select(Vocabulary)).all():
+        if vocab_row.lesson_id:
+            w_norm = vocab_row.word.strip().lower()
+            existing_vocab_rows_by_key[(vocab_row.lesson_id, w_norm)] = vocab_row
+            existing_vocab_by_lesson.setdefault(vocab_row.lesson_id, set()).add(w_norm)
+
+    new_vocab_batch: list[Vocabulary] = []
+
+    def _build_day_candidates(day_number: int, lesson_item: dict) -> list[dict]:
+        fallback = (
+            list(lesson_item["vocabulary"])
+            + list(DAILY_EXTRA_WORDS.get(day_number, []))
+            + RESERVE_DAILY_WORDS
+        )
+        return [
+            {
+                "word": v["word"],
+                "phonetic": v.get("phonetic"),
+                "pos": v.get("pos", "phrase"),
+                "en": v["en"],
+                "ta": v["ta"],
+                "example_sentence": v.get("example_sentence") or v.get("example", ""),
+                "example_tamil": v.get("example_tamil"),
+            }
+            for v in fallback
+        ]
 
     for item in all_lessons:
         day_num = item["day_number"]
@@ -83,22 +107,31 @@ def seed_database(db: Session) -> dict:
             if item["level_number"] <= 2
             else ("intermediate" if item["level_number"] <= 4 else "advanced")
         )
-        combined_vocab = (
-            list(item["vocabulary"])
-            + list(DAILY_EXTRA_WORDS.get(day_num, []))
-            + RESERVE_DAILY_WORDS
-        )
+        combined_vocab = _build_day_candidates(day_num, item)
 
         if existing_lesson is not None:
             existing_words = existing_vocab_by_lesson.setdefault(existing_lesson.id, set())
             for v in combined_vocab:
+                w_key = v["word"].strip().lower()
+                if not w_key:
+                    continue
+                existing_obj = existing_vocab_rows_by_key.get((existing_lesson.id, w_key))
+                if existing_obj is not None:
+                    existing_obj.phonetic = v.get("phonetic")
+                    existing_obj.part_of_speech = v.get("pos", "phrase")
+                    existing_obj.meaning_english = v["en"]
+                    existing_obj.meaning_tamil = v["ta"]
+                    existing_obj.example_sentence = v["example_sentence"]
+                    if v.get("example_tamil") is not None:
+                        existing_obj.example_tamil = v["example_tamil"]
+                    existing_obj.difficulty_level = difficulty
+                    continue
                 if len(existing_words) >= 15:
                     break
-                w_key = v["word"].strip().lower()
                 if w_key in existing_words:
                     continue
                 existing_words.add(w_key)
-                db.add(
+                new_vocab_batch.append(
                     Vocabulary(
                         lesson_id=existing_lesson.id,
                         word=v["word"],
@@ -106,7 +139,8 @@ def seed_database(db: Session) -> dict:
                         part_of_speech=v.get("pos", "phrase"),
                         meaning_english=v["en"],
                         meaning_tamil=v["ta"],
-                        example_sentence=v["example"],
+                        example_sentence=v["example_sentence"],
+                        example_tamil=v.get("example_tamil"),
                         difficulty_level=difficulty,
                     )
                 )
@@ -149,15 +183,14 @@ def seed_database(db: Session) -> dict:
         db.add(translation)
 
         seen_words = set()
-        vocab_rows = []
         for v in combined_vocab:
-            if len(vocab_rows) >= 15:
+            if len(seen_words) >= 15:
                 break
             w_key = v["word"].strip().lower()
-            if w_key in seen_words:
+            if not w_key or w_key in seen_words:
                 continue
             seen_words.add(w_key)
-            vocab_rows.append(
+            new_vocab_batch.append(
                 Vocabulary(
                     lesson_id=lesson.id,
                     word=v["word"],
@@ -165,11 +198,11 @@ def seed_database(db: Session) -> dict:
                     part_of_speech=v.get("pos", "phrase"),
                     meaning_english=v["en"],
                     meaning_tamil=v["ta"],
-                    example_sentence=v["example"],
+                    example_sentence=v["example_sentence"],
+                    example_tamil=v.get("example_tamil"),
                     difficulty_level=difficulty,
                 )
             )
-        db.add_all(vocab_rows)
 
         activities = [
             LessonActivity(
@@ -224,6 +257,9 @@ def seed_database(db: Session) -> dict:
                     order_index=idx,
                 )
             )
+
+    if new_vocab_batch:
+        db.add_all(new_vocab_batch)
 
     existing_initial_orders = set(
         db.scalars(
