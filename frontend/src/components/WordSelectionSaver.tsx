@@ -201,6 +201,25 @@ export const WordSelectionSaver: React.FC<{
     if (!selection || saving) return;
     setSaving(true);
     const wordToSave = selection.word;
+    const targetUrl = `/my-vocabulary?highlight=${encodeURIComponent(wordToSave)}`;
+    speakflowAudioManager.stop(POPUP_AUDIO_ID);
+
+    // Open synchronously inside the click gesture so desktop/mobile browsers don't block the new tab
+    let vocabTab: Window | null = null;
+    try {
+      vocabTab = window.open('', '_blank');
+      if (vocabTab) {
+        try {
+          vocabTab.document.title = 'Opening My Vocabulary...';
+        } catch {
+          // Ignore document title fallback errors
+        }
+      }
+    } catch {
+      vocabTab = null;
+    }
+
+    let shouldOpenTab = false;
     try {
       await speakflowApi.addMyDictionaryWord({
         word: wordToSave,
@@ -208,9 +227,8 @@ export const WordSelectionSaver: React.FC<{
         is_weak_point: false,
       });
       pushToast('Word saved successfully!', 'success');
-      window.getSelection()?.removeAllRanges();
-      setSelection(null);
-      await Promise.all([
+      shouldOpenTab = true;
+      void Promise.all([
         queryClient.invalidateQueries({ queryKey: ['my-dictionary'] }),
         queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
       ]);
@@ -218,13 +236,28 @@ export const WordSelectionSaver: React.FC<{
       const code = extractErrorCode(err);
       if (code === 'WORD_ALREADY_SAVED') {
         pushToast(`"${wordToSave}" is already saved in My Vocabulary.`);
+        shouldOpenTab = true;
       } else {
         pushToast(extractErrorMessage(err));
       }
+    } finally {
       window.getSelection()?.removeAllRanges();
       setSelection(null);
-    } finally {
       setSaving(false);
+    }
+
+    if (shouldOpenTab) {
+      if (vocabTab && !vocabTab.closed) {
+        vocabTab.opener = null;
+        vocabTab.location.replace(targetUrl);
+      } else {
+        pushToast(`"${wordToSave}" is ready in My Vocabulary.`, 'success', {
+          label: 'Open My Vocabulary',
+          href: targetUrl,
+        });
+      }
+    } else if (vocabTab && !vocabTab.closed) {
+      vocabTab.close();
     }
   };
 

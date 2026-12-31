@@ -1,4 +1,5 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   AlertCircle,
@@ -42,9 +43,15 @@ import {
 } from '../../utils/vocabularyParser';
 
 export const MyVocabularyPage: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const { pushToast } = useToast();
   const queryClient = useQueryClient();
   const formCardRef = useRef<HTMLDivElement | null>(null);
+  const highlightedCardRef = useRef<HTMLDivElement | null>(null);
+  const hasScrolledHighlightRef = useRef<string | null>(null);
+
+  const highlightParam = searchParams.get('highlight')?.trim() || '';
+  const [activeHighlight, setActiveHighlight] = useState(highlightParam);
 
   const [search, setSearch] = useState('');
   const [filterMode, setFilterMode] = useState<'all' | 'favourites' | 'weak'>('all');
@@ -334,6 +341,36 @@ export const MyVocabularyPage: React.FC = () => {
   const data = dictQuery.data;
   const words = data?.personal_words || [];
   const weakCurriculumWords = data?.weak_curriculum_words || [];
+
+  useEffect(() => {
+    if (highlightParam) {
+      setActiveHighlight(highlightParam);
+      hasScrolledHighlightRef.current = null;
+    }
+  }, [highlightParam]);
+
+  useEffect(() => {
+    if (!activeHighlight || dictQuery.isLoading || words.length === 0) return;
+    const normalizedTarget = activeHighlight.toLowerCase();
+    const matched = words.some((w) => w.word.trim().toLowerCase() === normalizedTarget);
+    if (!matched) return;
+
+    if (hasScrolledHighlightRef.current !== normalizedTarget) {
+      hasScrolledHighlightRef.current = normalizedTarget;
+      window.setTimeout(() => {
+        highlightedCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 90);
+    }
+
+    if (highlightParam) {
+      setSearchParams({}, { replace: true });
+    }
+
+    const fadeTimer = window.setTimeout(() => {
+      setActiveHighlight('');
+    }, 8000);
+    return () => window.clearTimeout(fadeTimer);
+  }, [activeHighlight, dictQuery.isLoading, highlightParam, setSearchParams, words]);
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -630,12 +667,23 @@ export const MyVocabularyPage: React.FC = () => {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {words.map((item) => {
                 const isEditing = editingId === item.id;
+                const isHighlighted =
+                  Boolean(activeHighlight) &&
+                  item.word.trim().toLowerCase() === activeHighlight.toLowerCase();
                 return (
-                  <Card
+                  <div
                     key={item.id}
-                    tone="ice"
-                    className="flex flex-col justify-between space-y-4 border-mocha/55 hover:border-steel-blue transition-all"
+                    ref={isHighlighted ? highlightedCardRef : undefined}
+                    className="h-full"
                   >
+                    <Card
+                      tone="ice"
+                      className={`h-full flex flex-col justify-between space-y-4 transition-all ${
+                        isHighlighted
+                          ? 'border-2 border-steel-blue bg-sky-blue/20 shadow-soft'
+                          : 'border-mocha/55 hover:border-steel-blue'
+                      }`}
+                    >
                     {isEditing ? (
                       <div className="space-y-3">
                         <div>
@@ -760,6 +808,7 @@ export const MyVocabularyPage: React.FC = () => {
                                 <h2 className="text-xl font-extrabold text-espresso break-words">
                                   {item.word}
                                 </h2>
+                                {isHighlighted && <Badge tone="steel">Saved Word</Badge>}
                                 {item.is_weak_point && <Badge tone="sky">Weak Point</Badge>}
                               </div>
                               <p className="text-xs font-semibold text-steel-blue">
@@ -898,7 +947,8 @@ export const MyVocabularyPage: React.FC = () => {
                         </div>
                       </>
                     )}
-                  </Card>
+                    </Card>
+                  </div>
                 );
               })}
             </div>

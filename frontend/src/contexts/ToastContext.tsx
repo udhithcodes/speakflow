@@ -1,14 +1,20 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
 import { CheckCircle2, Info, X } from 'lucide-react';
 
+interface ToastAction {
+  label: string;
+  href: string;
+}
+
 interface ToastItem {
   id: string;
   message: string;
   tone: 'info' | 'success';
+  action?: ToastAction;
 }
 
 interface ToastContextValue {
-  pushToast: (message: string, tone?: 'info' | 'success') => void;
+  pushToast: (message: string, tone?: 'info' | 'success', action?: ToastAction) => void;
 }
 
 const ToastContext = createContext<ToastContextValue | undefined>(undefined);
@@ -16,13 +22,16 @@ const ToastContext = createContext<ToastContextValue | undefined>(undefined);
 export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
-  const pushToast = useCallback((message: string, tone: 'info' | 'success' = 'info') => {
-    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev, { id, message, tone }]);
-    window.setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4500);
-  }, []);
+  const pushToast = useCallback(
+    (message: string, tone: 'info' | 'success' = 'info', action?: ToastAction) => {
+      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      setToasts((prev) => [...prev, { id, message, tone, action }]);
+      window.setTimeout(() => {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, action ? 7500 : 4500);
+    },
+    []
+  );
 
   const dismiss = (id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -48,7 +57,20 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             ) : (
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-blue" />
             )}
-            <p className="text-sm font-medium leading-snug">{toast.message}</p>
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <p className="text-sm font-medium leading-snug">{toast.message}</p>
+              {toast.action && (
+                <a
+                  href={toast.action.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => dismiss(toast.id)}
+                  className="inline-flex items-center rounded-lg bg-sky-blue px-2.5 py-1 text-xs font-bold text-espresso hover:bg-ice-white transition-colors"
+                >
+                  {toast.action.label}
+                </a>
+              )}
+            </div>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
