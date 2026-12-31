@@ -215,6 +215,7 @@ export const speakflowApi = {
     meaning_english?: string;
     meaning_tamil?: string;
     example_sentence?: string;
+    example_tamil?: string;
     personal_note?: string;
     is_favourite?: boolean;
     is_weak_point?: boolean;
@@ -227,6 +228,7 @@ export const speakflowApi = {
       meaning_english?: string;
       meaning_tamil?: string;
       example_sentence?: string;
+      example_tamil?: string;
       personal_note?: string;
       is_favourite?: boolean;
       is_weak_point?: boolean;
@@ -239,6 +241,18 @@ export const speakflowApi = {
 
   deleteMyDictionaryWord: async (wordId: string) =>
     (await apiClient.delete(`/vocabulary/my-dictionary/${wordId}`)).data,
+
+  synthesizeTamilSpeech: async (
+    text: string,
+    speed: 'slow' | 'normal' | 'fast' = 'normal'
+  ): Promise<Blob> => {
+    const res = await apiClient.post(
+      '/vocabulary/tts/tamil',
+      { text, speed },
+      { responseType: 'blob' }
+    );
+    return res.data as Blob;
+  },
 
   listReadAloudSentences: async (week?: number) =>
     (

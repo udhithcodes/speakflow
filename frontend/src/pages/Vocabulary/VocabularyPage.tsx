@@ -26,6 +26,7 @@ import {
   ProgressBar,
   SpeakAloudButton,
 } from '../../components/ui';
+import { TamilVoiceButton } from '../../components/TamilVoiceButton';
 import { buildChatGptWordPrompt, copyTextSafely } from '../../utils/promptClipboard';
 
 type ActiveTab = 'daily' | 'mydict' | 'tamilquiz' | 'library';
@@ -294,11 +295,10 @@ export const VocabularyPage: React.FC = () => {
               type="button"
               key={item.id}
               onClick={() => switchTab(item.id)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer transition-all ${
-                active
-                  ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
-                  : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-              }`}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer transition-all ${active
+                ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
+                : 'border-mocha/70 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+                }`}
             >
               <Icon className="h-4 w-4" />
               {item.label}
@@ -781,12 +781,31 @@ export const VocabularyPage: React.FC = () => {
                     </div>
                     <p className="text-sm font-semibold text-espresso">{w.meaning_english}</p>
                     {w.meaning_tamil && (
-                      <p className="text-xs font-semibold text-steel-blue">{w.meaning_tamil}</p>
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mocha/40 bg-ice-white px-2.5 py-2">
+                        <span className="text-xs font-semibold text-steel-blue">
+                          {w.meaning_tamil}
+                        </span>
+                        <TamilVoiceButton
+                          itemId={`vocab-tab-ta-meaning-${w.id}`}
+                          text={w.meaning_tamil}
+                        />
+                      </div>
                     )}
                     {w.example_sentence && (
                       <p className="rounded-xl bg-sky-blue/25 border border-sky-blue p-2.5 text-xs text-espresso">
                         “{w.example_sentence}”
                       </p>
+                    )}
+                    {w.example_tamil && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mocha/40 bg-ice-white px-2.5 py-2">
+                        <span className="text-xs font-medium text-espresso">
+                          “{w.example_tamil}”
+                        </span>
+                        <TamilVoiceButton
+                          itemId={`vocab-tab-ta-example-${w.id}`}
+                          text={w.example_tamil}
+                        />
+                      </div>
                     )}
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       <SpeakAloudButton
@@ -830,7 +849,7 @@ export const VocabularyPage: React.FC = () => {
                         void copyTextSafely(buildChatGptWordPrompt(w.word)).then((ok) => {
                           if (ok) {
                             pushToast(
-                              'Prompt copied! Paste it into ChatGPT to understand this word.',
+                              'ChatGPT prompt copied! Paste it into ChatGPT to understand the word.',
                               'success'
                             );
                           } else {
@@ -951,11 +970,10 @@ export const VocabularyPage: React.FC = () => {
                         type="button"
                         key={opt}
                         onClick={() => setTamilAnswers((prev) => ({ ...prev, [q.id]: opt }))}
-                        className={`w-full rounded-xl border px-4 py-2.5 text-left text-xs font-semibold cursor-pointer ${
-                          tamilAnswers[q.id] === opt
-                            ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
-                            : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
-                        }`}
+                        className={`w-full rounded-xl border px-4 py-2.5 text-left text-xs font-semibold cursor-pointer ${tamilAnswers[q.id] === opt
+                          ? 'border-steel-blue bg-sky-blue text-espresso shadow-card'
+                          : 'border-mocha/60 bg-ice-white text-espresso hover:bg-sky-blue/25 hover:border-steel-blue'
+                          }`}
                       >
                         {opt}
                       </button>

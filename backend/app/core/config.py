@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
     ADMIN_EMAILS: str = ""
 
+    TAMIL_TTS_VOICE: str = "ta-IN-PallaviNeural"
+    GOOGLE_TTS_API_KEY: str = ""
+
     @property
     def cors_origin_list(self) -> List[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]

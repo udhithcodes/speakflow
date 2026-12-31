@@ -393,3 +393,107 @@ def test_my_vocabulary_selection_save_duplicates_favourites_and_sorting(client: 
     )
     assert dup_edit.status_code == 409
 
+
+def test_my_vocabulary_chatgpt_fields_tamil_search_and_weak_toggle(client: TestClient):
+    user = create_authenticated_user(email="chatgptvocab@speakflow.test")
+    client.cookies.update(user["cookies"])
+
+    # Create full imported entry with Tamil meaning and Tamil example
+    created = client.post(
+        "/api/v1/vocabulary/my-dictionary",
+        json={
+            "word": "Highlight",
+            "meaning_english": "To make something stand out or attract attention.",
+            "meaning_tamil": "முக்கியத்துவம் கொடுத்து காட்டுதல்.",
+            "example_sentence": "Please highlight the important points in the document.",
+            "example_tamil": "ஆவணத்தில் உள்ள முக்கியமான குறிப்புகளைத் தெளிவாகக் காட்டுங்கள்.",
+            "is_favourite": False,
+            "is_weak_point": False,
+        },
+        headers=user["headers"],
+    )
+    assert created.status_code == 200
+    body = created.json()
+    assert body["word"] == "Highlight"
+    assert body["meaning_tamil"] == "முக்கியத்துவம் கொடுத்து காட்டுதல்."
+    assert body["example_tamil"] == "ஆவணத்தில் உள்ள முக்கியமான குறிப்புகளைத் தெளிவாகக் காட்டுங்கள்."
+
+    # Search by Tamil meaning matches cleanly
+    ta_search = client.get(
+        "/api/v1/vocabulary/my-dictionary",
+        params={"search": "முக்கியத்துவம்"},
+    )
+    assert ta_search.status_code == 200
+    assert [w["word"] for w in ta_search.json()["personal_words"]] == ["Highlight"]
+
+    # Toggle weak point on & off and update Tamil example
+    toggled = client.patch(
+        f"/api/v1/vocabulary/my-dictionary/{body['id']}",
+        json={
+            "is_weak_point": True,
+            "example_tamil": "முக்கிய வார்த்தையை அடிக்கோடிடுங்கள்.",
+        },
+        headers=user["headers"],
+    )
+    assert toggled.status_code == 200
+    assert toggled.json()["is_weak_point"] is True
+    assert toggled.json()["example_tamil"] == "முக்கிய வார்த்தையை அடிக்கோடிடுங்கள்."
+
+    weak_list = client.get("/api/v1/vocabulary/my-dictionary?weak_only=true").json()
+    assert any(w["word"] == "Highlight" for w in weak_list["personal_words"])
+
+
+def test_tamil_tts_endpoint_auth_validation_and_caching(client: TestClient, monkeypatch):
+    from app.services import tamil_tts
+
+    tamil_tts.clear_tamil_tts_cache()
+    calls = {"count": 0}
+
+    async def fake_edge_tts(clean_text: str, voice: str, rate: str) -> bytes:
+        calls["count"] += 1
+        assert clean_text == "நான் ஆங்கிலம் கற்கிறேன்"
+        assert voice == "ta-IN-PallaviNeural"
+        return b"ID3-FAKE-TAMIL-MP3-AUDIO"
+
+    monkeypatch.setattr(tamil_tts, "_synthesize_via_edge_tts", fake_edge_tts)
+
+    # Requires authenticated user
+    unauth = TestClient(client.app).post(
+        "/api/v1/vocabulary/tts/tamil",
+        json={"text": "வணக்கம்", "speed": "normal"},
+    )
+    assert unauth.status_code == 401
+
+    user = create_authenticated_user(email="ttsvoice@speakflow.test")
+    client.cookies.update(user["cookies"])
+
+    # Empty / whitespace text rejected cleanly
+    empty_res = client.post(
+        "/api/v1/vocabulary/tts/tamil",
+        json={"text": "   ", "speed": "normal"},
+        headers=user["headers"],
+    )
+    assert empty_res.status_code == 400
+    assert empty_res.json()["error"]["code"] == "EMPTY_TTS_TEXT"
+
+    # First synthesis call hits synthesizer and caches normalized text
+    first = client.post(
+        "/api/v1/vocabulary/tts/tamil",
+        json={"text": "  நான்   ஆங்கிலம்   கற்கிறேன் ", "speed": "normal"},
+        headers=user["headers"],
+    )
+    assert first.status_code == 200
+    assert first.headers["content-type"].startswith("audio/mpeg")
+    assert first.content == b"ID3-FAKE-TAMIL-MP3-AUDIO"
+    assert calls["count"] == 1
+
+    # Second call with same normalized text returns cached MP3 without re-calling synthesizer
+    second = client.post(
+        "/api/v1/vocabulary/tts/tamil",
+        json={"text": "நான் ஆங்கிலம் கற்கிறேன்", "speed": "normal"},
+        headers=user["headers"],
+    )
+    assert second.status_code == 200
+    assert second.content == b"ID3-FAKE-TAMIL-MP3-AUDIO"
+    assert calls["count"] == 1
+

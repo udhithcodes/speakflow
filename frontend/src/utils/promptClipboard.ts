@@ -2,19 +2,30 @@
 export function buildChatGptWordPrompt(word: string): string {
   const cleanWord = word.trim();
   return [
-    'I am learning English. Please explain the following English word in very simple language so that a beginner can understand it.',
+    'I am learning English. Please explain the following English word in simple, beginner-friendly language.',
     '',
     `**Word:** ${cleanWord}`,
     '',
-    'Please provide:',
+    'Please provide the result using exactly the following structure:',
     '',
-    '1. **Simple English Meaning:** Explain the word in easy English.',
-    '2. **Tamil Meaning:** Explain the meaning in simple Tamil.',
-    '3. **English Examples:** Give 1 or 2 simple English example sentences using this word.',
-    '4. **Tamil Examples:** Give 1 or 2 simple Tamil example sentences with the same meaning.',
-    '5. **Usage:** Explain where and how I can use this word in daily conversations.',
+    '**Word:** [English word]',
     '',
-    'Keep everything beginner-friendly and easy to understand.',
+    '**English Meaning:** [Simple and clear English meaning]',
+    '',
+    '**Tamil Meaning:** [Simple Tamil meaning]',
+    '',
+    '**Example Sentence:** [1 or 2 simple English example sentences]',
+    '',
+    '**Tamil Example:** [1 or 2 simple Tamil example sentences]',
+    '',
+    'Additional instructions:',
+    '- Use simple, beginner-friendly English.',
+    '- Provide accurate Tamil translations.',
+    '- Use natural English and Tamil.',
+    '- Give 1 or 2 practical example sentences.',
+    '- Keep all explanations short and easy to understand.',
+    '- Do not add unnecessary introductions or conclusions.',
+    '- Do not change the five field names.',
   ].join('\n');
 }
 
@@ -47,5 +58,21 @@ export async function copyTextSafely(text: string): Promise<boolean> {
     return copied;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Read text from the browser clipboard when permission is available.
+ * Returns null if clipboard read is unsupported or blocked.
+ */
+export async function readClipboardTextSafely(): Promise<string | null> {
+  if (typeof navigator === 'undefined' || !navigator.clipboard?.readText) {
+    return null;
+  }
+  try {
+    const text = await navigator.clipboard.readText();
+    return text;
+  } catch {
+    return null;
   }
 }

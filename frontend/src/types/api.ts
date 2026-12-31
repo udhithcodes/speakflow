@@ -119,6 +119,7 @@ export interface UserDictionaryWord {
   meaning_english?: string | null;
   meaning_tamil?: string | null;
   example_sentence?: string | null;
+  example_tamil?: string | null;
   personal_note?: string | null;
   is_favourite: boolean;
   is_weak_point: boolean;

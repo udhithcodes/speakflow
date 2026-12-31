@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from typing import Literal, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
@@ -24,6 +24,7 @@ from app.schemas.learning import VocabularyItemOut, VocabularyReviewRequest
 from app.schemas.practice import (
     DailyWordsResponse,
     MyDictionaryResponse,
+    TamilTtsRequest,
     UserDictionaryWordCreateRequest,
     UserDictionaryWordOut,
     UserDictionaryWordUpdateRequest,
@@ -34,6 +35,7 @@ from app.services.progress_service import (
     evaluate_and_unlock_achievements,
     record_study_activity,
 )
+from app.services.tamil_tts import synthesize_tamil_audio
 
 router = APIRouter(prefix="/vocabulary", tags=["Daily Words & My Dictionary"])
 
@@ -285,6 +287,7 @@ def add_my_dictionary_word(
         meaning_english=clean_meaning_en,
         meaning_tamil=payload.meaning_tamil.strip() if payload.meaning_tamil and payload.meaning_tamil.strip() else None,
         example_sentence=payload.example_sentence.strip() if payload.example_sentence and payload.example_sentence.strip() else None,
+        example_tamil=payload.example_tamil.strip() if payload.example_tamil and payload.example_tamil.strip() else None,
         personal_note=payload.personal_note.strip() if payload.personal_note and payload.personal_note.strip() else None,
         is_favourite=payload.is_favourite,
         is_weak_point=payload.is_weak_point,
@@ -373,3 +376,21 @@ def delete_my_dictionary_word(
     db.delete(item)
     db.commit()
     return MessageResponse(message="Word removed from My Dictionary.")
+
+
+@router.post("/tts/tamil")
+async def synthesize_tamil_tts_audio(
+    payload: TamilTtsRequest,
+    current_user: User = Depends(get_current_user),
+) -> Response:
+    """Synthesize natural Indian Tamil MP3 audio for meanings or examples."""
+    _ = current_user
+    audio_bytes, voice_used = await synthesize_tamil_audio(payload.text, speed=payload.speed)
+    return Response(
+        content=audio_bytes,
+        media_type="audio/mpeg",
+        headers={
+            "X-SpeakFlow-TTS-Voice": voice_used,
+            "Cache-Control": "private, max-age=3600",
+        },
+    )

@@ -20,9 +20,10 @@ class UserDictionaryWordCreateRequest(BaseModel):
     word: str = Field(min_length=1, max_length=160)
     phonetic: Optional[str] = Field(default=None, max_length=120)
     part_of_speech: str = Field(default="phrase", max_length=48)
-    meaning_english: Optional[str] = Field(default=None, max_length=1000)
-    meaning_tamil: Optional[str] = Field(default=None, max_length=1000)
-    example_sentence: Optional[str] = Field(default=None, max_length=1000)
+    meaning_english: Optional[str] = Field(default=None, max_length=1500)
+    meaning_tamil: Optional[str] = Field(default=None, max_length=1500)
+    example_sentence: Optional[str] = Field(default=None, max_length=1500)
+    example_tamil: Optional[str] = Field(default=None, max_length=1500)
     personal_note: Optional[str] = Field(default=None, max_length=1000)
     is_favourite: bool = False
     is_weak_point: bool = True
@@ -30,9 +31,10 @@ class UserDictionaryWordCreateRequest(BaseModel):
 
 class UserDictionaryWordUpdateRequest(BaseModel):
     word: Optional[str] = Field(default=None, min_length=1, max_length=160)
-    meaning_english: Optional[str] = Field(default=None, max_length=1000)
-    meaning_tamil: Optional[str] = Field(default=None, max_length=1000)
-    example_sentence: Optional[str] = Field(default=None, max_length=1000)
+    meaning_english: Optional[str] = Field(default=None, max_length=1500)
+    meaning_tamil: Optional[str] = Field(default=None, max_length=1500)
+    example_sentence: Optional[str] = Field(default=None, max_length=1500)
+    example_tamil: Optional[str] = Field(default=None, max_length=1500)
     personal_note: Optional[str] = Field(default=None, max_length=1000)
     is_favourite: Optional[bool] = None
     is_weak_point: Optional[bool] = None
@@ -48,6 +50,7 @@ class UserDictionaryWordOut(BaseModel):
     meaning_english: Optional[str] = None
     meaning_tamil: Optional[str] = None
     example_sentence: Optional[str] = None
+    example_tamil: Optional[str] = None
     personal_note: Optional[str] = None
     is_favourite: bool
     is_weak_point: bool
@@ -57,6 +60,11 @@ class UserDictionaryWordOut(BaseModel):
     created_at: datetime
 
     model_config = {"from_attributes": True}
+
+
+class TamilTtsRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=800)
+    speed: Literal["slow", "normal", "fast"] = "normal"
 
 
 class MyDictionaryResponse(BaseModel):

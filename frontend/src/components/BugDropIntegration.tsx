@@ -64,9 +64,9 @@ export const SpeakFlowBugDropWidget: React.FC = () => {
       position="bottom-right"
       theme="light"
       accentColor="#426B8F"
-      buttonLabel="Feedback"
-      dialogTitle="Send feedback"
-      dialogSubtitle="Spot a bug or have an idea for SpeakFlow? Capture a screenshot or share details below."
+      buttonLabel="Report issue"
+      dialogTitle="Report an issue"
+      dialogSubtitle="Help us improve SpeakFlow by sharing what happened or attaching a screenshot."
       successTitle="Thanks for letting us know!"
       successMessage="We received your SpeakFlow report and will look into it shortly."
       showReference
@@ -76,10 +76,10 @@ export const SpeakFlowBugDropWidget: React.FC = () => {
       defaultReporter={defaultReporter}
       metadata={metadata}
       onSuccess={(result) => {
-        pushToast(`Feedback sent! Reference: ${result.id}`, 'success');
+        pushToast(`Issue report sent! Reference: ${result.id}`, 'success');
       }}
       onError={(error) => {
-        pushToast(error.message || 'Could not send feedback right now.');
+        pushToast(error.message || 'Could not send report right now.');
       }}
     />
   );
