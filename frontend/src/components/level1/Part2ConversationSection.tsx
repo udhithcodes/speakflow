@@ -31,7 +31,7 @@ interface Part2ConversationSectionProps {
   }) => Promise<void> | void;
 }
 
-const LINES_PER_PAGE = 30;
+const LINES_PER_PAGE = 15;
 
 function compareWords(expected: string, spoken: string) {
   const clean = (s: string) =>
@@ -76,20 +76,36 @@ export const Part2ConversationSection: React.FC<Part2ConversationSectionProps> =
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
 
-  // Track active playback from unified speakflowAudioManager
-  const [audioSnap, setAudioSnap] = useState<SpeechPlaybackSnapshot>(() =>
-    speakflowAudioManager.getSnapshot()
-  );
+  const fullConversationId = `day-${dayNumber}-full-conv-page-${pageIndex}-${showAllLines ? 'all' : 'page'}`;
+
+  // Track active playback ONLY when this component's full conversation player is active
+  const [audioSnap, setAudioSnap] = useState<SpeechPlaybackSnapshot>(() => {
+    const snap = speakflowAudioManager.getSnapshot();
+    return snap.activeItemId === fullConversationId
+      ? snap
+      : { activeItemId: null, status: 'idle', currentSentenceIndex: 0, totalSentences: 0 };
+  });
 
   useEffect(() => {
-    const unsub = speakflowAudioManager.subscribe(setAudioSnap);
+    const unsub = speakflowAudioManager.subscribe((snap) => {
+      const next: SpeechPlaybackSnapshot =
+        snap.activeItemId === fullConversationId
+          ? snap
+          : { activeItemId: null, status: 'idle', currentSentenceIndex: 0, totalSentences: 0 };
+      setAudioSnap((prev) =>
+        prev.activeItemId === next.activeItemId &&
+        prev.status === next.status &&
+        prev.currentSentenceIndex === next.currentSentenceIndex &&
+        prev.totalSentences === next.totalSentences
+          ? prev
+          : next
+      );
+    });
     return () => {
       unsub();
       if (localReplyUrl) URL.revokeObjectURL(localReplyUrl);
     };
-  }, [localReplyUrl]);
-
-  const fullConversationId = `day-${dayNumber}-full-conv-page-${pageIndex}-${showAllLines ? 'all' : 'page'}`;
+  }, [fullConversationId, localReplyUrl]);
 
   const totalPages = Math.max(1, Math.ceil(lines.length / LINES_PER_PAGE));
   const visibleLines = useMemo(() => {
@@ -518,7 +534,7 @@ export const Part2ConversationSection: React.FC<Part2ConversationSectionProps> =
           return (
             <div
               key={ln.line_number}
-              className={`rounded-xl border p-3.5 transition-all flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between ${
+              className={`rounded-xl border p-3.5 transition-colors flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between ${
                 isHighlighted
                   ? 'border-steel-blue bg-sky-blue/35 shadow-card'
                   : 'border-mocha/45 bg-ice-white'

@@ -64,19 +64,28 @@ from app.services.translation_quiz_service import (
 router = APIRouter(prefix="/lessons", tags=["Daily Lessons"])
 
 
-def _get_lesson_or_404(db: Session, day_number: int) -> Lesson:
+def _get_lesson_or_404(
+    db: Session,
+    day_number: int,
+    *,
+    include_legacy_children: bool = True,
+) -> Lesson:
     course = db.scalar(select(Course).where(Course.is_published.is_(True)).limit(1))
     if course is None:
         raise NotFoundError("SpeakFlow curriculum not found.")
+    options = [selectinload(Lesson.level)]
+    if include_legacy_children:
+        options.extend(
+            [
+                selectinload(Lesson.translations),
+                selectinload(Lesson.activities),
+                selectinload(Lesson.vocabulary_items),
+                selectinload(Lesson.assessment_questions),
+            ]
+        )
     lesson = db.scalar(
         select(Lesson)
-        .options(
-            selectinload(Lesson.level),
-            selectinload(Lesson.translations),
-            selectinload(Lesson.activities),
-            selectinload(Lesson.vocabulary_items),
-            selectinload(Lesson.assessment_questions),
-        )
+        .options(*options)
         .where(Lesson.course_id == course.id, Lesson.day_number == day_number)
     )
     if lesson is None:
@@ -177,28 +186,21 @@ def _build_level1_state(
     part1_completed = reading_completed and len(typing_rows) > 0
     conversation_completed = "part2" in sections
 
-    conv_attempt = db.scalar(
+    attempts = db.scalars(
         select(ActivityAttempt)
         .where(
             ActivityAttempt.user_id == user_id,
             ActivityAttempt.lesson_id == lesson.id,
-            ActivityAttempt.activity_type == "part2_conversation",
+            ActivityAttempt.activity_type.in_(["part2_conversation", "part1_reading_diff"]),
         )
         .order_by(ActivityAttempt.created_at.desc())
-    )
+    ).all()
+    conv_attempt = next((a for a in attempts if a.activity_type == "part2_conversation"), None)
     conv_lines_practiced = 0
     if conv_attempt and isinstance(conv_attempt.user_response, dict):
         conv_lines_practiced = int(conv_attempt.user_response.get("lines_practiced", 0) or 0)
 
-    diff_attempt = db.scalar(
-        select(ActivityAttempt)
-        .where(
-            ActivityAttempt.user_id == user_id,
-            ActivityAttempt.lesson_id == lesson.id,
-            ActivityAttempt.activity_type == "part1_reading_diff",
-        )
-        .order_by(ActivityAttempt.created_at.desc())
-    )
+    diff_attempt = next((a for a in attempts if a.activity_type == "part1_reading_diff"), None)
     reading_point_ratings: dict[str, str] = {}
     if diff_attempt and isinstance(diff_attempt.user_response, dict):
         raw_ratings = diff_attempt.user_response.get("ratings")
@@ -357,19 +359,64 @@ def get_lesson_detail(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> LessonDetailOut:
-    lesson = _get_lesson_or_404(db, day_number)
+    is_level1_fast_path = day_number <= 10
+    lesson = _get_lesson_or_404(
+        db,
+        day_number,
+        include_legacy_children=not is_level1_fast_path,
+    )
     progress = db.scalar(
         select(LessonProgress).where(
             LessonProgress.user_id == current_user.id,
             LessonProgress.lesson_id == lesson.id,
         )
     )
-    vocab_prog = {
-        vp.vocabulary_id: vp
-        for vp in db.scalars(
-            select(VocabularyProgress).where(VocabularyProgress.user_id == current_user.id)
-        ).all()
-    }
+    level1_data = _build_level1_state(db, current_user.id, lesson, progress)
+
+    if is_level1_fast_path and level1_data is not None:
+        return LessonDetailOut(
+            id=lesson.id,
+            day_number=lesson.day_number,
+            level_number=lesson.level.level_number,
+            level_title=lesson.level.title,
+            title=lesson.title,
+            objective=lesson.objective,
+            concept_explanation=lesson.concept_explanation,
+            grammar_tip=lesson.grammar_tip,
+            grammar_examples=lesson.grammar_examples,
+            useful_sentences=lesson.useful_sentences,
+            speaking_prompt=lesson.speaking_prompt,
+            daily_challenge_prompt=lesson.daily_challenge_prompt,
+            listening_script=lesson.listening_script,
+            writing_prompt=lesson.writing_prompt,
+            estimated_minutes=lesson.estimated_minutes,
+            is_assessment_day=lesson.is_assessment_day,
+            translation_tamil=None,
+            activities=[],
+            vocabulary_items=[],
+            assessment_questions=[],
+            translation_quiz=[],
+            progress_status=progress.status if progress else "not_started",
+            completed_sections=list(progress.completed_sections) if progress else [],
+            score=progress.score if progress else None,
+            xp_earned=progress.xp_earned if progress else 0,
+            level1_data=level1_data,
+        )
+
+    vocab_ids = [v.id for v in lesson.vocabulary_items]
+    vocab_prog = (
+        {
+            vp.vocabulary_id: vp
+            for vp in db.scalars(
+                select(VocabularyProgress).where(
+                    VocabularyProgress.user_id == current_user.id,
+                    VocabularyProgress.vocabulary_id.in_(vocab_ids),
+                )
+            ).all()
+        }
+        if vocab_ids
+        else {}
+    )
     tamil_tr = next(
         (tr for tr in lesson.translations if tr.language_code == "tamil"), None
     )
@@ -419,7 +466,7 @@ def get_lesson_detail(
         completed_sections=list(progress.completed_sections) if progress else [],
         score=progress.score if progress else None,
         xp_earned=progress.xp_earned if progress else 0,
-        level1_data=_build_level1_state(db, current_user.id, lesson, progress),
+        level1_data=level1_data,
     )
 
 

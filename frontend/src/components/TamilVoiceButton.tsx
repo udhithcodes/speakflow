@@ -5,7 +5,7 @@ import { extractOrderedSentences } from '../utils/sentenceSpeech';
 import {
   speakflowAudioManager,
   type SpeechLanguage,
-  type SpeechPlaybackSnapshot,
+  type SpeechPlaybackStatus,
   type SpeechSpeed,
 } from '../utils/tamilAudioPlayer';
 
@@ -38,12 +38,17 @@ export const VoiceListenButton: React.FC<VoiceListenButtonProps> = ({
   const autoId = useId();
   const effectiveId = itemId || `voice-${language}-${autoId}`;
   const { pushToast } = useToast();
-  const [snapshot, setSnapshot] = useState<SpeechPlaybackSnapshot>(() =>
-    speakflowAudioManager.getSnapshot()
-  );
+  const [status, setStatus] = useState<SpeechPlaybackStatus>(() => {
+    const snap = speakflowAudioManager.getSnapshot();
+    return snap.activeItemId === effectiveId ? snap.status : 'idle';
+  });
 
   useEffect(() => {
-    const unsubscribe = speakflowAudioManager.subscribe(setSnapshot);
+    const unsubscribe = speakflowAudioManager.subscribe((snap) => {
+      const nextStatus: SpeechPlaybackStatus =
+        snap.activeItemId === effectiveId ? snap.status : 'idle';
+      setStatus((prev) => (prev === nextStatus ? prev : nextStatus));
+    });
     return () => {
       unsubscribe();
       speakflowAudioManager.stop(effectiveId);
@@ -52,9 +57,6 @@ export const VoiceListenButton: React.FC<VoiceListenButtonProps> = ({
 
   const cleanText = text?.trim() ?? '';
   if (!cleanText) return null;
-
-  const isThisItem = snapshot.activeItemId === effectiveId;
-  const status = isThisItem ? snapshot.status : 'idle';
 
   const handleError = (msg: string) => {
     pushToast(msg);
@@ -173,11 +175,11 @@ export const VoiceListenButton: React.FC<VoiceListenButtonProps> = ({
           onError: handleError,
         });
       }}
-      className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-mocha bg-ice-white px-2.5 py-1.5 text-xs font-bold text-espresso hover:border-steel-blue hover:bg-sky-blue/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue transition-colors cursor-pointer ${className}`}
+      className={`inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-xl border border-mocha bg-ice-white px-2.5 py-1.5 text-xs font-bold text-espresso hover:border-steel-blue hover:bg-sky-blue/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-blue transition-colors cursor-pointer ${className}`}
       aria-label={`Listen to ${language === 'ta' ? 'Tamil' : 'English'} audio: ${cleanText}`}
     >
       <Volume2 className="h-3.5 w-3.5 text-steel-blue shrink-0" />
-      <span>{label}</span>
+      <span className="truncate">{label}</span>
     </button>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -8,7 +8,6 @@ import {
   ClipboardCheck,
   Compass,
   Headphones,
-  Home,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -16,14 +15,12 @@ import {
   PenTool,
   Settings,
   Shield,
-  Sparkles,
-  User as UserIcon,
   Users,
   X,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { speakflowApi } from '../services/api';
-import { SpeakFlowLogo } from '../components/ui';
+import { LoadingState, SpeakFlowLogo } from '../components/ui';
 import { WordSelectionSaver } from '../components/WordSelectionSaver';
 
 export const AppLayout: React.FC = () => {
@@ -97,13 +94,17 @@ export const AppLayout: React.FC = () => {
     navItems.push({ to: '/admin', label: 'Admin Dashboard', icon: Shield });
   }
 
-  const mobileNav = [
-    { to: '/dashboard', label: 'Home', icon: Home },
-    { to: '/roadmap', label: 'Learn', icon: Sparkles },
-    { to: '/speaking-lab', label: 'Speak', icon: Mic },
-    { to: '/my-vocabulary', label: 'My Vocab', icon: BookmarkPlus },
-    { to: '/profile', label: 'Profile', icon: UserIcon },
-  ];
+  useEffect(() => {
+    // Warm top routes in background after initial paint so navigation feels instant
+    const timer = window.setTimeout(() => {
+      void queryClient.prefetchQuery({
+        queryKey: ['roadmap'],
+        queryFn: speakflowApi.getRoadmap,
+        staleTime: 180_000,
+      });
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [queryClient]);
 
   return (
     <div className="min-h-screen bg-ice-white text-espresso flex">
@@ -310,37 +311,14 @@ export const AppLayout: React.FC = () => {
 
         <main
           ref={mainContentRef}
-          className="flex-1 px-3.5 py-5 pb-28 sm:px-6 lg:px-10 lg:py-8 lg:pb-10 max-w-6xl w-full mx-auto"
+          className="flex-1 px-3.5 py-5 pb-16 sm:px-6 lg:px-10 lg:py-8 lg:pb-10 max-w-6xl w-full mx-auto"
         >
-          <Outlet />
+          <Suspense fallback={<LoadingState compact label="Opening view..." />}>
+            <Outlet />
+          </Suspense>
           <WordSelectionSaver containerRef={mainContentRef} />
         </main>
       </div>
-
-      {/* Mobile Bottom Navigation — Dark Espresso */}
-      <nav
-        aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-mocha/50 bg-espresso px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] lg:hidden"
-      >
-        {mobileNav.map((item) => {
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-semibold transition-colors min-w-0 ${isActive
-                  ? 'bg-steel-blue text-sky-blue border border-sky-blue/60'
-                  : 'text-ice-white'
-                }`
-              }
-            >
-              <Icon className="h-4 w-4 shrink-0" />
-              <span className="max-w-full truncate">{item.label}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
     </div>
   );
 };

@@ -52,7 +52,7 @@ export const Card: React.FC<CardProps> = ({ children, className = '', tone = 'ic
   }[tone];
 
   return (
-    <div className={`rounded-2xl border p-4 sm:p-6 shadow-card transition-all ${toneClass} ${className}`}>
+    <div className={`rounded-2xl border p-4 sm:p-6 shadow-card transition-colors ${toneClass} ${className}`}>
       {children}
     </div>
   );
@@ -89,15 +89,15 @@ export const Button: React.FC<ButtonProps> = ({
   }[variant];
 
   const sizeClasses = {
-    sm: 'px-3.5 py-2 text-xs rounded-xl',
-    md: 'px-5 py-2.5 text-sm rounded-xl',
-    lg: 'px-6 py-3.5 text-base rounded-xl',
+    sm: 'px-3 py-1.5 text-xs rounded-lg',
+    md: 'px-4 py-2 text-xs sm:text-sm rounded-xl',
+    lg: 'px-5 py-3 text-sm sm:text-base rounded-xl',
   }[size];
 
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 font-semibold transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${variantClasses} ${sizeClasses} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${variantClasses} ${sizeClasses} ${className}`}
       {...rest}
     >
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}

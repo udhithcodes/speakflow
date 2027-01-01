@@ -10,6 +10,8 @@ import { SpeakFlowBugDropWidget, SpeakFlowErrorBoundary } from './components/Bug
 import { LandingPage } from './pages/Landing/LandingPage';
 import { LoginPage } from './pages/Auth/LoginPage';
 import { DashboardPage } from './pages/Dashboard/DashboardPage';
+import { RoadmapPage } from './pages/Learning/RoadmapPage';
+import { LessonClassroomPage } from './pages/Learning/LessonClassroomPage';
 
 const OnboardingPage = lazy(() =>
   import('./pages/Onboarding/OnboardingPage').then((m) => ({ default: m.OnboardingPage }))
@@ -21,12 +23,6 @@ const InitialAssessmentPage = lazy(() =>
 );
 const WelcomePage = lazy(() =>
   import('./pages/Onboarding/WelcomePage').then((m) => ({ default: m.WelcomePage }))
-);
-const RoadmapPage = lazy(() =>
-  import('./pages/Learning/RoadmapPage').then((m) => ({ default: m.RoadmapPage }))
-);
-const LessonClassroomPage = lazy(() =>
-  import('./pages/Learning/LessonClassroomPage').then((m) => ({ default: m.LessonClassroomPage }))
 );
 const SpeakingLabPage = lazy(() =>
   import('./pages/SpeakingLab/SpeakingLabPage').then((m) => ({ default: m.SpeakingLabPage }))
@@ -71,8 +67,8 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       refetchOnWindowFocus: false,
-      staleTime: 60_000,
-      gcTime: 10 * 60_000,
+      staleTime: 3 * 60_000,
+      gcTime: 20 * 60_000,
       retry: 1,
     },
   },

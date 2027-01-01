@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowRight,
   BookmarkPlus,
@@ -29,10 +29,29 @@ function timeGreeting(): string {
 }
 
 export const DashboardPage: React.FC = () => {
+  const queryClient = useQueryClient();
   const { data, isLoading } = useQuery({
     queryKey: ['dashboard'],
     queryFn: speakflowApi.getDashboard,
   });
+
+  useEffect(() => {
+    if (!data?.current_day) return;
+    const dayToWarm = data.current_day;
+    const timer = window.setTimeout(() => {
+      void queryClient.prefetchQuery({
+        queryKey: ['lesson', dayToWarm],
+        queryFn: () => speakflowApi.getLesson(dayToWarm),
+        staleTime: 180_000,
+      });
+      void queryClient.prefetchQuery({
+        queryKey: ['roadmap'],
+        queryFn: speakflowApi.getRoadmap,
+        staleTime: 180_000,
+      });
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [data?.current_day, queryClient]);
 
   if (isLoading || !data) {
     return <LoadingState label="Loading your SpeakFlow dashboard..." />;

@@ -264,7 +264,7 @@ export const WordSelectionSaver: React.FC<{
       onMouseDown={(e) => e.preventDefault()}
       className={
         selection.mobileBottomDock
-          ? 'fixed bottom-20 left-3 right-3 mx-auto w-fit max-w-[calc(100vw-24px)] z-50 flex items-center gap-2 rounded-2xl border border-sky-blue bg-espresso px-3 py-2 text-ice-white shadow-soft animate-fade-in'
+          ? 'fixed bottom-4 left-3 right-3 mx-auto w-fit max-w-[calc(100vw-24px)] z-50 flex items-center gap-2 rounded-2xl border border-sky-blue bg-espresso px-3 py-2 text-ice-white shadow-soft animate-fade-in'
           : 'fixed z-50 flex max-w-[calc(100vw-24px)] items-center gap-2 rounded-xl border border-sky-blue bg-espresso px-3 py-2 text-ice-white shadow-soft animate-fade-in'
       }
     >

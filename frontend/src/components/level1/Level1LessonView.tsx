@@ -444,47 +444,48 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2 w-full sm:w-auto">
               <VoiceListenButton
                 itemId={`day-${day}-reading-audio`}
                 language="en"
                 text={level1.reading_passage}
-                label="Listen Full Passage"
+                label="Full Audio"
+                className="w-full sm:w-auto"
               />
               {readingPoints.some((p) => p.tamil) && (
                 <button
                   type="button"
                   onClick={toggleAllTamil}
-                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                  className={`inline-flex min-h-[34px] items-center justify-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                     allTamilShown
                       ? 'border-steel-blue bg-sky-blue/40 text-espresso'
                       : 'border-mocha bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
                   }`}
                 >
-                  {allTamilShown ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                  {allTamilShown ? 'Hide All Tamil' : 'Show All Tamil'}
+                  {allTamilShown ? <EyeOff className="h-3.5 w-3.5 shrink-0" /> : <Eye className="h-3.5 w-3.5 shrink-0" />}
+                  <span className="truncate">{allTamilShown ? 'Hide Tamil' : 'All Tamil'}</span>
                 </button>
               )}
               {readingPoints.some((p) => p.tanglish) && (
                 <button
                   type="button"
                   onClick={toggleAllTanglish}
-                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                  className={`inline-flex min-h-[34px] items-center justify-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                     allTanglishShown
                       ? 'border-steel-blue bg-steel-blue text-ice-white'
                       : 'border-mocha bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
                   }`}
                 >
-                  <Languages className="h-3.5 w-3.5" />
-                  {allTanglishShown ? 'Hide All Tanglish' : 'Show All Tanglish'}
+                  <Languages className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{allTanglishShown ? 'Hide Tanglish' : 'All Tanglish'}</span>
                 </button>
               )}
             </div>
           </div>
 
           {/* Difficulty Summary & Filter Tabs */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mocha/40 bg-sky-blue/15 p-3">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mocha/40 bg-sky-blue/15 p-2.5 sm:p-3">
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 w-full sm:w-auto">
               {(
                 [
                   { id: 'all', label: `All (${readingPoints.length})` },
@@ -507,7 +508,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                     key={tab.id}
                     type="button"
                     onClick={() => setDifficultyFilter(tab.id)}
-                    className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                    className={`rounded-lg border px-2.5 py-1.5 text-[11px] sm:text-xs font-bold transition-colors cursor-pointer text-center ${
                       active
                         ? activeClass
                         : 'border-mocha/60 bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
@@ -518,8 +519,8 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                 );
               })}
             </div>
-            <span className="text-[11px] font-semibold text-steel-blue">
-              Mark any line Easy, Medium, or Hard to focus your practice
+            <span className="hidden sm:inline text-[11px] font-semibold text-steel-blue">
+              Rate any line Easy, Medium, or Hard to review it easily
             </span>
           </div>
 
@@ -577,7 +578,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
               return (
                 <div
                   key={pt.point_number}
-                  className={`rounded-2xl border p-4 sm:p-5 space-y-3 transition-all ${
+                  className={`rounded-2xl border p-3.5 sm:p-4 space-y-2.5 transition-colors ${
                     isPointActive
                       ? 'border-2 border-steel-blue bg-sky-blue/15 shadow-card'
                       : rating === 'hard'
@@ -589,10 +590,10 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                             : 'border-mocha/45 bg-ice-white'
                   }`}
                 >
-                  <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                    <div className="flex items-start gap-3 flex-1 min-w-0">
+                  <div className="flex flex-col gap-2.5 lg:flex-row lg:items-start lg:justify-between">
+                    <div className="flex items-start gap-2.5 flex-1 min-w-0">
                       <span
-                        className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border text-xs font-extrabold ${
+                        className={`mt-0.5 flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg border text-xs font-extrabold ${
                           rating === 'hard'
                             ? 'border-espresso bg-espresso text-ice-white'
                             : isPointActive || isPointCompleted || rating === 'medium'
@@ -608,7 +609,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                       <div className="flex-1 min-w-0">
                         {speakingMode && sliceTokens.length > 0 ? (
                           <p
-                            className="text-base sm:text-lg font-medium text-espresso leading-relaxed"
+                            className="text-[15px] sm:text-lg font-medium text-espresso leading-relaxed"
                             aria-label={`Point ${pt.point_number} word-by-word speaking practice`}
                           >
                             {sliceTokens.map((tok, tokenOffset) => {
@@ -642,20 +643,21 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                             })}
                           </p>
                         ) : (
-                          <p className="text-base sm:text-lg font-medium text-espresso leading-relaxed">
+                          <p className="text-[15px] sm:text-lg font-medium text-espresso leading-relaxed">
                             {pt.english}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    {/* Per-Point Listen + Translation Buttons */}
-                    <div className="flex flex-wrap items-center gap-2 shrink-0 pl-0 sm:pl-10 lg:pl-0">
+                    {/* Per-Point Listen + Translation Buttons (compact ordered bar) */}
+                    <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2 shrink-0 sm:pl-9 lg:pl-0">
                       <VoiceListenButton
                         itemId={`day-${day}-point-${pt.point_number}-en`}
                         language="en"
                         text={pt.english}
                         label="Listen"
+                        className="w-full sm:w-auto"
                       />
 
                       {pt.tamil && (
@@ -667,16 +669,14 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                               [pt.point_number]: !prev[pt.point_number],
                             }))
                           }
-                          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                          className={`inline-flex min-h-[34px] items-center justify-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                             showTamil
                               ? 'border-steel-blue bg-sky-blue/40 text-espresso'
                               : 'border-mocha bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
                           }`}
                         >
-                          <Languages className="h-3.5 w-3.5 text-steel-blue" />
-                          <span>
-                            {showTamil ? 'Hide Tamil Translation' : 'Show Tamil Translation'}
-                          </span>
+                          <Languages className="h-3.5 w-3.5 text-steel-blue shrink-0" />
+                          <span className="truncate">{showTamil ? 'Hide Tamil' : 'Tamil'}</span>
                         </button>
                       )}
 
@@ -689,21 +689,19 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                               [pt.point_number]: !prev[pt.point_number],
                             }))
                           }
-                          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                          className={`inline-flex min-h-[34px] items-center justify-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                             showTanglish
                               ? 'border-steel-blue bg-steel-blue text-ice-white'
                               : 'border-mocha bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
                           }`}
                         >
                           <Languages
-                            className={`h-3.5 w-3.5 ${
+                            className={`h-3.5 w-3.5 shrink-0 ${
                               showTanglish ? 'text-sky-blue' : 'text-steel-blue'
                             }`}
                           />
-                          <span>
-                            {showTanglish
-                              ? 'Hide Tanglish Translation'
-                              : 'Show Tanglish Translation'}
+                          <span className="truncate">
+                            {showTanglish ? 'Hide Tanglish' : 'Tanglish'}
                           </span>
                         </button>
                       )}
@@ -746,12 +744,16 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                       )}
                     </div>
                   )}
-                  {/* Dedicated Easy / Medium / Hard Rating Row */}
-                  <div className="flex flex-wrap items-center gap-2 sm:pl-10 pt-1 border-t border-mocha/25">
-                    <span className="text-[11px] font-bold uppercase tracking-wide text-steel-blue">
-                      Line difficulty:
+                  {/* Dedicated Easy / Medium / Hard Rating Row (aligned grid on mobile) */}
+                  <div className="flex items-center gap-2 sm:pl-9 pt-2 border-t border-mocha/25">
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-steel-blue shrink-0">
+                      Level:
                     </span>
-                    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={`Difficulty rating for point ${pt.point_number}`}>
+                    <div
+                      className="grid grid-cols-3 gap-1.5 flex-1 sm:flex sm:flex-none sm:items-center"
+                      role="group"
+                      aria-label={`Difficulty rating for point ${pt.point_number}`}
+                    >
                       {(
                         [
                           { id: 'easy', label: 'Easy' },
@@ -775,10 +777,10 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                             type="button"
                             aria-pressed={selected}
                             onClick={() => handleSelectDifficulty(pt.point_number, opt.id)}
-                            className={`min-h-[32px] rounded-xl border px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                            className={`min-h-[30px] rounded-lg border px-2.5 py-1 text-[11px] sm:text-xs font-bold transition-colors cursor-pointer text-center ${
                               selected
                                 ? selectedClass
-                                : 'border-mocha/60 bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
+                                : 'border-mocha/55 bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
                             }`}
                           >
                             {opt.label}
@@ -1044,13 +1046,14 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
           </div>
 
           {/* Reading & Typing Completion Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mocha/40 pt-4">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-mocha/40 pt-4">
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
               <Button
                 type="button"
                 variant={level1.reading_completed ? 'highlight' : 'secondary'}
                 loading={markingReading}
                 onClick={() => void handleMarkReadingDone()}
+                className="w-full sm:w-auto"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 {level1.reading_completed
@@ -1061,6 +1064,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
               <Button
                 type="button"
                 variant={speakingMode ? 'highlight' : 'secondary'}
+                className="w-full sm:w-auto"
                 onClick={() => {
                   setSpeakingMode((v) => {
                     const next = !v;
@@ -1081,6 +1085,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
               <Button
                 type="button"
                 variant="primary"
+                className="w-full sm:w-auto"
                 onClick={() => {
                   wordSpeech.stopSpeaking();
                   setSpeakingMode(false);

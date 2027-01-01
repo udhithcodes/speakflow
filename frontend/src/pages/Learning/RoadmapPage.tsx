@@ -1,17 +1,26 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Circle, Compass, PlayCircle } from 'lucide-react';
 import { speakflowApi } from '../../services/api';
 import { Badge, Button, Card, LoadingState, PageHeader, ProgressBar } from '../../components/ui';
 
 export const RoadmapPage: React.FC = () => {
   const [selectedLevel, setSelectedLevel] = useState<number | 'all'>('all');
+  const queryClient = useQueryClient();
 
   const { data, isLoading } = useQuery({
     queryKey: ['roadmap'],
     queryFn: speakflowApi.getRoadmap,
   });
+
+  const prefetchDay = (dayNum: number) => {
+    void queryClient.prefetchQuery({
+      queryKey: ['lesson', dayNum],
+      queryFn: () => speakflowApi.getLesson(dayNum),
+      staleTime: 180_000,
+    });
+  };
 
   if (isLoading || !data) {
     return <LoadingState label="Loading your 60-day SpeakFlow roadmap..." />;
@@ -54,12 +63,12 @@ export const RoadmapPage: React.FC = () => {
         />
       </Card>
 
-      {/* Level Filter Tabs */}
-      <div className="flex flex-wrap gap-2">
+      {/* Level Filter Tabs — Clean Ordered Grid */}
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setSelectedLevel('all')}
-          className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${selectedLevel === 'all'
+          className={`col-span-2 sm:col-span-1 rounded-xl px-3.5 py-2 text-xs font-bold border transition-colors cursor-pointer ${selectedLevel === 'all'
             ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
             : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
             }`}
@@ -71,7 +80,7 @@ export const RoadmapPage: React.FC = () => {
             type="button"
             key={lvl.id}
             onClick={() => setSelectedLevel(lvl.level_number)}
-            className={`rounded-xl px-4 py-2 text-xs font-bold border transition-all cursor-pointer ${selectedLevel === lvl.level_number
+            className={`rounded-xl px-3 py-2 text-xs font-bold border transition-colors cursor-pointer text-center ${selectedLevel === lvl.level_number
               ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
               : 'bg-ice-white text-espresso border-mocha/70 hover:bg-sky-blue/30 hover:border-steel-blue'
               }`}
@@ -110,7 +119,9 @@ export const RoadmapPage: React.FC = () => {
                     <Link
                       key={lesson.id}
                       to={`/lessons/${lesson.day_number}`}
-                      className={`rounded-xl border p-4 transition-all flex flex-col justify-between gap-3 ${isCurrent
+                      onMouseEnter={() => prefetchDay(lesson.day_number)}
+                      onTouchStart={() => prefetchDay(lesson.day_number)}
+                      className={`rounded-xl border p-3.5 sm:p-4 transition-colors flex flex-col justify-between gap-2.5 ${isCurrent
                         ? 'bg-steel-blue text-ice-white border-steel-blue shadow-card'
                         : isDone
                           ? 'bg-sky-blue/35 text-espresso border-steel-blue hover:bg-sky-blue/50'

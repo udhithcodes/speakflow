@@ -56,7 +56,6 @@ export const SpeakFlowBugDropWidget: React.FC = () => {
   }
 
   const isStaff = auth?.user.role === 'admin' || auth?.user.role === 'proctor';
-  const hasMobileBottomNav = Boolean(auth?.user.onboarding_completed);
 
   return (
     <BugDrop
@@ -81,13 +80,11 @@ export const SpeakFlowBugDropWidget: React.FC = () => {
           type="button"
           onClick={open}
           aria-label="Report issue"
-          className={`fixed right-3 lg:bottom-5 lg:right-5 z-30 inline-flex items-center gap-2 rounded-full border border-mocha/60 bg-ice-white px-3.5 py-2 text-xs font-bold text-espresso shadow-soft hover:border-steel-blue hover:bg-sky-blue/35 transition-colors cursor-pointer ${
-            hasMobileBottomNav ? 'bottom-20' : 'bottom-4'
-          }`}
+          className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-30 inline-flex items-center gap-1.5 rounded-full border border-mocha/55 bg-ice-white/95 px-3 py-1.5 text-[11px] sm:text-xs font-bold text-espresso shadow-soft hover:border-steel-blue hover:bg-sky-blue/35 transition-colors cursor-pointer"
         >
           <Bug className="h-3.5 w-3.5 text-steel-blue" />
           <span className="hidden sm:inline">Report issue</span>
-          <span className="sm:hidden">Issue</span>
+          <span className="sm:hidden">Report</span>
         </button>
       )}
       onSuccess={(result) => {
