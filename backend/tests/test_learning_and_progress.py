@@ -101,7 +101,22 @@ def test_60_day_roadmap_daily_lesson_and_progress_tracking(client: TestClient):
     assert premature.status_code == 400
     assert premature.json()["error"]["code"] == "LEVEL1_PARTS_INCOMPLETE"
 
-    # Part 1: Reading complete + Typing practice results (requires both!)
+    # Part 1: Reading point difficulty ratings persist + Reading complete + Typing practice results
+    diff_res = client.post(
+        "/api/v1/lessons/1/activities",
+        json={
+            "activity_type": "part1_reading_diff",
+            "user_response": {"ratings": {"1": "easy", "2": "hard", "4": "medium"}},
+        },
+        headers=auth["headers"],
+    )
+    assert diff_res.status_code == 200
+    assert client.get("/api/v1/lessons/1").json()["level1_data"]["reading_point_ratings"] == {
+        "1": "easy",
+        "2": "hard",
+        "4": "medium",
+    }
+
     r_done = client.post("/api/v1/lessons/1/reading-complete", headers=auth["headers"])
     assert r_done.status_code == 200
     assert "part1_reading" in r_done.json()["completed_sections"]

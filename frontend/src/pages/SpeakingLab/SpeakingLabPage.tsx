@@ -44,7 +44,7 @@ export const SpeakingLabPage: React.FC = () => {
   const [topic, setTopic] = useState(initialTopic);
   const [prompt, setPrompt] = useState(
     SPEAKING_PROMPTS.find((p) => p.topic === initialTopic)?.prompt ||
-      `Speak aloud for 30-60 seconds about: ${initialTopic}`
+    `Speak aloud for 30-60 seconds about: ${initialTopic}`
   );
   const [consentChecked, setConsentChecked] = useState(
     Boolean(auth?.preferences.recording_consent_given)
@@ -184,11 +184,10 @@ export const SpeakingLabPage: React.FC = () => {
                     setTopic(item.topic);
                     setPrompt(item.prompt);
                   }}
-                  className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
-                    topic === item.topic
-                      ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
-                      : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
-                  }`}
+                  className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${topic === item.topic
+                    ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
+                    : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
+                    }`}
                 >
                   {item.topic}
                 </button>

@@ -100,22 +100,20 @@ export const SettingsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setExplanationLang('english')}
-                className={`rounded-xl border py-2.5 text-sm font-bold cursor-pointer ${
-                  explanationLang === 'english'
-                    ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
-                    : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
-                }`}
+                className={`rounded-xl border py-2.5 text-sm font-bold cursor-pointer ${explanationLang === 'english'
+                  ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
+                  : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
+                  }`}
               >
                 English
               </button>
               <button
                 type="button"
                 onClick={() => setExplanationLang('tamil')}
-                className={`rounded-xl border py-2.5 text-sm font-bold cursor-pointer ${
-                  explanationLang === 'tamil'
-                    ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
-                    : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
-                }`}
+                className={`rounded-xl border py-2.5 text-sm font-bold cursor-pointer ${explanationLang === 'tamil'
+                  ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
+                  : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
+                  }`}
               >
                 English + Tamil Meanings
               </button>

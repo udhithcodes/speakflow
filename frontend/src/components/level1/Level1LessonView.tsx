@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Award,
   BookOpen,
-  Check,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -25,7 +24,12 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { useWordByWordSpeaking } from '../../hooks/useWordByWordSpeaking';
 import { extractErrorMessage, speakflowApi } from '../../services/api';
-import type { LessonDetail, Level1DayState, Level1ReadingPoint } from '../../types/api';
+import type {
+  LessonDetail,
+  Level1DayState,
+  Level1ReadingPoint,
+  ReadingDifficulty,
+} from '../../types/api';
 import { Badge, Button, Card, PageHeader } from '../ui';
 import { TamilVoiceButton, VoiceListenButton } from '../TamilVoiceButton';
 import {
@@ -58,22 +62,35 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
   const [dayCompletionToast, setDayCompletionToast] = useState<string | null>(null);
   const [visibleTamilPoints, setVisibleTamilPoints] = useState<Record<number, boolean>>({});
   const [visibleTanglishPoints, setVisibleTanglishPoints] = useState<Record<number, boolean>>({});
-  const checkedStorageKey = useMemo(() => {
+  const [difficultyFilter, setDifficultyFilter] = useState<
+    'all' | 'easy' | 'medium' | 'hard' | 'unrated'
+  >('all');
+
+  const ratingsStorageKey = useMemo(() => {
     const uid = auth?.user?.id || 'guest';
-    return `speakflow:reading_points_checked:v1:${uid}:day-${day}`;
+    return `speakflow:reading_point_ratings:v1:${uid}:day-${day}`;
   }, [auth?.user?.id, day]);
-  const [checkedPoints, setCheckedPoints] = useState<Record<number, boolean>>(() => {
+
+  const parseRatingsMap = (raw: Record<string, string> | undefined | null) => {
+    const next: Record<number, ReadingDifficulty> = {};
+    if (!raw || typeof raw !== 'object') return next;
+    Object.entries(raw).forEach(([k, v]) => {
+      const num = Number(k);
+      if (Number.isFinite(num) && (v === 'easy' || v === 'medium' || v === 'hard')) {
+        next[num] = v;
+      }
+    });
+    return next;
+  };
+
+  const [pointRatings, setPointRatings] = useState<Record<number, ReadingDifficulty>>(() => {
+    const fromBackend = parseRatingsMap(level1.reading_point_ratings);
+    if (Object.keys(fromBackend).length > 0) return fromBackend;
     if (typeof window === 'undefined') return {};
     try {
-      const raw = window.localStorage.getItem(checkedStorageKey);
+      const raw = window.localStorage.getItem(ratingsStorageKey);
       if (!raw) return {};
-      const arr = JSON.parse(raw) as unknown;
-      if (!Array.isArray(arr)) return {};
-      const map: Record<number, boolean> = {};
-      arr.forEach((n) => {
-        if (typeof n === 'number') map[n] = true;
-      });
-      return map;
+      return parseRatingsMap(JSON.parse(raw) as Record<string, string>);
     } catch {
       return {};
     }
@@ -81,25 +98,32 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
   const activeWordRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    try {
-      const raw = window.localStorage.getItem(checkedStorageKey);
-      if (!raw) {
-        setCheckedPoints({});
-        return;
+    const fromBackend = parseRatingsMap(level1.reading_point_ratings);
+    if (Object.keys(fromBackend).length > 0) {
+      setPointRatings(fromBackend);
+      if (typeof window !== 'undefined') {
+        try {
+          window.localStorage.setItem(
+            ratingsStorageKey,
+            JSON.stringify(level1.reading_point_ratings)
+          );
+        } catch {
+          // Ignore storage quota errors
+        }
       }
-      const arr = JSON.parse(raw) as unknown;
-      const map: Record<number, boolean> = {};
-      if (Array.isArray(arr)) {
-        arr.forEach((n) => {
-          if (typeof n === 'number') map[n] = true;
-        });
-      }
-      setCheckedPoints(map);
-    } catch {
-      setCheckedPoints({});
+      return;
     }
-  }, [checkedStorageKey]);
+    if (typeof window === 'undefined') {
+      setPointRatings({});
+      return;
+    }
+    try {
+      const raw = window.localStorage.getItem(ratingsStorageKey);
+      setPointRatings(raw ? parseRatingsMap(JSON.parse(raw) as Record<string, string>) : {});
+    } catch {
+      setPointRatings({});
+    }
+  }, [level1.reading_point_ratings, ratingsStorageKey]);
 
   const readingPoints = useMemo<Level1ReadingPoint[]>(() => {
     if (level1.reading_points && level1.reading_points.length > 0) {
@@ -148,44 +172,54 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
     setVisibleTanglishPoints(next);
   };
 
-  const checkedPointsCount = readingPoints.filter((pt) => Boolean(checkedPoints[pt.point_number])).length;
+  const easyCount = readingPoints.filter((pt) => pointRatings[pt.point_number] === 'easy').length;
+  const mediumCount = readingPoints.filter((pt) => pointRatings[pt.point_number] === 'medium').length;
+  const hardCount = readingPoints.filter((pt) => pointRatings[pt.point_number] === 'hard').length;
+  const unratedCount = Math.max(0, readingPoints.length - easyCount - mediumCount - hardCount);
 
-  const togglePointChecked = (pointNumber: number) => {
-    setCheckedPoints((prev) => {
-      const next = { ...prev, [pointNumber]: !prev[pointNumber] };
-      if (!next[pointNumber]) {
+  const handleSelectDifficulty = (pointNumber: number, level: ReadingDifficulty) => {
+    setPointRatings((prev) => {
+      const next: Record<number, ReadingDifficulty> = { ...prev };
+      if (next[pointNumber] === level) {
         delete next[pointNumber];
+      } else {
+        next[pointNumber] = level;
       }
-      const checkedNumbers = Object.keys(next)
-        .map(Number)
-        .filter((n) => next[n])
-        .sort((a, b) => a - b);
+
+      const serialized: Record<string, ReadingDifficulty> = {};
+      Object.entries(next).forEach(([k, v]) => {
+        serialized[k] = v;
+      });
+
       if (typeof window !== 'undefined') {
         try {
-          window.localStorage.setItem(checkedStorageKey, JSON.stringify(checkedNumbers));
+          window.localStorage.setItem(ratingsStorageKey, JSON.stringify(serialized));
         } catch {
           // Ignore storage quota errors
         }
       }
-      if (
-        readingPoints.length > 0 &&
-        checkedNumbers.length === readingPoints.length &&
-        !level1.reading_completed
-      ) {
-        pushToast(
-          `All ${readingPoints.length} points ticked! Click "I Finished Reading This Passage" below when ready.`,
-          'success'
-        );
-      }
+
+      queryClient.setQueryData<LessonDetail>(['lesson', day], (existing) => {
+        if (!existing?.level1_data) return existing;
+        return {
+          ...existing,
+          level1_data: {
+            ...existing.level1_data,
+            reading_point_ratings: serialized,
+          },
+        };
+      });
+
       void speakflowApi
         .submitLessonActivity(day, {
-          activity_type: 'part1_reading_pts',
+          activity_type: 'part1_reading_diff',
           user_response: {
-            checked_points: checkedNumbers,
+            ratings: serialized,
             total_points: readingPoints.length,
           },
         })
         .catch(() => undefined);
+
       return next;
     });
   };
@@ -225,6 +259,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
     setShowTypingTrainer(false);
     setVisibleTamilPoints({});
     setVisibleTanglishPoints({});
+    setDifficultyFilter('all');
   }, [day]);
 
   useEffect(() => {
@@ -393,9 +428,6 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                 <Badge tone="sky">
                   {readingPoints.length} Points • {level1.reading_word_count} Words
                 </Badge>
-                <Badge tone={checkedPointsCount === readingPoints.length && readingPoints.length > 0 ? 'steel' : 'ice'}>
-                  Read: {checkedPointsCount} / {readingPoints.length}
-                </Badge>
                 {level1.part1_completed && (
                   <Badge tone="espresso">
                     <CheckCircle2 className="h-3.5 w-3.5 text-sky-blue" /> Completed
@@ -450,9 +482,81 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
             </div>
           </div>
 
+          {/* Difficulty Summary & Filter Tabs */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-mocha/40 bg-sky-blue/15 p-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  { id: 'all', label: `All (${readingPoints.length})` },
+                  { id: 'easy', label: `Easy (${easyCount})` },
+                  { id: 'medium', label: `Medium (${mediumCount})` },
+                  { id: 'hard', label: `Hard (${hardCount})` },
+                  { id: 'unrated', label: `Unrated (${unratedCount})` },
+                ] as const
+              ).map((tab) => {
+                const active = difficultyFilter === tab.id;
+                let activeClass = 'border-steel-blue bg-steel-blue text-ice-white shadow-card';
+                if (active && tab.id === 'easy') {
+                  activeClass = 'border-steel-blue bg-sky-blue text-espresso shadow-card';
+                } else if (active && tab.id === 'hard') {
+                  activeClass = 'border-espresso bg-espresso text-ice-white shadow-card';
+                }
+
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setDifficultyFilter(tab.id)}
+                    className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                      active
+                        ? activeClass
+                        : 'border-mocha/60 bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+            <span className="text-[11px] font-semibold text-steel-blue">
+              Mark any line Easy, Medium, or Hard to focus your practice
+            </span>
+          </div>
+
           {/* Point-by-Point Reading Area (switches smoothly to inline word-by-word speaking mode when enabled) */}
           <div className="space-y-3">
-            {readingPoints.map((pt, idx) => {
+            {(() => {
+              const visiblePointEntries = readingPoints
+                .map((pt, idx) => ({ pt, idx }))
+                .filter(({ pt }) => {
+                  const rating = pointRatings[pt.point_number];
+                  if (difficultyFilter === 'all') return true;
+                  if (difficultyFilter === 'unrated') return !rating;
+                  return rating === difficultyFilter;
+                });
+
+              if (visiblePointEntries.length === 0) {
+                return (
+                  <div className="rounded-2xl border border-mocha/45 bg-ice-white p-6 text-center space-y-3">
+                    <p className="text-sm font-bold text-espresso">
+                      No lines marked as {difficultyFilter} yet.
+                    </p>
+                    <p className="text-xs font-medium text-steel-blue">
+                      Tap Easy, Medium, or Hard underneath any line to sort your reading points here.
+                    </p>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => setDifficultyFilter('all')}
+                    >
+                      Show All Points
+                    </Button>
+                  </div>
+                );
+              }
+
+              return visiblePointEntries.map(({ pt, idx }) => {
               const range = pointTokenRanges[idx];
               const sliceTokens = range
                 ? wordSpeech.tokens.slice(range.start, range.start + range.count)
@@ -468,7 +572,7 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
 
               const showTamil = Boolean(visibleTamilPoints[pt.point_number]);
               const showTanglish = Boolean(visibleTanglishPoints[pt.point_number]);
-              const isReadChecked = Boolean(checkedPoints[pt.point_number]);
+              const rating = pointRatings[pt.point_number];
 
               return (
                 <div
@@ -476,34 +580,26 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                   className={`rounded-2xl border p-4 sm:p-5 space-y-3 transition-all ${
                     isPointActive
                       ? 'border-2 border-steel-blue bg-sky-blue/15 shadow-card'
-                      : isPointCompleted || isReadChecked
-                        ? 'border-steel-blue/70 bg-sky-blue/15'
-                        : 'border-mocha/45 bg-ice-white'
+                      : rating === 'hard'
+                        ? 'border-2 border-espresso/80 bg-mocha/10'
+                        : rating === 'medium'
+                          ? 'border-steel-blue/80 bg-sky-blue/10'
+                          : isPointCompleted || rating === 'easy'
+                            ? 'border-steel-blue/60 bg-sky-blue/20'
+                            : 'border-mocha/45 bg-ice-white'
                   }`}
                 >
                   <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                    <div className="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
-                      <button
-                        type="button"
-                        role="checkbox"
-                        aria-checked={isReadChecked}
-                        aria-label={`Mark point ${pt.point_number} as read`}
-                        title={isReadChecked ? 'Read — click to uncheck' : 'Tick after reading this point'}
-                        onClick={() => togglePointChecked(pt.point_number)}
-                        className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 transition-colors cursor-pointer ${
-                          isReadChecked
-                            ? 'border-steel-blue bg-steel-blue text-ice-white shadow-card'
-                            : 'border-mocha/70 bg-ice-white text-transparent hover:border-steel-blue hover:bg-sky-blue/25'
-                        }`}
-                      >
-                        <Check className="h-4 w-4 stroke-[3]" />
-                      </button>
-
+                    <div className="flex items-start gap-3 flex-1 min-w-0">
                       <span
                         className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border text-xs font-extrabold ${
-                          isPointActive || isPointCompleted || isReadChecked
-                            ? 'border-steel-blue bg-steel-blue text-ice-white'
-                            : 'border-mocha/60 bg-sky-blue/30 text-espresso'
+                          rating === 'hard'
+                            ? 'border-espresso bg-espresso text-ice-white'
+                            : isPointActive || isPointCompleted || rating === 'medium'
+                              ? 'border-steel-blue bg-steel-blue text-ice-white'
+                              : rating === 'easy'
+                                ? 'border-steel-blue bg-sky-blue text-espresso'
+                                : 'border-mocha/60 bg-sky-blue/30 text-espresso'
                         }`}
                       >
                         {pt.point_number}
@@ -650,9 +746,51 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                       )}
                     </div>
                   )}
+                  {/* Dedicated Easy / Medium / Hard Rating Row */}
+                  <div className="flex flex-wrap items-center gap-2 sm:pl-10 pt-1 border-t border-mocha/25">
+                    <span className="text-[11px] font-bold uppercase tracking-wide text-steel-blue">
+                      Line difficulty:
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={`Difficulty rating for point ${pt.point_number}`}>
+                      {(
+                        [
+                          { id: 'easy', label: 'Easy' },
+                          { id: 'medium', label: 'Medium' },
+                          { id: 'hard', label: 'Hard' },
+                        ] as const
+                      ).map((opt) => {
+                        const selected = rating === opt.id;
+                        let selectedClass = '';
+                        if (selected && opt.id === 'easy') {
+                          selectedClass = 'border-steel-blue bg-sky-blue text-espresso shadow-card';
+                        } else if (selected && opt.id === 'medium') {
+                          selectedClass = 'border-steel-blue bg-steel-blue text-ice-white shadow-card';
+                        } else if (selected && opt.id === 'hard') {
+                          selectedClass = 'border-espresso bg-espresso text-ice-white shadow-card';
+                        }
+
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => handleSelectDifficulty(pt.point_number, opt.id)}
+                            className={`min-h-[32px] rounded-xl border px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                              selected
+                                ? selectedClass
+                                : 'border-mocha/60 bg-ice-white text-espresso hover:border-steel-blue hover:bg-sky-blue/25'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               );
-            })}
+              });
+            })()}
 
             {speakingMode && (
               <div className="rounded-2xl border border-mocha/45 bg-ice-white p-4 sm:p-5 space-y-4">
@@ -926,7 +1064,9 @@ export const Level1LessonView: React.FC<Level1LessonViewProps> = ({
                 onClick={() => {
                   setSpeakingMode((v) => {
                     const next = !v;
-                    if (!next) {
+                    if (next) {
+                      setDifficultyFilter('all');
+                    } else {
                       wordSpeech.stopSpeaking();
                     }
                     return next;

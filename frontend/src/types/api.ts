@@ -320,6 +320,8 @@ export interface Level1HighlightWord {
   tamil: string;
 }
 
+export type ReadingDifficulty = 'easy' | 'medium' | 'hard';
+
 export interface Level1ReadingPoint {
   point_number: number;
   english: string;
@@ -332,6 +334,7 @@ export interface Level1DayState {
   reading_passage: string;
   reading_word_count: number;
   reading_points?: Level1ReadingPoint[];
+  reading_point_ratings?: Record<string, ReadingDifficulty>;
   highlights: Level1HighlightWord[];
   speakers: string[];
   conversation_lines: Level1ConversationLine[];

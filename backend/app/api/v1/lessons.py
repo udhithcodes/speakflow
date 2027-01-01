@@ -190,6 +190,23 @@ def _build_level1_state(
     if conv_attempt and isinstance(conv_attempt.user_response, dict):
         conv_lines_practiced = int(conv_attempt.user_response.get("lines_practiced", 0) or 0)
 
+    diff_attempt = db.scalar(
+        select(ActivityAttempt)
+        .where(
+            ActivityAttempt.user_id == user_id,
+            ActivityAttempt.lesson_id == lesson.id,
+            ActivityAttempt.activity_type == "part1_reading_diff",
+        )
+        .order_by(ActivityAttempt.created_at.desc())
+    )
+    reading_point_ratings: dict[str, str] = {}
+    if diff_attempt and isinstance(diff_attempt.user_response, dict):
+        raw_ratings = diff_attempt.user_response.get("ratings")
+        if isinstance(raw_ratings, dict):
+            for pt_key, level_val in raw_ratings.items():
+                if str(level_val) in {"easy", "medium", "hard"}:
+                    reading_point_ratings[str(pt_key)] = str(level_val)
+
     rec_rows = db.scalars(
         select(SpeakingRecording)
         .where(
@@ -301,6 +318,7 @@ def _build_level1_state(
         reading_passage=str(sc.get("reading_passage", "")),
         reading_word_count=int(sc.get("reading_word_count", 0) or 0),
         reading_points=reading_points,
+        reading_point_ratings=reading_point_ratings,
         highlights=list(sc.get("highlights", [])),
         speakers=list(sc.get("speakers", ["Person A", "Person B"])),
         conversation_lines=list(sc.get("conversation_lines", [])),

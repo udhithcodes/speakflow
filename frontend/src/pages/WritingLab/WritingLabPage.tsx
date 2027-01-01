@@ -86,11 +86,10 @@ export const WritingLabPage: React.FC = () => {
               type="button"
               key={i}
               onClick={() => setPrompt(p)}
-              className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${
-                prompt === p
-                  ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
-                  : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
-              }`}
+              className={`rounded-xl border px-3 py-1.5 text-xs font-bold cursor-pointer ${prompt === p
+                ? 'bg-sky-blue text-espresso border-steel-blue shadow-card'
+                : 'bg-ice-white text-espresso border-mocha/70 hover:border-steel-blue'
+                }`}
             >
               Prompt {i + 1}
             </button>
